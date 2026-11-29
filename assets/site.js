@@ -462,3 +462,6 @@
       Object.keys(I).forEach(function(k){var it=I[k];if(out.length<30&&it.n.replace(/\s/g,'').indexOf(v)>=0)out.push('<span class="pop" data-pop="'+k+'">'+(it.i?'<img class="ic" src="'+it.i+'" alt="">':'')+esc(it.n)+'<small>'+esc(it.t)+'</small></span>')});
       res.innerHTML=out.join('')||'<span>찾는 게 없어요</span>'})});
 })();
+
+// 🗺️ 본편 지도 크게 보기 (11/29)
+document.addEventListener('click',function(e){var b=e.target.closest('.bmfull');if(!b)return;var w=b.closest('.bmw');var on=!w.classList.contains('full');w.classList.toggle('full',on);b.textContent=on?'✕':'⛶';document.documentElement.style.overflow=on?'hidden':''});

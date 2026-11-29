@@ -29,6 +29,6 @@ for k,v in S.items():
   ob=[]
   for o in v['objs']:
     n,i=info(o['t']);ob.append({'t':o['t'],'n':n,'i':i,'xm':o['xm'],'ym':o['ym'],'ch':float(o['ch']) if o['ch'] else None,'pos':[round(o['pos'][0]*100,1),round(o['pos'][1]*100,1)] if o.get('pos') else None})
-  out.append({'k':k,'n':v['n'],'tiled':v['tiled'],'img':f'/assets/vs/map/b/{k.lower()}.png','w':im.width,'h':im.height,'o':ob,'far':[{'t':t,'n':info(t)[0],'xm':x,'ym':y} for t,x,y in v.get('far',[])]})
+  out.append({'k':k,'n':v['n'],'tiled':v['tiled'],'img':f'/assets/vs/map/b/{k.lower()}.png','w':im.width,'h':im.height,'o':ob,'st':[[round(a*100,1),round(b*100,1)] for a,b in v.get('start',[])],'far':[{'t':t,'n':info(t)[0],'xm':x,'ym':y} for t,x,y in v.get('far',[])]})
 json.dump(out,open(R+'/data/vs/base_map.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),sum(len(x['o']) for x in out),[ (o['t']) for x in out for o in x['o'] if o['n']==o['t']][:20])

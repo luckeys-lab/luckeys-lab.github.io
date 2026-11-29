@@ -521,10 +521,23 @@ def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓']
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
-    how=('한 칸 = 맵 한 조각(반복) · 노란 칸 = 시작' if m['tiled'] else '노란 원 = 시작 · 아이콘 = 실제 자리')
+    how=('한 칸 = 맵 한 조각(반복) · 반짝이는 칸 = 시작' if m['tiled'] else '⭐ = 시작 · 아이콘 = 실제 자리')
+    grp={}
+    for o in ob:
+        if o.get('pos'):grp.setdefault(tuple(o['pos']),[]).append(o)
+    pins=[]
+    for (x,y),os_ in grp.items():
+        n=len(os_)
+        for i,o in enumerate(os_):
+            dx=(i-(n-1)/2)*22
+            img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<img src="/assets/vs/i/coffin.png" alt="">' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else '<i>📍</i>')
+            ch=f'<b>{int(o["ch"]*100)}%</b>' if o.get('ch') and o['ch']<1 else ''
+            pop=f' data-pop="{o["t"]}"' if o['t'] in items else ''
+            pins.append(f'<span class="bpin"{pop} title="{esc(o["n"])}" style="left:calc({x}% + {dx:.0f}px);top:{y}%">{img}{ch}</span>')
+    for x,y in m.get('st',[]):pins.append(f'<span class="bpin bst" style="left:{x}%;top:{y}%">⭐</span>')
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>
-<a class="bmimg" href="{m["img"]}" target="_blank" rel="noopener"><img src="{m["img"]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}"></a>
-<p class="note">{how} · 🎲 = 나올 확률</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
+<div class="bmw"><div class="bmin"><img class="bmbg" src="{m["img"]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
+<p class="note">{how} · 숫자 % = 나올 확률 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)

@@ -15,6 +15,7 @@ def icon(t):
   it=items.get(t)
   if it and it.get('i') and os.path.exists(R+it['i']):return Image.open(R+it['i']).convert('RGBA').resize((28,28),Image.NEAREST)
 def mark(D,M_,x,y,o,i=0):
+  return
   if o['t'] in HIDE:return
   ic=COF if o['t'] in('CFF','Coffin','COFFIN_LYCA') else icon(o['t'])
   if ic:M_.alpha_composite(ic,(int(x-ic.width/2),int(y-14)))
@@ -41,17 +42,19 @@ for key,b in M.items():
     img=Image.new('RGBA',((x1-x0+1)*C,(y1-y0+1)*CH));D=ImageDraw.Draw(img)
     for gx in range(x0,x1+1):
       for gy in range(y0,y1+1):img.paste(bg,((gx-x0)*C,(y1-gy)*CH));D.rectangle(((gx-x0)*C,(y1-gy)*CH,(gx-x0)*C+C-1,(y1-gy)*CH+CH-1),outline=(0,0,0,90))
-    px,py=(0-x0)*C,(y1-0)*CH;D.rectangle((px+2,py+2,px+C-3,py+CH-3),outline=(255,215,0),width=3);D.text((px+5,py+CH-22),'시작',fill=(255,215,0),font=f,stroke_width=2,stroke_fill=(0,0,0))
+    px,py=(0-x0)*C,(y1-0)*CH;SP=[((px+C/2)/img.width,(py+CH/2)/img.height)]
     cnt={}
     for o in L:
       k=(o['xm'],o['ym']);i=cnt.get(k,0);cnt[k]=i+1;px,py=(k[0]-x0)*C,(y1-k[1])*CH
       mark(D,img,px+18+(i%2)*34,py+20+(i//2)*26,o);o['pos']=((px+C/2)/img.width,(py+CH/2)/img.height)
   else:
     s=min(1.0,1600/max(BG.size));img=BG.resize((int(BG.width*s),int(BG.height*s)),Image.LANCZOS);D=ImageDraw.Draw(img)
-    for o in st:x,y=tp(o);D.ellipse((x*s-12,y*s-12,x*s+12,y*s+12),outline=(255,215,0),width=4);D.text((x*s+14,y*s-10),'시작',fill=(255,215,0),font=f,stroke_width=2,stroke_fill=(0,0,0))
+    SP=[(tp(o)[0]*s/img.width,tp(o)[1]*s/img.height) for o in st]
     for o in L:x,y=tp(o);mark(D,img,x*s,y*s,o);o['pos']=(x*s/img.width,y*s/img.height)
+  from PIL import ImageEnhance
+  img=ImageEnhance.Color(ImageEnhance.Brightness(img.convert('RGB')).enhance(0.82)).enhance(0.7)
   if max(img.size)>1400:s2=1400/max(img.size);img=img.resize((int(img.width*s2),int(img.height*s2)),Image.LANCZOS)
   img.save(f'/home/claude/map/out/{key}.png')
-  summary[key]={'n':N.get(key,{}).get('ko',{}).get('stageName',key),'tiled':tiled,'items':len(L),'size':img.size,'types':sorted({o['t'] for o in L}),'far':[(o['t'],o['xm'],o['ym']) for o in FAR],'objs':[{k:o.get(k) for k in ('t','xm','ym','ch','g','pos')} for o in L]}
+  summary[key]={'n':N.get(key,{}).get('ko',{}).get('stageName',key),'tiled':tiled,'items':len(L),'size':img.size,'types':sorted({o['t'] for o in L}),'far':[(o['t'],o['xm'],o['ym']) for o in FAR],'start':SP,'objs':[{k:o.get(k) for k in ('t','xm','ym','ch','g','pos')} for o in L]}
 json.dump(summary,open('/home/claude/map/out/summary.json','w'),ensure_ascii=False,indent=0)
 for k,v in summary.items():print(k,v if v=='FAIL' else (v['n'],v['tiled'],v['items'],v['size'],v['types'][:14]))
