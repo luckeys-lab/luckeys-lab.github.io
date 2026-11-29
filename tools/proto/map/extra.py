@@ -25,5 +25,10 @@ for m in M:
     fn=f'/assets/vs/map/b/{m["k"].lower()}_start.png';cr.quantize(256).save(R+fn,optimize=True)
     m['ins']={'img':fn,'w':cr.width,'h':cr.height,'st':[round((sx-x0)/(x1-x0)*100,1),round((sy-y0)/(y1-y0)*100,1)],
       'o':[{'t':o['t'],'n':items.get(o['t'],{}).get('n',o['t']),'i':items.get(o['t'],{}).get('i'),'pos':[round((p[0]-x0)/(x1-x0)*100,1),round((p[1]-y0)/(y1-y0)*100,1)]} for o,p in zip(ob,ps)]}
+    import math
+    for o,pp in zip(ob,ps):   # 시작 칸 안 방향 (11/29)
+        h=round(math.degrees(math.atan2(pp[0]-sx,sy-pp[1]))/30)%12 or 12
+        for q in m['o']:
+            if q['t']==o['t'] and q['xm']==0 and q['ym']==0 and 'cd' not in q:q['cd']=f'{h}시 방향 (시작 주변)';break
     print(m['k'],len(ob),cr.size)
 json.dump(M,open(R+'/data/vs/base_map.json','w'),ensure_ascii=False,separators=(',',':'))

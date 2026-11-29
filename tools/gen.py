@@ -534,7 +534,7 @@ def _mrow(o,tiled):
     nm=f'<span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>' if o['t'] in items else esc(o['n'])
     ch=''
     cf=' class="mcof"' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else ''
-    return f'<li{cf}>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else ""}{ch}</li>'
+    return f'<li{cf}>{ic}{nm}{(" · <b>"+(o.get("cd") or _dir(o["xm"],o["ym"]))+"</b>") if tiled else ""}{ch}</li>'
 _INVM={'FOREST','LIBRARY','WAREHOUSE','TOWER','RASH'}   # 반전 해금·비밀이 있는 맵 (11/29)
 def _mins(m):   # 시작 주변 확대 (11/29 · 달빛처럼 시작 칸에 장비가 몰린 맵)
     i=m.get('ins')
