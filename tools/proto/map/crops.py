@@ -1,0 +1,41 @@
+# 관·유물 해금 줄용 작은 확대 그림 → assets/vs/map/c/<해금id>.png · data/vs/base_crops.json (python3 -I)
+import json,os
+from PIL import Image,ImageDraw,ImageEnhance
+R='/home/claude/luckeys-lab.github.io'
+BUN={'FOREST':'forest','LIBRARY':'library','WAREHOUSE':'plant2','TOWER':'tower','CHAPEL':'chapel','SINKING':'water','GREENACRES':'02greenacres','RASH':'rash','MACHINE':'machine','STAGEX':'stage5wip','WHITEOUT':'whiteout','EX_LYCAEUM':'lycaeum','COOP':'coop','SPAZIE':'space','CARLOCART':'carlocart','LABORRATORY':'laborratory','EX_WESTWOODS':'westwoods','BATCOUNTRY':'forest_batcountry','ASTRALSTAIR':'astralstair','EX_MAZERELLA':'mazerella','TOWERBRIDGE':'towerbridge','DEVILROOM':'devilroom'}
+items=json.load(open(R+'/data/vs/items.json'));BU=json.load(open(R+'/data/vs/base_unlocks.json'));CO=json.load(open(R+'/data/vs/base_cond.json'))['cond']
+os.makedirs(R+'/assets/vs/map/c',exist_ok=True)
+COF=Image.open(R+'/assets/vs/i/coffin.png').convert('RGBA')
+T=[]
+for i,st in enumerate(['FOREST','LIBRARY','WAREHOUSE','TOWER','CHAPEL'],1):T.append(('FindCoffinStage%d'%i,st,'CFF'))
+for u in BU:
+    if not u['id'].startswith(('Find','Obtain')):continue
+    for it in CO.get(u['id'],{}).get('items',[]):
+        if not it.startswith('RELIC_'):continue
+        for st,b in BUN.items():
+            L=json.load(open(f'/tmp/{b}_L.json'))
+            if any(o['t']==it for o in L):T.append((u['id'],st,it))
+out={}
+for uid,st,t in T:
+    b=BUN[st];L=json.load(open(f'/tmp/{b}_L.json'));G=json.load(open(f'/tmp/{b}.png.json'))
+    o=next(o for o in L if o['t']==t)
+    BG=Image.open(f'/tmp/{b}.png').convert('RGB');P=G['P']
+    x=((o['px']/100/0.32)-G['x0'])*P;y=((G['y1']+1)+o['py']/100/0.32)*P
+    hw,hh=14*P,9*P   # 목표 주변 가로 28칸 · 세로 18칸
+    tiled=bool(o['xm'] or o['ym'])
+    if tiled:   # 반복 맵 = 조각을 3×3으로 이어 붙여서 가장자리도 자연스럽게
+        W,H=BG.size;big=Image.new('RGB',(W*3,H*3))
+        for gx in range(3):
+            for gy in range(3):big.paste(BG,(gx*W,gy*H))
+        BG,x,y=big,x+W,y+H
+    cr=BG.crop((int(x-hw),int(y-hh),int(x+hw),int(y+hh)))
+    cr=ImageEnhance.Color(ImageEnhance.Brightness(cr).enhance(0.85)).enhance(0.75)
+    s=480/cr.width;cr=cr.resize((480,int(cr.height*s)),Image.NEAREST if s>=1 else Image.LANCZOS).convert('RGBA')
+    D=ImageDraw.Draw(cr);cx,cy=cr.width//2,cr.height//2
+    D.ellipse((cx-30,cy-30,cx+30,cy+30),outline=(255,225,77),width=4)
+    ic=COF if t=='CFF' else Image.open(R+items[t]['i']).convert('RGBA')
+    k=max(1,40//max(ic.size));ic=ic.resize((ic.width*k,ic.height*k),Image.NEAREST);cr.alpha_composite(ic,(cx-ic.width//2,cy-ic.height//2))
+    fn=f'/assets/vs/map/c/{uid}.png';cr.convert('RGB').quantize(128).save(R+fn,optimize=True)
+    out[uid]={'img':fn,'st':st}
+json.dump(out,open(R+'/data/vs/base_crops.json','w'),ensure_ascii=False)
+print(len(out),sorted(out))
