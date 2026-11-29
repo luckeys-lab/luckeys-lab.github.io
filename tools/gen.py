@@ -762,9 +762,9 @@ for k in _colk:
     for f in ('ul','u0','ux'):items[k].pop(f,None)
     t=items[k]['t']
     if _UL.get(k):items[k]['ul']=_UL[k]
-    elif t=='진화 스킬' or k.startswith('EX_PENSHIN_EVO'):items[k]['ux']=['✨ 진화하면 모여요','']
-    elif t=='소모품':items[k]['ux']=['🍗 주우면 모여요','']
-    elif t=='유물' or k in('SILVER','GOLD','LEFT','RIGHT'):items[k]['ux']=(['📍 지도에서 찾으면 모여요',f'/vs/map.html#m-{_onmap[k].lower()}'] if k in _onmap else ['📍 맵에서 찾으면 모여요',''])
+    elif t=='진화 스킬' or k.startswith('EX_PENSHIN_EVO'):items[k]['ux']=['✨ 진화하면 해금','']
+    elif t=='소모품':items[k]['ux']=['🍗 주우면 해금','']
+    elif t=='유물' or k in('SILVER','GOLD','LEFT','RIGHT'):items[k]['ux']=(['📍 지도에서 찾으면 해금',f'/vs/map.html#m-{_onmap[k].lower()}'] if k in _onmap else ['📍 맵에서 찾으면 해금',''])
     else:items[k]['u0']=1
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('collection unlock lines',sum(1 for k in _colk if _UL.get(k)),'/',len(_colk))
