@@ -32,7 +32,7 @@ for uid,st,t in T:
     cr=ImageEnhance.Color(ImageEnhance.Brightness(cr).enhance(0.85)).enhance(0.75)
     s=480/cr.width;cr=cr.resize((480,int(cr.height*s)),Image.NEAREST if s>=1 else Image.LANCZOS).convert('RGBA')
     D=ImageDraw.Draw(cr);cx,cy=cr.width//2,cr.height//2
-    D.ellipse((cx-30,cy-30,cx+30,cy+30),outline=(255,225,77),width=4)
+    D.ellipse((cx-30,cy-30,cx+30,cy+30),outline=(255,225,77) if t=='CFF' else (77,255,136),width=4)
     ic=COF if t=='CFF' else Image.open(R+items[t]['i']).convert('RGBA')
     k=max(1,40//max(ic.size));ic=ic.resize((ic.width*k,ic.height*k),Image.NEAREST);cr.alpha_composite(ic,(cx-ic.width//2,cy-ic.height//2))
     fn=f'/assets/vs/map/c/{uid}.png';cr.convert('RGB').quantize(128).save(R+fn,optimize=True)

@@ -331,13 +331,14 @@ _CROP=json.loads((D/'base_crops.json').read_text(encoding='utf-8')) if (D/'base_
 def _crop(uid,k):
     c=_CROP.get(uid)
     return f'<a class="ucrop" href="/vs/map.html#m-{k.lower()}"><img src="{c["img"]}" alt="위치 확대" loading="lazy"></a>' if c and c['st']==k else ''
+_COFTXT={1:'출발하자마자 대각선으로 북동쪽 끝까지 · 관을 둘러싼 적을 다 잡아야 열림',2:'옆으로 긴 맵 · 출발점에서 동쪽으로 직진',3:'남동쪽 · 같은 맵 남쪽의 은하수 지도를 먼저 주우면 다른 맵에서도 관이 지도에 잘 보임',4:'⚠ 지도 물음표를 따라가면 헤맴 · 복도 왼쪽 벽을 따라 북쪽으로 → 반짝이는 거울로 들어가면 비밀방에 관',5:'남쪽으로 계속 · 줄지어 있는 묵주 3개를 지나 더 아래 · 5분쯤 강한 보스가 관 주변을 휩쓸어서 시작하자마자 내려가기'}   # 제이 블로그 맵 ① (11/29)
 for _i,_st in enumerate(['FOREST','LIBRARY','WAREHOUSE','TOWER','CHAPEL'],1):   # 관 해금 (11/29)
     _m=next((m for m in _BMP if m['k']==_st),None);_c=next((o for o in _m['o'] if o['t']=='CFF'),None) if _m else None
-    if _c:BTIP.setdefault('FindCoffinStage%d'%_i,[]).insert(0,f'📍 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_m["n"])}</b></a> · 관은 시작에서 {_clock(_c["xm"],_c["ym"])}'+_crop('FindCoffinStage%d'%_i,_st))
+    if _c:BTIP.setdefault('FindCoffinStage%d'%_i,[]).insert(0,f'🟡 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_m["n"])}</b></a> · 관은 시작에서 {_clock(_c["xm"],_c["ym"])}<br>{_COFTXT[_i]}'+_crop('FindCoffinStage%d'%_i,_st))
 RELLOC={}
 for _m in _BMP:
     for _o in _m['o']+_m['far']:
-        if _o['t'].startswith('RELIC_'):RELLOC.setdefault(_o['t'],[]).append((_m['k'],_m['n'],_mdir(_o['xm'],_o['ym']) if _m['tiled'] or _o in _m['far'] else '지도에 길 표시'))
+        if _o['t'].startswith('RELIC_'):RELLOC.setdefault(_o['t'],[]).append((_m['k'],_m['n'],_mdir(_o['xm'],_o['ym']) if _m['tiled'] or _o in _m['far'] else '아래 그림 자리'))
 _BCO0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['cond']
 # 지도에 자리가 없는 유물 = 스테이지 데이터(relics · yellowRelics)로 스테이지만 (11/29)
 _SREL=json.loads((D/'stage_relics.json').read_text(encoding='utf-8'))
@@ -345,7 +346,7 @@ _RELST={}
 for _st,_v in _SREL.items():
     for _r in _v['r']:_RELST.setdefault(_r,(_st,0))
     for _r in _v['y']:_RELST.setdefault(_r,(_st,1))
-_RELHINT={'RELIC_BANGER':'1시 방향 ❓(제이 정보 · 확인 중)'}
+_RELHINT={'RELIC_BANGER':'시작하면 뜨는 초록 화살표 방향','RELIC_ATLAS':'보스를 잡다 보면 떨어짐'}   # 제이 블로그 RUN 17 · RUN 20
 BSN0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['stn']
 
 for _u in BU:
@@ -354,9 +355,9 @@ for _u in BU:
         if not _i.startswith('RELIC_'):continue
         if not RELLOC.get(_i) and _i in _RELST:
             _st,_yl=_RELST[_i];_sn=BSN0.get(_st,_st)
-            BTIP.setdefault(_u['id'],[]).insert(0,f'📍 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(esc(_RELHINT[_i]) if _i in _RELHINT else '자리는 확인 중')+(' · 🟡 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else ''))
+            BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(esc(_RELHINT[_i]) if _i in _RELHINT else '자리는 확인 중'+(' · 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else '')))
         for _k,_n,_d in RELLOC.get(_i,[]):
-            BTIP.setdefault(_u['id'],[]).insert(0,f'📍 <a href="/vs/map.html#m-{_k.lower()}"><b>{esc(_n)}</b></a> · 시작에서 {esc(_d)}'+_crop(_u['id'],_k))
+            BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_k.lower()}"><b>{esc(_n)}</b></a> · {esc(("시작에서 "+_d) if "방향" in _d else _d)}'+_crop(_u['id'],_k))
 ICON2={'성장·진화':'📈','발견':'⚰️','특수':'🎯','레벨':'🆙','생존':'⏱','성장':'📈','처치 수':'💀','비밀':'🔒','진화':'✨','기타':'📦'}
 bc={}
 for u in BU: bc[u['type']]=bc.get(u['type'],0)+1
@@ -539,7 +540,7 @@ def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX' and (o['t'].startswith('RELIC_') or o['t'] in('CFF','Coffin','COFFIN_LYCA'))]   # 11/29 제이: 관·유물만   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
-    how=('반복 맵 · ⭐ = 시작 · 방향은 시계 기준(12시 = 위)' if m['tiled'] else '⭐ = 시작 · 아이콘 = 실제 자리')
+    how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)' if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
     grp={}
     for o in ob:
         if o.get('pos'):grp.setdefault(tuple(o['pos']),[]).append(o)
@@ -551,7 +552,7 @@ def _mcard(m):
             img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<img src="/assets/vs/i/coffin.png" alt="">' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else '<i>📍</i>')
             ch=''
             pop=f' data-pop="{o["t"]}"' if o['t'] in items else ''
-            cof=' bcof' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else ''
+            cof=' bcof' if o['t'] in('CFF','Coffin') else ' brel' if o['t'].startswith('RELIC_') else ''
             rid=f' data-r="{m["k"].lower()}-{len(pins)}"' if o.get('r') else ''
             if o.get('r'):rts.append(f'<polyline id="r-{m["k"].lower()}-{len(pins)}" points="{" ".join(f"{a},{b}" for a,b in o["r"])}"/>')
             pins.append(f'<span class="bpin{cof}"{pop}{rid} title="{esc(o["n"])}" style="left:calc({x}% + {dx:.0f}px);top:{y}%">{img}{ch}</span>')
