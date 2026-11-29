@@ -479,4 +479,4 @@ document.addEventListener('click',function(e){var p=e.target.closest('.bpin[data
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();addEventListener('hashchange',go)})();
 
 // 🔄 반전 지도 = 180도 회전 (11/29 · 기본은 늘 기본 방향 · 누르면 반전 · 반전 상태에선 ⬆️ 기본)
-document.addEventListener('click',function(e){var b=e.target.closest('.bminv');if(!b)return;var w=b.closest('.bmw'),on=!w.classList.contains('inv');w.classList.toggle('inv',on);b.textContent=on?'⬆️ 기본':'🔄 반전'});
+document.addEventListener('click',function(e){var b=e.target.closest('.bminv');if(!b)return;var w=b.closest('.bmw')||b.closest('.zone')||b.closest('.map'),on=!w.classList.contains('inv');w.classList.toggle('inv',on);b.textContent=on?'⬆️ 기본':'🔄 반전'});

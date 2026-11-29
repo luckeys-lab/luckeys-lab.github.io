@@ -157,12 +157,11 @@ def guide(u):
     if r['k'] in ('coffin','boss'):
         z=r['z'];hit=[x for x in _MP['pins'] if x['zone']==z and x['kind']==r['k']][:1]
         def _mp(x,cls):
-            ic={'coffin':'⚰️','boss':'👹','portal':'🌀','item':'💍'}[x['kind']];xm=(f'<b>{_arr(-x["xm"] if iv else x["xm"])}</b>' if x['xm'] else '')
+            ic={'coffin':'⚰️','boss':'👹','portal':'🌀','item':'💍'}[x['kind']];xm=(f'<b>{_arr(x["xm"])}</b>' if x['xm'] else '')
             px,py=x["x"]/256*100,x["y"]/280*100
-            if iv:px,py=100-px,100-py
             return f'<span class="mp {cls}" style="left:{px:.1f}%;top:{py:.1f}%">{ic}{xm if cls=="hit" else ""}</span>'
         others=''.join(_mp(x,'dim') for x in _MP['pins'] if x['zone']==z and x not in hit)
-        mm=f'<a class="mmap{" inv" if iv else ""}" href="/vs/map.html{"?inv=1" if iv else ""}#z{z}" title="크게 보기"><img src="/assets/vs/ed/map/z{z}.png" alt="{esc(_ZN[z])} 지도" loading="lazy">{others}{"".join(_mp(x,"hit") for x in hit)}<i>🔍 {esc(_ZN[z])} 지도{" · 🔄 인버스" if iv else ""}</i></a>'
+        mm=f'<a class="mmap" href="/vs/map.html#z{z}" title="크게 보기"><img src="/assets/vs/ed/map/z{z}.png" alt="{esc(_ZN[z])} 지도" loading="lazy">{others}{"".join(_mp(x,"hit") for x in hit)}<i>🔍 {esc(_ZN[z])} 지도{" · 🔄 인버스는 지도에서 반전 버튼" if iv else ""}</i></a>'
     return ''.join(f'<p class="guide">{x}</p>' for x in out)+mm
 
 FIXT={'시우그나스':'시그나스','디바 5호':'디바 5번'}
@@ -492,7 +491,7 @@ for z in set(p['zone'] for p in MP['pins']):
         p['pk']=','.join(popkey(q) for q in grp)
 OGPIN='<span class="pin k-ogre" style="--x:54.69%;--y:96%" data-pop="EB_EME_BOSS_OGRE">💀<i class="lbl">숨은 오우거 {}<small>정션에서 날아서</small></i></span>'.format(dual('⬇','⬆'))
 def mapbox(z,ps,hub=False):
-    return f'''<div class="map" data-z="{z}"><div class="mi"><img src="/assets/vs/ed/map/z{z}.png" alt="{esc(ZNAME[z])} 지도" loading="lazy">{''.join(pin_html(p,hub) for p in ps)}{OGPIN if hub else ''}</div><button type="button" class="mfull" aria-label="크게 보기">⛶</button></div>'''
+    return f'''<div class="map" data-z="{z}"><div class="mi"><img src="/assets/vs/ed/map/z{z}.png" alt="{esc(ZNAME[z])} 지도" loading="lazy">{''.join(pin_html(p,hub) for p in ps)}{OGPIN if hub else ''}</div><button type="button" class="mfull" aria-label="크게 보기">⛶</button><button type="button" class="bminv">🔄 반전</button></div>'''
 zs=[]
 for z in range(1,7):
     ps=[p for p in MP['pins'] if p['zone']==z];ps.sort(key=lambda p:KO.index(p['kind']))
@@ -510,7 +509,7 @@ cofbox=''.join(f'<li><b class="hf">⚰️ {i}번 관</b> · <span class="pop" da
 MAPED=f'''<div class="coffins"><h2>⚰️ 관 위치</h2><ul>{cofbox}</ul></div>
 <p class="sub">게임 데이터 기준 · 정션에서 포탈 번호를 누르면 그 구역으로 · 아이콘·이름을 누르면 설명 · ⛶ 누르면 크게</p>
 <div class="howto"><b>칸</b> = 지도 그림 한 장. 구역은 옆으로 같은 무늬가 계속 반복됩니다. <b>→2</b> 표시는 포탈로 도착한 화면에서 <b>오른쪽으로 2장</b> 더 가면 있다는 뜻입니다.</div>
-<div class="invsw" role="group" aria-label="지도 모드"><button type="button" data-inv="0" class="on">🌍 일반</button><button type="button" data-inv="1">🔄 인버스</button><span>인버스 = 맵 전체가 <b>180°</b> 돌아가요 (좌우·위아래 모두)</span></div>
+<p class="note">지도마다 🔄 반전 = 인버스 모드 지도 (맵 전체 180도 회전)</p>
 <div id="ulist" data-group="ed">
 <section class="zone" id="z7"><h2>🌀 정션 (허브)</h2>
 {mapbox(7,hubp,True)}
