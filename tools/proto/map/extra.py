@@ -28,6 +28,7 @@ for m in M:
     import math
     for o,pp in zip(ob,ps):   # 시작 칸 안 방향 (11/29)
         h=round(math.degrees(math.atan2(pp[0]-sx,sy-pp[1]))/30)%12 or 12
+        h={'SINKING':{4:5,8:7}}.get(m['k'],{}).get(h,h)   # 게임 화면 기준 (제이 캡처 11/29: 11·1·5·7시)
         for q in m['o']:
             if q['t']==o['t'] and q['xm']==0 and q['ym']==0 and 'cd' not in q:q['cd']=f'{h}시 방향 (시작 주변)';break
     print(m['k'],len(ob),cr.size)
