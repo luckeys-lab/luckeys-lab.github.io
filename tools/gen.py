@@ -591,8 +591,15 @@ _pi=next((o for m in _BMP if m['k']=='LIBRARY' for o in m['o'] if o['t']=='Piano
 def _inv(c):
     if '시 방향' not in c:return c
     h=int(c.split('시')[0]);return f'{(h+6-1)%12+1}시 방향'
-STIP={'WinCarloCart':'🟣 <a href="/vs/map.html#m-carlocart"><b>카를로 카트</b></a> · 시작하자마자 <b>왼쪽(거꾸로)</b>으로 → 교룬톤 5마리 + 관 (제이 블로그)'}
-if _pi:STIP['MaFaiPianooo']=f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
+STIP={}
+_SG=json.loads((D/'secret_guides.json').read_text(encoding='utf-8'))   # 제이 블로그 비밀 01~23 (11/29 · 내일 제이 검수)
+_MAPK={m['k'] for m in _BMP}
+_SNM={'MOLISE':'일 몰리제','BONEZONE':'뼈의 대지','GREENACRES':'푸른 초원'}
+for _sid,_g in _SG.items():
+    _mk=_g.get('m');_mn=next((m['n'] for m in _BMP if m['k']==_mk),_SNM.get(_mk,'')) if _mk else ''
+    _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if _mk in _MAPK else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))
+    STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(esc(x) for x in _g['g'])
+if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 def srow(r):
     t={'riddle':'수수께끼','spell':'주문','mod':'모드'}[r['kind']]
     title=r['d'] if r['kind']=='riddle' else (' · '.join(r['rw']) or r['d'])
