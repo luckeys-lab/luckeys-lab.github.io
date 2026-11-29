@@ -339,10 +339,22 @@ for _m in _BMP:
     for _o in _m['o']+_m['far']:
         if _o['t'].startswith('RELIC_'):RELLOC.setdefault(_o['t'],[]).append((_m['k'],_m['n'],_mdir(_o['xm'],_o['ym']) if _m['tiled'] or _o in _m['far'] else '지도에 길 표시'))
 _BCO0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['cond']
+# 지도에 자리가 없는 유물 = 스테이지 데이터(relics · yellowRelics)로 스테이지만 (11/29)
+_SREL=json.loads((D/'stage_relics.json').read_text(encoding='utf-8'))
+_RELST={}
+for _st,_v in _SREL.items():
+    for _r in _v['r']:_RELST.setdefault(_r,(_st,0))
+    for _r in _v['y']:_RELST.setdefault(_r,(_st,1))
+_RELHINT={'RELIC_BANGER':'1시 방향 ❓(제이 정보 · 확인 중)'}
+BSN0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['stn']
+
 for _u in BU:
     if not _u['id'].startswith(('Find','Obtain')):continue
     for _i in _BCO0.get(_u['id'],{}).get('items',[]):
         if not _i.startswith('RELIC_'):continue
+        if not RELLOC.get(_i) and _i in _RELST:
+            _st,_yl=_RELST[_i];_sn=BSN0.get(_st,_st)
+            BTIP.setdefault(_u['id'],[]).insert(0,f'📍 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(esc(_RELHINT[_i]) if _i in _RELHINT else '자리는 확인 중')+(' · 🟡 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else ''))
         for _k,_n,_d in RELLOC.get(_i,[]):
             BTIP.setdefault(_u['id'],[]).insert(0,f'📍 <a href="/vs/map.html#m-{_k.lower()}"><b>{esc(_n)}</b></a> · 시작에서 {esc(_d)}'+_crop(_u['id'],_k))
 ICON2={'성장·진화':'📈','발견':'⚰️','특수':'🎯','레벨':'🆙','생존':'⏱','성장':'📈','처치 수':'💀','비밀':'🔒','진화':'✨','기타':'📦'}
@@ -551,7 +563,7 @@ def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
 _mb=[m for m in BMAP if not m['k'].startswith('EX_')];_mx=[m for m in BMAP if m['k'].startswith('EX_')]
-MAPB=_mtab(_mb,'본편')+'<p class="note">일 몰리제 · 뼈의 대지는 게임에 맵 타일이 없어서 준비 중이에요</p>';MAPX=_mtab(_mx,'추가')
+MAPB=_mtab(_mb,'본편')+'<p class="note">일 몰리제 · 뼈의 대지 · 푸른 초원은 게임에 맵 타일이 없어서 준비 중</p>';MAPX=_mtab(_mx,'추가')
 (R/'_src/vs/map.html').write_text(f'''title: 지도 (본편 + DLC)
 desc: 뱀파이어 서바이벌 지도 · 본편 {len(_mb)}곳 · 추가 {len(_mx)}곳 유물·관·아이템 위치 · 에메랄드 디오라마 지도. 관 2개 위치와 정션(허브) · 구역 6곳의 보스 · 패시브 위치를 게임 데이터로 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 지도</div>
@@ -899,7 +911,8 @@ for u in BU:
     st=list(c.get('stage',[]))
     if not st:st=[sid for nm,sid in _stbyname if nm in u['text_fix']][:1]   # 문구에 스테이지 이름이 있으면 그 스테이지 (예: 라이케움에서 …)
     if not st and u['id'].startswith('Buy'):st=['SINKING']
-    if not st and u['id'].startswith(('Find','Obtain')):st=list(dict.fromkeys(k for i in c.get('items',[]) if i.startswith('RELIC_') for k,_,_ in RELLOC.get(i,[])))[:2]   # 유물 찾기 → 지도 데이터 스테이지 (11/27)   # 상인 구매 = 달빛 (유리 가면 · 11/27 제이)
+    if not st and u['id'].startswith(('Find','Obtain')):st=list(dict.fromkeys(k for i in c.get('items',[]) if i.startswith('RELIC_') for k,_,_ in RELLOC.get(i,[])))[:2]
+    if not st and u['id'].startswith(('Find','Obtain')):st=[_RELST[i][0] for i in c.get('items',[]) if i in _RELST][:1]   # 스테이지 데이터 (11/29)   # 유물 찾기 → 지도 데이터 스테이지 (11/27)   # 상인 구매 = 달빛 (유리 가면 · 11/27 제이)
     nl=1 if not st and any(i.startswith('RELIC_') and 'b-'+u['id'] in BRC['lock'].get(i,[]) for i in c.get('items',[])) else 0   # 유물 찾기인데 위치 모름 → 추천 조합에서 빼고 따로 안내
     o=BOVR.get(u['id'],{});st=o.get('st',st);nl=o.get('nl',nl)
     BRC['rows'][k]={'g':'extra' if u['group']=='추가' else 'base','ch':c.get('chars',[]),'st':st,'nl':nl,'w':[w[0] for w in c.get('weap',[])],'it':c.get('items',[]),'inv':'Inverse' in c.get('mods',[]),'sc':_bsc(dict(c,sec=o.get('sec',c.get('sec',0)))),'sec':o.get('sec',c.get('sec',0))}

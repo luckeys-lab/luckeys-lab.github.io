@@ -23,7 +23,7 @@ def info(t):
 BUN={'FOREST':'forest','LIBRARY':'library','WAREHOUSE':'plant2','TOWER':'tower','CHAPEL':'chapel','SINKING':'water','GREENACRES':'02greenacres','RASH':'rash','MACHINE':'machine','STAGEX':'stage5wip','WHITEOUT':'whiteout','EX_LYCAEUM':'lycaeum','COOP':'coop','SPAZIE':'space','CARLOCART':'carlocart','LABORRATORY':'laborratory','EX_WESTWOODS':'westwoods','BATCOUNTRY':'forest_batcountry','ASTRALSTAIR':'astralstair','EX_MAZERELLA':'mazerella','TOWERBRIDGE':'towerbridge','DEVILROOM':'devilroom'}
 out=[]
 for k,v in S.items():
-  if v=='FAIL':continue
+  if v=='FAIL' or k=='GREENACRES':continue   # 02greenacres = 어드벤처 맵 (11/29)
   im=Image.open(f'/home/claude/map/out/{k}.png').convert('RGB');s=min(1,1000/max(im.size))
   if s<1:im=im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)
   im.quantize(256,method=Image.Quantize.MEDIANCUT).save(f'{R}/assets/vs/map/b/{k.lower()}.png',optimize=True)
