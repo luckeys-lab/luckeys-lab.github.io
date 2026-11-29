@@ -1,3 +1,4 @@
+import hashlib
 #!/usr/bin/env python3
 """카드(JSON) → _src 페이지 만들기. 그다음 build.py가 틀을 끼워 완성.
    python3 tools/gen.py && python3 tools/build.py"""
@@ -536,7 +537,7 @@ def _mcard(m):
             pins.append(f'<span class="bpin"{pop} title="{esc(o["n"])}" style="left:calc({x}% + {dx:.0f}px);top:{y}%">{img}{ch}</span>')
     for x,y in m.get('st',[]):pins.append(f'<span class="bpin bst" style="left:{x}%;top:{y}%">⭐</span>')
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>
-<div class="bmw"><div class="bmin"><img class="bmbg" src="{m["img"]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
+<div class="bmw"><div class="bmin"><img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
 <p class="note">{how} · 숫자 % = 나올 확률 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
