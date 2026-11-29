@@ -516,10 +516,10 @@ def _dir(xm,ym):
 def _mrow(o,tiled):
     ic=f'<img class="ic" src="{o["i"]}" alt="">' if o.get('i') else '📍 '
     nm=f'<span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>' if o['t'] in items else esc(o['n'])
-    ch=f' <em class="mch">🎲 {int(o["ch"]*100)}%</em>' if o.get('ch') and o['ch']<1 else ''
+    ch=''
     return f'<li>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else ""}{ch}</li>'
 def _mcard(m):
-    ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓']
+    ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
     how=('한 칸 = 맵 한 조각(반복) · 반짝이는 칸 = 시작' if m['tiled'] else '⭐ = 시작 · 아이콘 = 실제 자리')
@@ -532,13 +532,13 @@ def _mcard(m):
         for i,o in enumerate(os_):
             dx=(i-(n-1)/2)*22
             img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<img src="/assets/vs/i/coffin.png" alt="">' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else '<i>📍</i>')
-            ch=f'<b>{int(o["ch"]*100)}%</b>' if o.get('ch') and o['ch']<1 else ''
+            ch=''
             pop=f' data-pop="{o["t"]}"' if o['t'] in items else ''
             pins.append(f'<span class="bpin"{pop} title="{esc(o["n"])}" style="left:calc({x}% + {dx:.0f}px);top:{y}%">{img}{ch}</span>')
     for x,y in m.get('st',[]):pins.append(f'<span class="bpin bst" style="left:{x}%;top:{y}%">⭐</span>')
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>
 <div class="bmw"><div class="bmin"><img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
-<p class="note">{how} · 숫자 % = 나올 확률 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
+<p class="note">{how} · 장비·유물·관만 표시 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
@@ -612,16 +612,25 @@ if not _wo or _gw is None:
 else:
     _gi={k:v.get('raw',{}).get('contentGroup') for k,v in _cj('item').items()}
     _G={**_gw,**_ga,**_gi}
-    _skip=lambda k:k.endswith('_COUNTER') or k.startswith('FOLLOWER_KNIFE') or k not in items
+    _WR=_cj('weapon');_nod=lambda k:(not (_WR.get(k,{}).get('raw',{}).get('description') or '').strip('- ')) and not (k=='EX_PENSHIN' or k.startswith('EX_PENSHIN_EVO') or k=='EX_PENSHIN_UNION')   # 설명 없는 내부 무기(아르카나·소모품 효과) = 컬렉션 아님
+    _skip=lambda k:k.endswith('_COUNTER') or k.startswith('FOLLOWER_KNIFE') or k not in items or _nod(k)
     _all={'sk':[k for k in _wo if not _skip(k) and items[k]['t'] in('스킬','진화 스킬')],'pa':[k for k in _wo if not _skip(k) and items[k]['t']=='패시브'],
-         'ar':[k for k in _ao if k in items],'re':[k for k in _io if k in items and items[k].get('i') and _gi.get(k) in('BASE','EXTRA')]}
+         'ar':[k for k in _ao if k in items],'re':[k for k in _io if k.startswith('RELIC_') and k in items and items[k].get('i') and _gi.get(k) in('BASE','EXTRA')],'co':[k for k in _io if k in items and items[k].get('t')=='소모품']}
     _bc={g:{c:[k for k in ks if (_G.get(k) or 'BASE')==G] for c,ks in _all.items()} for g,G in (('base','BASE'),('extra','EXTRA'))}
     (D/'base_col.json').write_text(json.dumps(_bc,ensure_ascii=False),encoding='utf-8')
 _LMF=json.loads((D/'lockmap.json').read_text(encoding='utf-8'))
+from PIL import Image as _PI
+_ISZ={}
+def _isz(p):   # 작은 그림은 정수배(2배)로만 키움 · 큰 건 42 안에
+    if p not in _ISZ:
+        try:w,h=_PI.open(R/p[1:]).size;k=max(1,min(2,42//max(w,h))) if max(w,h)<=21 else 0;_ISZ[p]=(w*k,h*k) if k else None
+        except Exception:_ISZ[p]=None
+    return _ISZ[p]
 def _ct(k):
-    it=items[k];lkk=f' data-lk="{k}"' if k in _LMF else ''
-    return f'<span class="ct" data-col="{k}"{lkk} data-pop="{k}">{"<img src=%s alt=>"%it["i"] if it.get("i") else ""}<b>{esc(it["n"])}</b></span>'
-_BCN=[('sk','🗡️ 스킬'),('pa','💍 패시브'),('ar','🃏 아르카나'),('re','🏺 유물 · 줍는 것')]
+    it=items[k];lkk=f' data-lk="{k}"' if k in _LMF else '';sz=_isz(it['i']) if it.get('i') else None
+    im=(f'<img src="{it["i"]}" alt=""'+(f' style="width:{sz[0]}px;height:{sz[1]}px"' if sz else '')+'>') if it.get('i') else ''
+    return f'<span class="ct" data-col="{k}"{lkk} data-pop="{k}">{im}<b>{esc(it["n"])}</b></span>'
+_BCN=[('sk','🗡️ 스킬'),('pa','💍 패시브'),('ar','🃏 아르카나'),('re','🏺 유물'),('co','🍗 소모품')]
 def _bcol(g,lb):
     c=_bc[g];n=sum(len(c[k]) for k,_ in _BCN)
     return f'<p class="sub">{lb} {n}개 · 게임 데이터 순서 · 진화 스킬은 원래 스킬 바로 옆 · 아이콘을 누르면 설명</p>'+''.join(f'<h2>{t} {len(c[k])}</h2><div class="cline">{"".join(_ct(x) for x in c[k])}</div>' for k,t in _BCN if c[k])
