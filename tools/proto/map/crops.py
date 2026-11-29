@@ -15,8 +15,9 @@ for u in BU:
         for st,b in BUN.items():
             L=json.load(open(f'/tmp/{b}_L.json'))
             if any(o['t']==it for o in L):T.append((u['id'],st,it))
+T=[x+(False,) for x in T]+[('MaFaiPianooo','LIBRARY','Piano',True)]   # 🤫 피아노 비밀 = 반전 도서관 (반전 = 180도 회전)
 out={}
-for uid,st,t in T:
+for uid,st,t,inv in T:
     b=BUN[st];L=json.load(open(f'/tmp/{b}_L.json'));G=json.load(open(f'/tmp/{b}.png.json'))
     o=next(o for o in L if o['t']==t)
     BG=Image.open(f'/tmp/{b}.png').convert('RGB');P=G['P']
@@ -32,9 +33,10 @@ for uid,st,t in T:
     cr=ImageEnhance.Color(ImageEnhance.Brightness(cr).enhance(0.85)).enhance(0.75)
     s=480/cr.width;cr=cr.resize((480,int(cr.height*s)),Image.NEAREST if s>=1 else Image.LANCZOS).convert('RGBA')
     D=ImageDraw.Draw(cr);cx,cy=cr.width//2,cr.height//2
-    D.ellipse((cx-30,cy-30,cx+30,cy+30),outline=(255,225,77) if t=='CFF' else (77,255,136),width=4)
-    ic=COF if t=='CFF' else Image.open(R+items[t]['i']).convert('RGBA')
-    k=max(1,40//max(ic.size));ic=ic.resize((ic.width*k,ic.height*k),Image.NEAREST);cr.alpha_composite(ic,(cx-ic.width//2,cy-ic.height//2))
+    D.ellipse((cx-30,cy-30,cx+30,cy+30),outline=(255,225,77) if t=='CFF' else (77,255,136) if t.startswith('RELIC_') else (190,140,255),width=4)
+    if inv:cr=cr.rotate(180)
+    ic=COF if t=='CFF' else Image.open(R+items[t]['i']).convert('RGBA') if t in items and items[t].get('i') else None
+    if ic:k=max(1,40//max(ic.size));ic=ic.resize((ic.width*k,ic.height*k),Image.NEAREST);cr.alpha_composite(ic,(cx-ic.width//2,cy-ic.height//2))
     fn=f'/assets/vs/map/c/{uid}.png';cr.convert('RGB').quantize(128).save(R+fn,optimize=True)
     out[uid]={'img':fn,'st':st}
 json.dump(out,open(R+'/data/vs/base_crops.json','w'),ensure_ascii=False)

@@ -576,6 +576,13 @@ print('ed map',len(MP['pins']))
 
 # ── 🤫 비밀 페이지 /vs/secrets.html (칸: 본편 · DLC) · data/vs/secrets.json (tools/proto/secrets.py) ──
 SEC=json.load(open(R/'data/vs/secrets.json'))
+# 비밀 위치 안내 (11/29 · 반전 = 180도 회전 → 방향 +6시)
+_pi=next((o for m in _BMP if m['k']=='LIBRARY' for o in m['o'] if o['t']=='Piano'),None)
+def _inv(c):
+    if '시 방향' not in c:return c
+    h=int(c.split('시')[0]);return f'{(h+6-1)%12+1}시 방향'
+STIP={}
+if _pi:STIP['MaFaiPianooo']=f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 def srow(r):
     t={'riddle':'수수께끼','spell':'주문','mod':'모드'}[r['kind']]
     title=r['d'] if r['kind']=='riddle' else (' · '.join(r['rw']) or r['d'])
@@ -584,7 +591,7 @@ def srow(r):
     rw=' · '.join(link_names(x) for x in r['rw'])
     return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="{t}" data-scope="공통">
 <summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(title)}</span><span class="k">{'🧩' if r['kind']=='riddle' else '🔑' if r['kind']=='spell' else '🎛️'} {t}</span></summary>
-<div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{ds}{sp}</div></details>'''
+<div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{ds}{('<p class="guide">'+STIP[r['id']]+'</p>') if r['id'] in STIP else ''}{sp}</div></details>'''
 secs=[]
 for g in SEC:
     rd=[r for r in g['rows'] if r['kind']=='riddle'];spl=[r for r in g['rows'] if r['kind']!='riddle']
