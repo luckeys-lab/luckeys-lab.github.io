@@ -528,7 +528,7 @@ MAPED=f'''<div class="coffins"><h2>⚰️ 관 위치</h2><ul>{cofbox}</ul></div>
 '''
 # 본편 🗺️ (11/27 · data/vs/base_map.json ← tools/proto/map/ · 위치 = 게임 맵 데이터 · ↑↓는 Tiled y 뒤집음)
 BMAP=json.loads((D/'base_map.json').read_text(encoding='utf-8'))
-_MSKIP=('PIZZA','Pizza','ASTRALSTAIR_PIZZA','StartLeft','StartRight')
+_MSKIP=('PIZZA','Pizza','ASTRALSTAIR_PIZZA','StartLeft','StartRight','Coffin')   # Coffin = 시작 자리 오브젝트 · 진짜 관 아님 (11/29 제이: 시작 위치엔 관 절대 없음)
 def _dir(xm,ym):return _clock(xm,ym)
 def _mrow(o,tiled):
     ic=f'<img class="ic" src="{o["i"]}" alt="">' if o.get('i') else '📍 '
