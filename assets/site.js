@@ -467,3 +467,6 @@
 
 // 🗺️ 본편 지도 크게 보기 (11/29)
 document.addEventListener('click',function(e){var b=e.target.closest('.bmfull');if(!b)return;var w=b.closest('.bmw');var on=!w.classList.contains('full');w.classList.toggle('full',on);b.textContent=on?'✕':'⛶';document.documentElement.style.overflow=on?'hidden':''});
+
+// 🧭 형태 있는 맵: 아이콘 누르면 시작→목표 길 (11/29)
+document.addEventListener('click',function(e){var p=e.target.closest('.bpin[data-r]');if(!p)return;var w=p.closest('.bmin'),id='r-'+p.dataset.r,on=w.querySelector('polyline.on');[].forEach.call(w.querySelectorAll('polyline.on'),function(x){x.classList.remove('on')});var t=document.getElementById(id);if(t&&(!on||on.id!==id))t.classList.add('on')});

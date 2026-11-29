@@ -30,7 +30,9 @@ for key,b in M.items():
     if not os.path.exists(f'/tmp/{b}.png.json'):subprocess.run(['python3','-I','/home/claude/map/rend.py',b,f'/tmp/{b}.png'],capture_output=True)
     if not os.path.exists(f'/tmp/{b}_L.json'):subprocess.run(['python3','-I','/home/claude/map/stage.py',b],capture_output=True)
   if not os.path.exists(f'/tmp/{b}_L.json'):summary[key]='FAIL';continue
-  L=[o for o in json.load(open(f'/tmp/{b}_L.json')) if not o['n'].startswith('Object_') and o['t'] not in SKIP and not o['t'].startswith(NOISE)]
+  _LL=json.load(open(f'/tmp/{b}_L.json'))
+  for _i,_o in enumerate(_LL):_o['idx']=_i
+  L=[o for o in _LL if not o['n'].startswith('Object_') and o['t'] not in SKIP and not o['t'].startswith(NOISE)]
   FAR=[o for o in L if abs(o['xm'])>20 or abs(o['ym'])>20];L=[o for o in L if o not in FAR]
   st=[o for o in json.load(open(f'/tmp/{b}_L.json')) if o['t']=='PlayerStart']
   BG=Image.open(f'/tmp/{b}.png').convert('RGBA');G=json.load(open(f'/tmp/{b}.png.json'))
@@ -55,6 +57,6 @@ for key,b in M.items():
   img=ImageEnhance.Color(ImageEnhance.Brightness(img.convert('RGB')).enhance(0.82)).enhance(0.7)
   if max(img.size)>1400:s2=1400/max(img.size);img=img.resize((int(img.width*s2),int(img.height*s2)),Image.LANCZOS)
   img.save(f'/home/claude/map/out/{key}.png')
-  summary[key]={'n':N.get(key,{}).get('ko',{}).get('stageName',key),'tiled':tiled,'items':len(L),'size':img.size,'types':sorted({o['t'] for o in L}),'far':[(o['t'],o['xm'],o['ym']) for o in FAR],'start':SP,'objs':[{k:o.get(k) for k in ('t','xm','ym','ch','g','pos')} for o in L]}
+  summary[key]={'n':N.get(key,{}).get('ko',{}).get('stageName',key),'tiled':tiled,'items':len(L),'size':img.size,'types':sorted({o['t'] for o in L}),'far':[(o['t'],o['xm'],o['ym']) for o in FAR],'start':SP,'objs':[{k:o.get(k) for k in ('t','xm','ym','ch','g','pos','idx')} for o in L]}
 json.dump(summary,open('/home/claude/map/out/summary.json','w'),ensure_ascii=False,indent=0)
 for k,v in summary.items():print(k,v if v=='FAIL' else (v['n'],v['tiled'],v['items'],v['size'],v['types'][:14]))

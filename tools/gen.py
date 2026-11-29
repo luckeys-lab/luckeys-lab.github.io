@@ -321,15 +321,16 @@ print('chars pages',len(EC))
 BU=json.loads((D/'base_unlocks.json').read_text(encoding='utf-8'))
 # 📍 유물 위치 = 지도 데이터 (11/27 · base_map.json) → 해금 줄 안내 + 추천 스테이지
 _BMP=json.loads((D/'base_map.json').read_text(encoding='utf-8'))
-def _mdir(xm,ym):
-    a=[]
-    if ym:a.append(('위' if ym>0 else '아래')+f' {abs(ym)}칸')
-    if xm:a.append(('오른쪽' if xm>0 else '왼쪽')+f' {abs(xm)}칸')
-    return ' · '.join(a) or '시작 근처'
+import math as _math
+def _clock(xm,ym):
+    if not xm and not ym:return '시작 근처'
+    h=round(_math.degrees(_math.atan2(xm,ym))/30)%12
+    return f'{h or 12}시 방향'
+def _mdir(xm,ym):return _clock(xm,ym)
 RELLOC={}
 for _m in _BMP:
     for _o in _m['o']+_m['far']:
-        if _o['t'].startswith('RELIC_'):RELLOC.setdefault(_o['t'],[]).append((_m['k'],_m['n'],_mdir(_o['xm'],_o['ym']) if _m['tiled'] or _o in _m['far'] else '지도에 표시'))
+        if _o['t'].startswith('RELIC_'):RELLOC.setdefault(_o['t'],[]).append((_m['k'],_m['n'],_mdir(_o['xm'],_o['ym']) if _m['tiled'] or _o in _m['far'] else '지도에 길 표시'))
 _BCO0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['cond']
 for _u in BU:
     if not _u['id'].startswith(('Find','Obtain')):continue
@@ -508,25 +509,22 @@ MAPED=f'''<div class="coffins"><h2>⚰️ 관 위치</h2><ul>{cofbox}</ul></div>
 # 본편 🗺️ (11/27 · data/vs/base_map.json ← tools/proto/map/ · 위치 = 게임 맵 데이터 · ↑↓는 Tiled y 뒤집음)
 BMAP=json.loads((D/'base_map.json').read_text(encoding='utf-8'))
 _MSKIP=('PIZZA','Pizza','ASTRALSTAIR_PIZZA','StartLeft','StartRight')
-def _dir(xm,ym):
-    a=[]
-    if ym:a.append(('↑ 위' if ym>0 else '↓ 아래')+f' {abs(ym)}')
-    if xm:a.append(('→ 오른쪽' if xm>0 else '← 왼쪽')+f' {abs(xm)}')
-    return (' · '.join(a)+'칸') if a else '시작 칸'
+def _dir(xm,ym):return _clock(xm,ym)
 def _mrow(o,tiled):
     ic=f'<img class="ic" src="{o["i"]}" alt="">' if o.get('i') else '📍 '
     nm=f'<span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>' if o['t'] in items else esc(o['n'])
     ch=''
-    return f'<li>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else ""}{ch}</li>'
+    cf=' class="mcof"' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else ''
+    return f'<li{cf}>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else (" · 🧭 길 보기" if o.get("r") else "")}{ch}</li>'
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
-    how=('한 칸 = 맵 한 조각(반복) · 반짝이는 칸 = 시작' if m['tiled'] else '⭐ = 시작 · 아이콘 = 실제 자리')
+    how=('반복 맵 · ⭐ = 시작 · 방향은 시계 기준(12시 = 위)' if m['tiled'] else '⭐ = 시작 · 아이콘 = 실제 자리 · 아이콘을 누르면 가는 길')
     grp={}
     for o in ob:
         if o.get('pos'):grp.setdefault(tuple(o['pos']),[]).append(o)
-    pins=[]
+    pins=[];rts=[]
     for (x,y),os_ in grp.items():
         n=len(os_)
         for i,o in enumerate(os_):
@@ -534,10 +532,13 @@ def _mcard(m):
             img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<img src="/assets/vs/i/coffin.png" alt="">' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else '<i>📍</i>')
             ch=''
             pop=f' data-pop="{o["t"]}"' if o['t'] in items else ''
-            pins.append(f'<span class="bpin"{pop} title="{esc(o["n"])}" style="left:calc({x}% + {dx:.0f}px);top:{y}%">{img}{ch}</span>')
+            cof=' bcof' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else ''
+            rid=f' data-r="{m["k"].lower()}-{len(pins)}"' if o.get('r') else ''
+            if o.get('r'):rts.append(f'<polyline id="r-{m["k"].lower()}-{len(pins)}" points="{" ".join(f"{a},{b}" for a,b in o["r"])}"/>')
+            pins.append(f'<span class="bpin{cof}"{pop}{rid} title="{esc(o["n"])}" style="left:calc({x}% + {dx:.0f}px);top:{y}%">{img}{ch}</span>')
     for x,y in m.get('st',[]):pins.append(f'<span class="bpin bst" style="left:{x}%;top:{y}%">⭐</span>')
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>
-<div class="bmw"><div class="bmin"><img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
+<div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
 <p class="note">{how} · 장비·유물·관만 표시 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)

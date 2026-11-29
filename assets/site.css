@@ -542,3 +542,7 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .bmw.full{position:fixed;inset:0;z-index:9999;background:#000;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;text-align:left}
 .bmbg.tall{max-height:66vh}.bmw.full .bmbg.tall{max-height:none}.bmw.full .bmin{display:block;max-width:none;width:max(100vw,1000px)}.bmw.full .bmbg{max-width:none;max-height:none;width:100%;border-radius:0}
 .bmw.full .bmfull{position:fixed}
+
+.bpin.bcof::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2.5px solid #ffe14d;box-shadow:0 0 8px 2px rgba(255,225,77,.85);animation:bcof 1.4s ease-in-out infinite}
+@keyframes bcof{50%{box-shadow:0 0 2px 0 rgba(255,225,77,.3);opacity:.6}}.mlist li.mcof{font-weight:800}
+.brt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.brt polyline{fill:none;stroke:#4dff88;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 2px #000)}.brt polyline.on{opacity:1}.bpin{z-index:2}
