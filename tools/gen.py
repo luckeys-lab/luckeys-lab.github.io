@@ -515,12 +515,12 @@ def _mrow(o,tiled):
     nm=f'<span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>' if o['t'] in items else esc(o['n'])
     ch=''
     cf=' class="mcof"' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else ''
-    return f'<li{cf}>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else (" · 🧭 길 보기" if o.get("r") else "")}{ch}</li>'
+    return f'<li{cf}>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else ""}{ch}</li>'
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
-    how=('반복 맵 · ⭐ = 시작 · 방향은 시계 기준(12시 = 위)' if m['tiled'] else '⭐ = 시작 · 아이콘 = 실제 자리 · 아이콘을 누르면 가는 길')
+    how=('반복 맵 · ⭐ = 시작 · 방향은 시계 기준(12시 = 위)' if m['tiled'] else '⭐ = 시작 · 아이콘 = 실제 자리')
     grp={}
     for o in ob:
         if o.get('pos'):grp.setdefault(tuple(o['pos']),[]).append(o)
