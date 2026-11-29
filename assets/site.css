@@ -556,3 +556,5 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .bmw.full .bminv{position:fixed}
 
 .map{position:relative}.map .bminv{position:absolute;left:6px;top:6px}.zone.inv .map .bminv{background:#7a4dff}
+
+.bins{font-size:14px;margin:10px 0 4px}.bins small{color:var(--mut)}

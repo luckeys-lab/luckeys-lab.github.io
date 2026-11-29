@@ -536,13 +536,21 @@ def _mrow(o,tiled):
     cf=' class="mcof"' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else ''
     return f'<li{cf}>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else ""}{ch}</li>'
 _INVM={'FOREST','LIBRARY','WAREHOUSE','TOWER','RASH'}   # 반전 해금·비밀이 있는 맵 (11/29)
+def _mins(m):   # 시작 주변 확대 (11/29 · 달빛처럼 시작 칸에 장비가 몰린 맵)
+    i=m.get('ins')
+    if not i:return ''
+    pins=''.join(f'<span class="bpin"{(" data-pop=%s" % chr(34)+o["t"]+chr(34)) if o["t"] in items else ""} title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">'+(f'<img src="{o["i"]}" alt="">' if o.get('i') else '<i>📍</i>')+'</span>' for o in i['o'])
+    pins+=f'<span class="bpin bst" style="left:{i["st"][0]}%;top:{i["st"][1]}%">⭐</span>'
+    return f'<h3 class="bins">🔍 시작 주변 확대 <small>{len(i["o"])}</small></h3><div class="bmw"><div class="bmin"><img class="bmbg" src="{i["img"]}?v={hashlib.md5((R/i["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 시작 주변" loading="lazy" width="{i["w"]}" height="{i["h"]}">{pins}</div></div>'
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 제이: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
-    how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
+    if m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
+    else:how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
     grp={}
     for o in ob:
+        if m.get('ins') and o['xm']==0 and o['ym']==0:continue   # 시작 칸 = 아래 확대 지도
         if o.get('pos'):grp.setdefault(tuple(o['pos']),[]).append(o)
     pins=[];rts=[]
     for (x,y),os_ in grp.items():
@@ -559,7 +567,7 @@ def _mcard(m):
     for x,y in m.get('st',[]):pins.append(f'<span class="bpin bst" style="left:{x}%;top:{y}%">⭐</span>')
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>
 <div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
-<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
+{_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
@@ -581,7 +589,7 @@ _pi=next((o for m in _BMP if m['k']=='LIBRARY' for o in m['o'] if o['t']=='Piano
 def _inv(c):
     if '시 방향' not in c:return c
     h=int(c.split('시')[0]);return f'{(h+6-1)%12+1}시 방향'
-STIP={}
+STIP={'WinCarloCart':'🟣 <a href="/vs/map.html#m-carlocart"><b>카를로 카트</b></a> · 시작하자마자 <b>왼쪽(거꾸로)</b>으로 → 교룬톤 5마리 + 관 (제이 블로그)'}
 if _pi:STIP['MaFaiPianooo']=f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 def srow(r):
     t={'riddle':'수수께끼','spell':'주문','mod':'모드'}[r['kind']]

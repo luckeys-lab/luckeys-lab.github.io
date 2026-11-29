@@ -35,3 +35,5 @@ for k,v in S.items():
   out.append({'k':k,'n':v['n'],'tiled':v['tiled'],'img':f'/assets/vs/map/b/{k.lower()}.png','w':im.width,'h':im.height,'o':ob,'st':[[round(a*100,1),round(b*100,1)] for a,b in v.get('start',[])],'far':[{'t':t,'n':info(t)[0],'xm':x,'ym':y} for t,x,y in v.get('far',[])]})
 json.dump(out,open(R+'/data/vs/base_map.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),sum(len(x['o']) for x in out),[ (o['t']) for x in out for o in x['o'] if o['n']==o['t']][:20])
+
+import subprocess;subprocess.run(['python3','-I',R+'/tools/proto/map/extra.py'])   # 카트 띠 · 시작 주변 확대 (mapdata 다시 돌리면 같이)
