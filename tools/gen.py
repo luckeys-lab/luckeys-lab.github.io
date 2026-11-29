@@ -518,7 +518,7 @@ def _mrow(o,tiled):
     ch=f' <em class="mch">🎲 {int(o["ch"]*100)}%</em>' if o.get('ch') and o['ch']<1 else ''
     return f'<li>{ic}{nm}{(" · <b>"+_dir(o["xm"],o["ym"])+"</b>") if tiled else ""}{ch}</li>'
 def _mcard(m):
-    ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA')]
+    ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓']
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
     how=('한 칸 = 맵 한 조각(반복) · 노란 칸 = 시작' if m['tiled'] else '노란 원 = 시작 · 아이콘 = 실제 자리')
