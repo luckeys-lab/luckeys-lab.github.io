@@ -366,13 +366,15 @@ NMAIN=sum(1 for u in BU if u['group']!='추가')
 for i,u in enumerate(BU,1):
     t=CATL[u['cat']];scope='전용' if u['char'] else '공통'
     gl=''
-    if u.get('grp'):
-        mates=[x for x in BU if x.get('grp')==u['grp']]
+    mates=[x for x in BU if u.get('grp') and x.get('grp')==u['grp']]
+    if len(mates)>1:   # 자기 혼자면 '한 판에 같이' 안 붙임 (11/29)
         ev=items.get(u['grp'],{}).get('e') or ''
         gl='<p class="guide">🔗 한 판에 같이: '+' · '.join(f'<a href="#b-{x["id"]}">#{x["gi"]}</a> {esc(x["text_fix"])}' for x in sorted(mates,key=lambda x:x['ord']))+'</p>'+(f'<p class="guide">✨ 진화: {link_names(ev)}</p>' if ev else '')
     gl+=''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))
     q=(f'<div class="fix">게임 원문: {esc(u["text"])}</div>' if u['text_fix']!=u['text'] else '')
     rw=' · '.join(link_names(r) for r in u['reward'])
+    _tl=link_names(u['text_fix'])
+    if 'data-pop' in _tl and 'data-pop' not in rw:gl=f'<p class="guide">🎯 {_tl}</p>'+gl   # 보상에 아이콘이 없으면 문구 속 스킬·아이템 아이콘 (11/29 #139 팔찌)
     badge=('<span class="bd bd-own">전용 · '+' · '.join(pop(c) for c in u['char'])+'</span>') if u['char'] else '<span class="bd">공통</span>'
     mode='<span class="bd">누적</span> ' if u['mode']=='누적' else ''
     title=u['text_fix']
