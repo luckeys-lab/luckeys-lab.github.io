@@ -741,6 +741,33 @@ for u in U['unlocks']:
         k=_n2(nm,('CH_EME_',) if p=='캐릭터' else ('ED_',))
         if k:LMAP.setdefault(k,[]).append('ed-%d'%u['n'])
 (D/'lockmap.json').write_text(json.dumps(LMAP,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+# 📦 컬렉션 설명창 🔓 해금 줄 (11/29 · 해금 문구에 링크) · 처음부터 있는 건 u0
+_colk=[k for g in _bc.values() for c in g.values() for k in c]
+_cn={}
+for k in _colk:_cn.setdefault(items[k]['n'].rstrip('.').replace(' ',''),k)
+_UL={}
+for u in BU:
+    for r in u['reward']:
+        _p,_,nm=r.partition(' ')
+        k=_cn.get(nm.rstrip('.').replace(' ',''))
+        if k:_UL.setdefault(k,[]).append([f"#{u['gi']} {u['text_fix']}",f"/vs/unlocks.html#b-{u['id']}"])
+for g in json.loads((D/'secrets.json').read_text(encoding='utf-8')):
+    if g.get('key')!='base':continue
+    for r in g['rows']:
+        for rw in r.get('rw',[]):
+            _p,_,nm=rw.partition(' ');k=_cn.get(nm.rstrip('.').replace(' ',''))
+            if k:_UL.setdefault(k,[]).append([(f"🤫 비밀 · {r['d'][:40]}{'…' if len(r['d'])>40 else ''}" if r['d'] else '🤫 비밀 주문'),f"/vs/secrets.html#s-{r['id']}"])
+_onmap={o['t']:m['k'] for m in BMAP for o in m['o']}
+for k in _colk:
+    for f in ('ul','u0','ux'):items[k].pop(f,None)
+    t=items[k]['t']
+    if _UL.get(k):items[k]['ul']=_UL[k]
+    elif t=='진화 스킬' or k.startswith('EX_PENSHIN_EVO'):items[k]['ux']=['✨ 진화하면 모여요','']
+    elif t=='소모품':items[k]['ux']=['🍗 주우면 모여요','']
+    elif t=='유물' or k in('SILVER','GOLD','LEFT','RIGHT'):items[k]['ux']=(['📍 지도에서 찾으면 모여요',f'/vs/map.html#m-{_onmap[k].lower()}'] if k in _onmap else ['📍 맵에서 찾으면 모여요',''])
+    else:items[k]['u0']=1
+(D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+print('collection unlock lines',sum(1 for k in _colk if _UL.get(k)),'/',len(_colk))
 print('lockmap',len(LMAP),sum(1 for k in LMAP if k.startswith('CH_')),'chars')
 
 # ── 📲 폰으로 보내기 (QR) · data/vs/sync_keys.json = 비트 순서 (⚠ 뒤에 붙이기만 · 순서 바꾸면 예전 코드가 깨짐) ──
