@@ -57,7 +57,7 @@
     if(it.sk&&it.sk.length)h+='<div class="ev">👕 스킨: '+it.sk.map(esc).join(' · ')+'</div>';
     if(it.x)it.x.forEach(function(t){h+='<div class="ev">'+esc(t)+'</div>'});
     if(it.ux)h+='<div class="uls">'+(it.ux[1]?'<a href="'+it.ux[1]+'">'+esc(it.ux[0])+'</a>':'<span>'+esc(it.ux[0])+'</span>')+'</div>';
-    if(it.u0)h+='<div class="uls"><span>🔓 처음부터 있음</span></div>';
+    if(it.u0)h+='<div class="uls"><span>🔓 기본 해금</span></div>';
     if(it.ul&&it.ul.length)h+='<div class="uls">'+it.ul.map(function(u){return '<a href="'+u[1]+'">'+(u[0].charAt(0)==='#'?'🔓 ':'')+esc(u[0])+'</a>'}).join('')+'</div>';
     if(it.l)h+='<a class="go" href="'+it.l+'">자세히 →</a>';
     return h}
