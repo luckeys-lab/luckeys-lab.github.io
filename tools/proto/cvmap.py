@@ -14,7 +14,12 @@ def pos(x,y):return [round(x/WX*100,2),round(-y/WY*100,2)]
 im=Image.open('/tmp/otc/mapfull.jpg').convert('RGB')
 im=ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(0.82)).enhance(0.7)
 im=im.resize((im.width*2,im.height*2),Image.NEAREST);im.save(A+'castle.jpg',quality=82)
-def ko_e(k):return (I2.get('enemiesLang/{%s}bName'%k) or {}).get('ko') or k
+def ko_e(k):
+    v=(I2.get('enemiesLang/{%s}bName'%k) or {}).get('ko')
+    if v:return v
+    c='TP_'+k.replace('TP_BOSS_','')   # 비밀 캐릭터 보스 = 캐릭터 이름
+    if c in CH:return ' '.join(x for x in [CH[c]['ko'].get('charName'),CH[c]['ko'].get('surname')] if x)
+    return k
 newit={}
 def addw(k):
     if k in items and items[k].get('i'):return k
