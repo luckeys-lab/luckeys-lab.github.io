@@ -597,6 +597,17 @@ def _mins(m):   # 시작 주변 확대 (11/29 · 달빛처럼 시작 칸에 장�
     pins=''.join(f'<span class="bpin"{(" data-pop=%s" % chr(34)+o["t"]+chr(34)) if o["t"] in items else ""} title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">'+(f'<img src="{o["i"]}" alt="">' if o.get('i') else '<i>📍</i>')+'</span>' for o in i['o'])
     pins+=f'<span class="bpin bst" style="left:{i["st"][0]}%;top:{i["st"][1]}%">⭐</span>'
     return f'<h3 class="bins">🔍 시작 주변 확대 <small>{len(i["o"])}</small></h3><div class="bmw"><div class="bmin"><img class="bmbg" src="{i["img"]}?v={hashlib.md5((R/i["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 시작 주변" loading="lazy" width="{i["w"]}" height="{i["h"]}">{pins}</div></div>'
+# 🔓 지도 맨 위 해금 한 줄 (12/1 제이: "해금 : 내용" 정도로)
+_SUNL={}
+for _i,_u in enumerate(json.loads((D/'base_unlocks.json').read_text(encoding='utf-8')),1):
+    for _r in (_u['reward'] if isinstance(_u['reward'],list) else [_u['reward']]):
+        if _r.startswith('스테이지 '):_SUNL.setdefault(_r[5:],(_i,_u['id'],_u.get('text_fix') or _u['text']))
+_MUNLX={'Holy Forbidden':'달빛에서 15분 버티면 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground'}
+def _munl(n):
+    if n in _MUNLX:return f'<p class="munl">🔓 해금 : {esc(_MUNLX[n])}</p>'
+    u=_SUNL.get(n)
+    if not u:return '<p class="munl">🔓 해금 : 기본 해금</p>'
+    return f'<p class="munl">🔓 해금 : <a href="/vs/unlocks.html#b-{u[1]}">{esc(u[2])}</a></p>'
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 제이: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
@@ -621,7 +632,7 @@ def _mcard(m):
             if o.get('r'):rts.append(f'<polyline id="r-{m["k"].lower()}-{len(pins)}" points="{" ".join(f"{a},{b}" for a,b in o["r"])}"/>')
             pins.append(f'<span class="bpin{cof}"{pop}{rid} title="{esc(o["n"])}" style="left:calc({x}% + {dx:.0f}px);top:{y}%">{img}{ch}</span>')
     for x,y in m.get('st',[]):pins.append(f'<span class="bpin bst" style="left:{x}%;top:{y}%">⭐</span>')
-    return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>
+    return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}
 <div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
 {_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
 def _mtab(ms,lb):
@@ -651,7 +662,7 @@ def _cvrow(b):
 _cvw=[o for o in CVM['pins'] if o['k']=='w'];_cvc=[o for o in CVM['pins'] if o['k']=='cof']
 MAPCV=f'''<p class="sub">캐슬바니아(Ode to Castlevania) 성 전체 지도 · 게임 맵 데이터로 표시 · 아이콘을 누르면 설명</p>
 <div class="cvflow"><b>진행 순서</b><ol><li>🔴 빨간 서클을 밟으면 보스 등장 · 게이트 보스를 잡으면 🌀 순간이동 포탈이 열림</li><li>🧛 <b>리히터 벨몬드</b>로 탑 꼭대기 왕좌의 방 → 드라큘라 관 → <b>데스</b>와 싸움 → 이기면 <b>엔딩</b> + 블랙 디스크</li><li>🌙 엔딩 후 = 에필로그 · 블랙 디스크로 새 보스·구역이 열리고, 켜켜히 쌓인 비밀을 얻으면 마지막 보스들까지</li></ol></div>
-<section class="bmap cvm" id="m-castle" data-f="a"><h2>드라큘라 성 <small>보스 {len(CVM["bosses"])} · 관 {len(_cvc)} · 장비 {len(_cvw)}</small></h2>
+<section class="bmap cvm" id="m-castle" data-f="a"><h2>드라큘라 성 <small>보스 {len(CVM["bosses"])} · 관 {len(_cvc)} · 장비 {len(_cvw)}</small></h2><p class="munl">🔓 해금 : 캐슬바니아(Ode to Castlevania) DLC가 있으면 바로 열림</p>
 <p class="cvfs"><button type="button" class="cvf on" data-f="a">전체</button><button type="button" class="cvf" data-f="0">📖 본편</button><button type="button" class="cvf" data-f="1">🌙 에필로그</button></p>
 <div class="bmw"><div class="bmin"><img class="bmbg" src="{CVM["img"]}?v={hashlib.md5((R/CVM["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 지도" loading="lazy" width="{CVM["w"]}" height="{CVM["h"]}"><svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">{"".join(f'<polyline id="r-cv-{r["to"]}" data-from="{esc(r.get("fromn",""))}" points="{" ".join(f"{a},{b}" for a,b in r["pts"])}"/>' for r in CVM.get("routes",[]) if r["ok"])}</svg>{"".join(_cvpin(o) for o in CVM["pins"])}{"".join(_cvboss(b) for b in CVM["bosses"])}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
 <div class="cvr" data-n="0"><button type="button" class="cvrp" aria-label="이전">◀</button><span class="cvrl">🧭 길 안내 · ▶를 누르면 #1부터</span><button type="button" class="cvrn" aria-label="다음">▶</button></div>
