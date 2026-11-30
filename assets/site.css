@@ -595,3 +595,6 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .pz,.pz img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 .cbl{display:none;position:absolute;left:50%;top:calc(100% + 9px);transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:700;font-size:10px;line-height:1.2;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000;pointer-events:none}
 .pzon .cbl{display:block}.bpin.bcof .cbl{color:#ffe14d;top:calc(100% + 4px)}
+.cvr{display:flex;align-items:center;gap:8px;margin:8px 0;background:var(--soft);border-radius:10px;padding:6px 8px}.cvr button{border:0;border-radius:8px;background:#A064DC;color:#fff;width:36px;height:32px;font-size:15px;cursor:pointer}.cvrl{flex:1;font-size:13.5px;font-weight:700;text-align:center}
+.cvm .brt polyline{stroke:#ffe14d;stroke-width:4px}.cvb li[data-rt] .cbn{cursor:pointer;outline:1px dashed rgba(255,255,255,.5)}
+.bpin.cboss.rgo::before{border-color:#ffe14d;border-width:3px;box-shadow:0 0 10px 3px rgba(255,225,77,.9)}.bpin.cboss.rgo .cbl{display:block;color:#ffe14d}

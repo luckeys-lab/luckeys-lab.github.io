@@ -8,7 +8,7 @@ R='/home/claude/luckeys-lab.github.io/';A=R+'assets/vs/cv/'
 L=json.load(open('/tmp/otc/c2/new.json'));I2=json.load(open('/tmp/otc/i2.json'))
 C='/tmp/cards/cards/thosepeople/';W=json.load(open(C+'weapon.json'));IT=json.load(open(C+'item.json'));CH=json.load(open(C+'character.json'))
 items=json.load(open(R+'data/vs/items.json'))
-WX,WY=356.4,177.56
+WX,WY=1132*0.32,572*0.32   # 11/30: 타일 1칸 = 0.32 · 지도 그림 1px = 1칸 (벽 데이터로 확인)
 def pos(x,y):return [round(x/WX*100,2),round(-y/WY*100,2)]
 # 바탕: 본편 지도처럼 살짝 어둡게 (11/28 제이: 감마 살짝 · 채도)
 im=Image.open('/tmp/otc/mapfull.jpg').convert('RGB')

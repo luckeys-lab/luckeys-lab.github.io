@@ -516,3 +516,13 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(
   function all(){[].forEach.call(document.querySelectorAll('.bmw,.map'),setup)}
   if(document.readyState!=='loading')all();else document.addEventListener('DOMContentLoaded',all);
 })();
+// 🧭 캐슬바니아 길 안내 (11/30) · ◀▶ 또는 보스 목록 번호
+(function(){
+  function show(m,n){var bar=m.querySelector('.cvr');if(!bar)return;var rs=[].map.call(m.querySelectorAll('.brt polyline'),function(p){return +p.id.replace('r-cv-','')});var mx=Math.max.apply(null,rs);
+    n=Math.max(0,Math.min(mx,n));bar.dataset.n=n;[].forEach.call(m.querySelectorAll('.brt polyline'),function(p){p.classList.toggle('on',+p.id.replace('r-cv-','')===n)});
+    [].forEach.call(m.querySelectorAll('.cboss'),function(b){var k=+(b.querySelector('b')||{}).textContent;b.classList.toggle('rgo',k===n);b.classList.toggle('rfrom',k===n-1)});
+    var li=m.querySelector('.cvb li[data-rt="'+n+'"]'),nm=li?li.querySelector('.pop').textContent:'';
+    bar.querySelector('.cvrl').textContent=n?('🧭 '+(n===1?'⭐ 시작':'#'+(n-1))+' → #'+n+' '+nm):'🧭 길 안내 · ▶를 누르면 시작 → #1부터'}
+  document.addEventListener('click',function(e){var b=e.target.closest('.cvrp,.cvrn');if(b){var m=b.closest('.cvm'),n=+m.querySelector('.cvr').dataset.n;show(m,n+(b.classList.contains('cvrn')?1:-1));return}
+    var c=e.target.closest('.cvb li[data-rt] .cbn');if(c){var m2=c.closest('.cvm');show(m2,+c.closest('li').dataset.rt);m2.querySelector('.bmw').scrollIntoView({behavior:'smooth',block:'center'})}});
+})();

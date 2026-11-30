@@ -647,15 +647,16 @@ def _cvrow(b):
     dr=items.get(b['drop']) if b['drop'] else None
     drh=f' · 🎁 <span class="pop" data-pop="{b["drop"]}">'+(f'<img class="ic" src="{dr["i"]}" alt="">' if dr.get('i') else '')+f'{esc(dr["n"])}</span>' if dr else ''
     sp=' · 🧛 리히터로만 · 이기면 엔딩' if b['k']=='DEATH' else ''
-    return f'<li class="ph{b["ph"]}" data-ph="{b["ph"]}"><em class="cbn">{b["no"]}</em>{img}<span class="pop" data-pop="{b["t"]}">{esc(b["n"])}</span>{sp}{drh}</li>'
+    return f'<li class="ph{b["ph"]}" data-ph="{b["ph"]}"'+(f' data-rt="{b["no"]}"' if any(r["ok"] and r["to"]==b["no"] for r in CVM.get("routes",[])) else '')+f'><em class="cbn">{b["no"]}</em>{img}<span class="pop" data-pop="{b["t"]}">{esc(b["n"])}</span>{sp}{drh}</li>'
 _cvw=[o for o in CVM['pins'] if o['k']=='w'];_cvc=[o for o in CVM['pins'] if o['k']=='cof']
 MAPCV=f'''<p class="sub">캐슬바니아(Ode to Castlevania) 성 전체 지도 · 게임 맵 데이터로 표시 · 아이콘을 누르면 설명</p>
 <div class="cvflow"><b>진행 순서</b><ol><li>🔴 빨간 서클을 밟으면 보스 등장 · 게이트 보스를 잡으면 🌀 순간이동 포탈이 열림</li><li>🧛 <b>리히터 벨몬드</b>로 탑 꼭대기 왕좌의 방 → 드라큘라 관 → <b>데스</b>와 싸움 → 이기면 <b>엔딩</b> + 블랙 디스크</li><li>🌙 엔딩 후 = 에필로그 · 블랙 디스크로 새 보스·구역이 열리고, 켜켜히 쌓인 비밀을 얻으면 마지막 보스들까지</li></ol></div>
 <section class="bmap cvm" id="m-castle" data-f="a"><h2>드라큘라 성 <small>보스 {len(CVM["bosses"])} · 관 {len(_cvc)} · 장비 {len(_cvw)}</small></h2>
 <p class="cvfs"><button type="button" class="cvf on" data-f="a">전체</button><button type="button" class="cvf" data-f="0">📖 본편</button><button type="button" class="cvf" data-f="1">🌙 에필로그</button></p>
-<div class="bmw"><div class="bmin"><img class="bmbg" src="{CVM["img"]}?v={hashlib.md5((R/CVM["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 지도" loading="lazy" width="{CVM["w"]}" height="{CVM["h"]}">{"".join(_cvpin(o) for o in CVM["pins"])}{"".join(_cvboss(b) for b in CVM["bosses"])}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
-<p class="note">⭐ 시작 · 🟡 관 · 🟢 유물 · 💛 노란색 신호가 있으면 나오는 숨은 아이템 · 숫자 = 보스 순서 (노랑 = 언제든 · 하늘 = 블랙 디스크 후 · 파랑 = 켜켜히 쌓인 비밀 후) · 🌀 순간이동 포탈 · 소모품은 표시 안 함 · ⛶ 크게 보기 · 말파스는 25분에 어디서든 등장(하이퍼 해금)</p>
-<h3>💀 보스 {len(CVM["bosses"])} <small>번호 순서대로 잡으면 편함</small></h3>
+<div class="bmw"><div class="bmin"><img class="bmbg" src="{CVM["img"]}?v={hashlib.md5((R/CVM["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 지도" loading="lazy" width="{CVM["w"]}" height="{CVM["h"]}"><svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">{"".join(f'<polyline id="r-cv-{r["to"]}" points="{" ".join(f"{a},{b}" for a,b in r["pts"])}"/>' for r in CVM.get("routes",[]) if r["ok"])}</svg>{"".join(_cvpin(o) for o in CVM["pins"])}{"".join(_cvboss(b) for b in CVM["bosses"])}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
+<div class="cvr" data-n="0"><button type="button" class="cvrp" aria-label="이전">◀</button><span class="cvrl">🧭 길 안내 · ▶를 누르면 시작 → #1부터</span><button type="button" class="cvrn" aria-label="다음">▶</button></div>
+<p class="note">🧭 길 = 게임 벽 데이터로 계산한 걷는 길 (본편 #1~#14 · 🌀 포탈이 더 빠를 수 있음 · 잠긴 문은 아직 반영 안 됨) · ⭐ 시작 · 🟡 관 · 🟢 유물 · 💛 노란색 신호가 있으면 나오는 숨은 아이템 · 숫자 = 보스 순서 (노랑 = 언제든 · 하늘 = 블랙 디스크 후 · 파랑 = 켜켜히 쌓인 비밀 후) · 🌀 순간이동 포탈 · 소모품은 표시 안 함 · ⛶ 크게 보기 · 말파스는 25분에 어디서든 등장(하이퍼 해금)</p>
+<h3>💀 보스 {len(CVM["bosses"])} <small>번호 순서대로 잡으면 편함 · 번호를 누르면 🧭 길</small></h3>
 <ul class="mlist cvb">{"".join(_cvrow(b) for b in CVM["bosses"])}</ul>
 <h3>⚰️ 관 {len(_cvc)}</h3><ul class="mlist">{"".join(f'<li class="mcof"><img class="ic" src="{o["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span> · {_PHN[o["ph"]]}</li>' for o in _cvc)}</ul>
 <h3>🗡️ 장비 {len(_cvw)}</h3><ul class="mlist">{"".join(f'<li><img class="ic" src="{items[o["t"]]["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>'+(' · 🔒 블랙 디스크 후' if o["ph"]==1 else '')+'</li>' for o in sorted(_cvw,key=lambda o:(o["ph"],o["n"])))}</ul>
