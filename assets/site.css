@@ -560,3 +560,4 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .bins{font-size:14px;margin:10px 0 4px}.bins small{color:var(--mut)}
 
 .bkcode{display:flex;gap:6px;align-items:stretch;margin:8px 0}.bkcode code,.bkcode input{flex:1;min-width:0;font-size:13px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);word-break:break-all;user-select:all}.bkcode .fgbtn{white-space:nowrap;font-weight:800}.bkmore{margin-top:10px}
+.bkcode input,.bkcode code{color:var(--txt);background:var(--soft)}.bkcode input::placeholder{color:var(--sub);opacity:1}.bkcode input:focus{outline:2px solid var(--gold2);outline-offset:1px}
