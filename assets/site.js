@@ -412,10 +412,13 @@
     if(!n){ps.innerHTML='<p>아직 ☑ 체크한 게 없어요. <a href="/vs/unlocks.html">🔓 해금</a>에서 체크하고 오세요.</p>'}
     else SYNC.make().then(function(r){var url=location.origin+'/vs/unlocks.html#s='+r.code;
       var share=!isPC&&!!navigator.share;
-      var qrb='<div class="qrbox"><img alt="체크 저장 QR"></div><div class="bkbtn"><button type="button" class="fgbtn bkcp">🔗 링크 복사</button><button type="button" class="fgbtn bkimg">🖼️ QR 이미지 저장</button></div><p class="note">아이폰은 QR 그림을 꾹 눌러 <b>사진에 저장</b> · 이미지는 다운로드 폴더(갤러리)에 저장돼요</p><details><summary>코드만 보기</summary><p><code class="sccode"></code></p></details>';
-      ps.innerHTML='<p>지금 체크 <b>☑ '+r.n+'개</b>를 저장해요. 폰을 바꾸거나 기록을 지워도 이걸로 되살려요.</p>'+
-        (share?'<button type="button" class="bkshare">📤 링크 보내기 <small>카톡 → 나와의 채팅 추천</small></button><p class="note">나중에 그 링크를 <b>누르기만</b> 하면 불러와져요 · 체크를 더 하면 다시 보내 주세요</p><details class="bkmore"><summary>다른 방법 ▾ (QR · 이미지 · 코드)</summary>'+qrb+'</details>'
-          :qrb.replace('<div class="bkbtn">','<p class="note">링크를 복사해서 카톡 <b>나와의 채팅</b>에 붙여 두면, 나중에 누르기만 하면 불러와져요 · PC 화면의 QR은 폰 기본 카메라로 찍어도 돼요</p><div class="bkbtn">'));
+      var qrb='<div class="qrbox"><img alt="체크 저장 QR"></div><div class="bkbtn"><button type="button" class="fgbtn bkcp">🔗 링크 복사</button><button type="button" class="fgbtn bkimg">🖼️ QR 이미지 저장</button></div><p class="note">아이폰은 QR 그림을 꾹 눌러 <b>사진에 저장</b> · 이미지는 다운로드 폴더(갤러리)에 저장</p>';
+      // 11/30 제이: 코드가 주인공 (폰 → 폰은 QR이 헷갈림) · QR · 링크는 접어 두기
+      ps.innerHTML='<p>지금 체크 <b>☑ '+r.n+'개</b> 저장 · 폰을 바꾸거나 기록을 지워도 되살릴 수 있음</p>'+
+        '<div class="bkcode"><code class="sccode"></code><button type="button" class="fgbtn bkcc">📋 코드 복사</button></div>'+
+        '<p class="note">복사한 코드를 <b>메모장</b>이나 카톡 <b>나와의 채팅</b>에 붙여 두기 → 불러올 땐 📥 불러오기 탭에 붙여넣기 · 체크를 더 하면 다시 복사</p>'+
+        '<details class="bkmore"><summary>📱 PC ↔ 폰으로 옮길 때 (QR · 링크) ▾</summary>'+(share?'<button type="button" class="bkshare">📤 링크 보내기 <small>카톡 → 나와의 채팅</small></button>':'')+qrb+'<p class="note">PC 화면의 QR은 폰 기본 카메라로 찍으면 바로 들어감 · 링크는 누르기만 하면 불러와짐</p></details>';
+      ps.querySelector('.bkcc').onclick=function(e){var bt=e.target;(navigator.clipboard?navigator.clipboard.writeText(r.code):Promise.reject()).then(function(){bt.textContent='✅ 복사됨';done();toast('📋 코드 복사 · 메모장이나 카톡에 붙여 두기')}).catch(function(){bt.textContent='코드를 길게 눌러 복사';var rg=document.createRange();rg.selectNodeContents(ps.querySelector('.sccode'));var sl=getSelection();sl.removeAllRanges();sl.addRange(rg)})};
       if(share)ps.querySelector('.bkshare').onclick=function(){navigator.share({title:"LucKey's Lab 체크 저장",text:"🔖 뱀서 체크 저장 ("+KST(Date.now())+" · ☑ "+r.n+"개) · 누르면 불러와져요",url:url}).then(function(){done();toast('📤 보냈어요')}).catch(function(){})};
       ps.querySelector('.sccode').textContent=r.code;
       var done=function(){try{localStorage.setItem('ll_bk',JSON.stringify({t:Date.now(),n:r.n}))}catch(e){}bkBadge()};
@@ -427,9 +430,9 @@
           ps.querySelector('.bkimg').onclick=function(){c.toBlob(function(bl){var f=new File([bl],fn,{type:'image/png'});
             var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);done();toast('🖼️ '+fn+' 저장')})}};
         im.src=q.createDataURL(6,2)});
-      ps.querySelector('.bkcp').onclick=function(e){var b=e.target;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){b.textContent='✅ 복사됨 · 카톡 나에게 붙여넣기';done()}).catch(function(){b.textContent='길게 눌러 코드 복사';ps.querySelector('details').open=true})}});
+      ps.querySelector('.bkcp').onclick=function(e){var b=e.target;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){b.textContent='✅ 복사됨 · 카톡 나에게 붙여넣기';done()}).catch(function(){b.textContent='코드를 길게 눌러 복사'})}});
     var last=+(localStorage.getItem('ll_sync')||0);
-    pl.innerHTML='<p>저장해 둔 걸 불러와요. <b>지금 체크는 불러온 걸로 바뀌어요.</b></p><ol class="bkol"><li><b>🔗 링크</b>를 저장했으면 → 그 링크를 누르면 끝</li><li><b>🖼️ QR 이미지</b>를 저장했으면 → <label class="fgbtn bkpick">QR 사진 고르기<input type="file" accept="image/*" hidden></label><br><small>갤러리에서 저장한 QR 사진을 고르면 돼요 · 카메라는 안 써요</small></li><li><b>⌨️ 코드</b>면 → <input class="scin" placeholder="코드 또는 링크 붙여넣기" autocomplete="off"> <button type="button" class="fgbtn scgo">불러오기</button></li></ol>'+
+    pl.innerHTML='<p>저장해 둔 코드로 불러오기 · <b>지금 체크는 불러온 걸로 바뀜</b></p><div class="bkcode"><input class="scin" placeholder="📋 코드 붙여넣기 (링크도 OK)" autocomplete="off"><button type="button" class="fgbtn scgo">📥 불러오기</button></div>'+'<details class="bkmore"><summary>📱 QR 이미지 · 링크로 저장했으면 ▾</summary><ol class="bkol"><li><b>🔗 링크</b> → 그 링크를 누르면 끝</li><li><b>🖼️ QR 이미지</b> → <label class="fgbtn bkpick">QR 사진 고르기<input type="file" accept="image/*" hidden></label><br><small>갤러리에서 저장한 QR 사진 고르기 · 카메라는 안 씀</small></li></ol></details>'+
       '<p class="note">'+(last?'마지막으로 불러온 때: '+KST(last):'아직 불러온 적 없어요')+(bk?' · 마지막 저장: '+KST(bk.t)+' (☑ '+bk.n+'개)':'')+'</p><p class="bkmsg"></p>'+'<div class="bkrst"><button type="button" class="bkrb">🗑️ 내 체크 초기화</button><small>체크 · 세이브 표시 · 추천 범위를 처음 상태로 · 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있어요</small></div>';
     var msg=pl.querySelector('.bkmsg'),take=function(v){SYNC.take(v).then(function(n){g.remove();toast('📥 불러왔어요 · ☑ '+n+'개');bkBadge()}).catch(function(){msg.textContent='⚠ 코드를 못 읽었어요'})};
     pl.querySelector('.scgo').onclick=function(){var v=pl.querySelector('.scin').value;if(v)take(v)};
