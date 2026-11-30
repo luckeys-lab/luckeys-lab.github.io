@@ -174,7 +174,7 @@
     // 🧭 지금 추천 줄을 그 칸 맨 위로 (11/27 제이: 추천이랑 목록 정렬 맞추기)
     rows.forEach(function(r,i){r.dataset.oi=i});
     document.addEventListener('llreco',function(e){[].forEach.call(list.querySelectorAll('.rpinh'),function(x){x.remove()});[].forEach.call(list.querySelectorAll('.ul.rpin'),function(x){x.classList.remove('rpin')});
-      [].forEach.call(list.querySelectorAll('.sec'),function(sec){[].slice.call(sec.querySelectorAll(':scope > .ul')).sort(function(a,b){return a.dataset.oi-b.dataset.oi}).forEach(function(r){sec.appendChild(r)})});reord();
+      [].forEach.call(list.querySelectorAll('.sec'),function(sec){[].slice.call(sec.querySelectorAll(':scope > .ul')).sort(function(a,b){return a.dataset.oi-b.dataset.oi}).forEach(function(r){sec.appendChild(r)})});reord();return;   // 11/30 제이: 목록 맨 위 추천 묶음 뺌 · 추천은 🧭 버튼에서만
       e.detail.slice().reverse().forEach(function(g){var by={};g.ids.forEach(function(id){var r=list.querySelector('.ul[data-id="'+id+'"]');if(!r)return;var sec=r.closest('.sec');(by[sec.id]=by[sec.id]||{sec:sec,rows:[]}).rows.push(r)});
         Object.keys(by).forEach(function(k){var sec=by[k].sec,anc=sec.querySelector('.lctl');anc=anc?anc.nextSibling:sec.firstChild;var h=document.createElement('div');h.className='rpinh';h.innerHTML='🧭 지금 추천 · <b>'+esc(g.lb)+'</b>';
           sec.insertBefore(h,anc);var at=h.nextSibling;by[k].rows.forEach(function(r){r.classList.add('rpin');sec.insertBefore(r,at)})})})});

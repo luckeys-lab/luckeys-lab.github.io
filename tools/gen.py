@@ -2,7 +2,7 @@ import hashlib
 #!/usr/bin/env python3
 """카드(JSON) → _src 페이지 만들기. 그다음 build.py가 틀을 끼워 완성.
    python3 tools/gen.py && python3 tools/build.py"""
-import json,pathlib,html,re
+import json,pathlib,html,re,os
 R=pathlib.Path(__file__).resolve().parent.parent
 D=R/'data/vs'
 items=json.loads((D/'items.json').read_text(encoding='utf-8'))
@@ -363,18 +363,59 @@ for u in BU: bc[u['type']]=bc.get(u['type'],0)+1
 bty=lambda t:t
 brows=[]
 NMAIN=sum(1 for u in BU if u['group']!='추가')
+# ── 해금 줄 공통 틀 (11/30 제이: 아이콘으로 친절하게 · DLC·OTC 대비 칸) ──
+# 🎁 보상 · 🎯 대상 · ✨ 조합 · 📍 위치 · 🧛 추천 · 👣 순서 · ⚠ 주의 · 🔗 한 판에 같이 · 🔗 먼저 · 빈 칸은 안 보임
+# 손으로 채우는 칸 = data/vs/unlock_guides.json {해금키: {who:[], steps:[], warn:[]}}
+_WLV={k:v.get('levels') for k,v in json.load(open('/tmp/cards/cards/base/weapon.json',encoding='utf-8')).items()} if os.path.exists('/tmp/cards/cards/base/weapon.json') else {}
+_WLVF=D/'weapon_levels.json'
+if _WLV:_WLVF.write_text(json.dumps(_WLV),encoding='utf-8')
+elif _WLVF.exists():_WLV=json.loads(_WLVF.read_text(encoding='utf-8'))
+_RCP={}
+for _k,_v in items.items():
+    _e=_v.get('e')
+    if not _e or '→' not in _e:continue
+    for _part in _e.split(' · ') if ' · ' in _e else [_e]:
+        _l,_,_r=_part.partition('→');_rk=name2id.get(_r.strip())
+        if _rk and _rk not in _RCP:_RCP[_rk]=[x.strip() for x in _l.split('+')]
+for _k,_v in items.items():
+    if _k not in _RCP and _v.get('f'):_RCP[_k]=[x.strip() for x in _v['f'][0].split('+')]
+def recipe(rk):   # [무기 아이콘] 무기 Lv 최대 + [패시브 아이콘] 패시브 → [결과 아이콘] 결과
+    ps=_RCP.get(rk)
+    if not ps:return ''
+    def one(nm):
+        k=name2id.get(nm);lv=_WLV.get(k) if k else None
+        return pop(nm)+(f' <b>Lv {lv}</b>' if lv and items.get(k,{}).get('t') in('스킬','진화 스킬') else '')
+    ps=sorted(ps,key=lambda nm:0 if items.get(name2id.get(nm),{}).get('t') in('스킬','진화 스킬') else 1)   # 무기 먼저
+    return '✨ '+' + '.join(one(x) for x in ps)+' → '+pop(items[rk]['n'])
+UG=json.loads((D/'unlock_guides.json').read_text(encoding='utf-8'))
+def gslots(key):   # 손으로 채우는 칸
+    g=UG.get(key,{});out=''
+    if g.get('who'):out+='<p class="guide">🧛 '+' · '.join(g['who'])+'</p>'
+    if g.get('steps'):out+='<p class="guide">👣 '+'<br>'.join(g['steps'])+'</p>'
+    if g.get('warn'):out+='<p class="guide">⚠ '+' · '.join(g['warn'])+'</p>'
+    return out
 for i,u in enumerate(BU,1):
     t=CATL[u['cat']];scope='전용' if u['char'] else '공통'
     gl=''
     mates=[x for x in BU if u.get('grp') and x.get('grp')==u['grp']]
     if len(mates)>1:   # 자기 혼자면 '한 판에 같이' 안 붙임 (11/29)
         ev=items.get(u['grp'],{}).get('e') or ''
-        gl='<p class="guide">🔗 한 판에 같이: '+' · '.join(f'<a href="#b-{x["id"]}">#{x["gi"]}</a> {esc(x["text_fix"])}' for x in sorted(mates,key=lambda x:x['ord']))+'</p>'+(f'<p class="guide">✨ 진화: {link_names(ev)}</p>' if ev else '')
+        _ek=(name2id.get(ev.split('→')[-1].strip()) if ev and '→' in ev else None)
+        gl='<div class="gmate"><b>🔗 한 판에 같이</b>'+''.join(f'<div><a href="#b-{x["id"]}">#{x["gi"]}</a> {link_names(x["text_fix"])}</div>' for x in sorted(mates,key=lambda x:x['ord']))+(f'<div>{recipe(_ek)}</div>' if _ek and recipe(_ek) else (f'<div>✨ {link_names(ev)}</div>' if ev else ''))+'</div>'
     gl+=''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))
     q=(f'<div class="fix">게임 원문: {esc(u["text"])}</div>' if u['text_fix']!=u['text'] else '')
     rw=' · '.join(link_names(r) for r in u['reward'])
-    _tl=link_names(u['text_fix'])
-    if 'data-pop' in _tl and 'data-pop' not in rw:gl=f'<p class="guide">🎯 {_tl}</p>'+gl   # 보상에 아이콘이 없으면 문구 속 스킬·아이템 아이콘 (11/29 #139 팔찌)
+    _tl=link_names(u['text_fix']);_c=_BCO0.get(u['id'],{})
+    def _chain(k,seen=None):   # 앞 단계 진화도 (예: 팔찌 → 이중 팔찌 → 삼중 팔찌)
+        seen=[] if seen is None else seen
+        for nm in _RCP.get(k,[]):
+            pk=name2id.get(nm)
+            if pk in _RCP and pk not in seen:_chain(pk,seen)
+        if k not in seen:seen.append(k)
+        return seen
+    _ev=[x for k in list(_c.get('items',[]))+list(_c.get('evo',[])) if k in _RCP for x in _chain(k)]
+    _rc=''.join(f'<p class="guide">{recipe(k)}</p>' for k in dict.fromkeys(_ev))
+    gl=(f'<p class="guide">🎯 {_tl}</p>' if 'data-pop' in _tl else '')+(_rc if _rc and 'gmate' not in gl else '')+gl+gslots('b-'+u['id'])   # 11/30 공통 틀
     badge=('<span class="bd bd-own">전용 · '+' · '.join(pop(c) for c in u['char'])+'</span>') if u['char'] else '<span class="bd">공통</span>'
     mode='<span class="bd">누적</span> ' if u['mode']=='누적' else ''
     title=u['text_fix']
