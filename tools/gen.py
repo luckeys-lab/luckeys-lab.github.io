@@ -869,6 +869,44 @@ SKL+=list(dict.fromkeys(_new))
 SKF.write_text(json.dumps(SKL,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('sync keys',len(SKL))
 
+
+# ── 📌 공통 팁 /vs/tips.html (11/30 제이: 사용법 앞 · 블로그 공통 팁 + 럭키 추천) ──
+_BUI={u['id']:u for u in BU}
+def _ul(uid,txt=None):
+    u=_BUI.get(uid);return f'<a href="/vs/unlocks.html#b-{uid}">#{u["gi"]}</a> {link_names(txt or u["text_fix"])}' if u else esc(txt or '')
+def _rw(uid):u=_BUI.get(uid);return ' · '.join(link_names(r) for r in u['reward']) if u else ''
+def _tbl(head,rows):return '<table class="ttb"><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</table>'
+_ST5=[('FOREST','DefeatBossMadForest'),('LIBRARY','DefeatBossLibrary'),('WAREHOUSE','DefeatBossPlant'),('TOWER','DefeatBossTower'),('CHAPEL','DefeatBossChapel')]
+_stn=lambda k:next((m['n'] for m in _BMP if m['k']==k),k)
+t1=_tbl(['맵','25분 보스 처치 → 하이퍼'],[[f'<a href="/vs/map.html#m-{k.lower()}">{esc(_stn(k))}</a>',_ul(u)] for k,u in _ST5])
+t2=_tbl(['하이퍼 개수','열리는 특수 맵'],[[f'<b>{n}개</b>',_rw(u)+f' <small>(<a href="/vs/unlocks.html#b-{u}">#{_BUI[u]["gi"]}</a>)</small>'] for n,u in [(1,'Unlock3Hypers'),(2,'Unlock2Hypers'),(3,'Unlock3Hypers_Correct'),(4,'Unlock4Hypers'),(5,'Unlock5Hypers')] if u in _BUI])
+t3=_tbl(['조건','열리는 것'],[[_ul(u),_rw(u)] for u in ['ReachLV5','ReachLV10','ReachLV20InMadForest','ReachLV40InLibrary','ReachLV60InDairyPlant'] if u in _BUI])
+_colu=[u for u in BU if u['text_fix'].startswith('컬렉션')]
+t4=_tbl(['컬렉션','열리는 것'],[[_ul(u['id']),_rw(u['id'])] for u in _colu])
+t5=_tbl(['상품','가격','설명'],[[pop('유리 가면'),'10,000골드','모든 스테이지에 상인 · 한 번만 삼'],['💿 에메랄드 디스크','50,000골드','에메랄드 디오라마 입장'],['💿 조커 디스크','50,000골드','안테 챔버 입장']])
+_FAV={'ARCANA_8':'숨어 있는 템 끌어오기','ARCANA_0':'기본 장비를 착용한 뒤 적용','ARCANA_9':'방어력','ARCANA_7':'원거리 무기 특화 · X 근원과 시너지','ARCANA_11':'원거리 무기 특화 · X 근원과 시너지','ARCANA_10':'VII 푸른 강철의 의지 · XI 진주의 왈츠와 시너지','ARCANA_13':'빠른 성장','ARCANA_15':'골드','ARCANA_20':'장비 슬롯 4개 이하일 때 필수','ARCANA_6':'마늘 · 붉은 심장 · 매혹구와 시너지','ARCANA_21':'마늘 · 붉은 심장 · 매혹구와 시너지'}
+def _arow(k):
+    it=items[k];ul=(it.get('ul') or [['','']])[0]
+    return [('⭐ ' if k in _FAV else '')+pop(it['n']),(f'<a href="{ul[1]}">{esc(ul[0])}</a>' if ul[1] else esc(ul[0]) or '-'),('💬 '+esc(_FAV[k])) if k in _FAV else '']
+t6=_tbl(['아르카나','해금','💬 럭키 한 줄'],[_arow(k) for k in _bc['base']['ar']])
+_ORD=[('ARCANA_32','첫 아르카나 · 레벨업마다 아이템 → 불·얼음 광역 소비템이 자주 나와서 스킬 없이도 초중반 정리'),('ARCANA_28','두 번째 · 매분 보물 보스 → 아르카나·패시브 상자'),('ARCANA_34','쓰는 스킬에 따라 XIX와 순서만 바뀜 · 능력치가 올라 안 죽고 딜도 오름'),('ARCANA_41','XII와 둘 다 얻으면 좋음'),('ARCANA_35','그다음 (또는 III 숨겨진 혐오감)')]
+t7='<ol class="tord">'+''.join(f'<li>{pop(items[k]["n"])} · {esc(d)}<br><small>🔓 '+(f'<a href="{items[k]["ul"][0][1]}">{esc(items[k]["ul"][0][0])}</a>' if items[k].get('ul') else '-')+'</small></li>' for k,d in _ORD if k in items)+'</ol><p class="note">→ 30분 전에 패시브 칸이 거의 다 차고 대부분 만렙 (럭키 영상 확인)</p>'
+t8='<ol class="tord">'+''.join(f'<li>{pop(n)} · {esc(d)}</li>' for n,d in [('은하수 지도','지도에 아이템 위치 표시 · 유제품 공장 남쪽'),('그림 그리모어','일시정지에서 진화표 · 화려한 도서관 서쪽'),('란도마조','아르카나 열기 · 갈로의 탑 북쪽'),('노란색 신호','숨은 아이템(반지 · 메탈리오) 표시 · 달빛 15분 → Holy Forbidden'),('모르베인의 금지된 두루마리','메인 메뉴 비밀 · 뼈의 대지 남쪽 스케타마리')])+'</ol><p class="note">⚠ 유물은 판을 끝까지(결과 창) 마쳐야 저장됨</p>'
+TIPS=f"""<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 공통 팁</div>
+<h1>📌 공통 팁</h1><p class="sub">알아 두면 해금이 빨라지는 것만 모음 · 게임 데이터 기준 · 💬 = 럭키 추천</p>
+<section class="tsec"><h2>🏆 25분 보스 → 하이퍼</h2>{t1}<p class="note">하이퍼 = 적이 빨라지는 대신 골드를 더 줌 · 하이퍼 개수만큼 특수 맵이 열림</p></section>
+<section class="tsec"><h2>🗺️ 하이퍼 개수 → 특수 맵</h2>{t2}</section>
+<section class="tsec"><h2>⬆️ 레벨로 열리는 것</h2>{t3}</section>
+<section class="tsec"><h2>📦 컬렉션 개수로 열리는 것</h2>{t4}<p class="note">🕶️ 코주부 안경 = 게임 시작 전 <b>최대 무기 수</b> 설정 → 해금에 필요한 무기만 들고 가기</p></section>
+<section class="tsec"><h2>🛒 달빛 상인 크산티아</h2>{t5}<p class="note">달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">하이퍼 4개</a> · 시작 지점 바로 위 · 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에</p></section>
+<section class="tsec"><h2>🔑 먼저 챙기면 편한 유물</h2>{t8}</section>
+<section class="tsec"><h2>🃏 아르카나 (본편)</h2><p class="sub">💬 <b>아르카나만 다 열어도 게임이 완전 꿀</b> · ⭐ = 럭키가 주로 쓰는 것</p>{t6}</section>
+<section class="tsec"><h2>💬 추가 아르카나 · 럭키 추천 순서</h2>{t7}</section>
+<section class="tsec"><h2>💬 해금용 달빛 빌드</h2><p>👑 {pop('왕관')} · 🧲 {pop('매혹구')} · 💀 {pop('미치광이의 두개골')} 먼저 → 시작 주변 패시브 바로 줍기 → 15분 안에 해금 3개 · <a href="/vs/map.html#m-sinking">🗺️ 달빛 지도</a></p></section>
+<div class="ad" data-slot="end"></div>
+"""
+(R/'_src/vs/tips.html').write_text('title: 공통 팁 · 하이퍼 · 아르카나 · 컬렉션 해금\ndesc: 뱀파이어 서바이벌 공통 팁 · 25분 보스 하이퍼 · 하이퍼 개수별 특수 맵 · 컬렉션 개수 해금(코주부 안경 무기 수) · 달빛 크산티아 디스크 · 아르카나 레벨 50 목록과 럭키 추천\n'+TIPS,encoding='utf-8')
+print('tips ok')
 # ── 🧭 사용법 /vs/howto.html (11/26 · 혜택 먼저 → 따라 하기 · 진짜 화면 조각으로 "전/후") ──
 def _demo(h):return re.sub(r' data-(evo|parts|ek|ch|col|kill)="[^"]*"','',h)
 _ec=[c for c in EC][:3]
