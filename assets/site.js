@@ -494,7 +494,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(
     var bar=document.createElement('div');bar.className='pzb';bar.innerHTML='<button type="button" data-z="in" aria-label="확대">➕</button><button type="button" data-z="out" aria-label="축소">➖</button><button type="button" data-z="0" aria-label="원래 크기">⟲</button>';o.appendChild(bar);
     var z=1,tx=0,ty=0,P={},moved=0,last=null;
     function clamp(){var w=pz.offsetWidth,h=pz.offsetHeight;tx=Math.min(0,Math.max(w-w*z,tx));ty=Math.min(0,Math.max(h-h*z,ty))}
-    function apply(){clamp();pz.style.transform=z>1?'translate('+tx+'px,'+ty+'px) scale('+z+')':'';pz.style.setProperty('--ipz',1/z);o.classList.toggle('pzon',z>1)}
+    function apply(){clamp();pz.style.transform=z>1?'translate('+tx+'px,'+ty+'px) scale('+z+')':'';pz.style.setProperty('--ipz',Math.min(1+0.35*(z-1),1.8)/z);o.classList.toggle('pzon',z>1)}
     function zoomAt(nz,cx,cy){nz=Math.max(1,Math.min(MAX,nz));var r=pz.getBoundingClientRect(),px=cx-r.left+0,py=cy-r.top;   // 화면 점 기준 확대
       var lx=(px)/z,ly=(py)/z;tx=tx+lx*z-lx*nz;ty=ty+ly*z-ly*nz;z=nz;if(z===1){tx=ty=0}apply()}
     function ctr(){var r=pz.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}

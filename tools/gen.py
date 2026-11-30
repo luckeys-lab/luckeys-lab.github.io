@@ -637,10 +637,11 @@ def _cvpin(o):
     ic=o.get('i') or items.get(t,{}).get('i')
     img=f'<img src="{ic}" alt="">' if ic else '<i>📍</i>'
     cls={'cof':' bcof','rel':' brel','yel':' byel'}.get(k,'')
-    return f'<span class="bpin{cls}"{pop} data-ph="{ph}" title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">{img}</span>'
+    lb=f'<em class="cbl">{esc(o["n"].split(" ")[0] if k=="cof" else o["n"])}</em>' if k=='cof' else ''
+    return f'<span class="bpin{cls}"{pop} data-ph="{ph}" title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">{img}{lb}</span>'
 def _cvboss(b):
     img=f'<img src="{b["i"]}" alt="">' if b['i'] else '<i>💀</i>'
-    return f'<span class="bpin cboss ph{b["ph"]}" data-pop="{b["t"]}" data-ph="{b["ph"]}" title="#{b["no"]} {esc(b["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">{img}<b>{b["no"]}</b></span>'
+    return f'<span class="bpin cboss ph{b["ph"]}" data-pop="{b["t"]}" data-ph="{b["ph"]}" title="#{b["no"]} {esc(b["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">{img}<b>{b["no"]}</b><em class="cbl">{esc(b["n"])}</em></span>'
 def _cvrow(b):
     img=f'<img class="ic" src="{b["i"]}" alt="">' if b['i'] else '💀 '
     dr=items.get(b['drop']) if b['drop'] else None
