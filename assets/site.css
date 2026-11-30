@@ -592,3 +592,4 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .bmw.full>.pz{max-width:100vw;max-height:100vh}.bmw.full .bmin{width:auto;max-width:100vw}.bmw.full .bmbg{width:auto;max-width:100vw;max-height:100vh}
 .bmw.full .pzb{position:fixed;right:10px;bottom:16px}
 .map.full>.pz{display:inline-block}
+.pz,.pz img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}

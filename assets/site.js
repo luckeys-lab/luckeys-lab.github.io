@@ -501,13 +501,13 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(
     bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();var c=ctr(),v=b.dataset.z;
       if(v==='0'){z=1;tx=ty=0;apply()}else zoomAt(v==='in'?z*1.6:z/1.6,c[0],c[1])});
     o.addEventListener('wheel',function(e){if(!(e.ctrlKey||o.classList.contains('full')||z>1))return;e.preventDefault();zoomAt(z*(e.deltaY<0?1.25:0.8),e.clientX,e.clientY)},{passive:false});
-    pz.addEventListener('pointerdown',function(e){P[e.pointerId]=[e.clientX,e.clientY];moved=0;last=null});
+    pz.addEventListener('pointerdown',function(e){P[e.pointerId]=[e.clientX,e.clientY];moved=0;last=null;if(z>1||Object.keys(P).length>1){try{pz.setPointerCapture(e.pointerId)}catch(x){}}});pz.addEventListener('dragstart',function(e){e.preventDefault()});
     pz.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;var ids=Object.keys(P),prev=P[e.pointerId];P[e.pointerId]=[e.clientX,e.clientY];
       if(ids.length===2){var a=P[ids[0]],b=P[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
         if(last){zoomAt(z*d/last.d,mx,my);tx+=mx-last.mx;ty+=my-last.my;apply()}last={d:d,mx:mx,my:my};moved=99;e.preventDefault()}
       else if(ids.length===1&&z>1){var dx=e.clientX-prev[0],dy=e.clientY-prev[1];moved+=Math.abs(dx)+Math.abs(dy);tx+=dx;ty+=dy;apply();e.preventDefault()}});
     function up(e){delete P[e.pointerId];last=null}
-    pz.addEventListener('pointerup',up);pz.addEventListener('pointercancel',up);pz.addEventListener('pointerleave',up);
+    pz.addEventListener('pointerup',up);pz.addEventListener('pointercancel',up);
     pz.addEventListener('click',function(e){if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);   // 끌다가 아이콘 눌리는 것 막기
     pz.addEventListener('dblclick',function(e){if(z>1){z=1;tx=ty=0;apply()}else zoomAt(2.5,e.clientX,e.clientY)});
     window.addEventListener('resize',function(){z=1;tx=ty=0;apply()});
