@@ -627,12 +627,44 @@ def _mcard(m):
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
+# 🦇 캐슬바니아 지도 (11/30 · data/vs/cv/map.json ← tools/proto/cvmap.py · 위치 = 게임 맵 데이터(tp_castledraculanew) · 보스 번호 = 위키 지도 순서 · 단계 = 게임 데이터 requiresItem)
+CVM=json.loads((D/'cv/map.json').read_text(encoding='utf-8'))
+_PHN=['📖 본편','🌙 에필로그 · 블랙 디스크 후','🔷 에필로그 · 켜켜히 쌓인 비밀 후']
+def _cvpin(o):
+    k=o['k'];ph=o.get('ph',0);t=o.get('t');pop=f' data-pop="{t}"' if t and t in items else ''
+    if k=='st':return f'<span class="bpin bst" data-ph="0" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">⭐</span>'
+    if k=='gate':return f'<span class="bpin cgate" data-ph="0" title="순간이동 포탈" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>🌀</i></span>'
+    ic=o.get('i') or items.get(t,{}).get('i')
+    img=f'<img src="{ic}" alt="">' if ic else '<i>📍</i>'
+    cls={'cof':' bcof','rel':' brel','yel':' byel'}.get(k,'')
+    return f'<span class="bpin{cls}"{pop} data-ph="{ph}" title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">{img}</span>'
+def _cvboss(b):
+    img=f'<img src="{b["i"]}" alt="">' if b['i'] else '<i>💀</i>'
+    return f'<span class="bpin cboss ph{b["ph"]}" data-pop="{b["t"]}" data-ph="{b["ph"]}" title="#{b["no"]} {esc(b["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">{img}<b>{b["no"]}</b></span>'
+def _cvrow(b):
+    img=f'<img class="ic" src="{b["i"]}" alt="">' if b['i'] else '💀 '
+    dr=items.get(b['drop']) if b['drop'] else None
+    drh=f' · 🎁 <span class="pop" data-pop="{b["drop"]}">'+(f'<img class="ic" src="{dr["i"]}" alt="">' if dr.get('i') else '')+f'{esc(dr["n"])}</span>' if dr else ''
+    sp=' · 🧛 리히터로만 · 이기면 엔딩' if b['k']=='DEATH' else ''
+    return f'<li class="ph{b["ph"]}" data-ph="{b["ph"]}"><em class="cbn">{b["no"]}</em>{img}<span class="pop" data-pop="{b["t"]}">{esc(b["n"])}</span>{sp}{drh}</li>'
+_cvw=[o for o in CVM['pins'] if o['k']=='w'];_cvc=[o for o in CVM['pins'] if o['k']=='cof']
+MAPCV=f'''<p class="sub">캐슬바니아(Ode to Castlevania) 성 전체 지도 · 게임 맵 데이터로 표시 · 아이콘을 누르면 설명</p>
+<div class="cvflow"><b>진행 순서</b><ol><li>🔴 빨간 서클을 밟으면 보스 등장 · 게이트 보스를 잡으면 🌀 순간이동 포탈이 열림</li><li>🧛 <b>리히터 벨몬드</b>로 탑 꼭대기 왕좌의 방 → 드라큘라 관 → <b>데스</b>와 싸움 → 이기면 <b>엔딩</b> + 블랙 디스크</li><li>🌙 엔딩 후 = 에필로그 · 블랙 디스크로 새 보스·구역이 열리고, 켜켜히 쌓인 비밀을 얻으면 마지막 보스들까지</li></ol></div>
+<section class="bmap cvm" id="m-castle" data-f="a"><h2>드라큘라 성 <small>보스 {len(CVM["bosses"])} · 관 {len(_cvc)} · 장비 {len(_cvw)}</small></h2>
+<p class="cvfs"><button type="button" class="cvf on" data-f="a">전체</button><button type="button" class="cvf" data-f="0">📖 본편</button><button type="button" class="cvf" data-f="1">🌙 에필로그</button></p>
+<div class="bmw"><div class="bmin"><img class="bmbg" src="{CVM["img"]}?v={hashlib.md5((R/CVM["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 지도" loading="lazy" width="{CVM["w"]}" height="{CVM["h"]}">{"".join(_cvpin(o) for o in CVM["pins"])}{"".join(_cvboss(b) for b in CVM["bosses"])}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
+<p class="note">⭐ 시작 · 🟡 관 · 🟢 유물 · 💛 노란색 신호가 있으면 나오는 숨은 아이템 · 숫자 = 보스 순서 (노랑 = 언제든 · 하늘 = 블랙 디스크 후 · 파랑 = 켜켜히 쌓인 비밀 후) · 🌀 순간이동 포탈 · 소모품은 표시 안 함 · ⛶ 크게 보기 · 말파스는 25분에 어디서든 등장(하이퍼 해금)</p>
+<h3>💀 보스 {len(CVM["bosses"])} <small>번호 순서대로 잡으면 편함</small></h3>
+<ul class="mlist cvb">{"".join(_cvrow(b) for b in CVM["bosses"])}</ul>
+<h3>⚰️ 관 {len(_cvc)}</h3><ul class="mlist">{"".join(f'<li class="mcof"><img class="ic" src="{o["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span> · {_PHN[o["ph"]]}</li>' for o in _cvc)}</ul>
+<h3>🗡️ 장비 {len(_cvw)}</h3><ul class="mlist">{"".join(f'<li><img class="ic" src="{items[o["t"]]["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>'+(' · 🔒 블랙 디스크 후' if o["ph"]==1 else '')+'</li>' for o in sorted(_cvw,key=lambda o:(o["ph"],o["n"])))}</ul>
+</section>'''
 _mb=[m for m in BMAP if not m['k'].startswith('EX_')];_mx=[m for m in BMAP if m['k'].startswith('EX_')]
 MAPB=_mtab(_mb,'본편')+'<p class="note">일 몰리제 · 뼈의 대지 · 푸른 초원은 게임에 맵 타일이 없어서 준비 중</p>';MAPX=_mtab(_mx,'추가')
 (R/'_src/vs/map.html').write_text(f'''title: 지도 (본편 + DLC)
 desc: 뱀파이어 서바이벌 지도 · 본편 {len(_mb)}곳 · 추가 {len(_mx)}곳 유물·관·아이템 위치 · 에메랄드 디오라마 지도. 관 2개 위치와 정션(허브) · 구역 6곳의 보스 · 패시브 위치를 게임 데이터로 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 지도</div>
-{cpage('🗺️','지도',{'base':MAPB,'extra':MAPX,'ed':MAPED})}
+{cpage('🗺️','지도',{'base':MAPB,'extra':MAPX,'cv':MAPCV,'ed':MAPED})}
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
 redir('vs/ed/map.html','/vs/map.html','#ed')

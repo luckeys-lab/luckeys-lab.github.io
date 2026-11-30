@@ -1,0 +1,777 @@
+{
+"img": "/assets/vs/cv/castle.jpg",
+"w": 2264,
+"h": 1144,
+"pins": [
+{
+"k": "w",
+"t": "REVIVAL",
+"n": "티라미수",
+"pos": [
+15.04,
+62.45
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "TP_HEADS_WEAPON",
+"n": "에피 헤드",
+"pos": [
+81.44,
+60.01
+],
+"ph": 1
+},
+{
+"k": "cof",
+"t": "CVC_TP_LEON",
+"n": "레온 벨몬드",
+"i": "/assets/vs/cv/c/tp_leon.png",
+"pos": [
+15.04,
+61.82
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "ARMADIO",
+"n": "아르마 디오",
+"pos": [
+36.45,
+56.41
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "TP_DISCUS1",
+"n": "원반",
+"pos": [
+58.63,
+5.23
+],
+"ph": 0
+},
+{
+"k": "gate",
+"n": "순간이동 포탈",
+"pos": [
+27.92,
+19.82
+],
+"ph": 0
+},
+{
+"k": "yel",
+"t": "LEFT",
+"n": "좌 메탈리오",
+"pos": [
+2.07,
+87.41
+],
+"ph": 0
+},
+{
+"k": "gate",
+"n": "순간이동 포탈",
+"pos": [
+82.96,
+89.4
+],
+"ph": 0
+},
+{
+"k": "gate",
+"n": "순간이동 포탈",
+"pos": [
+87.09,
+26.49
+],
+"ph": 0
+},
+{
+"k": "rel",
+"t": "TP_RELIC_CASTLEMAP",
+"n": "캐슬바니아 지도",
+"pos": [
+4.67,
+68.48
+],
+"ph": 0
+},
+{
+"k": "yel",
+"t": "SILVER",
+"n": "은 반지",
+"pos": [
+15.35,
+4.05
+],
+"ph": 0
+},
+{
+"k": "gate",
+"n": "순간이동 포탈",
+"pos": [
+62.31,
+57.92
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "PARMA",
+"n": "파마산 보호구",
+"pos": [
+29.99,
+44.78
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "TP_CUSTOS2",
+"n": "시니스트로 쿠스토스",
+"pos": [
+58.32,
+96.87
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "DOMINION",
+"n": "카로마의 마나",
+"pos": [
+95.98,
+29.92
+],
+"ph": 1
+},
+{
+"k": "yel",
+"t": "GOLD",
+"n": "금 반지",
+"pos": [
+32.19,
+74.97
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "ARMADIO",
+"n": "아르마 디오",
+"pos": [
+100.0,
+57.81
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "TP_GEARS_WEAPON",
+"n": "엔도 기어",
+"pos": [
+82.06,
+72.64
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "TP_DOMINUS1",
+"n": "도미누스의 분노",
+"pos": [
+97.78,
+83.44
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "TP_SHURIKEN1",
+"n": "수리검",
+"pos": [
+57.1,
+56.23
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "TP_BWAKA1",
+"n": "곡선 단검",
+"pos": [
+35.96,
+75.02
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "TP_ELEVATOR_WEAPON",
+"n": "마이오 리프트",
+"pos": [
+79.87,
+18.2
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "TP_DOMINUS2",
+"n": "도미누스의 증오",
+"pos": [
+93.65,
+53.53
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "ARMADIO",
+"n": "아르마 디오",
+"pos": [
+44.8,
+21.31
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "TP_CUSTOS1",
+"n": "덱스트로 쿠스토스",
+"pos": [
+80.09,
+87.59
+],
+"ph": 1
+},
+{
+"k": "cof",
+"t": "CVC_TP_JULIUS",
+"n": "줄리어스 벨몬드",
+"i": "/assets/vs/cv/c/tp_julius.png",
+"pos": [
+40.04,
+21.22
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "TP_PENDULUM_WEAPON",
+"n": "페리 진자",
+"pos": [
+80.36,
+44.78
+],
+"ph": 1
+},
+{
+"k": "cof",
+"t": "CVC_TP_REINHARDT",
+"n": "라인하르트 슈나이더",
+"i": "/assets/vs/cv/c/tp_reinhardt.png",
+"pos": [
+31.96,
+84.31
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "TP_FAMILIARFORGE",
+"n": "사역마 대장간",
+"pos": [
+21.64,
+15.5
+],
+"ph": 1
+},
+{
+"k": "w",
+"t": "TP_RAPIDUS1",
+"n": "소닉 질주",
+"pos": [
+22.13,
+87.77
+],
+"ph": 1
+},
+{
+"k": "gate",
+"n": "순간이동 포탈",
+"pos": [
+31.6,
+60.37
+],
+"ph": 0
+},
+{
+"k": "gate",
+"n": "순간이동 포탈",
+"pos": [
+41.84,
+95.88
+],
+"ph": 0
+},
+{
+"k": "yel",
+"t": "RIGHT",
+"n": "우 메탈리오",
+"pos": [
+83.46,
+32.53
+],
+"ph": 0
+},
+{
+"k": "gate",
+"n": "순간이동 포탈",
+"pos": [
+8.71,
+65.68
+],
+"ph": 0
+},
+{
+"k": "w",
+"t": "ARMADIO",
+"n": "아르마 디오",
+"pos": [
+30.35,
+90.7
+],
+"ph": 1
+},
+{
+"k": "st",
+"pos": [
+10.42,
+63.44
+],
+"ph": 0
+},
+{
+"k": "cof",
+"t": "CVC_TP_DRACULA",
+"n": "블라드 테페스 드라큘라",
+"i": "/assets/vs/cv/c/tp_dracula.png",
+"pos": [
+78.0,
+5.59
+],
+"ph": 0
+}
+],
+"bosses": [
+{
+"no": 1,
+"k": "STONEROSE",
+"t": "CVB_STONEROSE",
+"n": "스톤 로즈",
+"i": "/assets/vs/cv/e/tp_boss_stonerose.png",
+"ph": 0,
+"drop": null,
+"pos": [
+5.3,
+68.48
+]
+},
+{
+"no": 2,
+"k": "BEHEMOTH",
+"t": "CVB_BEHEMOTH",
+"n": "베히모스",
+"i": "/assets/vs/cv/e/tp_boss_behemoth.png",
+"ph": 0,
+"drop": null,
+"pos": [
+4.4,
+34.6
+]
+},
+{
+"no": 3,
+"k": "GIANTBAT",
+"t": "CVB_GIANTBAT",
+"n": "빅 배트",
+"i": null,
+"ph": 0,
+"drop": "TP_RELIC_TELEPORT1",
+"pos": [
+29.18,
+63.62
+]
+},
+{
+"no": 4,
+"k": "GIANTMEDUSAHEAD",
+"t": "CVB_GIANTMEDUSAHEAD",
+"n": "자이언트 메두사 헤드",
+"i": "/assets/vs/cv/e/tp_boss_giantmedusahead.png",
+"ph": 0,
+"drop": null,
+"pos": [
+27.79,
+55.78
+]
+},
+{
+"no": 5,
+"k": "SLOGRA",
+"t": "CVB_SLOGRA",
+"n": "슬로그라 & 가이본",
+"i": "/assets/vs/cv/e/tp_boss_slogra.png",
+"ph": 0,
+"drop": null,
+"pos": [
+20.02,
+55.6
+]
+},
+{
+"no": 6,
+"k": "DOPPLEGANGER",
+"t": "CVB_DOPPLEGANGER",
+"n": "도플갱어",
+"i": null,
+"ph": 0,
+"drop": null,
+"pos": [
+21.1,
+31.39
+]
+},
+{
+"no": 7,
+"k": "PUPPETMASTER",
+"t": "CVB_PUPPETMASTER",
+"n": "꼭두각시의 달인",
+"i": "/assets/vs/cv/e/tp_boss_puppetmaster.png",
+"ph": 0,
+"drop": "TP_RELIC_TELEPORT2",
+"pos": [
+34.03,
+19.28
+]
+},
+{
+"no": 8,
+"k": "BLACKMORE",
+"t": "CVB_BLACKMORE",
+"n": "블랙모어",
+"i": null,
+"ph": 0,
+"drop": null,
+"pos": [
+42.97,
+20.14
+]
+},
+{
+"no": 9,
+"k": "PARANOIA",
+"t": "CVB_PARANOIA",
+"n": "파라노이아",
+"i": null,
+"ph": 0,
+"drop": "TP_RELIC_TELEPORT3",
+"pos": [
+58.09,
+23.97
+]
+},
+{
+"no": 10,
+"k": "GERGOTH",
+"t": "CVB_GERGOTH",
+"n": "게고스",
+"i": "/assets/vs/cv/e/tp_boss_gergoth.png",
+"ph": 0,
+"drop": null,
+"pos": [
+60.52,
+40.37
+]
+},
+{
+"no": 11,
+"k": "BRACHYURA",
+"t": "CVB_BRACHYURA",
+"n": "브라큐우라",
+"i": null,
+"ph": 0,
+"drop": null,
+"pos": [
+55.22,
+76.41
+]
+},
+{
+"no": 12,
+"k": "ZEPHYR",
+"t": "CVB_ZEPHYR",
+"n": "제피르",
+"i": "/assets/vs/cv/e/tp_boss_zephyr.png",
+"ph": 0,
+"drop": null,
+"pos": [
+81.41,
+55.96
+]
+},
+{
+"no": 13,
+"k": "ABBADON",
+"t": "CVB_ABBADON",
+"n": "아바돈",
+"i": "/assets/vs/cv/e/tp_boss_abbadon.png",
+"ph": 0,
+"drop": "TP_RELIC_TELEPORT4",
+"pos": [
+83.46,
+23.17
+]
+},
+{
+"no": 14,
+"k": "DEATH",
+"t": "CVB_DEATH",
+"n": "데스",
+"i": null,
+"ph": 0,
+"drop": "TP_RELIC_BLACK_DISK",
+"pos": [
+77.3,
+4.75
+]
+},
+{
+"no": 15,
+"k": "CREATURE",
+"t": "CVB_CREATURE",
+"n": "크리처",
+"i": "/assets/vs/cv/e/tp_boss_creature.png",
+"ph": 1,
+"drop": null,
+"pos": [
+26.31,
+44.51
+]
+},
+{
+"no": 16,
+"k": "KEREMET",
+"t": "CVB_KEREMET",
+"n": "케레멧",
+"i": "/assets/vs/cv/e/tp_boss_keremet.png",
+"ph": 1,
+"drop": null,
+"pos": [
+19.84,
+4.51
+]
+},
+{
+"no": 17,
+"k": "MENACE",
+"t": "CVB_MENACE",
+"n": "메나스",
+"i": null,
+"ph": 1,
+"drop": "TP_RELIC_TELEPORT5",
+"pos": [
+35.91,
+87.05
+]
+},
+{
+"no": 18,
+"k": "MUMMY",
+"t": "CVB_MUMMY",
+"n": "아크모단 2세",
+"i": "/assets/vs/cv/e/tp_boss_mummy.png",
+"ph": 1,
+"drop": null,
+"pos": [
+85.75,
+82.54
+]
+},
+{
+"no": 19,
+"k": "SUCCUBUS",
+"t": "CVB_SUCCUBUS",
+"n": "TP_BOSS_SUCCUBUS",
+"i": "/assets/vs/cv/e/tp_boss_succubus.png",
+"ph": 1,
+"drop": null,
+"pos": [
+97.78,
+81.64
+]
+},
+{
+"no": 20,
+"k": "LEGION",
+"t": "CVB_LEGION",
+"n": "레기온 군단",
+"i": null,
+"ph": 1,
+"drop": null,
+"pos": [
+92.07,
+100.0
+]
+},
+{
+"no": 21,
+"k": "ELIGOR",
+"t": "CVB_ELIGOR",
+"n": "엘리고르",
+"i": "/assets/vs/cv/e/tp_boss_eligor.png",
+"ph": 1,
+"drop": "TP_RELIC_TELEPORT6",
+"pos": [
+94.81,
+63.62
+]
+},
+{
+"no": 22,
+"k": "JIANGSHI",
+"t": "CVB_JIANGSHI",
+"n": "강시",
+"i": "/assets/vs/cv/e/tp_boss_jiangshi.png",
+"ph": 1,
+"drop": null,
+"pos": [
+94.81,
+32.67
+]
+},
+{
+"no": 23,
+"k": "BEELZEBUB",
+"t": "CVB_BEELZEBUB",
+"n": "벨제레제벌브",
+"i": null,
+"ph": 1,
+"drop": null,
+"pos": [
+6.89,
+5.35
+]
+},
+{
+"no": 24,
+"k": "WALTER",
+"t": "CVB_WALTER",
+"n": "TP_BOSS_WALTER",
+"i": "/assets/vs/cv/e/tp_boss_walter.png",
+"ph": 2,
+"drop": null,
+"pos": [
+45.25,
+58.75
+]
+},
+{
+"no": 25,
+"k": "SOLEIL",
+"t": "CVB_SOLEIL",
+"n": "TP_BOSS_SOLEIL",
+"i": "/assets/vs/cv/e/tp_boss_soleil.png",
+"ph": 2,
+"drop": null,
+"pos": [
+17.3,
+44.43
+]
+},
+{
+"no": 26,
+"k": "CARMILLA",
+"t": "CVB_CARMILLA",
+"n": "TP_BOSS_CARMILLA",
+"i": "/assets/vs/cv/e/tp_boss_carmilla.png",
+"ph": 2,
+"drop": null,
+"pos": [
+68.65,
+59.1
+]
+},
+{
+"no": 27,
+"k": "STELLA",
+"t": "CVB_STELLA",
+"n": "TP_BOSS_STELLA & TP_BOSS_LORETTA",
+"i": "/assets/vs/cv/e/tp_boss_stella.png",
+"ph": 2,
+"drop": null,
+"pos": [
+82.96,
+27.57
+]
+},
+{
+"no": 28,
+"k": "TREANT",
+"t": "CVB_TREANT",
+"n": "트렌트",
+"i": "/assets/vs/cv/e/tp_boss_treant.png",
+"ph": 2,
+"drop": null,
+"pos": [
+10.24,
+89.57
+]
+},
+{
+"no": 29,
+"k": "JOACHIM",
+"t": "CVB_JOACHIM",
+"n": "TP_BOSS_JOACHIM",
+"i": "/assets/vs/cv/e/tp_boss_joachim.png",
+"ph": 2,
+"drop": null,
+"pos": [
+62.58,
+91.19
+]
+},
+{
+"no": 30,
+"k": "GALAMOTH",
+"t": "CVB_GALAMOTH",
+"n": "갈라모스",
+"i": "/assets/vs/cv/e/tp_boss_galamoth.png",
+"ph": 2,
+"drop": null,
+"pos": [
+72.28,
+90.11
+]
+},
+{
+"no": 31,
+"k": "OLROX",
+"t": "CVB_OLROX",
+"n": "TP_BOSS_OLROX",
+"i": "/assets/vs/cv/e/tp_boss_olrox.png",
+"ph": 2,
+"drop": null,
+"pos": [
+90.17,
+62.76
+]
+}
+]
+}
