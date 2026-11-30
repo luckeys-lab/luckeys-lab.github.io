@@ -565,3 +565,5 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .gmate{margin:6px 0;padding:8px 10px;border-left:3px solid var(--gold2);background:var(--soft);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.7}.gmate>b{display:block;margin-bottom:2px}
 
 .tsec{margin:18px 0}.ttb{width:100%;border-collapse:collapse;font-size:13.5px}.ttb th,.ttb td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}.ttb th{color:var(--sub);font-weight:700;font-size:12px}.tord{padding-left:20px;line-height:1.8}
+.fn{color:var(--sub,#999);font-size:.85em;margin:2px 0 4px}
+.chead .fn{margin:0 0 2px}

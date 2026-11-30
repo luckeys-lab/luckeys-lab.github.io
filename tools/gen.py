@@ -20,6 +20,12 @@ for _k,_seq in IMG['order'].items():
 esc=html.escape
 name2id={}
 for k,v in items.items(): name2id.setdefault(v['n'],k)
+# 11/30: 끝에 마침표 붙은 게임 이름(녹색 눈의 가면.)도 · 캐릭터 풀네임(붉은 죽음의 가면)도 링크
+for k,v in list(items.items()):
+    if v['n'].endswith('.'):name2id.setdefault(v['n'].rstrip('.'),k)
+    if v.get('fn'):name2id.setdefault(v['fn'],k)
+# 짧은 이름이 다른 낱말 속에 들어간 경우 (가면 → 가면무도회) · 링크 안 함
+SKIPW=['가면무도회']
 
 def pop(name):
     """이름에 미리보기 걸기 (카드에 있으면)"""
@@ -54,12 +60,18 @@ def redir(path,target,dh):
     o.write_text(f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>이동 중 · LucKey's Lab</title><link rel="canonical" href="https://luckeys-lab.github.io{target}">
 <meta name="robots" content="noindex"><script>location.replace('{target}'+location.search+(location.hash||'{dh}'))</script><meta http-equiv="refresh" content="0;url={target}{dh}"></head><body><a href="{target}{dh}">새 페이지로 이동</a></body></html>''',encoding='utf-8')
 
+_LNRX=None
 def link_names(text):
-    out=esc(text)
-    for n in sorted(name2id,key=len,reverse=True):
-        if len(n)>=2 and n in text:
-            out=out.replace(esc(n),pop(n),1)
-    return out
+    """긴 이름부터 한 번에 찾기 · 이미 링크된 글자는 다시 안 건드림 (11/30 유리 가면 → 가면 쪼개짐 고침)"""
+    global _LNRX
+    if _LNRX is None:
+        ns=sorted((n for n in name2id if len(n)>=2),key=len,reverse=True)
+        _LNRX=re.compile('|'.join(map(re.escape,sorted(SKIPW+ns,key=len,reverse=True))))
+    out=[];i=0;seen=set()
+    for m in _LNRX.finditer(text):
+        out.append(esc(text[i:m.start()]));n=m.group(0)
+        out.append(esc(n) if (n in seen or n in SKIPW) else pop(n));seen.add(n);i=m.end()
+    out.append(esc(text[i:]));return ''.join(out)
 
 # ---------- 디오라마 해금 ----------
 U=json.loads((D/'ed/unlocks.json').read_text(encoding='utf-8'))
@@ -291,7 +303,7 @@ for c in BCH:
     (R/f'_src/vs/base/c/{sl}.html').write_text(f'''title: {c["ko"]} · 뱀파이어 서바이벌 캐릭터
 desc: 뱀파이어 서바이벌 캐릭터 {c["ko"]} · 시작 스킬 {w.get("n","")} · 능력치 · 해금 방법 ({esc(c["un"])})
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/chars.html#{c["grp"]}">캐릭터</a></div>
-<div class="chead">{f'<img class="sp big" src="{c["img"]}" alt="{esc(c["ko"])}">' if c["img"] else ''}<div><h1>{esc(c["ko"])}</h1>
+<div class="chead">{f'<img class="sp big" src="{c["img"]}" alt="{esc(c["ko"])}">' if c["img"] else ''}<div><h1>{esc(c["ko"])}</h1>{('<p class="fn">'+esc(c["fn"])+'</p>') if c.get("fn") else ''}
 <p class="sub">{sw}{spd}{(' · 💰 '+format(c["price"],",")+'골드') if c.get("price") else ''}</p></div></div>
 <div class="quote">{link_names(c["desc"] or "")}</div>
 <h2>해금 방법</h2><ul class="how">{howl}</ul>{('<p class="guide">💡 '+esc(tip)+'</p>') if tip else ''}

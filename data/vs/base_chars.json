@@ -83,7 +83,8 @@
   "un": "컬렉션 1.0 완성",
   "tip": "1.0 컬렉션 다 채우기! 컬렉션 ▶",
   "secret": false,
-  "skimg": []
+  "skimg": [],
+  "fn": "여왕 시그마"
  },
  {
   "id": "ANTONIO",
@@ -545,7 +546,8 @@
     "n": "Legacy",
     "img": "/assets/vs/c/s/germana_legacy.png"
    }
-  ]
+  ],
+  "fn": "시스터 클레리씨"
  },
  {
   "id": "CROCI",
@@ -951,7 +953,8 @@
     "n": "Hallows",
     "img": "/assets/vs/c/s/cavallo_hallows.png"
    }
-  ]
+  ],
+  "fn": "야타 카발로"
  },
  {
   "id": "MARIA",
@@ -1001,7 +1004,8 @@
     "n": "Hallows",
     "img": "/assets/vs/c/s/maria_hallows.png"
    }
-  ]
+  ],
+  "fn": "비앙카 람바"
  },
  {
   "id": "FEBBRA",
@@ -1073,7 +1077,8 @@
   "un": "무한 회랑 획득",
   "tip": "진화로 얻기! 조합표 ▶",
   "secret": false,
-  "skimg": []
+  "skimg": [],
+  "fn": "이구아나 갈로 발레토"
  },
  {
   "id": "AMBROGIO",
@@ -1109,7 +1114,8 @@
   "un": "누적 6,000마리 스테이지 킬러 처치",
   "tip": "스테이지 킬러 처치! (누적)",
   "secret": false,
-  "skimg": []
+  "skimg": [],
+  "fn": "경 암브로조"
  },
  {
   "id": "TATANKA",
@@ -1583,7 +1589,8 @@
   "un": "🔒 16개 장신구를 모두 마스터한 상태로 달빛에서 도망치세요.",
   "tip": "비밀 메뉴 힌트! 비밀 풀이 ▶",
   "secret": true,
-  "skimg": []
+  "skimg": [],
+  "fn": "빅 트라우저"
  },
  {
   "id": "NOSTRO",
@@ -1633,7 +1640,8 @@
     "n": "Legacy",
     "img": "/assets/vs/c/s/nostro_legacy.png"
    }
-  ]
+  ],
+  "fn": "붉은 죽음의 가면"
  },
  {
   "id": "DRAGOGION",
@@ -1741,7 +1749,8 @@
   "un": "🔒 광기의 숲에서 붉은 심장과 미치광이의 두개골을 약탈한 후 길을 따라가세요.",
   "tip": "비밀 메뉴 힌트! 비밀 풀이 ▶",
   "secret": true,
-  "skimg": []
+  "skimg": [],
+  "fn": "분 마라비오"
  },
  {
   "id": "FINO",
@@ -1840,7 +1849,8 @@
     "n": "Default",
     "img": "/assets/vs/c/s/tupu_default.png"
    }
-  ]
+  ],
+  "fn": "배트 로버트"
  },
  {
   "id": "EX_ZIAPPUNTA",
@@ -1912,7 +1922,8 @@
   "un": "저세상 번개 진화",
   "tip": "진화시키기! 조합표 ▶",
   "secret": false,
-  "skimg": []
+  "skimg": [],
+  "fn": "빅 트러블러"
  },
  {
   "id": "SHEMOONITA",
@@ -2166,7 +2177,8 @@
     "n": "SKIN_KOOLIO_SWAP_1",
     "img": "/assets/vs/c/s/ex_paracoolio_skin_koolio_swap_1.png"
    }
-  ]
+  ],
+  "fn": "파라 클레오"
  },
  {
   "id": "SPACEDUDE",
@@ -2246,7 +2258,8 @@
   "un": "🔒 방법은 아주 간단합니다. 반지 중의 반지를 차지해 보세요.",
   "tip": "비밀 메뉴 힌트! 비밀 풀이 ▶",
   "secret": true,
-  "skimg": []
+  "skimg": [],
+  "fn": "배트 배트 배트"
  },
  {
   "id": "ROSE",
