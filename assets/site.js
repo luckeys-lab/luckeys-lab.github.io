@@ -485,3 +485,34 @@ document.addEventListener('click',function(e){var p=e.target.closest('.bpin[data
 document.addEventListener('click',function(e){var b=e.target.closest('.bminv');if(!b)return;var w=b.closest('.bmw')||b.closest('.zone')||b.closest('.map'),on=!w.classList.contains('inv');w.classList.toggle('inv',on);b.textContent=on?'⬆️ 기본':'🔄 반전'});
 // 🦇 캐슬바니아 지도 단계 버튼 (11/30)
 document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(!b)return;var m=b.closest('.cvm');m.dataset.f=b.dataset.f;[].forEach.call(m.querySelectorAll('.cvf'),function(x){x.classList.toggle('on',x===b)})});
+// 🔍 지도 확대 · 끌어서 이동 (11/30 · 전체 지도 공통) · 아이콘 크기는 그대로
+(function(){
+  var MAX=6;
+  function setup(o){
+    var inner=o.querySelector(':scope > .bmin, :scope > .mi');if(!inner||o.dataset.pz)return;o.dataset.pz=1;
+    var pz=document.createElement('div');pz.className='pz';o.insertBefore(pz,inner);pz.appendChild(inner);
+    var bar=document.createElement('div');bar.className='pzb';bar.innerHTML='<button type="button" data-z="in" aria-label="확대">➕</button><button type="button" data-z="out" aria-label="축소">➖</button><button type="button" data-z="0" aria-label="원래 크기">⟲</button>';o.appendChild(bar);
+    var z=1,tx=0,ty=0,P={},moved=0,last=null;
+    function clamp(){var w=pz.offsetWidth,h=pz.offsetHeight;tx=Math.min(0,Math.max(w-w*z,tx));ty=Math.min(0,Math.max(h-h*z,ty))}
+    function apply(){clamp();pz.style.transform=z>1?'translate('+tx+'px,'+ty+'px) scale('+z+')':'';pz.style.setProperty('--ipz',1/z);o.classList.toggle('pzon',z>1)}
+    function zoomAt(nz,cx,cy){nz=Math.max(1,Math.min(MAX,nz));var r=pz.getBoundingClientRect(),px=cx-r.left+0,py=cy-r.top;   // 화면 점 기준 확대
+      var lx=(px)/z,ly=(py)/z;tx=tx+lx*z-lx*nz;ty=ty+ly*z-ly*nz;z=nz;if(z===1){tx=ty=0}apply()}
+    function ctr(){var r=pz.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+    bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();var c=ctr(),v=b.dataset.z;
+      if(v==='0'){z=1;tx=ty=0;apply()}else zoomAt(v==='in'?z*1.6:z/1.6,c[0],c[1])});
+    o.addEventListener('wheel',function(e){if(!(e.ctrlKey||o.classList.contains('full')||z>1))return;e.preventDefault();zoomAt(z*(e.deltaY<0?1.25:0.8),e.clientX,e.clientY)},{passive:false});
+    pz.addEventListener('pointerdown',function(e){P[e.pointerId]=[e.clientX,e.clientY];moved=0;last=null});
+    pz.addEventListener('pointermove',function(e){if(!P[e.pointerId])return;var ids=Object.keys(P),prev=P[e.pointerId];P[e.pointerId]=[e.clientX,e.clientY];
+      if(ids.length===2){var a=P[ids[0]],b=P[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+        if(last){zoomAt(z*d/last.d,mx,my);tx+=mx-last.mx;ty+=my-last.my;apply()}last={d:d,mx:mx,my:my};moved=99;e.preventDefault()}
+      else if(ids.length===1&&z>1){var dx=e.clientX-prev[0],dy=e.clientY-prev[1];moved+=Math.abs(dx)+Math.abs(dy);tx+=dx;ty+=dy;apply();e.preventDefault()}});
+    function up(e){delete P[e.pointerId];last=null}
+    pz.addEventListener('pointerup',up);pz.addEventListener('pointercancel',up);pz.addEventListener('pointerleave',up);
+    pz.addEventListener('click',function(e){if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true);   // 끌다가 아이콘 눌리는 것 막기
+    pz.addEventListener('dblclick',function(e){if(z>1){z=1;tx=ty=0;apply()}else zoomAt(2.5,e.clientX,e.clientY)});
+    window.addEventListener('resize',function(){z=1;tx=ty=0;apply()});
+    apply();
+  }
+  function all(){[].forEach.call(document.querySelectorAll('.bmw,.map'),setup)}
+  if(document.readyState!=='loading')all();else document.addEventListener('DOMContentLoaded',all);
+})();

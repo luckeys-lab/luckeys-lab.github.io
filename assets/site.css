@@ -580,3 +580,15 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .cvm[data-f="0"] .cvb li:not([data-ph="0"]),.cvm[data-f="1"] .cvb li[data-ph="0"]{display:none}
 .cvb .cbn{display:inline-block;min-width:20px;text-align:center;font-style:normal;font-weight:800;font-size:11px;background:#ffd84d;color:#111;border-radius:8px;margin-right:6px}
 .cvb li.ph1 .cbn{background:#6fe3ff}.cvb li.ph2 .cbn{background:#5b7bff;color:#fff}
+/* 🔍 지도 확대 · 이동 (11/30) */
+.bmw,.map{overflow:hidden}.pz{transform-origin:0 0;position:relative;line-height:0;touch-action:pan-x pan-y}
+.bmw>.pz{display:inline-block;max-width:100%}.map>.pz{display:block}
+.pzon .pz{touch-action:none;cursor:grab}.pzon .pz:active{cursor:grabbing}
+.pz .bpin{transform:translate(-50%,-50%) scale(var(--ipz,1))}.bmw.inv .pz .bpin{transform:translate(-50%,-50%) rotate(180deg) scale(var(--ipz,1))}
+.pz .pin{transform:translate(-50%,-50%) scale(var(--ipz,1))}
+.pzb{position:absolute;right:6px;bottom:6px;z-index:6;display:flex;flex-direction:column;gap:4px}
+.pzb button{border:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;width:32px;height:32px;font-size:14px;cursor:pointer;line-height:1}
+.bmw.full{overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center}
+.bmw.full>.pz{max-width:100vw;max-height:100vh}.bmw.full .bmin{width:auto;max-width:100vw}.bmw.full .bmbg{width:auto;max-width:100vw;max-height:100vh}
+.bmw.full .pzb{position:fixed;right:10px;bottom:16px}
+.map.full>.pz{display:inline-block}
