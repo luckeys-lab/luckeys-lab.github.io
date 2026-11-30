@@ -637,7 +637,7 @@ def _cvpin(o):
     ic=o.get('i') or items.get(t,{}).get('i')
     img=f'<img src="{ic}" alt="">' if ic else '<i>📍</i>'
     cls={'cof':' bcof','rel':' brel','yel':' byel'}.get(k,'')
-    lb=f'<em class="cbl">{esc(o["n"].split(" ")[0] if k=="cof" else o["n"])}</em>' if k=='cof' else ''
+    lb=f'<em class="cbl">{esc({"CVC_TP_DRACULA":"드라큘라"}.get(t,o["n"].split(" ")[0]))}</em>' if k=='cof' else ''
     return f'<span class="bpin{cls}"{pop} data-ph="{ph}" title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">{img}{lb}</span>'
 def _cvboss(b):
     img=f'<img src="{b["i"]}" alt="">' if b['i'] else '<i>💀</i>'

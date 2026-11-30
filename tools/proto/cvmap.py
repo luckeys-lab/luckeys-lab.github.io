@@ -80,6 +80,9 @@ for i,k in enumerate(ORD,1):
 cs=next(x for x in L if x['n']=='Cutscene');fn='tp_dracula.png';shutil.copy('/tmp/otc/out/c/'+fn,A+'c/'+fn)
 newit['CVC_TP_DRACULA']={'n':'⚰️ 블라드 테페스 드라큘라','t':'관 · 캐슬바니아 · 왕좌의 방','d':'리히터 벨몬드로 탑 꼭대기 왕좌의 방에 들어가면 나오는 세 번째 관 · 열면 데스와 싸움 → 이기면 엔딩 + 블랙 디스크','i':'/assets/vs/cv/c/'+fn}
 pins.append({'k':'cof','t':'CVC_TP_DRACULA','n':'블라드 테페스 드라큘라','i':'/assets/vs/cv/c/'+fn,'pos':pos(cs['x']+2.5,cs['y']-1.5),'ph':0})
+for v in newit.values():   # 게임 번역의 \n 글자 → 띄어쓰기 (11/30 게고스 카드)
+    for f in ('d','n','t'):
+        if isinstance(v.get(f),str):v[f]=re.sub(r'\s+',' ',v[f].replace('\\n',' ')).strip()
 items.update(newit)
 json.dump(items,open(R+'data/vs/items.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 json.dump({'img':'/assets/vs/cv/castle.jpg','w':im.width,'h':im.height,'pins':pins,'bosses':bosses},open(R+'data/vs/cv/map.json','w'),ensure_ascii=False,indent=0)
