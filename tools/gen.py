@@ -724,6 +724,10 @@ for _sid,_g in _SG.items():
 for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 · 여기서 위로 발코니')]:
     _c=_CROP.get(_sid)
     if _c and _sid in STIP:STIP[_sid]+=f'<br>🟣 {esc(_cap)}<a class="ucrop" href="/vs/map.html#m-{_mk.lower()}"><img src="{_c["img"]}" alt="{esc(_cap)}" loading="lazy"></a>'
+# 🔒 12/1 제이: 노란색 신호 = 전제조건 → 맨 위로 (공략 글 + 다른 블로그에서 같은 말 나오는 것만 · 나머지는 확인 중)
+_YS='<span class="ysn">🔒 먼저: <a href="/vs/unlocks.html#b-FindYellowSign">#50 노란색 신호</a> · 없으면 숨은 아이템·? 자리가 안 나옴</span><br>'
+for _sid in ('KissMe','SlumsFlowers','EdgeOfTheWorld','KillThaReapa'):
+    if _sid in STIP:STIP[_sid]=_YS+STIP[_sid]
 if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (제이)'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 def srow(r):

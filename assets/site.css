@@ -601,3 +601,4 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .munl{margin:2px 0 8px;padding:7px 10px;border-radius:8px;background:rgba(232,178,60,.14);border-left:4px solid #E8B23C;font-weight:700;font-size:14px}.munl a{color:inherit}
 .ucrop.wide img{max-width:min(100%,420px)}
 .tshot{max-width:min(48%,320px);border-radius:8px;vertical-align:top;margin:4px 2px}
+.ysn{display:inline-block;margin:0 0 4px;padding:3px 8px;border-radius:6px;background:rgba(255,225,77,.16);border-left:3px solid #ffe14d;font-weight:700}
