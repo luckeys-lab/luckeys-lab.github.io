@@ -1,4 +1,4 @@
-# 캐슬바니아 로드맵 (11/30 · 제이: 보스 순서대로 길) · 벽 = tp_castledraculanew 타일맵 Walls+PlayerWall (otcwork/ctiles.py → /tmp/otc/c2/*.npy) · 벽에서 1칸 띄운 최단 길 → data/vs/cv/map.json routes
+# 캐슬바니아 로드맵 (11/30 · 럭키: 보스 순서대로 길) · 벽 = tp_castledraculanew 타일맵 Walls+PlayerWall (otcwork/ctiles.py → /tmp/otc/c2/*.npy) · 벽에서 1칸 띄운 최단 길 → data/vs/cv/map.json routes
 import json,numpy as np,collections
 from scipy import ndimage
 D='/tmp/otc/c2/';W,H=1132,572
@@ -42,7 +42,7 @@ def simp(p,g):
         while j>i+1 and not los(p[i],p[j],g):j-=1
         out.append(p[j]);i=j
     return out
-# 11/30 제이: 전 보스가 아니라 🌀 포탈에서 출발 · 그 보스 차례에 열려 있는 포탈 중 걸어서 가장 가까운 곳
+# 11/30 럭키: 전 보스가 아니라 🌀 포탈에서 출발 · 그 보스 차례에 열려 있는 포탈 중 걸어서 가장 가까운 곳
 # 포탈 n번 = n번째 게이트 유물 (❓ 짝 확인 필요) · 0번 = 시작 포탈(처음부터) · 게이트 보스 번호: 3·7·9·13·17·21
 GATE={1:(3,'종마 게이트'),2:(7,'스콜피온 게이트'),3:(9,'카프라 게이트'),4:(13,'킹스 게이트'),5:(17,'거대 뱀 게이트'),6:(21,'비스트 게이트')}
 POR={}

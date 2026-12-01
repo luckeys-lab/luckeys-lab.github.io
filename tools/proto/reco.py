@@ -6,7 +6,7 @@ B=json.load(open(R+'base_unlocks.json'));I=json.load(open(R+'items.json'))
 import json5
 A=json5.load(open('/mnt/user-data/uploads/vs_unit/ExportedProject/Assets/TextAsset/ACHIEVEMENT_DATA.json'))
 exec(open('/home/claude/work/i2.py').read()) if False else None
-# 특수 38개: 유화 추정 (제이 확인용)
+# 특수 38개: 유화 추정 (럭키 확인용)
 GUESS={'Survive20MinutesWithCurse':('한판',{'sec':1200},3,''),'Have6Evolutions':('한판',{},4,'🎲'),'Have6DifferentWeapons':('한판',{},1,''),
  'Recover1000HP':('누적',{},0,''),'Earn5000CoinsInASingleRun':('한판',{},2,''),'Destroy20Candles':('한판',{},1,''),'EvolvePenshin':('한판',{},2,''),
  'DefeatManyBats':('누적',{},0,''),'DefeatShootingEnemies':('누적',{},0,''),'DefeatBatDragons':('누적',{},0,''),'Banish10Items':('누적',{},0,''),'Banish20Items':('누적',{},0,''),'Banish40Items':('누적',{},0,''),'Banish80Items':('누적',{},0,'')}

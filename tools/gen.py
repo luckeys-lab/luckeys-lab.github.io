@@ -35,7 +35,7 @@ def pop(name):
     img=f'<img class="ic" src="{ic}" alt="" loading="lazy">' if ic else ''
     return f'<span class="pop" data-pop="{k}">{img}{esc(name)}</span>'
 
-# ── 🗂 콘텐츠 틀 (11/26 제이): 위 = 콘텐츠 아이콘 + 이름 · 왼쪽 = DLC 세로 탭 (모바일은 가로 줄) · 탭 주소 #base #ed … ──
+# ── 🗂 콘텐츠 틀 (11/26 럭키): 위 = 콘텐츠 아이콘 + 이름 · 왼쪽 = DLC 세로 탭 (모바일은 가로 줄) · 탭 주소 #base #ed … ──
 TABS=[('base','🧛','본편','#E8B23C'),('extra','➕','추가','#E8B23C'),('ms','🌙','문스펠','#78C8FF'),('fs','🌊','포스카리','#28B4AA'),('em','🚀','긴급회의','#F06EAA'),('og','🔫','작전 총기','#F58C28'),('cv','🦇','캐슬바니아','#A064DC'),('ed','💎','디오라마','#46BE5A'),('ac','🏛️','안테 챔버','#9696A0'),('bm','🌕','블러드문','#C8283C')]
 TST={'ed':'💡','base':'🧭','extra':'🧭'};TSTN={'💡':'공략 · 지도 · 추천까지','🧭':'해금 목록 + 추천','📋':'해금 · 비밀 목록만 (공략은 채우는 중)'}
 def cpage(icon,name,tabs,top='',wrap=''):
@@ -49,7 +49,7 @@ def cpage(icon,name,tabs,top='',wrap=''):
     return f'''<div class="cp"><div class="cphead"><span class="cpi">{icon}</span><h1>{name}</h1><span class="cpn"></span><span class="cpc"></span></div>
 {top}
 <div class="cpw"><nav class="cpside" aria-label="DLC">{''.join(side)}</nav><div class="cpbody"{(' '+wrap) if wrap else ''}>{''.join(body)}</div></div></div>'''
-def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 제이: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
+def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
     od='' if k=='ed' else '<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
     return f'<div class="rsw" data-grp="{k}"><span>🧭 <b>{lb} 추천</b><small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어가요</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
 def redir(path,target,dh):
@@ -85,8 +85,8 @@ def _needinfo():
 DLCU=json.loads((D/'dlc/unlocks.json').read_text(encoding='utf-8'))   # 11/27 · tools/proto/dlcall.py
 NEEDI=_needinfo()
 # 💡 본편 공략 한 줄 (확인된 것만 · 11/27)
-BTIP={'BuyGlassMask':['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> 시작에서 <b>9시(왼쪽)로 한참</b> 달리면 상인 크산티아 (1분 반쯤 · 제이 확인) · <b>10,000골드</b> · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열림<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 상인이 사라져요 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나와요'],
-      'FindYellowSign':['📍 <b>달빛</b>에서 15분 → 트리나크리아 보스 → <b>Holy Forbidden</b>으로 이동 → 거기서 획득','⚠ 시간 제한 켜고 · 비밀 캐릭터 말고 · 노란색 신호를 얻을 때까지 15분마다 다시 보내져요','🏃 추천: <b>이동 속도 빠르고 잘 안 죽는 캐릭터</b>로 달리기 · 예: <span class="pop" data-pop="CH_CROCI">크로치 프리토</span> (이속 +30% · 부활 +1) · 제이 추천','🔁 가다 죽어도 괜찮음 · 한 번 들어간 뒤엔 스테이지 선택에 <b>Hidden Ground</b>(Holy Forbidden)로 떠서 바로 다시 들어감 (제이 확인)']}
+BTIP={'BuyGlassMask':['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> 시작에서 <b>9시(왼쪽)로 한참</b> 달리면 상인 크산티아 (1분 반쯤 · 럭키 확인) · <b>10,000골드</b> · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열림<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 상인이 사라져요 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나와요'],
+      'FindYellowSign':['📍 <b>달빛</b>에서 15분 → 트리나크리아 보스 → <b>Holy Forbidden</b>으로 이동 → 거기서 획득','⚠ 시간 제한 켜고 · 비밀 캐릭터 말고 · 노란색 신호를 얻을 때까지 15분마다 다시 보내져요','🏃 추천: <b>이동 속도 빠르고 잘 안 죽는 캐릭터</b>로 달리기 · 예: <span class="pop" data-pop="CH_CROCI">크로치 프리토</span> (이속 +30% · 부활 +1) · 럭키 추천','🔁 가다 죽어도 괜찮음 · 한 번 들어간 뒤엔 스테이지 선택에 <b>Hidden Ground</b>(Holy Forbidden)로 떠서 바로 다시 들어감 (럭키 확인)']}
 for _t,_d in DLCU.items():
     for _u in _d['rows']:NEEDI[_u['k']]=(f"{_d['name'].split(' ')[0]}{_u['n']}",_u['rw'])
 def need_attr(u):
@@ -122,12 +122,12 @@ RC=json.loads((D/'ed/reco.json').read_text(encoding='utf-8'))
 _MP=json.loads((D/'ed/map.json').read_text(encoding='utf-8'));_BS=json.loads((D/'ed/bosses.json').read_text(encoding='utf-8'))
 _ZN={int(k):v for k,v in _MP['zones'].items()}
 _EW={k[3:]:v for k,v in items.items() if k.startswith('ED_')}
-EDROP={'EME_GATEBOSS_SPECTER':'불로바','EME_GATEBOSS_SPIRITBEAST':'붉은 심장','EME_GATEBOSS_DRAGON':'글레이브','EME_GATEBOSS_IRONMAIDEN':'쿠쿠리','EME_GATEBOSS_LIVINGANGUISH':'미치광이의 두개골','EME_GATEBOSS_FINALEMPEROR':'플랑베르주','EME_BOSS_OGRE':'에메랄드 휴거'}   # 11/26 제이 플레이 표 (ed_playnotes)
+EDROP={'EME_GATEBOSS_SPECTER':'불로바','EME_GATEBOSS_SPIRITBEAST':'붉은 심장','EME_GATEBOSS_DRAGON':'글레이브','EME_GATEBOSS_IRONMAIDEN':'쿠쿠리','EME_GATEBOSS_LIVINGANGUISH':'미치광이의 두개골','EME_GATEBOSS_FINALEMPEROR':'플랑베르주','EME_BOSS_OGRE':'에메랄드 휴거'}   # 11/26 럭키 플레이 표 (ed_playnotes)
 def _j(w,a,b):
     c=w[-1] if w else 'a';return w+(a if '가'<=c<='힣' and (ord(c)-0xAC00)%28 else b)   # 받침 있으면 a
 def _side(n):return '포탈 도착 화면' if n==0 else (f'오른쪽으로 {n}칸' if n>0 else f'왼쪽으로 {-n}칸')
 def _arr(n):return f'{"→" if n>0 else "←"}{abs(n)}'
-def dual(a,b):return a if a==b else f'<span class="nv">{a}</span><span class="iv">{b}</span>'   # 지도 🔄 토글: 일반/인버스 글자 (인버스 = 180° 회전, 11/26 제이 스샷)
+def dual(a,b):return a if a==b else f'<span class="nv">{a}</span><span class="iv">{b}</span>'   # 지도 🔄 토글: 일반/인버스 글자 (인버스 = 180° 회전, 11/26 럭키 스샷)
 INVM=lambda u:str(u.get('map','')).startswith('인버스')
 def guide(u):
     r=RC['rows'].get('ed-%d'%u['n']);out=[];iv=INVM(u)
@@ -183,7 +183,7 @@ ZONE={1:'1 미야코시',2:'2 마녀 왕국 풀크라',3:'3 그렐론',4:'4 아�
 ICON={'성장·진화':'📈','성장':'📈','진화':'✨','찾아서진화':'🔍','사냥':'⚔️','발견':'⚰️','특수':'🎯','기타':'📦'}
 cnt={}
 for u in U['unlocks']: cnt[u['type']]=cnt.get(u['type'],0)+1
-# 플레이 패턴 카테고리 (11/26 제이: 한 판에 같이 하는 것끼리) · 본편 cat = tools/proto/basecat.py
+# 플레이 패턴 카테고리 (11/26 럭키: 한 판에 같이 하는 것끼리) · 본편 cat = tools/proto/basecat.py
 CATL={'skill':'스킬','survive':'버티기','find':'찾기','kill':'잡기','special':'특수','secret':'비밀'}
 CATI={'스킬':'🗡️','버티기':'⏱','찾기':'⚰️','잡기':'👹','특수':'🎯','비밀':'🔒'}
 EDMAP={'성장':'스킬','진화':'스킬','찾아서진화':'스킬','사냥':'잡기','발견':'찾기'}
@@ -342,7 +342,7 @@ _CROP=json.loads((D/'base_crops.json').read_text(encoding='utf-8')) if (D/'base_
 def _crop(uid,k):
     c=_CROP.get(uid)
     return f'<a class="ucrop" href="/vs/map.html#m-{k.lower()}"><img src="{c["img"]}" alt="위치 확대" loading="lazy"></a>' if c and c['st']==k else ''
-_COFTXT={1:'출발하자마자 대각선으로 북동쪽 끝까지 · 관을 둘러싼 적을 다 잡아야 열림',2:'옆으로 긴 맵 · 출발점에서 동쪽으로 직진',3:'남동쪽 · 같은 맵 남쪽의 은하수 지도를 먼저 주우면 다른 맵에서도 관이 지도에 잘 보임',4:'⚠ 지도 물음표를 따라가면 헤맴 · 복도 왼쪽 벽을 따라 북쪽으로 → 반짝이는 거울로 들어가면 비밀방에 관',5:'남쪽으로 계속 · 줄지어 있는 묵주 3개를 지나 더 아래 · 5분쯤 강한 보스가 관 주변을 휩쓸어서 시작하자마자 내려가기'}   # 제이 블로그 맵 ① (11/29)
+_COFTXT={1:'출발하자마자 대각선으로 북동쪽 끝까지 · 관을 둘러싼 적을 다 잡아야 열림',2:'옆으로 긴 맵 · 출발점에서 동쪽으로 직진',3:'남동쪽 · 같은 맵 남쪽의 은하수 지도를 먼저 주우면 다른 맵에서도 관이 지도에 잘 보임',4:'⚠ 지도 물음표를 따라가면 헤맴 · 복도 왼쪽 벽을 따라 북쪽으로 → 반짝이는 거울로 들어가면 비밀방에 관',5:'남쪽으로 계속 · 줄지어 있는 묵주 3개를 지나 더 아래 · 5분쯤 강한 보스가 관 주변을 휩쓸어서 시작하자마자 내려가기'}   # 럭키 블로그 맵 ① (11/29)
 for _i,_st in enumerate(['FOREST','LIBRARY','WAREHOUSE','TOWER','CHAPEL'],1):   # 관 해금 (11/29)
     _m=next((m for m in _BMP if m['k']==_st),None);_c=next((o for o in _m['o'] if o['t']=='CFF'),None) if _m else None
     if _c:BTIP.setdefault('FindCoffinStage%d'%_i,[]).insert(0,f'🟡 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_m["n"])}</b></a> · 관은 시작에서 {_clock(_c["xm"],_c["ym"])}<br>{_COFTXT[_i]}'+_crop('FindCoffinStage%d'%_i,_st))
@@ -357,7 +357,7 @@ _RELST={}
 for _st,_v in _SREL.items():
     for _r in _v['r']:_RELST.setdefault(_r,(_st,0))
     for _r in _v['y']:_RELST.setdefault(_r,(_st,1))
-_RELHINT={'RELIC_BANGER':'시작하면 뜨는 초록 화살표 방향','RELIC_ATLAS':'보스를 잡다 보면 떨어짐'}   # 제이 블로그 RUN 17 · RUN 20
+_RELHINT={'RELIC_BANGER':'시작하면 뜨는 초록 화살표 방향','RELIC_ATLAS':'보스를 잡다 보면 떨어짐'}   # 럭키 블로그 RUN 17 · RUN 20
 BSN0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['stn']
 
 for _u in BU:
@@ -382,7 +382,7 @@ _UX={
  'BuyGreenEyesVizard':['🛒 <a href="/vs/map.html#m-ex_lycaeum"><b>라이케움</b></a> <b>맨 위 끝 상인</b> · 물음표(?)를 따라 올라가기 (블로그 RUN 35)'],
  'BuySurvarocchi':['🛒 <a href="/vs/map.html#m-ex_lycaeum"><b>라이케움</b></a> <b>맨 위 끝 상인</b> · 녹색 눈의 가면과 같은 상인 (블로그 RUN 35)'],
  'FindMagicBanger':['🟢 <b>푸른 초원</b> 맵 안 · 초록 화살표(유물 이정표)를 따라가기 (블로그 RUN 17)'],
- 'FindForbiddenScroll':['🟢 <b>노란색 신호</b>가 있으면 <b>뼈의 대지 남쪽</b>에 <b>스케타마리</b>(덩어리 스켈레톤)가 굴러다님 → 잡으면 나옴 (블로그 RUN 27)','💬 펜신 파차로 끌어오면 편함 (제이)'+_uimg('bone_sketamari.jpg','스케타마리')],
+ 'FindForbiddenScroll':['🟢 <b>노란색 신호</b>가 있으면 <b>뼈의 대지 남쪽</b>에 <b>스케타마리</b>(덩어리 스켈레톤)가 굴러다님 → 잡으면 나옴 (블로그 RUN 27)','💬 펜신 파차로 끌어오면 편함 (럭키)'+_uimg('bone_sketamari.jpg','스케타마리')],
  'FindGGospel':['🟢 <a href="/vs/map.html#m-chapel"><b>마그나 예배당</b></a> <b>30분</b>에 나오는 <b>디 엔더</b>(사신들이 합쳐진 보스)를 잡으면 떨어짐 (블로그 RUN 28)'+_uimg('chapel_ender.jpg','디 엔더')],
  'ObtainGraciasMirror':['🟢 <b>에우다이모니아 M.</b> 디렉터에게 <b>"너무 쉬워"</b> → 그라시아의 거울(반전 모드) · 처음엔 하나만 · 일반 맵 한 판 하고 다시 오면 나머지 (블로그 RUN 30)'+_uimg('eud_director.jpg','디렉터')],
  'ObtainSeventhTrumpet':['🟢 <b>에우다이모니아 M.</b> 디렉터에게 <b>"너무 어려워"</b> → 일곱 번째 나팔(무한 모드) · 처음엔 하나만 · 일반 맵 한 판 하고 다시 오면 나머지 (블로그 RUN 30)'],
@@ -391,7 +391,7 @@ _UX={
 for _k,_v in _UX.items():
     _old=[x for x in BTIP.get(_k,[]) if not x.startswith('🟢')]   # 자리 확인 중 줄 → 새 줄로 바꿈
     BTIP[_k]=_v+_old
-# 🔗 12/2 제이: 지도 링크는 그 자리가 보이는 확대 그림이 있을 때만 · 없으면 맵 이름만 글자로 (눌렀다가 실망 방지)
+# 🔗 12/2 럭키: 지도 링크는 그 자리가 보이는 확대 그림이 있을 때만 · 없으면 맵 이름만 글자로 (눌렀다가 실망 방지)
 _MLNK=re.compile(r'<a href="/vs/map\.html#m-[^"]*">(.*?)</a>')
 def _unlink(t):return t if '<a class="ucrop" href="/vs/map.html' in t else _MLNK.sub(r'\1',t)
 for _k in list(BTIP):BTIP[_k]=[_unlink(x) for x in BTIP[_k]]
@@ -401,7 +401,7 @@ for u in BU: bc[u['type']]=bc.get(u['type'],0)+1
 bty=lambda t:t
 brows=[]
 NMAIN=sum(1 for u in BU if u['group']!='추가')
-# ── 해금 줄 공통 틀 (11/30 제이: 아이콘으로 친절하게 · DLC·OTC 대비 칸) ──
+# ── 해금 줄 공통 틀 (11/30 럭키: 아이콘으로 친절하게 · DLC·OTC 대비 칸) ──
 # 🎁 보상 · 🎯 대상 · ✨ 조합 · 📍 위치 · 🧛 추천 · 👣 순서 · ⚠ 주의 · 🔗 한 판에 같이 · 🔗 먼저 · 빈 칸은 안 보임
 # 손으로 채우는 칸 = data/vs/unlock_guides.json {해금키: {who:[], steps:[], warn:[]}}
 _WLV={k:v.get('levels') for k,v in json.load(open('/tmp/cards/cards/base/weapon.json',encoding='utf-8')).items()} if os.path.exists('/tmp/cards/cards/base/weapon.json') else {}
@@ -472,7 +472,7 @@ _rb={}
 for u in U['unlocks']:
     t=u['text']
     for a,b in FIXT.items():t=t.replace(a,b)
-    _th=_hlre2.sub(lambda m:f'<span class="{"hz" if m.group(0) in ZONEN else "hbx"}">{m.group(0)}</span>',esc(t))   # 추천 창: 구역 노랑 · 보스 빨강 · 링크 없음 (11/26 제이)
+    _th=_hlre2.sub(lambda m:f'<span class="{"hz" if m.group(0) in ZONEN else "hbx"}">{m.group(0)}</span>',esc(t))   # 추천 창: 구역 노랑 · 보스 빨강 · 링크 없음 (11/26 럭키)
     if INVM(u):_th='<span class="binv">🔄 인버스</span> '+_th
     _rb['ed-%d'%u['n']]={'n':u['n'],'t':t,'th':_th,'rw':u['reward'],'need':u.get('need',[]),'g':guide(u)}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
@@ -534,7 +534,7 @@ for p in MP['pins']:
         ns=[u['n'] for u in U['unlocks'] if nm.split(' ')[0] in u['text'] and u['zone']!='전부']
         st=f"❤️ {b.get('hp')}{'×레벨' if b.get('hpxlv') else ''} · ⚔️ {b.get('power')} · 👟 {b.get('speed')}"
         bd=re.sub(r'\s+',' ',(b.get('d') or '').replace('\\n',' ')).strip()
-        items['EB_'+p['id']]={'n':nm,'t':f'보스 · {zn}','d':(f"🎁 잡으면 {EDROP[p['id']]} 드랍 (제이 플레이 확인)" if p['id'] in EDROP else ''),'p':st,'ul':ulines(sorted(set(ns))),'bn':b.get('ko') or nm,'bd':bd}
+        items['EB_'+p['id']]={'n':nm,'t':f'보스 · {zn}','d':(f"🎁 잡으면 {EDROP[p['id']]} 드랍 (럭키 플레이 확인)" if p['id'] in EDROP else ''),'p':st,'ul':ulines(sorted(set(ns))),'bn':b.get('ko') or nm,'bd':bd}
     if p['kind']=='coffin':
         ch=items.get('CH_'+p['id'],{});cn={'EME_RAPIERDUAL':2,'EME_SWORDBITE':25}.get(p['id'])
         items['EC_'+p['id']]={'i':ch.get('i'),'n':'⚰️ '+p['label'],'t':f'관 · {zn} · {_side(p["xm"])}','d':ch.get('d',''),'s':ch.get('s'),'si':ch.get('si'),'ul':ulines([cn]) if cn else [],'l':ch.get('l')}
@@ -608,7 +608,7 @@ MAPED=f'''<div class="coffins"><h2>⚰️ 관 위치</h2><ul>{cofbox}</ul></div>
 '''
 # 본편 🗺️ (11/27 · data/vs/base_map.json ← tools/proto/map/ · 위치 = 게임 맵 데이터 · ↑↓는 Tiled y 뒤집음)
 BMAP=json.loads((D/'base_map.json').read_text(encoding='utf-8'))
-_MSKIP=('PIZZA','Pizza','ASTRALSTAIR_PIZZA','StartLeft','StartRight','Coffin')   # Coffin = 시작 자리 오브젝트 · 진짜 관 아님 (11/29 제이: 시작 위치엔 관 절대 없음)
+_MSKIP=('PIZZA','Pizza','ASTRALSTAIR_PIZZA','StartLeft','StartRight','Coffin')   # Coffin = 시작 자리 오브젝트 · 진짜 관 아님 (11/29 럭키: 시작 위치엔 관 절대 없음)
 def _dir(xm,ym):return _clock(xm,ym)
 def _mrow(o,tiled):
     ic=f'<img class="ic" src="{o["i"]}" alt="">' if o.get('i') else '📍 '
@@ -623,7 +623,7 @@ def _mins(m):   # 시작 주변 확대 (11/29 · 달빛처럼 시작 칸에 장�
     pins=''.join(f'<span class="bpin"{(" data-pop=%s" % chr(34)+o["t"]+chr(34)) if o["t"] in items else ""} title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">'+(f'<img src="{o["i"]}" alt="">' if o.get('i') else '<i>📍</i>')+'</span>' for o in i['o'])
     pins+=f'<span class="bpin bst" style="left:{i["st"][0]}%;top:{i["st"][1]}%">⭐</span>'
     return f'<h3 class="bins">🔍 시작 주변 확대 <small>{len(i["o"])}</small></h3><div class="bmw"><div class="bmin"><img class="bmbg" src="{i["img"]}?v={hashlib.md5((R/i["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 시작 주변" loading="lazy" width="{i["w"]}" height="{i["h"]}">{pins}</div></div>'
-# 🔓 지도 맨 위 해금 한 줄 (12/1 제이: "해금 : 내용" 정도로)
+# 🔓 지도 맨 위 해금 한 줄 (12/1 럭키: "해금 : 내용" 정도로)
 _SUNL={}
 for _i,_u in enumerate(json.loads((D/'base_unlocks.json').read_text(encoding='utf-8')),1):
     for _r in (_u['reward'] if isinstance(_u['reward'],list) else [_u['reward']]):
@@ -635,12 +635,12 @@ def _munl(n):
     if not u:return '<p class="munl">🔓 해금 : 기본 해금</p>'
     return f'<p class="munl">🔓 해금 : <a href="/vs/unlocks.html#b-{u[1]}">{esc(u[2])}</a></p>'
 def _mcard(m):
-    ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 제이: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
+    ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 럭키: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
     if m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
     else:how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
-    if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천 (제이)'
+    if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천 (럭키)'
     grp={}
     for o in ob:
         if m.get('ins') and o['xm']==0 and o['ym']==0:continue   # 시작 칸 = 아래 확대 지도
@@ -717,22 +717,22 @@ def _inv(c):
     if '시 방향' not in c:return c
     h=int(c.split('시')[0]);return f'{(h+6-1)%12+1}시 방향'
 STIP={}
-_SG=json.loads((D/'secret_guides.json').read_text(encoding='utf-8'))   # 제이 블로그 비밀 01~23 (11/29 · 내일 제이 검수)
+_SG=json.loads((D/'secret_guides.json').read_text(encoding='utf-8'))   # 럭키 블로그 비밀 01~23 (11/29 · 내일 럭키 검수)
 _MAPK={m['k'] for m in _BMP}
 _SNM={'MOLISE':'일 몰리제','BONEZONE':'뼈의 대지','GREENACRES':'푸른 초원'}
 for _sid,_g in _SG.items():
     _mk=_g.get('m');_mn=next((m['n'] for m in _BMP if m['k']==_mk),_SNM.get(_mk,'')) if _mk else ''
     _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if (_mk in _MAPK and _sid in _CROP) else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))   # 12/2: 확대 그림 있는 비밀만 지도 링크
     STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(esc(x) for x in _g['g'])
-# 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 제이 확인)
+# 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 럭키 확인)
 for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 · 여기서 위로 발코니')]:
     _c=_CROP.get(_sid)
     if _c and _sid in STIP:STIP[_sid]+=f'<br>🟣 {esc(_cap)}<a class="ucrop" href="/vs/map.html#m-{_mk.lower()}"><img src="{_c["img"]}" alt="{esc(_cap)}" loading="lazy"></a>'
-# 🔒 12/1 제이: 노란색 신호 = 전제조건 → 맨 위로 (공략 글 + 다른 블로그에서 같은 말 나오는 것만 · 나머지는 확인 중)
+# 🔒 12/1 럭키: 노란색 신호 = 전제조건 → 맨 위로 (공략 글 + 다른 블로그에서 같은 말 나오는 것만 · 나머지는 확인 중)
 _YS='<span class="ysn">🔒 먼저: <a href="/vs/unlocks.html#b-FindYellowSign">#50 노란색 신호</a> · 없으면 숨은 아이템·? 자리가 안 나옴</span><br>'
 for _sid in ('KissMe','SlumsFlowers','EdgeOfTheWorld','KillThaReapa','CheeseAccident','PureHeart'):
     if _sid in STIP:STIP[_sid]=_YS+STIP[_sid]
-if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (제이)'
+if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (럭키)'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 def srow(r):
     t={'riddle':'수수께끼','spell':'주문','mod':'모드'}[r['kind']]
@@ -840,7 +840,7 @@ print('ed collection',len(cw),'bestiary',len(BE))
 
 # ── ✨ 진화 /vs/evo.html (11/26 · 탭: 본편 · 추가 · 💎 디오라마 · 세이브: data-evo 줄 got/miss/locked) ──
 evo=json.loads((D/'evo_rows.json').read_text(encoding='utf-8'))
-EVSKIP={'FOLLOWER_KNIFE2'}   # 혼돈의 룬 → 사악한 통치자: 해금 보상·그림 없음 · 제이도 처음 봄 → 안 쓰는 데이터로 보고 뺌 (11/26)
+EVSKIP={'FOLLOWER_KNIFE2'}   # 혼돈의 룬 → 사악한 통치자: 해금 보상·그림 없음 · 럭키도 처음 봄 → 안 쓰는 데이터로 보고 뺌 (11/26)
 evo=[e for e in evo if e['to'] not in EVSKIP]
 def evchip(k,cls=''):
     it=items.get(k,{});ic=f'<img src="{it["i"]}" alt="" loading="lazy">' if it.get('i') else ''
@@ -962,7 +962,7 @@ SKF.write_text(json.dumps(SKL,ensure_ascii=False,separators=(',',':')),encoding=
 print('sync keys',len(SKL))
 
 
-# ── 📌 공통 팁 /vs/tips.html (11/30 제이: 사용법 앞 · 블로그 공통 팁 + 럭키 추천) ──
+# ── 📌 공통 팁 /vs/tips.html (11/30 럭키: 사용법 앞 · 블로그 공통 팁 + 럭키 추천) ──
 _BUI={u['id']:u for u in BU}
 def _ul(uid,txt=None):
     u=_BUI.get(uid);return f'<a href="/vs/unlocks.html#b-{uid}">#{u["gi"]}</a> {link_names(txt or u["text_fix"])}' if u else esc(txt or '')
@@ -990,7 +990,7 @@ TIPS=f"""<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 
 <section class="tsec"><h2>🗺️ 하이퍼 개수 → 특수 맵</h2>{t2}</section>
 <section class="tsec"><h2>⬆️ 레벨로 열리는 것</h2>{t3}</section>
 <section class="tsec"><h2>📦 컬렉션 개수로 열리는 것</h2>{t4}<p class="note">🕶️ 코주부 안경 = 게임 시작 전 <b>최대 무기 수</b> 설정 → 해금에 필요한 무기만 들고 가기</p></section>
-<section class="tsec"><h2>🛒 달빛 상인 크산티아</h2>{t5}<p class="note">달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">하이퍼 4개</a> · 시작에서 9시(왼쪽)로 한참(1분 반쯤) · 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에 · 💬 이미 산 물건은 목록에서 빠짐 (제이)</p><p><img class="tshot" src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"> <img class="tshot" src="/assets/vs/u/moon_shop.jpg" alt="크산티아 상점 · 유리 가면을 산 뒤" loading="lazy"></p></section>
+<section class="tsec"><h2>🛒 달빛 상인 크산티아</h2>{t5}<p class="note">달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">하이퍼 4개</a> · 시작에서 9시(왼쪽)로 한참(1분 반쯤) · 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에 · 💬 이미 산 물건은 목록에서 빠짐 (럭키)</p><p><img class="tshot" src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"> <img class="tshot" src="/assets/vs/u/moon_shop.jpg" alt="크산티아 상점 · 유리 가면을 산 뒤" loading="lazy"></p></section>
 <section class="tsec"><h2>🔑 먼저 챙기면 편한 유물</h2>{t8}</section>
 <section class="tsec"><h2>🃏 아르카나 (본편)</h2><p class="sub">💬 <b>아르카나만 다 열어도 게임이 완전 꿀</b> · ⭐ = 럭키가 주로 쓰는 것</p>{t6}</section>
 <section class="tsec"><h2>💬 추가 아르카나 · 럭키 추천 순서</h2>{t7}</section>
@@ -1077,7 +1077,7 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 (R/'_src/vs/howto.html').write_text(HOW,encoding='utf-8')
 print('howto ok')
 
-# ── 🧛 본편 추천 v1 (11/27 · 제이가 극초반부터 플레이하며 다듬기) · data/vs/breco.json + rbar.json에 b- 줄 추가 ──
+# ── 🧛 본편 추천 v1 (11/27 · 럭키가 극초반부터 플레이하며 다듬기) · data/vs/breco.json + rbar.json에 b- 줄 추가 ──
 BC=json.loads((D/'base_cond.json').read_text(encoding='utf-8'));BCO=BC['cond'];BST=BC['start'];BSN=BC['stn']
 _sn2id={v:k for k,v in BSN.items() if not k.startswith(('ADV_','OTC_'))}
 _stneed={}
@@ -1109,7 +1109,7 @@ for u in BU:
     if not st:st=[sid for nm,sid in _stbyname if nm in u['text_fix']][:1]   # 문구에 스테이지 이름이 있으면 그 스테이지 (예: 라이케움에서 …)
     if not st and u['id'].startswith('Buy'):st=['SINKING']
     if not st and u['id'].startswith(('Find','Obtain')):st=list(dict.fromkeys(k for i in c.get('items',[]) if i.startswith('RELIC_') for k,_,_ in RELLOC.get(i,[])))[:2]
-    if not st and u['id'].startswith(('Find','Obtain')):st=[_RELST[i][0] for i in c.get('items',[]) if i in _RELST][:1]   # 스테이지 데이터 (11/29)   # 유물 찾기 → 지도 데이터 스테이지 (11/27)   # 상인 구매 = 달빛 (유리 가면 · 11/27 제이)
+    if not st and u['id'].startswith(('Find','Obtain')):st=[_RELST[i][0] for i in c.get('items',[]) if i in _RELST][:1]   # 스테이지 데이터 (11/29)   # 유물 찾기 → 지도 데이터 스테이지 (11/27)   # 상인 구매 = 달빛 (유리 가면 · 11/27 럭키)
     nl=1 if not st and any(i.startswith('RELIC_') and 'b-'+u['id'] in BRC['lock'].get(i,[]) for i in c.get('items',[])) else 0   # 유물 찾기인데 위치 모름 → 추천 조합에서 빼고 따로 안내
     o=BOVR.get(u['id'],{});st=o.get('st',st);nl=o.get('nl',nl)
     BRC['rows'][k]={'g':'extra' if u['group']=='추가' else 'base','ch':c.get('chars',[]),'st':st,'nl':nl,'w':[w[0] for w in c.get('weap',[])],'it':c.get('items',[]),'inv':'Inverse' in c.get('mods',[]),'rk':1 if any(r.split(' ')[0] in('스킬','패시브') for r in u['reward']) else 0,'sc':_bsc(dict(c,sec=o.get('sec',c.get('sec',0)))),'sec':o.get('sec',c.get('sec',0))}

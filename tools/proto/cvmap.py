@@ -10,7 +10,7 @@ C='/tmp/cards/cards/thosepeople/';W=json.load(open(C+'weapon.json'));IT=json.loa
 items=json.load(open(R+'data/vs/items.json'))
 WX,WY=1132*0.32,572*0.32   # 11/30: 타일 1칸 = 0.32 · 지도 그림 1px = 1칸 (벽 데이터로 확인)
 def pos(x,y):return [round(x/WX*100,2),round(-y/WY*100,2)]
-# 바탕: 본편 지도처럼 살짝 어둡게 (11/28 제이: 감마 살짝 · 채도)
+# 바탕: 본편 지도처럼 살짝 어둡게 (11/28 럭키: 감마 살짝 · 채도)
 im=Image.open('/tmp/otc/mapfull.jpg').convert('RGB')
 im=ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(0.82)).enhance(0.7)
 im=im.resize((im.width*2,im.height*2),Image.NEAREST);im.save(A+'castle.jpg',quality=82)
