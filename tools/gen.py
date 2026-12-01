@@ -85,7 +85,7 @@ def _needinfo():
 DLCU=json.loads((D/'dlc/unlocks.json').read_text(encoding='utf-8'))   # 11/27 · tools/proto/dlcall.py
 NEEDI=_needinfo()
 # 💡 본편 공략 한 줄 (확인된 것만 · 11/27)
-BTIP={'BuyGlassMask':['📍 <b>달빛</b> 시작 지점 바로 위 상인 · <b>10,000골드</b> · 한 번만 삼 · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열려요','⚠ 상인 창을 닫으면 그 판에선 상인이 사라져요 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나와요'],
+BTIP={'BuyGlassMask':['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> 시작에서 <b>9시(왼쪽)로 한참</b> 달리면 상인 크산티아 (1분 반쯤 · 제이 확인) · <b>10,000골드</b> · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열림<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 상인이 사라져요 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나와요'],
       'FindYellowSign':['📍 <b>달빛</b>에서 15분 → 트리나크리아 보스 → <b>Holy Forbidden</b>으로 이동 → 거기서 획득','⚠ 시간 제한 켜고 · 비밀 캐릭터 말고 · 노란색 신호를 얻을 때까지 15분마다 다시 보내져요','🏃 추천: <b>이동 속도 빠르고 잘 안 죽는 캐릭터</b>로 달리기 · 예: <span class="pop" data-pop="CH_CROCI">크로치 프리토</span> (이속 +30% · 부활 +1) · 제이 추천','🔁 가다 죽어도 괜찮음 · 한 번 들어간 뒤엔 스테이지 선택에 <b>Hidden Ground</b>(Holy Forbidden)로 떠서 바로 다시 들어감 (제이 확인)']}
 for _t,_d in DLCU.items():
     for _u in _d['rows']:NEEDI[_u['k']]=(f"{_d['name'].split(' ')[0]}{_u['n']}",_u['rw'])
@@ -164,7 +164,7 @@ def guide(u):
         out.append(f"📍 <a href=\"/vs/map.html#z{r['z']}\">{esc(_ZN[r['z']])}</a> 보스 · {(_side(-pb[0]['xm']) if iv else _side(pb[0]['xm'])) if pb else ''} · ❤️ {b.get('hp')}{'×레벨' if b.get('hpxlv') else ''}")
     if r['k']=='allboss':out.append('📍 <a href="/vs/map.html#z7">정션</a>에서 6구역 보스를 한 판에 전부 · 디바 5번 필수')
     if r['k']=='ogre':out.append('📍 <b>게이트에 들어가지 말고 정션에서 남쪽으로 날아가기</b> · 일시정지 지도의 💀 표시 · 인버스는 북쪽 · 🎁 에메랄드 휴거 드랍')
-    if r['k']=='disk':out.append('🛒 본편 <b>달빛</b> 스테이지 상인 <b>크산티아</b>가 DLC 디스크를 팔아요 · 달빛은 <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)로 열려요')
+    if r['k']=='disk':out.append('🛒 본편 <b>달빛</b> 시작에서 9시(왼쪽)로 한참 가면 상인 <b>크산티아</b>가 DLC 디스크를 팔아요 · 달빛은 <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)로 열려요')
     mm=''
     if r['k'] in ('coffin','boss'):
         z=r['z'];hit=[x for x in _MP['pins'] if x['zone']==z and x['kind']==r['k']][:1]
@@ -369,6 +369,28 @@ for _u in BU:
             BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(esc(_RELHINT[_i]) if _i in _RELHINT else '자리는 확인 중'+(' · 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else '')))
         for _k,_n,_d in RELLOC.get(_i,[]):
             BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_k.lower()}"><b>{esc(_n)}</b></a> · {esc(("시작에서 "+_d) if "방향" in _d else _d)}'+_crop(_u['id'],_k))
+# 📍 12/1 블로그(RUN 글) + 게임 맵 데이터로 위치 한 줄 · 사진 = 블로그 캡처(luckeys-img) · 위치 확대 = 맵 데이터
+def _uimg(f,alt):return f'<a class="ucrop wide" href="/assets/vs/u/{f}"><img src="/assets/vs/u/{f}" alt="{esc(alt)}" loading="lazy"></a>'
+def _floor(uid,st,t,nm):
+    m=next(m for m in _BMP if m['k']==st);o=next(o for o in m['o'] if o['t']==t)
+    d=('시작 칸 안' if not(o['xm'] or o['ym']) else '시작에서 '+_clock(o['xm'],o['ym']))
+    return f'🟢 <a href="/vs/map.html#m-{st.lower()}"><b>{esc(m["n"])}</b></a> 바닥 · {d}'+_crop(uid,st)
+_UX={
+ 'FindAParmAegis':[_floor('FindAParmAegis','COOP','PARMA','협동 농장')],
+ 'FindKaromasMana':[_floor('FindKaromasMana','EX_WESTWOODS','DOMINION','웨스트우드')],
+ 'FindAnArmaDio':[_floor('FindAnArmaDio','EX_MAZERELLA','ARMADIO','마제렐라')],
+ 'BuyGreenEyesVizard':['🛒 <a href="/vs/map.html#m-ex_lycaeum"><b>라이케움</b></a> <b>맨 위 끝 상인</b> · 물음표(?)를 따라 올라가기 (블로그 RUN 35)'],
+ 'BuySurvarocchi':['🛒 <a href="/vs/map.html#m-ex_lycaeum"><b>라이케움</b></a> <b>맨 위 끝 상인</b> · 녹색 눈의 가면과 같은 상인 (블로그 RUN 35)'],
+ 'FindMagicBanger':['🟢 <b>푸른 초원</b> 맵 안 · 초록 화살표(유물 이정표)를 따라가기 (블로그 RUN 17)'],
+ 'FindForbiddenScroll':['🟢 <b>노란색 신호</b>가 있으면 <b>뼈의 대지 남쪽</b>에 <b>스케타마리</b>(덩어리 스켈레톤)가 굴러다님 → 잡으면 나옴 (블로그 RUN 27)','💬 펜신 파차로 끌어오면 편함 (제이)'+_uimg('bone_sketamari.jpg','스케타마리')],
+ 'FindGGospel':['🟢 <a href="/vs/map.html#m-chapel"><b>마그나 예배당</b></a> <b>30분</b>에 나오는 <b>디 엔더</b>(사신들이 합쳐진 보스)를 잡으면 떨어짐 (블로그 RUN 28)'+_uimg('chapel_ender.jpg','디 엔더')],
+ 'ObtainGraciasMirror':['🟢 <b>에우다이모니아 M.</b> 디렉터에게 <b>"너무 쉬워"</b> → 그라시아의 거울(반전 모드) · 처음엔 하나만 · 일반 맵 한 판 하고 다시 오면 나머지 (블로그 RUN 30)'+_uimg('eud_director.jpg','디렉터')],
+ 'ObtainSeventhTrumpet':['🟢 <b>에우다이모니아 M.</b> 디렉터에게 <b>"너무 어려워"</b> → 일곱 번째 나팔(무한 모드) · 처음엔 하나만 · 일반 맵 한 판 하고 다시 오면 나머지 (블로그 RUN 30)'],
+ 'FindAtlas':['🟢 <a href="/vs/map.html#m-rash"><b>보스 래쉬</b></a> <b>7분쯤</b> 보스를 잡다 보면 떨어짐 · 넓은 곳에서 계속 움직이기 (블로그 RUN 20)'],
+}
+for _k,_v in _UX.items():
+    _old=[x for x in BTIP.get(_k,[]) if not x.startswith('🟢')]   # 자리 확인 중 줄 → 새 줄로 바꿈
+    BTIP[_k]=_v+_old
 ICON2={'성장·진화':'📈','발견':'⚰️','특수':'🎯','레벨':'🆙','생존':'⏱','성장':'📈','처치 수':'💀','비밀':'🔒','진화':'✨','기타':'📦'}
 bc={}
 for u in BU: bc[u['type']]=bc.get(u['type'],0)+1
@@ -955,7 +977,7 @@ TIPS=f"""<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 
 <section class="tsec"><h2>🗺️ 하이퍼 개수 → 특수 맵</h2>{t2}</section>
 <section class="tsec"><h2>⬆️ 레벨로 열리는 것</h2>{t3}</section>
 <section class="tsec"><h2>📦 컬렉션 개수로 열리는 것</h2>{t4}<p class="note">🕶️ 코주부 안경 = 게임 시작 전 <b>최대 무기 수</b> 설정 → 해금에 필요한 무기만 들고 가기</p></section>
-<section class="tsec"><h2>🛒 달빛 상인 크산티아</h2>{t5}<p class="note">달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">하이퍼 4개</a> · 시작 지점 바로 위 · 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에</p></section>
+<section class="tsec"><h2>🛒 달빛 상인 크산티아</h2>{t5}<p class="note">달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">하이퍼 4개</a> · 시작에서 9시(왼쪽)로 한참(1분 반쯤) · 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에 · 💬 이미 산 물건은 목록에서 빠짐 (제이)</p><p><img class="tshot" src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"> <img class="tshot" src="/assets/vs/u/moon_shop.jpg" alt="크산티아 상점 · 유리 가면을 산 뒤" loading="lazy"></p></section>
 <section class="tsec"><h2>🔑 먼저 챙기면 편한 유물</h2>{t8}</section>
 <section class="tsec"><h2>🃏 아르카나 (본편)</h2><p class="sub">💬 <b>아르카나만 다 열어도 게임이 완전 꿀</b> · ⭐ = 럭키가 주로 쓰는 것</p>{t6}</section>
 <section class="tsec"><h2>💬 추가 아르카나 · 럭키 추천 순서</h2>{t7}</section>

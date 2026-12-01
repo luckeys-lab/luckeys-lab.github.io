@@ -599,3 +599,5 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .cvm .brt polyline{stroke:#ffe14d;stroke-width:4px}.cvb li[data-rt] .cbn{cursor:pointer;outline:1px dashed rgba(255,255,255,.5)}
 .bpin.cboss.rgo::before{border-color:#ffe14d;border-width:3px;box-shadow:0 0 10px 3px rgba(255,225,77,.9)}.bpin.cboss.rgo .cbl{display:block;color:#ffe14d}
 .munl{margin:2px 0 8px;padding:7px 10px;border-radius:8px;background:rgba(232,178,60,.14);border-left:4px solid #E8B23C;font-weight:700;font-size:14px}.munl a{color:inherit}
+.ucrop.wide img{max-width:min(100%,420px)}
+.tshot{max-width:min(48%,320px);border-radius:8px;vertical-align:top;margin:4px 2px}
