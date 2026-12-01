@@ -1113,6 +1113,24 @@ for u in BU:
     nl=1 if not st and any(i.startswith('RELIC_') and 'b-'+u['id'] in BRC['lock'].get(i,[]) for i in c.get('items',[])) else 0   # 유물 찾기인데 위치 모름 → 추천 조합에서 빼고 따로 안내
     o=BOVR.get(u['id'],{});st=o.get('st',st);nl=o.get('nl',nl)
     BRC['rows'][k]={'g':'extra' if u['group']=='추가' else 'base','ch':c.get('chars',[]),'st':st,'nl':nl,'w':[w[0] for w in c.get('weap',[])],'it':c.get('items',[]),'inv':'Inverse' in c.get('mods',[]),'rk':1 if any(r.split(' ')[0] in('스킬','패시브') for r in u['reward']) else 0,'sc':_bsc(dict(c,sec=o.get('sec',c.get('sec',0)))),'sec':o.get('sec',c.get('sec',0))}
+# 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
+def _mats(k,seen=None):
+    seen=set() if seen is None else seen
+    if k in seen:return [],[]
+    seen.add(k);f=(items.get(k,{}).get('f') or [''])[0]
+    ws,ps=[],[]
+    for nm in [x.strip() for x in f.split('+') if x.strip()]:
+        m=name2id.get(nm)
+        if not m:continue
+        if items[m].get('f'):a,b=_mats(m,seen);ws+=a;ps+=b
+        elif items[m].get('t')=='스킬':ws.append(m)
+        else:ps.append(m)
+    return ws,ps
+for _k,_r in BRC['rows'].items():
+    if _r['w'] or not _k.startswith('b-Evolve'):continue
+    for _it in list(_r['it']):
+        if not items.get(_it,{}).get('f'):continue
+        _w,_p=_mats(_it);_r['w']+=[x for x in dict.fromkeys(_w) if x not in _r['w']];_r['it']+=[x for x in dict.fromkeys(_p) if x not in _r['it']]
 for ck in [k for k in items if k.startswith('CH_') and not k.startswith('CH_EME')]:
     cid=ck[3:];nd=LMAP.get(ck,[])
     if not nd and cid not in DEFCH:continue
