@@ -391,6 +391,10 @@ _UX={
 for _k,_v in _UX.items():
     _old=[x for x in BTIP.get(_k,[]) if not x.startswith('🟢')]   # 자리 확인 중 줄 → 새 줄로 바꿈
     BTIP[_k]=_v+_old
+# 🔗 12/2 제이: 지도 링크는 그 자리가 보이는 확대 그림이 있을 때만 · 없으면 맵 이름만 글자로 (눌렀다가 실망 방지)
+_MLNK=re.compile(r'<a href="/vs/map\.html#m-[^"]*">(.*?)</a>')
+def _unlink(t):return t if '<a class="ucrop" href="/vs/map.html' in t else _MLNK.sub(r'\1',t)
+for _k in list(BTIP):BTIP[_k]=[_unlink(x) for x in BTIP[_k]]
 ICON2={'성장·진화':'📈','발견':'⚰️','특수':'🎯','레벨':'🆙','생존':'⏱','성장':'📈','처치 수':'💀','비밀':'🔒','진화':'✨','기타':'📦'}
 bc={}
 for u in BU: bc[u['type']]=bc.get(u['type'],0)+1
@@ -718,7 +722,7 @@ _MAPK={m['k'] for m in _BMP}
 _SNM={'MOLISE':'일 몰리제','BONEZONE':'뼈의 대지','GREENACRES':'푸른 초원'}
 for _sid,_g in _SG.items():
     _mk=_g.get('m');_mn=next((m['n'] for m in _BMP if m['k']==_mk),_SNM.get(_mk,'')) if _mk else ''
-    _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if _mk in _MAPK else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))
+    _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if (_mk in _MAPK and _sid in _CROP) else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))   # 12/2: 확대 그림 있는 비밀만 지도 링크
     STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(esc(x) for x in _g['g'])
 # 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 제이 확인)
 for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 · 여기서 위로 발코니')]:
