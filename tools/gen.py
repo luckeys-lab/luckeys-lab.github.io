@@ -720,6 +720,11 @@ for _sid,_g in _SG.items():
     _mk=_g.get('m');_mn=next((m['n'] for m in _BMP if m['k']==_mk),_SNM.get(_mk,'')) if _mk else ''
     _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if _mk in _MAPK else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))
     STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(esc(x) for x in _g['g'])
+# 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 제이 확인)
+for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 · 여기서 위로 발코니')]:
+    _c=_CROP.get(_sid)
+    if _c and _sid in STIP:STIP[_sid]+=f'<br>🟣 {esc(_cap)}<a class="ucrop" href="/vs/map.html#m-{_mk.lower()}"><img src="{_c["img"]}" alt="{esc(_cap)}" loading="lazy"></a>'
+if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (제이)'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 def srow(r):
     t={'riddle':'수수께끼','spell':'주문','mod':'모드'}[r['kind']]

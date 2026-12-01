@@ -16,6 +16,7 @@ for u in BU:
             L=json.load(open(f'/tmp/{b}_L.json'))
             if any(o['t']==it for o in L):T.append((u['id'],st,it))
 T=[x+(False,) for x in T]+[('MaFaiPianooo','LIBRARY','Piano',True)]
+T+=[('BreakMazerellaWall','EX_MAZERELLA','EX_17COLOSSUS_BURIED',False),('BatDragonsCount2','FOREST','BatDragonSpawn',False),('BringMeBackThere','TOWER','UNO',False),('PureHeart','CHAPEL','REVIVAL',False)]   # 12/1 비밀 자리 (맵 물체 이름표 · 제이 확인)
 T+=[('FindAParmAegis','COOP','PARMA',False),('FindKaromasMana','EX_WESTWOODS','DOMINION',False),('FindAnArmaDio','EX_MAZERELLA','ARMADIO',False)]   # 12/1 바닥 장비 해금 (게임 맵 데이터)   # 🤫 피아노 비밀 = 반전 도서관 (반전 = 180도 회전)
 out={}
 for uid,st,t,inv in T:
