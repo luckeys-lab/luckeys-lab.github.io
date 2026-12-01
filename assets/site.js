@@ -107,7 +107,7 @@
   if(f1)fetch('/data/free.json?v='+VER).then(function(r){return r.json()}).then(function(j){var now=Date.now(),g=j.games.filter(function(x){return Date.parse(x.start)<=now&&now<Date.parse(x.end)});
     if(g.length)f1.textContent=g[0].title+(g.length>1?' 외 '+(g.length-1)+'개':'')+' · '+left(Date.parse(g[0].end)-now)+' 남음'}).catch(function(){});
   // 🧭 추천 범위 ON/OFF (11/27) · ll_rgrp · 처음엔 본편만
-  var GRPN={base:'🧛 본편',extra:'➕ 추가',ed:'💎 디오라마'};
+  var GRPN={base:'🧛 본편 + 추가',ed:'💎 디오라마'};
   var getG=function(){try{var g=JSON.parse(localStorage.getItem('ll_rgrp')||'null');if(g)return g}catch(e){}return {base:1}};
   var setG=function(g){try{localStorage.setItem('ll_rgrp',JSON.stringify(g))}catch(e){}try{document.dispatchEvent(new CustomEvent('llchk',{detail:'grp'}))}catch(e){}};
   var swDraw=function(){var G=getG();[].forEach.call(document.querySelectorAll('.rsw[data-grp]'),function(r){var on=!!G[r.dataset.grp];r.classList.toggle('on',on);var b=r.querySelector('.sw');b.setAttribute('aria-checked',on?'true':'false')})};
@@ -166,7 +166,7 @@
     // 🧭 추천 순서 ↔ 📜 게임 순서 (본편 줄만 · 번호는 게임 순서 그대로)
     // 정렬: 🎮 게임 순서(기본) / 🧭 추천 순서 · 칸마다 추천 스위치 바로 아래 (11/27 럭키)
     var om='game';try{om=localStorage.getItem('ll_order')||'game'}catch(e){}
-    var reord=function(){[].forEach.call(list.querySelectorAll('.sec'),function(sec){var rs=[].slice.call(sec.querySelectorAll(':scope > .ul[data-gi]'));if(!rs.length)return;
+    var reord=function(){[].forEach.call(list.querySelectorAll('.sec'),function(sec){var rs=[].slice.call(sec.querySelectorAll(':scope > .ul[data-gi], :scope > .lhd'));if(!rs.length)return;[].forEach.call(sec.querySelectorAll(':scope > .lhd'),function(h){h.style.display=om==='game'?'':'none'});
         rs.sort(function(a,b){return om==='game'?(a.dataset.gi-b.dataset.gi):(a.dataset.ord-b.dataset.ord)});rs.forEach(function(r){sec.appendChild(r)})});
       [].forEach.call(document.querySelectorAll('.lord [data-o]'),function(b){b.classList.toggle('on',b.dataset.o===om)})};
     document.addEventListener('click',function(e){var b=e.target.closest('.lord [data-o]');if(!b)return;om=b.dataset.o;try{localStorage.setItem('ll_order',om)}catch(x){}reord()});
@@ -286,18 +286,18 @@
           var sc=R.sc+(early&&R.sec>=1800?2:0),lk=false,stt=false,bad=false;
           R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
           R.it.forEach(function(w){var l=B.lock[w];if(l&&l.indexOf(id)<0&&!l.some(has))bad=true});if(bad)return;
-          L.push({id:id,sc:sc,lk:lk,st:stt,rk:R.rk||0,sp:(R.ch.length||R.st.length)?0:1,cs:R.ch.length?1:0,ss:R.st.length?1:0})});
-        L.sort(function(a,b){return (b.st-a.st)||(a.sp-b.sp)||(b.rk-a.rk)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 럭키: 스킬·패시브 보상 먼저 · 달빛 15분에 3개
+          L.push({id:id,sc:sc,lk:lk,st:stt,rk:R.rk||0,ak:R.ak||0,sp:(R.ch.length||R.st.length)?0:1,cs:R.ch.length?1:0,ss:R.st.length?1:0})});
+        L.sort(function(a,b){return (b.st-a.st)||(a.sp-b.sp)||(b.ak-a.ak)||(b.rk-a.rk)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 럭키: 스킬·패시브 보상 먼저 · 달빛 15분에 3개
         L.forEach(function(x){if(pk.length>=cap||tot+x.sc>T[3]||(x.lk&&!T[4]))return;pk.push(x);tot+=x.sc});
         if(!pk.length)return;var ncs=pk.filter(function(x){return !x.sp}).length,ns=pk.filter(function(x){return x.st}).length,gc=!pk.some(function(x){return x.cs})&&!ns,gs=!pk.some(function(x){return x.ss});
         // 12/1 럭키: 전용 해금 없는 카드 = 🧛 아무 캐릭터 (이속은 참고만) · 스테이지 전용 없으면 아무 스테이지 (달빛 15분 묶음은 그대로)
         var o=gc?{c:'B_ANY',cn:'🧛 아무 캐릭터',sk:(gs&&st.s!=='SINKING')?'📍 아무 스테이지':'📍 '+st.sn,ms:1,gen:1}:{c:'B_'+c.c,cn:c.cn,sk:(gs&&st.s!=='SINKING')?'📍 아무 스테이지':'📍 '+st.sn,wn:c.wn,ci:c.ci,wi:c.wi,ms:c.ms||1};
-        res.push({o:o,md:0,pk:pk,tot:tot,ncs:ncs,ns:ns,nr:pk.filter(function(x){return x.rk}).length,mo:st.s==='SINKING'?1:0,b:1})})});
+        res.push({o:o,md:0,pk:pk,tot:tot,ncs:ncs,ns:ns,nak:pk.reduce(function(t,x){return t+x.ak},0),nr:pk.filter(function(x){return x.rk}).length,mo:st.s==='SINKING'?1:0,b:1})})});
       var fast=CH.slice().sort(function(a,b){return (b.ms||1)-(a.ms||1)})[0];res.forEach(function(r){if(r.o.gen&&fast&&(fast.ms||1)>1)r.o.hint='💡 이속 빠른 캐릭터면 편함 · 예: '+fast.cn+' 👟 +'+Math.round(((fast.ms||1)-1)*100)+'%'});
       return res}
     function calc(){var S=getS(),G=getG(),parts=[];
       if(G.ed)parts.push(calcEd(S));if((G.base||G.extra)&&BR)parts.push(calcBase(S,G));
-      var srt=function(a,b){return ((b.ncs||0)-(a.ncs||0))||((b.nr||0)-(a.nr||0))||(b.pk.length-a.pk.length)||((b.mo||0)-(a.mo||0))||(b.ns-a.ns)||(a.tot-b.tot)||((b.o.ms||1)-(a.o.ms||1))},seen={},top=[];
+      var srt=function(a,b){return ((b.ncs||0)-(a.ncs||0))||((b.nak||0)-(a.nak||0))||((b.nr||0)-(a.nr||0))||(b.pk.length-a.pk.length)||((b.mo||0)-(a.mo||0))||(b.ns-a.ns)||(a.tot-b.tot)||((b.o.ms||1)-(a.o.ms||1))},seen={},top=[];
       parts.forEach(function(p){p.sort(srt)});
       parts.forEach(function(p){for(var i=0;i<p.length;i++){if(!seen[p[i].o.c]){seen[p[i].o.c]=1;top.push(p[i]);break}}});   // 켠 칸마다 1장씩
       parts.forEach(function(p){p.forEach(function(r){if(top.length>=3||seen[r.o.c])return;seen[r.o.c]=1;top.push(r)})});

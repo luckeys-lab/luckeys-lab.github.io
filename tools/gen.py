@@ -38,9 +38,10 @@ def pop(name):
 # ── 🗂 콘텐츠 틀 (11/26 럭키): 위 = 콘텐츠 아이콘 + 이름 · 왼쪽 = DLC 세로 탭 (모바일은 가로 줄) · 탭 주소 #base #ed … ──
 TABS=[('base','🧛','본편','#E8B23C'),('extra','➕','추가','#E8B23C'),('ms','🌙','문스펠','#78C8FF'),('fs','🌊','포스카리','#28B4AA'),('em','🚀','긴급회의','#F06EAA'),('og','🔫','작전 총기','#F58C28'),('cv','🦇','캐슬바니아','#A064DC'),('ed','💎','디오라마','#46BE5A'),('ac','🏛️','안테 챔버','#9696A0'),('bm','🌕','블러드문','#C8283C')]
 TST={'ed':'💡','base':'🧭','extra':'🧭'};TSTN={'💡':'공략 · 지도 · 추천까지','🧭':'해금 목록 + 추천','📋':'해금 · 비밀 목록만 (공략은 채우는 중)'}
-def cpage(icon,name,tabs,top='',wrap=''):
+def cpage(icon,name,tabs,top='',wrap='',hide=()):
     side=[];body=[]
     for k,ic,lb,col in TABS:
+        if k in hide:continue
         h=tabs.get(k)
         if h is None:
             side.append(f'<span class="cpt-b off" title="준비 중"><i>{ic}</i><b>{lb}</b><small>준비 중</small></span>');continue
@@ -498,7 +499,7 @@ NDLC=sum(len(d['rows']) for d in DLCU.values())
 (R/'_src/vs/unlocks.html').write_text(f'''title: 해금 {len(BU)+len(U["unlocks"])+NDLC}개 (본편 + DLC 전부)
 desc: 뱀파이어 서바이벌 해금 조건 전체 · 본편 · 추가 · 에메랄드 디오라마 · 문스펠 · 포스카리 · 긴급회의 · 작전 총기 · 캐슬바니아 · 안테 챔버 · 블러드문 DLC 탭으로 나눔 · 먼저 필요한 해금을 체크해야 다음 해금이 보임 · 게임 데이터 기준.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 해금</div>
-{cpage('🔓','해금',{'base':RSW('base','🧛 본편')+chr(10).join(brows[:NMAIN]),'extra':RSW('extra','➕ 추가')+chr(10).join(brows[NMAIN:]),'ed':RSW('ed','💎 디오라마')+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows),**DROWS},top=f'''<p class="sub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
+{cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:]),'ed':RSW('ed','💎 디오라마')+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows),**DROWS},hide={'extra'},top=f'''<p class="sub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
 <div class="fbar" id="fType"><button type="button" class="on" data-f="">전체</button>{afb}</div>
 <div class="fbar" id="fScope"><button type="button" class="on" data-s="">전체</button><button type="button" data-s="공통">공통</button><button type="button" data-s="전용">전용</button>
@@ -1094,6 +1095,14 @@ def _bsc(c):
     return max(s,1)
 _MS=json.loads((D/'base_speed.json').read_text(encoding='utf-8'))   # 캐릭터 이동 속도 (vs_cards base/character.json moveSpeed)
 BOVR={'FindYellowSign':{'st':['SINKING'],'sec':900,'nl':0}}   # 달빛 15분 → Holy Forbidden (11/27)
+# ⭐ 12/2 럭키 애용 아르카나 우선순위 (추천 순서): 5 초반(마늘·체력) → 4 우박·볼레로 → 3 나머지 ⭐ → 2 추가 다음 → 1 그 밖 · 그루브는 맨 뒤(펜신 파차가 더 빨리 열림)
+_AKT=[(5,('푸른 강철의 의지','블러드 아스트로노미아','치유의 사라반드')),(4,('미래에서 온 우박','달빛 볼레로')),(3,('게임 킬러','신성한 혈통','진주의 왈츠','근원','사악한 계절','황금 디스코','고요한 옛 성역')),(2,('크리스탈의 곡소리','운명의 계승자','미친 달의 부름')),(0,('광기의 그루브',))]
+def _akw(u):
+    rs=[r for r in (u['reward'] if isinstance(u['reward'],list) else [u['reward']]) if r.startswith('아르카나')]
+    if not rs:return 0
+    for w,ns in _AKT:
+        if any(n in r for r in rs for n in ns):return w
+    return 1
 BRC={'rows':{},'chars':[],'stages':[],'invk':'b-ObtainGraciasMirror','lock':{k:v for k,v in LMAP.items() if not k.startswith(('CH_','ED_'))},'cum':[]}
 for u in BU:   # 유물도 "이걸 주는 해금"을 체크해야 있는 것 (예: 레벨 50 조건의 란도마조)
     for r in u['reward']:
@@ -1112,7 +1121,7 @@ for u in BU:
     if not st and u['id'].startswith(('Find','Obtain')):st=[_RELST[i][0] for i in c.get('items',[]) if i in _RELST][:1]   # 스테이지 데이터 (11/29)   # 유물 찾기 → 지도 데이터 스테이지 (11/27)   # 상인 구매 = 달빛 (유리 가면 · 11/27 럭키)
     nl=1 if not st and any(i.startswith('RELIC_') and 'b-'+u['id'] in BRC['lock'].get(i,[]) for i in c.get('items',[])) else 0   # 유물 찾기인데 위치 모름 → 추천 조합에서 빼고 따로 안내
     o=BOVR.get(u['id'],{});st=o.get('st',st);nl=o.get('nl',nl)
-    BRC['rows'][k]={'g':'extra' if u['group']=='추가' else 'base','ch':c.get('chars',[]),'st':st,'nl':nl,'w':[w[0] for w in c.get('weap',[])],'it':c.get('items',[]),'inv':'Inverse' in c.get('mods',[]),'rk':1 if any(r.split(' ')[0] in('스킬','패시브') for r in u['reward']) else 0,'sc':_bsc(dict(c,sec=o.get('sec',c.get('sec',0)))),'sec':o.get('sec',c.get('sec',0))}
+    BRC['rows'][k]={'g':'base','ak':_akw(u),'ch':c.get('chars',[]),'st':st,'nl':nl,'w':[w[0] for w in c.get('weap',[])],'it':c.get('items',[]),'inv':'Inverse' in c.get('mods',[]),'rk':1 if any(r.split(' ')[0] in('스킬','패시브') for r in u['reward']) else 0,'sc':_bsc(dict(c,sec=o.get('sec',c.get('sec',0)))),'sec':o.get('sec',c.get('sec',0))}
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
     seen=set() if seen is None else seen
