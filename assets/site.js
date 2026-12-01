@@ -286,14 +286,18 @@
           var sc=R.sc+(early&&R.sec>=1800?2:0),lk=false,stt=false,bad=false;
           R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
           R.it.forEach(function(w){var l=B.lock[w];if(l&&l.indexOf(id)<0&&!l.some(has))bad=true});if(bad)return;
-          L.push({id:id,sc:sc,lk:lk,st:stt,rk:R.rk||0,sp:(R.ch.length||R.st.length)?0:1})});
-        L.sort(function(a,b){return (b.st-a.st)||(b.rk-a.rk)||(a.sp-b.sp)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 제이: 스킬·패시브 보상 먼저 · 달빛 15분에 3개
+          L.push({id:id,sc:sc,lk:lk,st:stt,rk:R.rk||0,sp:(R.ch.length||R.st.length)?0:1,cs:R.ch.length?1:0,ss:R.st.length?1:0})});
+        L.sort(function(a,b){return (b.st-a.st)||(a.sp-b.sp)||(b.rk-a.rk)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 제이: 스킬·패시브 보상 먼저 · 달빛 15분에 3개
         L.forEach(function(x){if(pk.length>=cap||tot+x.sc>T[3]||(x.lk&&!T[4]))return;pk.push(x);tot+=x.sc});
-        if(pk.length)res.push({o:{c:'B_'+c.c,cn:c.cn,sk:'📍 '+st.sn,wn:c.wn,ci:c.ci,wi:c.wi,ms:c.ms||1},md:0,pk:pk,tot:tot,ns:pk.filter(function(x){return x.st}).length,nr:pk.filter(function(x){return x.rk}).length,mo:st.s==='SINKING'?1:0,b:1})})});
+        if(!pk.length)return;var ncs=pk.filter(function(x){return !x.sp}).length,ns=pk.filter(function(x){return x.st}).length,gc=!pk.some(function(x){return x.cs})&&!ns,gs=!pk.some(function(x){return x.ss});
+        // 12/1 제이: 전용 해금 없는 카드 = 🧛 아무 캐릭터 (이속은 참고만) · 스테이지 전용 없으면 아무 스테이지 (달빛 15분 묶음은 그대로)
+        var o=gc?{c:'B_ANY',cn:'🧛 아무 캐릭터',sk:(gs&&st.s!=='SINKING')?'📍 아무 스테이지':'📍 '+st.sn,ms:1,gen:1}:{c:'B_'+c.c,cn:c.cn,sk:(gs&&st.s!=='SINKING')?'📍 아무 스테이지':'📍 '+st.sn,wn:c.wn,ci:c.ci,wi:c.wi,ms:c.ms||1};
+        res.push({o:o,md:0,pk:pk,tot:tot,ncs:ncs,ns:ns,nr:pk.filter(function(x){return x.rk}).length,mo:st.s==='SINKING'?1:0,b:1})})});
+      var fast=CH.slice().sort(function(a,b){return (b.ms||1)-(a.ms||1)})[0];res.forEach(function(r){if(r.o.gen&&fast&&(fast.ms||1)>1)r.o.hint='💡 이속 빠른 캐릭터면 편함 · 예: '+fast.cn+' 👟 +'+Math.round(((fast.ms||1)-1)*100)+'%'});
       return res}
     function calc(){var S=getS(),G=getG(),parts=[];
       if(G.ed)parts.push(calcEd(S));if((G.base||G.extra)&&BR)parts.push(calcBase(S,G));
-      var srt=function(a,b){return ((b.nr||0)-(a.nr||0))||(b.pk.length-a.pk.length)||((b.mo||0)-(a.mo||0))||(b.ns-a.ns)||(a.tot-b.tot)||((b.o.ms||1)-(a.o.ms||1))},seen={},top=[];
+      var srt=function(a,b){return ((b.ncs||0)-(a.ncs||0))||((b.nr||0)-(a.nr||0))||(b.pk.length-a.pk.length)||((b.mo||0)-(a.mo||0))||(b.ns-a.ns)||(a.tot-b.tot)||((b.o.ms||1)-(a.o.ms||1))},seen={},top=[];
       parts.forEach(function(p){p.sort(srt)});
       parts.forEach(function(p){for(var i=0;i<p.length;i++){if(!seen[p[i].o.c]){seen[p[i].o.c]=1;top.push(p[i]);break}}});   // 켠 칸마다 1장씩
       parts.forEach(function(p){p.forEach(function(r){if(top.length>=3||seen[r.o.c])return;seen[r.o.c]=1;top.push(r)})});
@@ -310,7 +314,7 @@
         if((G.base||G.extra)&&BR){var nc=BR.cum.filter(function(k){return !S[k]&&RB[k]&&RB[k].need.every(function(g){return g.some(function(x){return S[x]})})}).length;var nlc=Object.keys(BR.rows).filter(function(k){var R=BR.rows[k];return R.nl&&G[R.g]&&!S[k]&&RB[k]&&RB[k].need.every(function(g){return g.some(function(x){return S[x]})})}).length;if(nc)h+='<p class="rn">🔁 아무 판에서나 쌓이는 해금 '+nc+'개는 따로 · <a href="/vs/unlocks.html#base">해금 목록</a> · 🧛 본편 추천은 v1이라 같이 다듬는 중</p>';if(nlc)h+='<p class="rn">📍 위치를 알아야 하는 유물 찾기 '+nlc+'개는 위치 공략을 채우는 중이라 추천에서 뺐어요</p>'}
         if(!top.length&&gl.length)h+='<p class="rn">지금 체크 상태로는 추천할 판이 없어요.</p>';
         if(!gl.length)h+='<p class="rn">켜진 칸이 없어요 · 해금 페이지 각 칸 맨 위 🧭 스위치를 켜 주세요</p>';
-        top.forEach(function(r){var o=r.o;h+='<div class="rc">'+(o.ci?'<img class="sp" src="'+o.ci+'" alt="">':'')+'<div class="rcb"><div class="rh2">'+head(r)+'</div>'+(o.c==='ANY'?'<div class="rw">본편 캐릭터도 OK</div>':'<div class="rw">'+(o.wi?'<img class="ic" src="'+o.wi+'" alt="">':'🗡️ ')+'시작 스킬 '+esc(o.wn)+'</div>')+(r.mo?'<div class="rw">💡 달빛 15분 · 시작 주변 패시브를 바로 줍기 · 👑 왕관 · 🧲 매혹구 · 💀 미치광이의 두개골 먼저 (제이)</div>':'')+'<ul>'+
+        top.forEach(function(r){var o=r.o;h+='<div class="rc">'+(o.ci?'<img class="sp" src="'+o.ci+'" alt="">':'')+'<div class="rcb"><div class="rh2">'+head(r)+'</div>'+(o.c==='ANY'?'<div class="rw">본편 캐릭터도 OK</div>':o.gen?'<div class="rw">'+(o.hint||'💡 어떤 캐릭터로 해도 됨')+'</div>':'<div class="rw">'+(o.wi?'<img class="ic" src="'+o.wi+'" alt="">':'🗡️ ')+'시작 스킬 '+esc(o.wn)+'</div>')+(r.mo?'<div class="rw">💡 달빛 15분 · 시작 주변 패시브를 바로 줍기 · 👑 왕관 · 🧲 매혹구 · 💀 미치광이의 두개골 먼저 (제이)</div>':'')+'<ul>'+
           r.pk.map(function(x){var it=RB[x.id],op=openRow===x.id;return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(PEND[x.id]?' checked':'')+' aria-label="이번 판에 해냄"><a class="ri" data-r="'+x.id+'">'+(x.id.charAt(0)==='b'?'#':'💎')+it.n+' '+(it.th||esc(it.t))+'</a>'+(x.st?' <em class="st">🗡️ 시작 스킬</em>':'')+(x.lk?' <em class="lk">🎲 상자 운</em>':'')+
             (op?'<div class="rdet"><label class="rck"><input type="checkbox" data-c="'+x.id+'"'+(S[x.id]?' checked':'')+'> 해금 완료</label><p class="rw2">🎁 보상 → '+esc(it.rw)+'</p>'+it.g+'<a class="go" href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a></div>':'')+'</li>'}).join('')+'</ul></div></div>'});
         var np=Object.keys(PEND).length;if(top.length)h+='<div class="rqbar">'+(np?'<button type="button" class="rqgo">✅ 체크한 '+np+'개 해금 완료</button>':'<small>판 끝나고 해낸 줄 앞 ☐ 를 눌러 모아 두고, 한 번에 완료할 수 있어요</small>')+'</div>';
