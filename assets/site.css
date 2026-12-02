@@ -603,3 +603,4 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .tshot{max-width:min(48%,320px);border-radius:8px;vertical-align:top;margin:4px 2px}
 .ysn{display:inline-block;margin:0 0 4px;padding:3px 8px;border-radius:6px;background:rgba(255,225,77,.16);border-left:3px solid #ffe14d;font-weight:700}
 .lhd{margin:14px 0 6px;padding:6px 10px;border-radius:8px;background:var(--soft);font-weight:800;font-size:14px}
+.rbar li.rsec{background:rgba(160,100,220,.16);border-left:3px solid #A064DC;border-radius:6px;padding:3px 6px;margin-top:4px;list-style:none}.rbar li.rsec a{color:#d8b4ff}
