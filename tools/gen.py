@@ -636,6 +636,7 @@ def _munl(n):
     u=_SUNL.get(n)
     if not u:return '<p class="munl">🔓 해금 : 기본 해금</p>'
     return f'<p class="munl">🔓 해금 : <a href="/vs/unlocks.html#b-{u[1]}">{esc(u[2])}</a></p>'
+_MTIP={'WHITEOUT':'💬 무기는 룬 트레이서 하나면 끝. 방어력 + 복제 반지 같이 올리고, 아르카나는 진주의 왈츠 · 근원 추천. 동굴 안에서 버티다가 회중시계 먹고, 적이 얼어 있을 때 다음 동굴로 달리기 (럭키)'}   # 12/3 럭키 플레이 팁
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 럭키: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
@@ -664,7 +665,7 @@ def _mcard(m):
     for z in m.get('zones',[]):pins.append(f'<span class="bzon" style="left:{z["pos"][0]}%;top:{z["pos"][1]}%">{z["n"]}</span>')   # 12/3 구역 번호
     for k in m.get('locks',[]):pins.append(f'<span class="wlock" title="{esc(k["d"])}" style="left:{k["pos"][0]}%;top:{k["pos"][1]}%">{esc(k["n"])}</span>')
     if m.get('zones'):how='⭐ = 시작 · ①②③ = 구역 · 🔒 룰렛 N승 = 상인 룰렛에 N번 당첨되면 열리는 다리 · 맵이 위아래로 반복됨 · 가장자리 ↑↓숫자 = 그 기둥에서 맵이 그만큼 위/아래로 반복된 곳에 있음 (일시정지 지도와 같음)'
-    return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}{('<p class="munl mzon">'+esc(m['zinfo'])+'</p>') if m.get('zinfo') else ''}
+    return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}{('<p class="munl mzon">'+esc(m['zinfo'])+'</p>') if m.get('zinfo') else ''}{('<p class="mtip">'+link_names(_MTIP[m['k']])+'</p>') if m['k'] in _MTIP else ''}
 <div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
 {_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
 def _mtab(ms,lb):
