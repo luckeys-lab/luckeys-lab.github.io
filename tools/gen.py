@@ -663,7 +663,7 @@ def _mcard(m):
     for x,y in m.get('st',[]):pins.append(f'<span class="bpin bst" style="left:{x}%;top:{y}%">⭐</span>')
     for z in m.get('zones',[]):pins.append(f'<span class="bzon" style="left:{z["pos"][0]}%;top:{z["pos"][1]}%">{z["n"]}</span>')   # 12/3 구역 번호
     for k in m.get('locks',[]):pins.append(f'<span class="wlock" title="{esc(k["d"])}" style="left:{k["pos"][0]}%;top:{k["pos"][1]}%">{esc(k["n"])}</span>')
-    if m.get('zones'):how='⭐ = 시작 · ①②③ = 구역 · 🔒 룰렛 N승 = 상인 룰렛에 N번 당첨되면 열리는 다리 · 맵이 위아래로 반복됨 · ↑↓숫자 = 그만큼 위/아래로 반복된 칸에 있음'
+    if m.get('zones'):how='⭐ = 시작 · ①②③ = 구역 · 🔒 룰렛 N승 = 상인 룰렛에 N번 당첨되면 열리는 다리 · 맵이 위아래로 반복됨 · 가장자리 ↑↓숫자 = 그 기둥에서 맵이 그만큼 위/아래로 반복된 곳에 있음 (일시정지 지도와 같음)'
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}{('<p class="munl mzon">'+esc(m['zinfo'])+'</p>') if m.get('zinfo') else ''}
 <div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
 {_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''

@@ -29,11 +29,12 @@ for o in L:
   if o['n'].startswith('Object_') or o['t'] not in info:continue
   n,i=info[o['t']]
   e={'t':o['t'],'n':n,'i':i,'xm':0,'ym':o['ym'],'ch':float(o['ch']) if o.get('ch') else None,'pos':pc(o['px'],o['py']),'z':zone(o['px'])}
+  if o['ym']:e['pos'][1]=5.0 if o['ym']>0 else 94.0   # 12/3 럭키: 반복 칸 템은 일시정지 지도처럼 위/아래 가장자리
   if o['t']=='GIOCARE':e['cd']=f'{e["z"]}구역 · 서쪽 통로 앞' if e['z']!='③' else '③구역 가운데'
   ob.append(e)
 st=next(o for o in L if o['t']=='PlayerStart')
 m.update({'img':'/'+out,'w':img.width,'h':img.height,'o':ob,'st':[pc(st['px'],st['py'])],
- 'zones':[{'n':'①','pos':[80.6,4]},{'n':'②','pos':[51.2,4]},{'n':'③','pos':[20,4]}],
+ 'zones':[{'n':'①','pos':[80.6,14]},{'n':'②','pos':[45,14]},{'n':'③','pos':[20,14]}],
  'locks':[{'pos':[63.4,40],'n':'🔒 룰렛 1승','d':'①→② 다리'},{'pos':[40.9,40],'n':'🔒 룰렛 2승','d':'②→③ 다리'}],
  'zinfo':'🎰 상인(지오카레) 룰렛에 골드를 걸어 당첨될 때마다 다음 구역이 열림 · 1회 → ②구역 · 2회 → ③구역'})
 open(R+'data/vs/base_map.json','w').write(json.dumps(bm,ensure_ascii=False,separators=(',',':')))
