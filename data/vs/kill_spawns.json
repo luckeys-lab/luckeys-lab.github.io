@@ -1,0 +1,486 @@
+{
+ "Defeat3000Skeletons": {
+  "t": [
+   "SKELETON"
+  ],
+  "e": {
+   "n": "스켈레톤",
+   "i": "/assets/vs/e/skeleton.png"
+  },
+  "where": [
+   {
+    "s": "광기의 숲",
+    "k": "FOREST",
+    "n": 4,
+    "r": [
+     [
+      3,
+      4
+     ],
+     [
+      11,
+      12
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "유제품 공장",
+    "k": "WAREHOUSE",
+    "n": 2,
+    "r": [
+     [
+      8,
+      8
+     ],
+     [
+      11,
+      11
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "갈로의 탑",
+    "k": "TOWER",
+    "n": 1,
+    "r": [
+     [
+      4,
+      4
+     ]
+    ],
+    "b": false
+   }
+  ],
+  "more": 1
+ },
+ "Defeat3000Buers": {
+  "t": [
+   "BUER"
+  ],
+  "e": {
+   "n": "사자 머리",
+   "i": "/assets/vs/e/buer.png"
+  },
+  "where": [
+   {
+    "s": "화려한 도서관",
+    "k": "LIBRARY",
+    "n": 5,
+    "r": [
+     [
+      11,
+      11
+     ],
+     [
+      18,
+      18
+     ],
+     [
+      20,
+      22
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 0,
+    "r": [
+     [
+      2,
+      2
+     ]
+    ],
+    "b": true
+   }
+  ],
+  "more": 0
+ },
+ "Defeat3000Milk": {
+  "t": [
+   "MILK"
+  ],
+  "e": {
+   "n": "우유 엘리멘탈",
+   "i": "/assets/vs/e/milk.png"
+  },
+  "where": [
+   {
+    "s": "유제품 공장",
+    "k": "WAREHOUSE",
+    "n": 2,
+    "r": [
+     [
+      3,
+      4
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "마제렐라",
+    "k": "EX_MAZERELLA",
+    "n": 1,
+    "r": [
+     [
+      2,
+      2
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 1,
+    "r": [
+     [
+      7,
+      7
+     ]
+    ],
+    "b": false
+   }
+  ],
+  "more": 0
+ },
+ "Defeat3000Hydra": {
+  "t": [
+   "XLDRAGON1",
+   "XLDRAGON2",
+   "XLDRAGON1_FLAG",
+   "XLDRAGON2_FLAG"
+  ],
+  "e": {
+   "n": "용 새우",
+   "i": "/assets/vs/e/xldragon1.png"
+  },
+  "where": [
+   {
+    "s": "갈로의 탑",
+    "k": "TOWER",
+    "n": 4,
+    "r": [
+     [
+      11,
+      11
+     ],
+     [
+      17,
+      18
+     ],
+     [
+      20,
+      20
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 0,
+    "r": [
+     [
+      5,
+      5
+     ]
+    ],
+    "b": true
+   }
+  ],
+  "more": 0
+ },
+ "Defeat6000StageKillers": {
+  "t": [
+   "STAGEKILLER",
+   "STAGEKILLER2"
+  ],
+  "e": {
+   "n": "스테이지 킬러",
+   "i": "/assets/vs/e/stagekiller.png"
+  },
+  "where": [
+   {
+    "s": "마그나 예배당",
+    "k": "CHAPEL",
+    "n": 2,
+    "r": [
+     [
+      21,
+      21
+     ],
+     [
+      26,
+      26
+     ]
+    ],
+    "b": false
+   }
+  ],
+  "more": 0
+ },
+ "DefeatBossMadForest": {
+  "t": [
+   "XLFLOWER"
+  ],
+  "e": {
+   "n": "비너스",
+   "i": "/assets/vs/e/xlflower.png"
+  },
+  "where": [
+   {
+    "s": "광기의 숲",
+    "k": "FOREST",
+    "n": 2,
+    "r": [
+     [
+      25,
+      26
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 0,
+    "r": [
+     [
+      1,
+      1
+     ]
+    ],
+    "b": true
+   }
+  ],
+  "more": 0
+ },
+ "DefeatBossLibrary": {
+  "t": [
+   "BOSS_COUNT1"
+  ],
+  "e": {
+   "n": "마녀",
+   "i": "/assets/vs/e/boss_count1.png"
+  },
+  "where": [
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 0,
+    "r": [
+     [
+      4,
+      4
+     ]
+    ],
+    "b": true
+   },
+   {
+    "s": "화려한 도서관",
+    "k": "LIBRARY",
+    "n": 0,
+    "r": [
+     [
+      25,
+      25
+     ]
+    ],
+    "b": true
+   }
+  ],
+  "more": 0
+ },
+ "DefeatBossPlant": {
+  "t": [
+   "BOSS_XLARMOR"
+  ],
+  "e": null,
+  "where": [
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 0,
+    "r": [
+     [
+      8,
+      8
+     ]
+    ],
+    "b": true
+   },
+   {
+    "s": "유제품 공장",
+    "k": "WAREHOUSE",
+    "n": 0,
+    "r": [
+     [
+      25,
+      25
+     ]
+    ],
+    "b": true
+   }
+  ],
+  "more": 0
+ },
+ "DefeatBossTower": {
+  "t": [
+   "BOSS_XLCRAB"
+  ],
+  "e": {
+   "n": "자이언트 에너미 크랩",
+   "i": "/assets/vs/e/boss_xlcrab.png"
+  },
+  "where": [
+   {
+    "s": "갈로의 탑",
+    "k": "TOWER",
+    "n": 0,
+    "r": [
+     [
+      25,
+      25
+     ]
+    ],
+    "b": true
+   }
+  ],
+  "more": 0
+ },
+ "DefeatBossChapel": {
+  "t": [
+   "BOSS_TRINACRIA"
+  ],
+  "e": null,
+  "where": [
+   {
+    "s": "마그나 예배당",
+    "k": "CHAPEL",
+    "n": 0,
+    "r": [
+     [
+      25,
+      25
+     ]
+    ],
+    "b": true
+   },
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 0,
+    "r": [
+     [
+      9,
+      9
+     ]
+    ],
+    "b": true
+   }
+  ],
+  "more": 0
+ },
+ "DefeatBossChapel2": {
+  "t": [
+   "BOSS_ENDER"
+  ],
+  "e": {
+   "n": "종말의 사신",
+   "i": "/assets/vs/e/boss_ender.png"
+  },
+  "where": [],
+  "more": 0
+ },
+ "DefeatManyBats": {
+  "t": [
+   "BAT1",
+   "BAT2",
+   "BAT3",
+   "BAT4",
+   "BAT5",
+   "BAT6",
+   "XLBAT",
+   "MOON_BAT"
+  ],
+  "e": {
+   "n": "피피스트렐로",
+   "i": "/assets/vs/e/bat1.png"
+  },
+  "where": [
+   {
+    "s": "광기의 숲",
+    "k": "FOREST",
+    "n": 10,
+    "r": [
+     [
+      0,
+      2
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      14,
+      15
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      28,
+      29
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "보스 래쉬",
+    "k": "RASH",
+    "n": 4,
+    "r": [
+     [
+      0,
+      1
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      13,
+      13
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "Holy Forbidden",
+    "k": "STAGEX",
+    "n": 2,
+    "r": [
+     [
+      0,
+      0
+     ],
+     [
+      30,
+      30
+     ]
+    ],
+    "b": false
+   }
+  ],
+  "more": 5
+ }
+}

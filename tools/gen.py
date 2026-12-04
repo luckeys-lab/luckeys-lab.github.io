@@ -396,6 +396,15 @@ for _k,_v in _UX.items():
 # 🔗 12/2 럭키: 지도 링크는 그 자리가 보이는 확대 그림이 있을 때만 · 없으면 맵 이름만 글자로 (눌렀다가 실망 방지)
 _MLNK=re.compile(r'<a href="/vs/map\.html#m-[^"]*">(.*?)</a>')
 def _unlink(t):return t if '<a class="ucrop" href="/vs/map.html' in t else _MLNK.sub(r'\1',t)
+# 12/5 럭키: 처치 해금 → 그 몹이 나오는 스테이지·시간 (tools/proto/killspawn.py → kill_spawns.json)
+def _mins(rs):return '·'.join(f'{a}' if a==b else f'{a}~{b}' for a,b in rs[:3])+'분'
+for _k,_v in json.loads((D/'kill_spawns.json').read_text(encoding='utf-8')).items():
+    if not _v['where']:continue
+    _boss=all(w['b'] for w in _v['where'])
+    _ic=(f'<img class="ic" src="{_v["e"]["i"]}" alt="" loading="lazy">'+('' if _boss else esc(_v["e"]["n"])+' · ')) if _v['e'] else ''
+    _w=' · '.join(f'<a href="/vs/map.html#m-{w["k"].lower()}"><b>{esc(w["s"])}</b></a> {_mins(w["r"])}'+(' (보스)' if w['b'] and not _boss else '') for w in _v['where'])
+    _t=('📍 나오는 곳: ' if _boss else '📍 많이 나오는 곳: ')+_ic+_w+(f' 외 {_v["more"]}곳' if _v['more'] else '')+(' · 박쥐 종류 전부 기준 ❓' if _k=='DefeatManyBats' else '')
+    BTIP.setdefault(_k,[]).insert(0,_t)
 for _k in list(BTIP):BTIP[_k]=[_unlink(x) for x in BTIP[_k]]
 ICON2={'성장·진화':'📈','발견':'⚰️','특수':'🎯','레벨':'🆙','생존':'⏱','성장':'📈','처치 수':'💀','비밀':'🔒','진화':'✨','기타':'📦'}
 bc={}
