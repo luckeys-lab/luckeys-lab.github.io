@@ -1153,12 +1153,12 @@ for ck in [k for k in items if k.startswith('CH_') and not k.startswith('CH_EME'
     BRC['chars'].append({'c':cid,'ms':_MS.get(cid,1),'cn':it['n'],'ci':it.get('i'),'w':w,'wn':items.get(w0,{}).get('n',''),'wi':items.get(w0,{}).get('i'),'need':nd})
 for st in dict.fromkeys(MAINST):
     if st in BSN:BRC['stages'].append({'s':st,'sn':BSN[st],'need':_stneed.get(st,[])})
-# 🟣 12/2 럭키: 지금 할 수 있는 비밀을 추천 카드에 보라색 덤으로 (같은 스테이지 카드에 · 6칸에 안 셈)
+# 🟣 12/2 럭키: 지금 할 수 있는 비밀을 (need = 먼저 끝나야 하는 해금 · 12/4 반지·지아순타·우주 친구 추가) 추천 카드에 보라색 덤으로 (같은 스테이지 카드에 · 6칸에 안 셈)
 _YSK=['b-FindYellowSign']
-_SREC={'KissMe':('FOREST',[_YSK]),'CheeseAccident':('WAREHOUSE',[_YSK]),'BringMeBackThere':('TOWER',[]),'PureHeart':('CHAPEL',[_YSK]),
+_SREC={'KissMe':('FOREST',[_YSK]),'CheeseAccident':('WAREHOUSE',[_YSK]),'BringMeBackThere':('TOWER',[]),'PureHeart':('CHAPEL',[_YSK,['b-FindCoffinStage5']]),
  'BeAGoodBoy':('MOLISE',[]),'Master16':('SINKING',[]),'EdgeOfTheWorld':('GREENACRES',[_YSK]),'SlumsFlowers':('BONEZONE',[_YSK]),'BossRashBoss':('RASH',[]),
- 'UppercutReaper':('WAREHOUSE',[['s-CastThiefSpell']]),'GetRingOfRings':('BATCOUNTRY',[]),'PrincessShadow':('ASTRALSTAIR',[]),'BreakMazerellaWall':('EX_MAZERELLA',[]),
- 'HearTheThunder':('TOWERBRIDGE',[]),'WinCarloCart':('CARLOCART',[]),'BreakSpaceBounds':('SPAZIE',[]),'BatDragonsCount2':('FOREST',[_YSK,['b-BuyGreenEyesVizard']]),
+ 'UppercutReaper':('WAREHOUSE',[['s-CastThiefSpell']]),'GetRingOfRings':('BATCOUNTRY',[['b-FindApoplexy'],['b-FindChaosMalachite']]),'PrincessShadow':('ASTRALSTAIR',[]),'BreakMazerellaWall':('EX_MAZERELLA',[]),
+ 'HearTheThunder':('TOWERBRIDGE',[]),'WinCarloCart':('CARLOCART',[]),'BreakSpaceBounds':('SPAZIE',[['b-Survive20MinutesInSpace54']]),'BatDragonsCount2':('FOREST',[_YSK,['b-BuyGreenEyesVizard']]),
  'MaFaiPianooo':('LIBRARY',[['b-ObtainGraciasMirror']])}
 _SRW={r['id']:r for g in json.loads((D/'secrets.json').read_text(encoding='utf-8')) if g['key']=='base' for r in g['rows']}
 BRC['secs']=[{'id':'s-'+k,'st':[v[0]],'need':v[1],'t':_SRW[k]['d'],'rw':' · '.join(_SRW[k].get('rw') or [])} for k,v in _SREC.items() if k in _SRW]
