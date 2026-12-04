@@ -637,7 +637,8 @@ def _munl(n):
     u=_SUNL.get(n)
     if not u:return '<p class="munl">🔓 해금 : 기본 해금</p>'
     return f'<p class="munl">🔓 해금 : <a href="/vs/unlocks.html#b-{u[1]}">{esc(u[2])}</a></p>'
-_MTIP={'WHITEOUT':'💬 무기는 룬 트레이서 하나면 끝. 방어력 + 복제 반지 같이 올리고, 아르카나는 진주의 왈츠 · 근원 추천. 동굴 안에서 버티다가 회중시계 먹고, 적이 얼어 있을 때 다음 동굴로 달리기 (럭키)'}   # 12/3 럭키 플레이 팁
+_MTIP={'WHITEOUT':'💬 무기는 룬 트레이서 하나면 끝. 방어력 + 복제 반지 같이 올리고, 아르카나는 진주의 왈츠 · 근원 추천. 동굴 안에서 버티다가 회중시계 먹고, 적이 얼어 있을 때 다음 동굴로 달리기 (럭키)',
+ 'MACHINE':'⚠ 들어가면 아르카나 · 유물 · 황금알을 뺏김 → 기본 무기가 센 캐릭터(레다 · 분 마라비오) 추천 · 디렉터는 알아서 거리를 두니 그냥 계속 때리기 · 가면이 다 깨지면 해골 → 해골까지 다 깨면 끝 · 중간에 강제로 죽어도 디렉터가 살려줌'}   # 12/3 럭키 플레이 팁 · 12/4 에우다이모니아(럭키가 준 공략 글)
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 럭키: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
