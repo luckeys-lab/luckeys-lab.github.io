@@ -25,7 +25,7 @@ for k,v in list(items.items()):
     if v['n'].endswith('.'):name2id.setdefault(v['n'].rstrip('.'),k)
     if v.get('fn'):name2id.setdefault(v['fn'],k)
 # 짧은 이름이 다른 낱말 속에 들어간 경우 (가면 → 가면무도회) · 링크 안 함
-SKIPW=['가면무도회']
+SKIPW=['가면무도회','날개 달린','천둥의 근원']   # 12/4 이름 아닌 말
 
 def pop(name):
     """이름에 미리보기 걸기 (카드에 있으면)"""
@@ -71,7 +71,8 @@ def link_names(text):
     out=[];i=0;seen=set()
     for m in _LNRX.finditer(text):
         out.append(esc(text[i:m.start()]));n=m.group(0)
-        out.append(esc(n) if (n in seen or n in SKIPW) else pop(n));seen.add(n);i=m.end()
+        mid=m.start()>0 and '가'<=text[m.start()-1]<='힣'   # 12/4: 낱말 중간(다가가면 → 가면) = 이름 아님
+        out.append(esc(n) if (mid or n in seen or n in SKIPW) else pop(n));seen.add(n) if not mid else None;i=m.end()
     out.append(esc(text[i:]));return ''.join(out)
 
 # ---------- 디오라마 해금 ----------
@@ -730,7 +731,7 @@ _SNM={'MOLISE':'일 몰리제','BONEZONE':'뼈의 대지','GREENACRES':'푸른 �
 for _sid,_g in _SG.items():
     _mk=_g.get('m');_mn=next((m['n'] for m in _BMP if m['k']==_mk),_SNM.get(_mk,'')) if _mk else ''
     _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if (_mk in _MAPK and _sid in _CROP) else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))   # 12/2: 확대 그림 있는 비밀만 지도 링크
-    STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(esc(x) for x in _g['g'])
+    STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(link_names(x) for x in _g['g'])   # 12/4 럭키: 공략 줄에도 아이콘·설명 팝업
 # 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 럭키 확인)
 for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 · 여기서 위로 발코니')]:
     _c=_CROP.get(_sid)
