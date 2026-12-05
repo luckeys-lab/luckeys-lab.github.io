@@ -137,14 +137,14 @@
   var list=document.getElementById('ulist');
   if(list){
     var KEY='ll_chk',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-    var rows=[].slice.call(list.querySelectorAll('.ul'));var fT='',fS='',only=false,LOCK=list.dataset.lock==='1',showL=false,lb=null;
+    var rows=[].slice.call(list.querySelectorAll('.ul'));var fT='',fG='',fS='',only=false,LOCK=list.dataset.lock==='1',showL=false,lb=null;
     if(LOCK){lb=document.createElement('button');lb.type='button';lb.className='lockbtn';list.parentNode.insertBefore(lb,list.nextSibling);
       lb.addEventListener('click',function(){showL=!showL;apply()})}
     // 게임처럼: 먼저 필요한 해금(캐릭터·스테이지·유물)이 체크돼야 줄이 보임 · need = "a|b;c" (|는 또는, ;는 그리고)
     function locked(r){var nd=r.dataset.need;if(!LOCK||!nd)return false;return nd.split(';').some(function(g){return !g.split('|').some(function(k){return S[k]})})}
     function apply(){var n=0,nl=0;rows.forEach(function(r){var d=!!S[r.dataset.id];if(d)n++;r.classList.toggle('done',d);
         var lk=locked(r)&&!d;if(lk)nl++;r.classList.toggle('lock',lk);
-        var h=(fT&&r.dataset.type!==fT)||(fS&&r.dataset.scope!==fS)||(only&&d)||(lk&&!showL);r.classList.toggle('hide',h)});
+        var h=(fT&&r.dataset.type!==fT)||(fG&&r.dataset.grp&&r.dataset.grp!==fG)||(fS&&r.dataset.scope!==fS)||(only&&d)||(lk&&!showL);r.classList.toggle('hide',h)});
       [].forEach.call(list.querySelectorAll('.sec'),function(sec){var a=0,b=0;[].forEach.call(sec.querySelectorAll('.ul'),function(r){if(!r.classList.contains('lock'))b++;if(r.classList.contains('done'))a++});
         var sc=sec.querySelector('.sc');if(sc)sc.textContent=a+' / '+b});cpCount();
       try{document.dispatchEvent(new CustomEvent('llchk',{detail:'list'}))}catch(e){}
@@ -157,7 +157,7 @@
       c.addEventListener('change',function(){if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply()})});
     function bar(id,attr,set){var b=document.getElementById(id);if(!b)return;b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
       [].forEach.call(b.querySelectorAll('button'),function(x){x.classList.toggle('on',x===t)});set(t.dataset[attr]);apply()})}
-    bar('fType','f',function(v){fT=v});bar('fScope','s',function(v){fS=v});
+    bar('fType','f',function(v){fT=v});bar('fGrp','g',function(v){fG=v;[].forEach.call(list.querySelectorAll('.secblk'),function(x){x.style.display=(!v||v==='secret')?'':'none'});[].forEach.call(list.querySelectorAll('.lhd:not(.sh)'),function(x){x.classList.toggle('gh',v==='main'||v==='secret')});var sp=list.querySelector('.secblk details.spells');if(sp&&v==='secret')sp.open=true});bar('fScope','s',function(v){fS=v});
     var o=document.getElementById('onlyLeft');if(o){try{o.checked=localStorage.getItem('ll_only')==='1'}catch(e){}only=o.checked;
       o.addEventListener('change',function(){only=o.checked;try{localStorage.setItem('ll_only',only?'1':'0')}catch(e){}apply()})}
     apply();
@@ -167,7 +167,7 @@
     // 정렬: 🎮 게임 순서(기본) / 🧭 추천 순서 · 칸마다 추천 스위치 바로 아래 (11/27 럭키)
     var om='game';try{om=localStorage.getItem('ll_order')||'game'}catch(e){}
     var reord=function(){[].forEach.call(list.querySelectorAll('.sec'),function(sec){var rs=[].slice.call(sec.querySelectorAll(':scope > .ul[data-gi], :scope > .lhd'));if(!rs.length)return;[].forEach.call(sec.querySelectorAll(':scope > .lhd'),function(h){h.style.display=om==='game'?'':'none'});
-        rs.sort(function(a,b){return om==='game'?(a.dataset.gi-b.dataset.gi):(a.dataset.ord-b.dataset.ord)});rs.forEach(function(r){sec.appendChild(r)})});
+        rs.sort(function(a,b){return om==='game'?(a.dataset.gi-b.dataset.gi):(a.dataset.ord-b.dataset.ord)});rs.forEach(function(r){sec.appendChild(r)});[].forEach.call(sec.querySelectorAll(':scope > .secblk'),function(x){sec.appendChild(x)})});
       [].forEach.call(document.querySelectorAll('.lord [data-o]'),function(b){b.classList.toggle('on',b.dataset.o===om)})};
     document.addEventListener('click',function(e){var b=e.target.closest('.lord [data-o]');if(!b)return;om=b.dataset.o;try{localStorage.setItem('ll_order',om)}catch(x){}reord()});
     if(document.querySelector('.lord'))reord();
@@ -183,7 +183,7 @@
       [].forEach.call(sec.querySelectorAll('.ul'),function(r){var hit=!v||(/^\d+$/.test(v)?(r.querySelector('.n')||{}).textContent.replace(/\D/g,'')===v:r.textContent.indexOf(v)>=0);r.classList.toggle('qhide',!hit);if(v&&hit)r.classList.remove('hide')});
       if(!v)apply()});
     function goHash(){var h=location.hash.replace('#','');if(!h)return;var t=document.querySelector('[data-id="'+h+'"]');if(!t)return;
-      if(t.classList.contains('hide')){showL=true;fT='';fS='';only=false;apply()}t.open=true;var sc=t.closest('.sec');if(sc)sc.open=true;t.scrollIntoView({block:'center'})}
+      if(t.classList.contains('hide')){showL=true;fT='';fG='';fS='';only=false;var sb=t.closest('.secblk');if(sb)sb.style.display='';apply()}var spd=t.closest('details.spells');if(spd)spd.open=true;t.open=true;var sc=t.closest('.sec');if(sc)sc.open=true;t.scrollIntoView({block:'center'})}
     goHash();window.addEventListener('hashchange',goHash);
   }
   // 💾 세이브 → 체크 (공통) · 파일 핸들 연결(크롬·엣지)이면 다시 고르지 않고 최신 세이브를 다시 읽음
