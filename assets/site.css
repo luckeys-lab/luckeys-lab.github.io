@@ -616,3 +616,13 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .secblk{margin-top:14px}
 .lhd.sh{background:rgba(155,110,230,.15);border-color:#9B6EE6}
 .guide img.shd{display:block;width:64px;height:auto;image-rendering:pixelated;margin:6px 0;background:#3a6a32;padding:6px;border-radius:8px}
+/* 12/6 비밀 공략 페이지 */
+.smore{margin:6px 0 0}.smore a{font-weight:700;color:#A8730F}
+.spage h1{font-size:20px;line-height:1.45;margin:8px 0 12px}
+.spage .ul .bdy{display:block}
+.sgal{display:grid;gap:12px}
+.sshot{margin:0;border:1px solid rgba(230,184,79,.5);border-radius:10px;overflow:hidden;background:#111}
+.sshot img{display:block;width:auto;max-width:100%;max-height:520px;height:auto;margin:0 auto}
+.sshot figcaption{font-size:13px;padding:6px 10px;background:#1E2346;color:#fff}
+.sback{margin:16px 0}
+@media(min-width:760px){.sgal{grid-template-columns:1fr 1fr}}

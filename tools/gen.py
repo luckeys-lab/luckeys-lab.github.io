@@ -753,6 +753,7 @@ for _sid in ('KissMe','SlumsFlowers','EdgeOfTheWorld','KillThaReapa','CheeseAcci
 if 'KissMe' in STIP:STIP['KissMe']+='<br>🟣 이렇게 생긴 그림자가 나와요 (게임 그림 · 네스프리토를 검게)<img class="shd" src="/assets/vs/u/shadow_nesuferit.png" alt="그림자 네스프리토" loading="lazy">'   # 12/6 럭키
 if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (럭키)'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
+_SPG=set()   # 공략 페이지 있는 비밀 (아래에서 채움)
 def srow(r):
     t={'riddle':'수수께끼','spell':'주문','mod':'모드'}[r['kind']]
     title=r['d'] if r['kind']=='riddle' else (' · '.join(r['rw']) or r['d'])
@@ -761,7 +762,28 @@ def srow(r):
     rw=' · '.join(link_names(x) for x in r['rw'])
     return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="{t}" data-scope="공통">
 <summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(title)}</span><span class="k">{'🧩' if r['kind']=='riddle' else '🔑' if r['kind']=='spell' else '🎛️'} {t}</span></summary>
-<div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{ds}{('<p class="guide">'+STIP[r['id']]+'</p>') if r['id'] in STIP else ''}{sp}</div></details>'''
+<div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{ds}{(f'<p class="smore"><a href="/vs/secret/{r["id"].lower()}.html">📖 공략 페이지 보기 →</a></p>') if r['kind']=='riddle' and r['id'] in _SPG else ''}{('<p class="guide">'+STIP[r['id']]+'</p>') if r['id'] in STIP else ''}{sp}</div></details>'''
+# 📖 12/6 럭키: 비밀마다 공략 페이지 /vs/secret/<id>.html · 캡처 = assets/vs/s (럭키 플레이 · 합성은 표시)
+SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이의 두개골 · 붉은 심장 (노란색 신호 효과)'),('kissme_2.jpg','바닥의 붉은 심장 · 먼저 줍기'),('kissme_3.jpg','둘 다 들면 바닥에 파이가 생김'),('kissme_4.jpg','파이를 먹으며 계속 따라가기')],
+ 'CheeseAccident':[('cheese_1.jpg','일시정지 지도 · 치킨 모양 = 치즈 자리'),('cheese_2.jpg','바닥의 거대한 치즈'),('cheese_wolves.png','⚠ 합성 그림 · 늑대인간 7마리가 이렇게 몰려옴 (게임 그림으로 만듦 · 럭키 판에선 안 나옴)')],
+ 'BringMeBackThere':[('tower_1.jpg','일시정지 지도 · 탑 아래쪽으로'),('tower_2.jpg','계속 아래로 내려가기'),('tower_3.jpg','주변이 깜깜해지기 시작'),('tower_4.jpg','시야가 좁아진 끝에 거대한 구체(레다)'),('tower_5.jpg','계속 진행')]}
+_SPG.update(r['id'] for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle')
+(R/'_src/vs/secret').mkdir(parents=True,exist_ok=True)
+for _r in [r for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle']:
+    _sid=_r['id'];_rw=' · '.join(link_names(x) for x in _r['rw'])
+    _gal=''.join(f'<figure class="sshot"><img src="/assets/vs/s/{f}" alt="{esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f,c in SHOT.get(_sid,[]))
+    (R/f'_src/vs/secret/{_sid.lower()}.html').write_text(f'''title: 비밀 · {_r['d'][:40]} ({' · '.join(_r['rw'])})
+desc: 뱀파이어 서바이벌 비밀 공략 · {_r['d']} · 보상 {' · '.join(_r['rw'])} · 준비물 · 순서 · 플레이 캡처.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/secrets.html">비밀</a> › 공략</div>
+<div class="spage" id="ulist" data-group="secret">
+<h1>🧩 {esc(_r['d'])}</h1>
+<details class="ul" data-id="s-{esc(_sid)}" open><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">☑ 풀었으면 체크</span><span class="k">🧩 수수께끼</span></summary>
+<div class="bdy">{('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''}{('<p class="guide">'+STIP[_sid]+'</p>') if _sid in STIP else '<p class="guide">공략 준비 중 ❓</p>'}</div></details>
+{('<h2>📷 럭키 플레이 캡처</h2><div class="sgal">'+_gal+'</div>') if _gal else ''}
+<p class="sback"><a href="/vs/secrets.html#s-{esc(_sid)}">← 비밀 목록으로</a></p>
+</div>
+<div class="ad" data-slot="end"></div>
+''',encoding='utf-8')
 secs=[]
 for g in SEC:
     rd=[r for r in g['rows'] if r['kind']=='riddle'];spl=[r for r in g['rows'] if r['kind']!='riddle']
