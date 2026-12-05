@@ -750,6 +750,7 @@ for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조�
 _YS='<span class="ysn">🔒 먼저: <a href="/vs/unlocks.html#b-FindYellowSign">#50 노란색 신호</a> · 없으면 숨은 아이템·? 자리가 안 나옴</span><br>'
 for _sid in ('KissMe','SlumsFlowers','EdgeOfTheWorld','KillThaReapa','CheeseAccident','PureHeart'):
     if _sid in STIP:STIP[_sid]=_YS+STIP[_sid]
+if 'KissMe' in STIP:STIP['KissMe']+='<br>🟣 이렇게 생긴 그림자가 나와요 (게임 그림 · 네스프리토를 검게)<img class="shd" src="/assets/vs/u/shadow_nesuferit.png" alt="그림자 네스프리토" loading="lazy">'   # 12/6 럭키
 if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (럭키)'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 def srow(r):

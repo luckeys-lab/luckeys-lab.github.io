@@ -615,3 +615,4 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .lhd.gh{display:none!important}
 .secblk{margin-top:14px}
 .lhd.sh{background:rgba(155,110,230,.15);border-color:#9B6EE6}
+.guide img.shd{display:block;width:64px;height:auto;image-rendering:pixelated;margin:6px 0;background:#3a6a32;padding:6px;border-radius:8px}
