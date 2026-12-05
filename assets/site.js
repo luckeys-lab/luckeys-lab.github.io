@@ -189,12 +189,13 @@
   // 💾 세이브 → 체크 (공통) · 파일 핸들 연결(크롬·엣지)이면 다시 고르지 않고 최신 세이브를 다시 읽음
   var SAVE={
     apply:function(txt){var o=JSON.parse(txt),A=o.Achievements||[];
-      return Promise.all([fetch('/data/vs/ach_keys.json?v='+VER).then(function(x){return x.json()}),fetch('/data/vs/secret_keys.json?v='+VER).then(function(x){return x.json()})]).then(function(KK){
+      return Promise.all([fetch('/data/vs/ach_keys.json?v='+VER).then(function(x){return x.json()}),fetch('/data/vs/secret_keys.json?v='+VER).then(function(x){return x.json()}),fetch('/data/vs/secret_reward.json?v='+VER).then(function(x){return x.json()}).catch(function(){return {}})]).then(function(KK){
         var K=KK[0],SK=KK[1],AL={},SL={};A.forEach(function(a){AL[String(a).toLowerCase()]=1});(o.Secrets||[]).forEach(function(a){SL[String(a).toLowerCase()]=1});   // 대소문자 무시 (GetMagiStoneToLevel7)
         var S={};try{S=JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(e){}
         var r={nb:0,tb:0,ne:0,te:0,nd:0,td:0,ns:0,ts:SK.length,name:o.saveName||''};
         Object.keys(K).forEach(function(a){var k=K[a],ok=!!AL[a.toLowerCase()];if(/^b-/.test(k)){r.tb++;if(ok)r.nb++}else if(/^ed-/.test(k)){r.te++;if(ok)r.ne++}else{r.td++;if(ok)r.nd++}if(ok)S[k]=1;else delete S[k]});
-        SK.forEach(function(id){if(SL[id.toLowerCase()]){S['s-'+id]=1;r.ns++}else delete S['s-'+id]});
+        var RW=KK[2]||{},has=function(p){if(p[0]==='SKIN'){var c=p[1].split('/');return ((o.UnlockedSkinsV2||{})[c[0]]||[]).indexOf(c[1])>=0}return (o[p[0]]||[]).indexOf(p[1])>=0};   // 12/5 게임처럼: 보상이 이미 열려 있어도 찾은 비밀
+        SK.forEach(function(id){if(SL[id.toLowerCase()]||(RW[id]||[]).some(has)){S['s-'+id]=1;r.ns++}else delete S['s-'+id]});
         try{localStorage.setItem('ll_chk',JSON.stringify(S));localStorage.setItem('ll_saveinfo',JSON.stringify({t:Date.now(),name:r.name}))}catch(e){}
         var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[]};
         var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(/^EME_/.test(k))X.kc[k]=KC[k]});   // 지금은 디오라마 몹만 (본편은 우화집 만들 때)
