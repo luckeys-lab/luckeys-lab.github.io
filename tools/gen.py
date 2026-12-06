@@ -505,7 +505,8 @@ for _t,_d in DLCU.items():
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span><span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
-    DROWS[_t]='<div class="rsw rsoon"><span>'+('🧭' if _t in DRECO else '📋')+' <b>'+esc(_d['name'])+' · 해금 목록</b><small>'+('추천 순서 = 럭키 검수 중 ❓' if _t in DRECO else '공략 · 추천은 채우는 중이에요')+'</small></span></div><div class="lctl">'+_od+'<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'+chr(10).join(rr)
+    if _t=='cv':DROWS[_t]=RSW('cv','🦇 캐슬바니아')+chr(10).join(rr)   # 12/6 럭키: OTC 🧭 추천 스위치 (본편과 같은 엔진)
+    else:DROWS[_t]='<div class="rsw rsoon"><span>'+('🧭' if _t in DRECO else '📋')+' <b>'+esc(_d['name'])+' · 해금 목록</b><small>'+('추천 순서 = 럭키 검수 중 ❓' if _t in DRECO else '공략 · 추천은 채우는 중이에요')+'</small></span></div><div class="lctl">'+_od+'<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'+chr(10).join(rr)
     for r in rr:
         t=re.search(r'data-type="([^"]+)"',r).group(1);ALLT[t]=ALLT.get(t,0)+1
 afb=''.join(f'<button type="button" data-f="{t}">{ICA.get(t,"")} {t} {n}</button>' for t,n in sorted(ALLT.items(),key=lambda x:(x[0]=='기타',-x[1])))
@@ -1239,9 +1240,13 @@ _SREC={'KissMe':('FOREST',[_YSK]),'CheeseAccident':('WAREHOUSE',[_YSK]),'BringMe
 _SRW={r['id']:r for g in json.loads((D/'secrets.json').read_text(encoding='utf-8')) if g['key']=='base' for r in g['rows']}
 BRC['secs']=[{'id':'s-'+k,'st':[v[0]],'need':v[1],'t':_SRW[k]['d'],'rw':' · '.join(_SRW[k].get('rw') or [])} for k,v in _SREC.items() if k in _SRW]
 BRC['spells']=['s-'+r['id'] for r in _SRW.values() if r['kind']=='spell']
+_CVB=json.loads((D/'dlc/cv_breco.json').read_text(encoding='utf-8'))   # 🦇 12/6 OTC 추천 카드 (tools/proto/dlcreco.py)
+BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB['stages']
+for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':esc(u['text_fix']),'rw':' · '.join(u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
+for _u in DLCU['cv']['rows']:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':esc(_u['text']),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))
