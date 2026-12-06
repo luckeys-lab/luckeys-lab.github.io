@@ -22,6 +22,7 @@ def cond(cs,mistery=False):
         if t=='FindWeapons':c['items']+=L(u.get('RequiredWeapons'))
         if t=='FindItems':c['items']+=L(u.get('RequiredItems'))
         elif u.get('RequiredItems'):c['nitems']=c.get('nitems',[])+L(u.get('RequiredItems'))   # 누적 찾기 등 (점수엔 안 넣고 선행만)
+        if u.get('RequiredWeapons') and not (t.startswith('HaveLeveledWeapon') or t in('FindWeapons','CollectedWeapons')):c['nitems']=c.get('nitems',[])+L(u.get('RequiredWeapons'))   # 피해 총량 등 (선행 · 아이콘)
         if t=='HaveModifiers':c['mods']+=L(u.get('RequiredMofiers'))
         if t=='CollectedWeapons':c['coll']=c.get('coll',[])+L(u.get('RequiredWeapons'))   # 컬렉션에 한 번이라도 (판 상관없음)
         if t=='KillBossTypesInRun':c['boss']+=len(L(u.get('RequiredEnemyTypes')))

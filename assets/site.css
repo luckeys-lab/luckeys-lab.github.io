@@ -635,3 +635,7 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 
 .ul .uic{display:inline-flex;gap:3px;flex:none;align-items:center;margin-right:6px}.ul .uicn{display:inline-flex;width:26px;height:26px;border-radius:6px;background:rgba(0,0,0,.18);align-items:center;justify-content:center;cursor:pointer}.ul .uicn img{max-width:22px;max-height:22px;image-rendering:pixelated}
 @media (hover:none){#popbox{max-width:min(92vw,380px);font-size:15px}#popbox .ic.big{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}}
+
+.ul .uig{display:inline-flex;align-items:center;gap:2px}.ul .uig+.uig{margin-left:4px}.ul .uop{font-style:normal;font-size:12px;opacity:.7;margin:0 1px}
+@media (max-width:640px){.ul summary:has(.uevo){flex-wrap:wrap}.ul summary:has(.uevo) .uic{order:-1;flex-basis:100%;margin:0 0 4px 30px;flex-wrap:wrap;row-gap:4px}}
+.ul summary:has(.uig + .uig.uevo),.ul summary:has(.uevo + .uig){flex-wrap:wrap}.ul summary:has(.uig + .uig.uevo) .uic,.ul summary:has(.uevo + .uig) .uic{order:-1;flex-basis:100%;margin:0 0 4px 30px;flex-wrap:wrap;row-gap:4px}

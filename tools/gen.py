@@ -73,9 +73,14 @@ _LNRX=None
 _DLCN={}
 for _k,_v in items.items():
     if _v.get('nl'):_DLCN[(_v.get('g'),_v['n'])]=_k
-def uicons(keys):
-    h=''.join(f'<span class="pop uicn" data-pop="{k}" title="{esc(items[k]["n"])}"><img src="{items[k]["i"]}" alt="{esc(items[k]["n"])}" loading="lazy"></span>' for k in dict.fromkeys(keys) if k in items and items[k].get('i'))
-    return f'<span class="uic">{h}</span>' if h else ''
+_RIC=json.loads((D/'dlc/row_icons.json').read_text(encoding='utf-8'))   # 12/6 럭키: 조건 기준 (tools/proto/rowicons.py)
+def _ui(k):return f'<span class="pop uicn" data-pop="{k}" title="{esc(items[k]["n"])}"><img src="{items[k]["i"]}" alt="{esc(items[k]["n"])}" loading="lazy"></span>' if k in items and items[k].get('i') else ''
+def uicons(rk):
+    gs=[]
+    for g in _RIC.get(rk,[]):
+        h=''.join(('<i class="uop">'+x+'</i>') if x in('+','→') else _ui(x) for x in g)
+        if h.replace('<i class="uop">+</i>','').replace('<i class="uop">→</i>',''):gs.append(f'<span class="uig{" uevo" if "→" in g else ""}">{h}</span>')
+    return f'<span class="uic">{"".join(gs)}</span>' if gs else ''
 def rw_skills(parts,pre=('스킬','무기'),g=None):
     out=[]
     for r in parts:
@@ -227,7 +232,7 @@ for u in U['unlocks']:
     title=fixed
     _eo=json.loads((D/'dlc/reco.json').read_text(encoding='utf-8')).get('ed',{}).get('ed-%d'%u['n'])
     rows.append(f'''<details class="ul" data-id="ed-{u['n']}" data-type="{t}" data-scope="{scope}" data-gi="{u['n']}"{(' data-ord="%s"'%_eo[0]) if _eo else ''}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span>{uicons([name2id.get(FULL.get(c,c)) for c in chars]+rw_skills(u['reward'].split(' · ')))}<span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{hl(esc(title))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span>{uicons('ed-%d'%u['n'])}<span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{hl(esc(title))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {link_names(u['reward'])}</p>{q}<p>{badge}{(' · 📍 '+esc(loc)) if loc else ''}</p>{guide(u)}{need_note(u,'/vs/unlocks.html')}</div></details>''')
 types=sorted({ty(u['type']) for u in U['unlocks']},key=lambda t:(t=='기타',-sum(1 for u in U['unlocks'] if ty(u['type'])==t)))
 fb=''.join(f'<button type="button" data-f="{t}">{ICON.get(t,"")} {t} {sum(1 for u in U["unlocks"] if ty(u["type"])==t)}</button>' for t in types)
@@ -494,7 +499,7 @@ for i,u in enumerate(BU,1):
     title=u['text_fix']
     extra=''
     brows.append((u['group']!='추가',u['ord'],f'''<details class="ul" data-id="b-{u['id']}" data-grp="{'main' if u['group']!='추가' else 'extra'}" data-type="{t}" data-scope="{scope}" data-gi="{i}" data-ord="{u['ord']}"{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons(['CH_'+c for c in BCO0.get(u['id'],{}).get('chars',[])]+rw_skills(u['reward']))}<span class="tt">{esc(title)}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'])}<span class="tt">{esc(title)}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {rw}</p>{q}<p>{mode}{badge}</p>{gl}{need_note(u,'/vs/unlocks.html')}</div></details>'''))
 _bm=[h for m,o,h in sorted([x for x in brows if x[0]],key=lambda x:x[1])];_be=[h for m,o,h in sorted([x for x in brows if not x[0]],key=lambda x:x[1])];brows=_bm+_be
 btypes=sorted({bty(u['type']) for u in BU},key=lambda t:(t=='기타',-sum(1 for u in BU if bty(u['type'])==t)))
@@ -524,7 +529,7 @@ for _t,_d in DLCU.items():
         t=CATL[u['cat']];cb=' · '.join(esc(c) for c in u['char'])
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons([_DLCN.get((_t,c)) or name2id.get(c) for c in u['char']]+rw_skills(u['rw'],g=_t))}<span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'])}<span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
