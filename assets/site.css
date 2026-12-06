@@ -639,3 +639,8 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .ul .uig{display:inline-flex;align-items:center;gap:2px}.ul .uig+.uig{margin-left:4px}.ul .uop{font-style:normal;font-size:12px;opacity:.7;margin:0 1px}
 @media (max-width:640px){.ul summary:has(.uevo){flex-wrap:wrap}.ul summary:has(.uevo) .uic{order:-1;flex-basis:100%;margin:0 0 4px 30px;flex-wrap:wrap;row-gap:4px}}
 .ul summary:has(.uig + .uig.uevo),.ul summary:has(.uevo + .uig){flex-wrap:wrap}.ul summary:has(.uig + .uig.uevo) .uic,.ul summary:has(.uevo + .uig) .uic{order:-1;flex-basis:100%;margin:0 0 4px 30px;flex-wrap:wrap;row-gap:4px}
+
+/* 12/7 럭키: ➕ 같이 할 수 있는 것 (카드 안 펼치기) */
+.rbar .rmore{margin:6px 0 2px}.rbar .rmb{width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);color:inherit;border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}.rbar .rmore.on .rmb{border-style:solid}.rbar .rmore ul{margin-top:6px}
+/* 12/7 럭키: 층 순서 한 군데 (위 → 아래) · 팝업 카드 > 알림 제외 전부 */
+.dim{z-index:30}.rbar{z-index:38}.rbar.fab{z-index:45}.dock{z-index:46}.layer{z-index:47}.rbar.open{z-index:70}.map.full{z-index:80}.sguide{z-index:95}#popbox{z-index:110}.lltoast{z-index:120}
