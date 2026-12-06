@@ -114,6 +114,7 @@ def _needinfo():
 DLCU=json.loads((D/'dlc/unlocks.json').read_text(encoding='utf-8'))   # 11/27 · tools/proto/dlcall.py
 NEEDI=_needinfo()
 # 💡 본편 공략 한 줄 (확인된 것만 · 11/27)
+_BATD='📍 박쥐 드래곤 나오는 곳: <a href="/vs/map.html#m-forest"><b>광기의 숲</b></a> 위쪽 가운데 · <b>일 몰리제</b> 위쪽 · 일시정지 지도에 <b>?</b> 표시가 있어서 찾기 쉬움 (럭키)'   # 12/7
 BTIP={'BuyGlassMask':['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> 시작에서 <b>9시(왼쪽)로 한참</b> 달리면 상인 크산티아 (1분 반쯤 · 럭키 확인) · <b>10,000골드</b> · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열림<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 상인이 사라져요 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나와요'],
       'FindYellowSign':['📍 <b>달빛</b>에서 15분 → 트리나크리아 보스 → <b>Holy Forbidden</b>으로 이동 → 거기서 획득','⚠ 시간 제한 켜고 · 비밀 캐릭터 말고 · 노란색 신호를 얻을 때까지 15분마다 다시 보내져요','🏃 추천: <b>이동 속도 빠르고 잘 안 죽는 캐릭터</b>로 달리기 · 예: <span class="pop" data-pop="CH_CROCI">크로치 프리토</span> (이속 +30% · 부활 +1) · 럭키 추천','🔁 가다 죽어도 괜찮음 · 한 번 들어간 뒤엔 스테이지 선택에 <b>Hidden Ground</b>(Holy Forbidden)로 떠서 바로 다시 들어감 (럭키 확인)']}
 for _t,_d in DLCU.items():
@@ -373,6 +374,8 @@ def _crop(uid,k):
     c=_CROP.get(uid)
     return f'<a class="ucrop" href="/vs/map.html#m-{k.lower()}"><img src="{c["img"]}" alt="위치 확대" loading="lazy"></a>' if c and c['st']==k else ''
 _COFTXT={1:'출발하자마자 대각선으로 북동쪽 끝까지 · 관을 둘러싼 적을 다 잡아야 열림',2:'옆으로 긴 맵 · 출발점에서 동쪽으로 직진',3:'남동쪽 · 같은 맵 남쪽의 은하수 지도를 먼저 주우면 다른 맵에서도 관이 지도에 잘 보임',4:'⚠ 지도 물음표를 따라가면 헤맴 · 복도 왼쪽 벽을 따라 북쪽으로 → 반짝이는 거울로 들어가면 비밀방에 관',5:'남쪽으로 계속 · 줄지어 있는 묵주 3개를 지나 더 아래 · 5분쯤 강한 보스가 관 주변을 휩쓸어서 시작하자마자 내려가기'}   # 럭키 블로그 맵 ① (11/29)
+for _k in ('DefeatBatDragons','Dark_00Troubler'):BTIP.setdefault(_k,[]).insert(0,_BATD)
+BTIP.setdefault('CastForbiddenBox',[]).append('✏️ 게임 문구엔 "fobiddenbox"로 오타 · 실제 주문은 <b>forbiddenbox</b> (비밀 메뉴에 입력)')   # 12/7 럭키
 for _i,_st in enumerate(['FOREST','LIBRARY','WAREHOUSE','TOWER','CHAPEL'],1):   # 관 해금 (11/29)
     _m=next((m for m in _BMP if m['k']==_st),None);_c=next((o for o in _m['o'] if o['t']=='CFF'),None) if _m else None
     if _c:BTIP.setdefault('FindCoffinStage%d'%_i,[]).insert(0,f'🟡 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_m["n"])}</b></a> · 관은 시작에서 {_clock(_c["xm"],_c["ym"])}<br>{_COFTXT[_i]}'+_crop('FindCoffinStage%d'%_i,_st))

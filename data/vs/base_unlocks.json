@@ -3571,7 +3571,7 @@
  {
   "id": "CastForbiddenBox",
   "text": "과감하게 \"fobiddenbox\" 주문을 시전해 보세요.",
-  "text_fix": "과감하게 \"fobiddenbox\" 주문을 시전해 보세요.",
+  "text_fix": "과감하게 \"forbiddenbox\" 주문을 시전해 보세요.",
   "reward": [
    "스테이지 1665호실"
   ],
