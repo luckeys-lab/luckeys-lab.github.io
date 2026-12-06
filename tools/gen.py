@@ -19,9 +19,11 @@ for _k,_seq in IMG['order'].items():
     if c.get('s') and _byname.get(c['s']):c['si']=_byname[c['s']]
 esc=html.escape
 name2id={}
-for k,v in items.items(): name2id.setdefault(v['n'],k)
+for k,v in items.items():
+    if not v.get('nl'):name2id.setdefault(v['n'],k)   # nl = DLC 팝업 카드 (자동 링크 안 함 · 12/6)
 # 11/30: 끝에 마침표 붙은 게임 이름(녹색 눈의 가면.)도 · 캐릭터 풀네임(붉은 죽음의 가면)도 링크
 for k,v in list(items.items()):
+    if v.get('nl'):continue
     if v['n'].endswith('.'):name2id.setdefault(v['n'].rstrip('.'),k)
     if v.get('fn'):name2id.setdefault(v['fn'],k)
 # 짧은 이름이 다른 낱말 속에 들어간 경우 (가면 → 가면무도회) · 링크 안 함
@@ -66,6 +68,22 @@ def redir(path,target,dh):
 <meta name="robots" content="noindex"><script>location.replace('{target}'+location.search+(location.hash||'{dh}'))</script><meta http-equiv="refresh" content="0;url={target}{dh}"></head><body><a href="{target}{dh}">새 페이지로 이동</a></body></html>''',encoding='utf-8')
 
 _LNRX=None
+
+# 🖼️ 12/6 럭키: 해금 줄 앞 아이콘 (조건 캐릭터 · 보상 스킬) · 누르면 팝업 카드 (PC 마우스 올리면 · 폰 탭하면 크게)
+_DLCN={}
+for _k,_v in items.items():
+    if _v.get('nl'):_DLCN[(_v.get('g'),_v['n'])]=_k
+def uicons(keys):
+    h=''.join(f'<span class="pop uicn" data-pop="{k}" title="{esc(items[k]["n"])}"><img src="{items[k]["i"]}" alt="{esc(items[k]["n"])}" loading="lazy"></span>' for k in dict.fromkeys(keys) if k in items and items[k].get('i'))
+    return f'<span class="uic">{h}</span>' if h else ''
+def rw_skills(parts,pre=('스킬','무기'),g=None):
+    out=[]
+    for r in parts:
+        p_,_,nm=r.strip().partition(' ')
+        if p_ in pre:
+            k=_DLCN.get((g,nm)) if g else None
+            out.append(k or name2id.get(nm) or name2id.get(nm.rstrip('.')))
+    return [x for x in out if x]
 def link_names(text):
     """긴 이름부터 한 번에 찾기 · 이미 링크된 글자는 다시 안 건드림 (11/30 유리 가면 → 가면 쪼개짐 고침)"""
     global _LNRX
@@ -209,7 +227,7 @@ for u in U['unlocks']:
     title=fixed
     _eo=json.loads((D/'dlc/reco.json').read_text(encoding='utf-8')).get('ed',{}).get('ed-%d'%u['n'])
     rows.append(f'''<details class="ul" data-id="ed-{u['n']}" data-type="{t}" data-scope="{scope}" data-gi="{u['n']}"{(' data-ord="%s"'%_eo[0]) if _eo else ''}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span><span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{hl(esc(title))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span>{uicons([name2id.get(FULL.get(c,c)) for c in chars]+rw_skills(u['reward'].split(' · ')))}<span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{hl(esc(title))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {link_names(u['reward'])}</p>{q}<p>{badge}{(' · 📍 '+esc(loc)) if loc else ''}</p>{guide(u)}{need_note(u,'/vs/unlocks.html')}</div></details>''')
 types=sorted({ty(u['type']) for u in U['unlocks']},key=lambda t:(t=='기타',-sum(1 for u in U['unlocks'] if ty(u['type'])==t)))
 fb=''.join(f'<button type="button" data-f="{t}">{ICON.get(t,"")} {t} {sum(1 for u in U["unlocks"] if ty(u["type"])==t)}</button>' for t in types)
@@ -415,6 +433,7 @@ ICON2={'성장·진화':'📈','발견':'⚰️','특수':'🎯','레벨':'🆙'
 bc={}
 for u in BU: bc[u['type']]=bc.get(u['type'],0)+1
 bty=lambda t:t
+BCO0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['cond']
 brows=[]
 NMAIN=sum(1 for u in BU if u['group']!='추가')
 # ── 해금 줄 공통 틀 (11/30 럭키: 아이콘으로 친절하게 · DLC·OTC 대비 칸) ──
@@ -475,7 +494,7 @@ for i,u in enumerate(BU,1):
     title=u['text_fix']
     extra=''
     brows.append((u['group']!='추가',u['ord'],f'''<details class="ul" data-id="b-{u['id']}" data-grp="{'main' if u['group']!='추가' else 'extra'}" data-type="{t}" data-scope="{scope}" data-gi="{i}" data-ord="{u['ord']}"{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span><span class="tt">{esc(title)}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons(['CH_'+c for c in BCO0.get(u['id'],{}).get('chars',[])]+rw_skills(u['reward']))}<span class="tt">{esc(title)}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {rw}</p>{q}<p>{mode}{badge}</p>{gl}{need_note(u,'/vs/unlocks.html')}</div></details>'''))
 _bm=[h for m,o,h in sorted([x for x in brows if x[0]],key=lambda x:x[1])];_be=[h for m,o,h in sorted([x for x in brows if not x[0]],key=lambda x:x[1])];brows=_bm+_be
 btypes=sorted({bty(u['type']) for u in BU},key=lambda t:(t=='기타',-sum(1 for u in BU if bty(u['type'])==t)))
@@ -505,7 +524,7 @@ for _t,_d in DLCU.items():
         t=CATL[u['cat']];cb=' · '.join(esc(c) for c in u['char'])
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span><span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons([_DLCN.get((_t,c)) or name2id.get(c) for c in u['char']]+rw_skills(u['rw'],g=_t))}<span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']

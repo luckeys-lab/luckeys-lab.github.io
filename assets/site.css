@@ -632,3 +632,6 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .spage h1 small{font-size:.55em;color:#e66;margin-left:6px}
 
 .cpc.all{background:none;color:var(--sub);font-weight:600;font-size:12px;padding:2px 4px;opacity:.85}
+
+.ul .uic{display:inline-flex;gap:3px;flex:none;align-items:center;margin-right:6px}.ul .uicn{display:inline-flex;width:26px;height:26px;border-radius:6px;background:rgba(0,0,0,.18);align-items:center;justify-content:center;cursor:pointer}.ul .uicn img{max-width:22px;max-height:22px;image-rendering:pixelated}
+@media (hover:none){#popbox{max-width:min(92vw,380px);font-size:15px}#popbox .ic.big{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}}

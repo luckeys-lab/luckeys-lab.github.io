@@ -44,7 +44,7 @@
   var box=document.createElement('div');box.id='popbox';document.body.appendChild(box);var cur=null;
   // 카드 안 이름 자동 링크 (3글자 이상 · 자기 자신 제외)
   var NRX=null,NMAP={};
-  function mkrx(I){Object.keys(I).forEach(function(k){var n=I[k].n;if(!n||n.length<3||NMAP[n]||n.charAt(0)==='⚰')return;NMAP[n]=k});
+  function mkrx(I){Object.keys(I).forEach(function(k){var n=I[k].n;if(!n||n.length<3||NMAP[n]||n.charAt(0)==='⚰'||I[k].nl)return;NMAP[n]=k});
     var a=Object.keys(NMAP).sort(function(x,y){return y.length-x.length}).map(function(n){return esc(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});NRX=a.length?new RegExp(a.join('|'),'g'):null}
   function lk(t,self){t=esc(t);if(!NRX)return t;return t.replace(NRX,function(w){var k=NMAP[w];return (k&&k!==self)?'<span class="pop in" data-pop="'+k+'">'+w+'</span>':w})}
   function card(it,self){
