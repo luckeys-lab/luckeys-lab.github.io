@@ -767,6 +767,7 @@ def srow(r):
 SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이의 두개골 · 붉은 심장 (노란색 신호 효과)'),('kissme_2.jpg','바닥의 붉은 심장 · 먼저 줍기'),('kissme_3.jpg','둘 다 들면 바닥에 파이가 생김'),('kissme_4.jpg','파이를 먹으며 계속 따라가기')],
  'CheeseAccident':[('cheese_1.jpg','일시정지 지도 · 치킨 모양 = 치즈 자리'),('cheese_2.jpg','바닥의 거대한 치즈'),('cheese_wolves.png','⚠ 합성 그림 · 늑대인간 7마리가 이렇게 몰려옴 (게임 그림으로 만듦 · 럭키 판에선 안 나옴)')],
  'PureHeart':[('pureheart_1.jpg','발코니 끝 · 은두자 프리타를 들고 비둘기 두 마리와 함께 · 아래에 코스모'),('pureheart_2.jpg','캐릭터 선택 화면에 코스모 파보네 해금 🎉')],
+ 'BeAGoodBoy':[('molise_1.jpg','시작 · 시든 식물 (적을 하나도 죽이지 않기)'),('molise_2.jpg','식물을 치료하면 꽃이 핌 (10분 28초)'),('molise_3.jpg','캐릭터 선택 화면에 페피노 해금 🎉')],
  'BringMeBackThere':[('tower_1.jpg','일시정지 지도 · 탑 아래쪽으로'),('tower_2.jpg','계속 아래로 내려가기'),('tower_3.jpg','주변이 깜깜해지기 시작'),('tower_4.jpg','시야가 좁아진 끝에 거대한 구체(레다)'),('tower_5.jpg','계속 진행')]}
 _SPG.update(r['id'] for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle')
 (R/'_src/vs/secret').mkdir(parents=True,exist_ok=True)
