@@ -770,6 +770,7 @@ SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이
  'BeAGoodBoy':[('molise_1.jpg','시작 · 시든 식물 (적을 하나도 죽이지 않기)'),('molise_2.jpg','식물을 치료하면 꽃이 핌'),('molise_3.jpg','캐릭터 선택 화면에 페피노 해금 🎉')],
  'Master16':[('master16_1.jpg','장신구 칸을 채워가는 중 (왼쪽 위 아이콘들)'),('master16_2.jpg','죽지 않고 종료 → 캐릭터 선택 화면에 빅 트라우저 해금 🎉')],
  'EdgeOfTheWorld':[('edge_1.jpg','날개 달린 눈알이 떼로 몰려옴'),('edge_2.jpg','초록 격자 = 세계의 가장자리'),('edge_3.jpg','캐릭터 선택 화면에 MissingN▯ 해금 🎉')],
+ 'SlumsFlowers':[('slums_1.jpg','일시정지 지도 · 꽃밭 자리'),('slums_2.jpg','초록빛 꽃밭 안에 서 있기'),('slums_3.jpg','사신 무리가 몰려옴'),('slums_4.jpg','캐릭터 선택 화면에 가인스 보로스 해금 🎉')],
  'BringMeBackThere':[('tower_1.jpg','일시정지 지도 · 탑 아래쪽으로'),('tower_2.jpg','계속 아래로 내려가기'),('tower_3.jpg','주변이 깜깜해지기 시작'),('tower_4.jpg','시야가 좁아진 끝에 거대한 구체(레다)'),('tower_5.jpg','계속 진행')]}
 _SPG.update(r['id'] for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle')
 (R/'_src/vs/secret').mkdir(parents=True,exist_ok=True)
