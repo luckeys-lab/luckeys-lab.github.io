@@ -1,6 +1,6 @@
 # 12/6 럭키: 해금 줄 앞 아이콘 = 조건 기준 (캐릭터 · 스킬 · 진화는 [기본] + [패시브] → [진화형]) → data/vs/dlc/row_icons.json (python3 -I)
 import json,os,sys;R='/home/claude/luckeys-lab.github.io/';sys.path.insert(0,R+'tools')
-from reco_rule import cond
+from reco_rule import cond,extra
 C='/tmp/cards/cards/';D=R+'data/vs/';I=json.load(open(D+'items.json'))
 out={}
 def toks(c,K,KC,W):
@@ -43,7 +43,7 @@ DU=json.load(open(D+'dlc/unlocks.json'))
 for t_,cd in [('ms','moonspell'),('fs','foscari'),('em','chalcedony'),('og','firstblood'),('cv','thosepeople'),('ac','lemon'),('bm','bloodmoon')]:
     A=json.load(open(C+cd+'/achievement.json'));W=json.load(open(C+cd+'/weapon.json')) if os.path.exists(C+cd+'/weapon.json') else {}
     for u in DU[t_]['rows']:
-        r=A[u['id']]['raw'];t=toks(cond(r.get('UnlockConditions')),lambda w:'DW_'+w if 'DW_'+w in I else w,lambda c:'DC_'+c if 'DC_'+c in I else 'CH_'+c,W)
+        r=A[u['id']]['raw'];t=toks(extra(u['k'],cond(r.get('UnlockConditions'))),lambda w:'DW_'+w if 'DW_'+w in I else w,lambda c:'DC_'+c if 'DC_'+c in I else 'CH_'+c,W)
         if t:out[u['k']]=t
 json.dump(out,open(D+'dlc/row_icons.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),out.get('cv-TP_Jonathan_EvoGrenade') or [v for k,v in out.items() if k.startswith('cv-')][:3], out.get('b-ReachLV5'))

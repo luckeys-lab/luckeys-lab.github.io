@@ -1,7 +1,7 @@
 # 12/6 럭키: 추천 순서 공통 룰(tools/reco_rule.py) → DLC 해금 ord · data/vs/dlc/reco.json (python3 -I)
 # 입력: /tmp/cards/cards (PC yuhwa\vs_cards.zip) · 지금 = 디오라마(ed) · 캐슬바니아(cv)
 import json,sys,os;R='/home/claude/luckeys-lab.github.io/';sys.path.insert(0,R+'tools')
-from reco_rule import cond,order,score,evo_map,implicit_need
+from reco_rule import cond,order,score,evo_map,implicit_need,extra
 C='/tmp/cards/cards/';D=R+'data/vs/'
 out={}
 def prov_of(ach,key):
@@ -14,7 +14,7 @@ def prov_of(ach,key):
     return pv
 def run(U,A,W,key,kk,needf,IT={}):
     base,evos=evo_map(W);pv=prov_of(A,key);ireq={i:v['raw'].get('requiresItem') for i,v in IT.items() if v.get('raw',{}).get('requiresItem')}
-    cs={kk(u):cond(A[u['id']]['raw'].get('UnlockConditions'),A[u['id']]['raw'].get('mistery')) for u in U}
+    cs={kk(u):extra(kk(u),cond(A[u['id']]['raw'].get('UnlockConditions'),A[u['id']]['raw'].get('mistery'))) for u in U}
     nd={}
     for u in U:
         g=[list(x) for x in needf(u)]
@@ -62,7 +62,7 @@ for t,cd in TAB:
     for st in sts:cb['stages'].append({'s':st,'sn':SC[st]['ko']['stageName'],'need':sorted(pv.get(('S',st),[]))})
     base,evos=evo_map(WC)
     for u in U:
-        r=AC[u['id']]['raw'];c=cond(r.get('UnlockConditions'),r.get('mistery'));k=u['k']
+        r=AC[u['id']]['raw'];k=u['k'];c=extra(k,cond(r.get('UnlockConditions'),r.get('mistery')))
         if (c['kind']=='누적' and not c.get('coll')) or c['kind']=='특수':continue   # 누적 · 특수 = 카드 밖 (본편과 같음)
         rst=[x for cc in r.get('UnlockConditions') or [] for x in ([cc['RequiredStageType']] if isinstance(cc.get('RequiredStageType'),str) else cc.get('RequiredStageType') or [])]
         cb['rows'][k]={'g':t,'ak':0,'ch':c['chars'],'st':rst or sts,'nl':0,'w':[base(w) for w,_ in c['weap']]+[base(w) for w in c.get('coll',[])+[i for i in c['items'] if i in evos]],

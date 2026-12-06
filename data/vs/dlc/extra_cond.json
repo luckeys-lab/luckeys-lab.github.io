@@ -1,0 +1,5 @@
+{"_doc":"12/7 럭키 확인: 게임 조건 칸에 플레이 캐릭터가 빠진 해금 (문구엔 '○○로 / ○○와 함께') → 조건에 캐릭터 추가 · tools/reco_rule.py extra()",
+ "cv-TP_Relic_BlackDisk":{"chars":["TP_RICHTER"],"note":"리히터로 왕좌의 방 들어가서 데스 처치 (럭키)"},
+ "cv-TP_Maria_unlock":{"chars":["TP_SHANOA","TP_JUSTE"]},
+ "ms-MOON25_EvolveFestiveWinds":{"chars":["MIANG"]},
+ "bm-BMN15_Die7TimesWithFool":{"chars":["NAMELESSFOOL"]}}

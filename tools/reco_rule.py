@@ -91,3 +91,11 @@ def order(rows,need,conds,base_of=lambda w:w,evos=frozenset()):
         k=r['k']
         if k in grp:g,st=grp[k];od[k]=gmin[g]+st+0.001*i
     return od,{k:g for k,(g,_) in grp.items()}
+
+# ⑦ DLC 추가 조건: 게임 조건 칸에 빠진 플레이 캐릭터 (data/vs/dlc/extra_cond.json · 12/7 럭키 확인)
+import json as _j,os as _o
+_EX=_j.load(open(_o.path.join(_o.path.dirname(__file__),'..','data','vs','dlc','extra_cond.json'),encoding='utf-8'))
+def extra(k,c):
+    e=_EX.get(k)
+    if e:c['chars']=list(dict.fromkeys(c.get('chars',[])+e.get('chars',[])))
+    return c
