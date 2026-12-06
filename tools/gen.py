@@ -38,7 +38,7 @@ def pop(name):
 # ── 🗂 콘텐츠 틀 (11/26 럭키): 위 = 콘텐츠 아이콘 + 이름 · 왼쪽 = DLC 세로 탭 (모바일은 가로 줄) · 탭 주소 #base #ed … ──
 TABS=[('base','🧛','본편','#E8B23C'),('extra','➕','추가','#E8B23C'),('ms','🌙','문스펠','#78C8FF'),('fs','🌊','포스카리','#28B4AA'),('em','🚀','긴급회의','#F06EAA'),('og','🔫','작전 총기','#F58C28'),('cv','🦇','캐슬바니아','#A064DC'),('ed','💎','디오라마','#46BE5A'),('ac','🏛️','안테 챔버','#9696A0'),('bm','🌕','블러드문','#C8283C')]
 TST={'ed':'💡','base':'🧭','extra':'🧭'};TSTN={'💡':'공략 · 지도 · 추천까지','🧭':'해금 목록 + 추천','📋':'해금 · 비밀 목록만 (공략은 채우는 중)'}
-def cpage(icon,name,tabs,top='',wrap='',hide=()):
+def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab=''):
     side=[];body=[]
     for k,ic,lb,col in TABS:
         if k in hide:continue
@@ -47,6 +47,7 @@ def cpage(icon,name,tabs,top='',wrap='',hide=()):
             side.append(f'<span class="cpt-b off" title="준비 중"><i>{ic}</i><b>{lb}</b><small>준비 중</small></span>');continue
         stt=TST.get(k,'📋');side.append(f'<a class="cpt-b" href="#{k}" data-tab="{k}" style="--tc:{col}"><i>{ic}</i><b>{lb}</b><small class="cn"></small><em class="tst" title="{TSTN[stt]}">{stt}</em></a>')
         body.append(f'<div class="sec cpt" id="t-{k}" data-tab="{k}" data-lb="{ic} {lb}" style="--tc:{col}">\n{h}\n</div>')
+    if xtab:side.append(xtab)   # 12/6 럭키: 맨 끝 바로가기 칸 (비밀 주문)
     return f'''<div class="cp"><div class="cphead"><span class="cpi">{icon}</span><h1>{name}</h1><span class="cpn"></span><span class="cpc"></span></div>
 {top}
 <div class="cpw"><nav class="cpside" aria-label="DLC">{''.join(side)}</nav><div class="cpbody"{(' '+wrap) if wrap else ''}>{''.join(body)}</div></div></div>'''
@@ -509,7 +510,7 @@ NDLC=sum(len(d['rows']) for d in DLCU.values())
 (R/'_src/vs/unlocks.html').write_text(f'''title: 해금 {len(BU)+len(U["unlocks"])+NDLC}개 (본편 + DLC 전부)
 desc: 뱀파이어 서바이벌 해금 조건 전체 · 본편 · 추가 · 에메랄드 디오라마 · 문스펠 · 포스카리 · 긴급회의 · 작전 총기 · 캐슬바니아 · 안테 챔버 · 블러드문 DLC 탭으로 나눔 · 먼저 필요한 해금을 체크해야 다음 해금이 보임 · 게임 데이터 기준.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 해금</div>
-{cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+f'''<div class="fbar" id="fGrp"><button type="button" class="on" data-g="">전체</button><button type="button" data-g="main">🧛 본편 {NMAIN}</button><button type="button" data-g="extra">➕ 추가 {len(BU)-NMAIN}</button><button type="button" data-g="secret">🤫 비밀 <!--SECN--></button><label class="only"><input type="checkbox" id="onlyLeft"> 미해금만 보기</label></div>'''+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:])+'<!--SECROWS-->','ed':RSW('ed','💎 디오라마')+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows),**DROWS},hide={'extra'},top=f'''<p class="sub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
+{cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+f'''<div class="fbar" id="fGrp"><button type="button" class="on" data-g="">전체</button><button type="button" data-g="main">🧛 본편 {NMAIN}</button><button type="button" data-g="extra">➕ 추가 {len(BU)-NMAIN}</button><button type="button" data-g="secret">🤫 비밀 <!--SECN--></button><label class="only"><input type="checkbox" id="onlyLeft"> 미해금만 보기</label></div>'''+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:])+'<!--SECROWS-->','ed':RSW('ed','💎 디오라마')+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows),**DROWS},hide={'extra'},xtab='<a class="cpt-b cpt-x" href="/vs/secret/spells.html" style="--tc:#C8A0FF"><i>🔑</i><b>비밀 주문</b><small>143개</small></a>',top=f'''<p class="sub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
 ''',wrap='id="ulist" data-group="all" data-lock="1"')}
 <p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
@@ -837,8 +838,7 @@ json.dump([r['id'] for g in SEC for r in g['rows']],open(R/'data/vs/secret_keys.
 _g0=next(g for g in SEC if g['key']=='base');_rd=[r for r in _g0['rows'] if r['kind']=='riddle'];_sp=[r for r in _g0['rows'] if r['kind']!='riddle']
 _sg=lambda h:h.replace('<details class="ul" ','<details class="ul" data-grp="secret" ',1)
 _blk=f'''<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(_rd)} · 눌러서 공략 보기</div>
-{chr(10).join(_sg(srow(r)) for r in _rd)}
-<p class="smore spgo"><a href="/vs/secret/spells.html#sp-base">🔑 주문 · 모드 {len(_sp)}개 · 스포일러 페이지 →</a></p></div>'''
+{chr(10).join(_sg(srow(r)) for r in _rd)}</div>'''
 _up=R/'_src/vs/unlocks.html';_ut=_up.read_text(encoding='utf-8').replace('<!--SECROWS-->',_blk).replace('<!--SECN-->',str(len(_rd)))
 _up.write_text(_ut,encoding='utf-8')
 print('secrets',sum(len(g['rows']) for g in SEC))
