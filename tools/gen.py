@@ -37,7 +37,7 @@ def pop(name):
 
 # ── 🗂 콘텐츠 틀 (11/26 럭키): 위 = 콘텐츠 아이콘 + 이름 · 왼쪽 = DLC 세로 탭 (모바일은 가로 줄) · 탭 주소 #base #ed … ──
 TABS=[('base','🧛','본편','#E8B23C'),('extra','➕','추가','#E8B23C'),('ms','🌙','문스펠','#78C8FF'),('fs','🌊','포스카리','#28B4AA'),('em','🚀','긴급회의','#F06EAA'),('og','🔫','작전 총기','#F58C28'),('cv','🦇','캐슬바니아','#A064DC'),('ed','💎','디오라마','#46BE5A'),('ac','🏛️','안테 챔버','#9696A0'),('bm','🌕','블러드문','#C8283C')]
-TST={'ed':'💡','base':'🧭','extra':'🧭'};TSTN={'💡':'공략 · 지도 · 추천까지','🧭':'해금 목록 + 추천','📋':'해금 · 비밀 목록만 (공략은 채우는 중)'}
+TST={'ed':'💡','base':'🧭','extra':'🧭','cv':'🧭'};TSTN={'💡':'공략 · 지도 · 추천까지','🧭':'해금 목록 + 추천','📋':'해금 · 비밀 목록만 (공략은 채우는 중)'}
 def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab=''):
     side=[];body=[]
     for k,ic,lb,col in TABS:
@@ -52,7 +52,7 @@ def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab=''):
 {top}
 <div class="cpw"><nav class="cpside" aria-label="DLC">{''.join(side)}</nav><div class="cpbody"{(' '+wrap) if wrap else ''}>{''.join(body)}</div></div></div>'''
 def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
-    od='' if k=='ed' else '<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
+    od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
     return f'<div class="rsw" data-grp="{k}"><span>🧭 <b>{lb} 추천</b><small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어가요</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
@@ -204,7 +204,8 @@ for u in U['unlocks']:
     loc=' · '.join(x for x in [mp,zt] if x)
     q=f'<div class="fix">게임 원문: {esc(raw)}</div>' if fixed!=raw else ''
     title=fixed
-    rows.append(f'''<details class="ul" data-id="ed-{u['n']}" data-type="{t}" data-scope="{scope}"{need_attr(u)}>
+    _eo=json.loads((D/'dlc/reco.json').read_text(encoding='utf-8')).get('ed',{}).get('ed-%d'%u['n'])
+    rows.append(f'''<details class="ul" data-id="ed-{u['n']}" data-type="{t}" data-scope="{scope}" data-gi="{u['n']}"{(' data-ord="%s"'%_eo[0]) if _eo else ''}{need_attr(u)}>
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span><span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{hl(esc(title))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {link_names(u['reward'])}</p>{q}<p>{badge}{(' · 📍 '+esc(loc)) if loc else ''}</p>{guide(u)}{need_note(u,'/vs/unlocks.html')}</div></details>''')
 types=sorted({ty(u['type']) for u in U['unlocks']},key=lambda t:(t=='기타',-sum(1 for u in U['unlocks'] if ty(u['type'])==t)))
@@ -494,15 +495,17 @@ for r in brows+rows:
     t=re.search(r'data-type="([^"]+)"',r).group(1);ALLT[t]=ALLT.get(t,0)+1
 ICA=CATI
 afb=''.join(f'<button type="button" data-f="{t}">{ICA.get(t,"")} {t} {n}</button>' for t,n in sorted(ALLT.items(),key=lambda x:(x[0]=='기타',-x[1])))
-DROWS={}
+DROWS={};DRECO=json.loads((D/'dlc/reco.json').read_text(encoding='utf-8'))   # 12/6 추천 순서 공통 룰 (tools/reco_rule.py · tools/proto/dlcreco.py)
 for _t,_d in DLCU.items():
     ic=_d['name'].split(' ')[0];rr=[]
     for u in _d['rows']:
         t=CATL[u['cat']];cb=' · '.join(esc(c) for c in u['char'])
-        rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{need_attr(u)}>
+        _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
+        rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span><span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}</div></details>''')
-    DROWS[_t]='<div class="rsw rsoon"><span>📋 <b>'+esc(_d['name'])+' · 해금 목록</b><small>공략 · 추천은 채우는 중이에요</small></span></div><div class="lctl"><input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'+chr(10).join(rr)
+    _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
+    DROWS[_t]='<div class="rsw rsoon"><span>'+('🧭' if _t in DRECO else '📋')+' <b>'+esc(_d['name'])+' · 해금 목록</b><small>'+('추천 순서 = 럭키 검수 중 ❓' if _t in DRECO else '공략 · 추천은 채우는 중이에요')+'</small></span></div><div class="lctl">'+_od+'<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'+chr(10).join(rr)
     for r in rr:
         t=re.search(r'data-type="([^"]+)"',r).group(1);ALLT[t]=ALLT.get(t,0)+1
 afb=''.join(f'<button type="button" data-f="{t}">{ICA.get(t,"")} {t} {n}</button>' for t,n in sorted(ALLT.items(),key=lambda x:(x[0]=='기타',-x[1])))
