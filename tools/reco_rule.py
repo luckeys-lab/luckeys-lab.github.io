@@ -4,6 +4,7 @@
 #   ② 난이도 점수 (score): 시간 · 레벨 · 반전 등 모드 · 스킬/아이템 수 · 처치 · 특수/비밀 가산 · 누적 개수
 #   ③ 스킬 묶음 🔗: 같은 스킬의 레벨 → 진화는 붙여서 (묶음 안 가장 이른 순서에 맞추고 레벨 먼저)
 #   ④ 조건에 나오는 캐릭터 · 스킬을 주는 해금 = 먼저 (implicit_need · 12/6 DLC에서 requires 칸이 비어 있는 경우 보강)
+#   ⑥ 조건 아이템이 나오려면 필요한 유물(아이템 데이터 requiresItem)을 주는 해금 = 먼저
 #   ⑤ CollectedWeapons(컬렉션에 진화형) = 누적 · 진화형은 기본 스킬 묶음 🔗 진화 칸
 # DLC별 추가 조건은 dlcreco.py 에서 따로 (없으면 공통 룰만)
 def L(x):return [] if x is None else (x if isinstance(x,list) else [x])
@@ -20,6 +21,7 @@ def cond(cs,mistery=False):
         if t.startswith('HaveLeveledWeapon'):c['weap']+=[[w,u.get('RequiredLevel') or 0] for w in L(u.get('RequiredWeapons'))];c['evo']+=L(u.get('RequiredEvolvedWeapons'))
         if t=='FindWeapons':c['items']+=L(u.get('RequiredWeapons'))
         if t=='FindItems':c['items']+=L(u.get('RequiredItems'))
+        elif u.get('RequiredItems'):c['nitems']=c.get('nitems',[])+L(u.get('RequiredItems'))   # 누적 찾기 등 (점수엔 안 넣고 선행만)
         if t=='HaveModifiers':c['mods']+=L(u.get('RequiredMofiers'))
         if t=='CollectedWeapons':c['coll']=c.get('coll',[])+L(u.get('RequiredWeapons'))   # 컬렉션에 한 번이라도 (판 상관없음)
         if t=='KillBossTypesInRun':c['boss']+=len(L(u.get('RequiredEnemyTypes')))
@@ -50,15 +52,18 @@ def evo_map(weapons):
         while w in up and w not in seen:seen.add(w);w=up[w]
         return w
     return base,set(up)
-def implicit_need(k,c,prov,base=lambda w:w):
+def implicit_need(k,c,prov,base=lambda w:w,ireq={}):
     """④ 조건에 나오는 캐릭터·스킬(기본형)을 주는 해금 = 먼저 (게임 requires 칸이 비어 있어도)"""
     g=[]
     for ch in c.get('chars',[]):
         p=sorted(prov.get(('C',ch),set())-{k})
         if p:g.append(p)
-    for w in [w for w,_ in c.get('weap',[])]+c.get('evo',[])+c.get('items',[])+c.get('coll',[]):
+    for w in [w for w,_ in c.get('weap',[])]+c.get('evo',[])+c.get('items',[])+c.get('coll',[])+c.get('nitems',[]):
         p=sorted(prov.get(('I',base(w)),set())-{k})
         if p and p not in g:g.append(p)
+        for r in L(ireq.get(w)):   # ⑥ 그 아이템이 나오려면 필요한 유물 (예: 하트 리프레시 ← 종마 게이트)
+            p=sorted(prov.get(('I',r),set())-{k})
+            if p and p not in g:g.append(p)
     return g
 def order(rows,need,conds,base_of=lambda w:w,evos=frozenset()):
     """rows: [{'k':키,...}] · need: 키→[[또는…],…] · conds: 키→cond() → 키→ord (스킬 묶음 포함)"""

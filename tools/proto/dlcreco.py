@@ -12,13 +12,13 @@ def prov_of(ach,key):
             if r.get(f):pv.setdefault((t,r[f]),set()).add(key(i))
         for w in r.get('weaponListToUnlock') or []:pv.setdefault(('I',w),set()).add(key(i))
     return pv
-def run(U,A,W,key,kk,needf):
-    base,evos=evo_map(W);pv=prov_of(A,key)
+def run(U,A,W,key,kk,needf,IT={}):
+    base,evos=evo_map(W);pv=prov_of(A,key);ireq={i:v['raw'].get('requiresItem') for i,v in IT.items() if v.get('raw',{}).get('requiresItem')}
     cs={kk(u):cond(A[u['id']]['raw'].get('UnlockConditions'),A[u['id']]['raw'].get('mistery')) for u in U}
     nd={}
     for u in U:
         g=[list(x) for x in needf(u)]
-        for x in implicit_need(kk(u),cs[kk(u)],pv,base):
+        for x in implicit_need(kk(u),cs[kk(u)],pv,base,ireq):
             if x not in g:g.append(x)
         nd[kk(u)]=g
     od,gp=order([{'k':kk(u)} for u in U],nd,cs,base,evos)
@@ -26,10 +26,10 @@ def run(U,A,W,key,kk,needf):
 # 💎 디오라마
 EU=json.load(open(D+'ed/unlocks.json'))['unlocks'];A=json.load(open(C+'emeralds/achievement.json'));W=json.load(open(C+'emeralds/weapon.json'))
 _en={u['id']:u['n'] for u in EU}
-out['ed']=run(EU,A,W,lambda i:'ed-%d'%_en[i],lambda u:'ed-%d'%u['n'],lambda u:u['need'])
+out['ed']=run(EU,A,W,lambda i:'ed-%d'%_en[i],lambda u:'ed-%d'%u['n'],lambda u:u['need'],json.load(open(C+'emeralds/item.json')))
 # 🦇 캐슬바니아
 CU=json.load(open(D+'dlc/unlocks.json'))['cv']['rows'];A=json.load(open(C+'thosepeople/achievement.json'));W=json.load(open(C+'thosepeople/weapon.json'))
-out['cv']=run(CU,A,W,lambda i:'cv-'+i,lambda u:u['k'],lambda u:u['need'])
+out['cv']=run(CU,A,W,lambda i:'cv-'+i,lambda u:u['k'],lambda u:u['need'],json.load(open(C+'thosepeople/item.json')))
 # 🦇 OTC 추가 조건 ❓ (럭키 검수 전): 조건 칸 없는 "전부 진화 · 모든 스테이지 · 모험 완료" = 다른 해금이 다 끝나야 → 맨 뒤
 for u in CU:
     if u['n'] in (19,98,99,100,101,102,103,104):out['cv'][u['k']][0]+=900
