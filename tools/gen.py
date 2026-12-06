@@ -779,6 +779,7 @@ SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이
  'BreakMazerellaWall':[('maz_1.jpg','맵 위쪽에 거대 조각상 등장 · 빨간 빛 피하기'),('maz_2.jpg','거인이 남쪽으로 이동 → 멀찍이 따라가기'),('maz_3.jpg','계속 남쪽으로'),('maz_4.jpg','맵 아래 벽까지 내려온 거인'),('maz_5.jpg','토리노 해금 🎉')],
  'HearTheThunder':[('bridge_1.jpg','다리 위에 나타난 파란 오니'),('bridge_2.jpg','일시정지 지도로 위치 확인'),('bridge_3.jpg','파란 오니 처치 → 스코레지 오니 합류 🎉'),('bridge_4.jpg','캐릭터 선택 화면에 스코레지 오니')],
  'WinCarloCart':[('cart_1.jpg','시작하자마자 왼쪽으로 → 관을 지키는 교룬톤 5마리'),('cart_2.jpg','교룬톤 처치 → 관만 남음'),('cart_3.jpg','관 열기 → 교룬틴 합류 🎉')],
+ 'WestwoodsPreorder':[('preorder_1.jpg','출라레로 상점 열기 → 사전 주문하세요! 49,999골드'),('preorder_2.jpg','캐릭터 선택 화면에 세크레티노 닥슨 (구입 200,000골드)')],
  'BringMeBackThere':[('tower_1.jpg','일시정지 지도 · 탑 아래쪽으로'),('tower_2.jpg','계속 아래로 내려가기'),('tower_3.jpg','주변이 깜깜해지기 시작'),('tower_4.jpg','시야가 좁아진 끝에 거대한 구체(레다)'),('tower_5.jpg','계속 진행')]}
 _SPG.update(r['id'] for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle')
 (R/'_src/vs/secret').mkdir(parents=True,exist_ok=True)
