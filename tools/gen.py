@@ -743,7 +743,7 @@ for _sid,_g in _SG.items():
     _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if (_mk in _MAPK and _sid in _CROP) else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))   # 12/2: 확대 그림 있는 비밀만 지도 링크
     STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(link_names(x) for x in _g['g'])   # 12/4 럭키: 공략 줄에도 아이콘·설명 팝업
 # 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 럭키 확인)
-for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 · 여기서 위로 발코니')]:
+for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 자리 · 여기서 발코니로')]:
     _c=_CROP.get(_sid)
     if _c and _sid in STIP:STIP[_sid]+=f'<br>🟣 {esc(_cap)}<a class="ucrop" href="/vs/map.html#m-{_mk.lower()}"><img src="{_c["img"]}" alt="{esc(_cap)}" loading="lazy"></a>'
 # 🔒 12/1 럭키: 노란색 신호 = 전제조건 → 맨 위로 (공략 글 + 다른 블로그에서 같은 말 나오는 것만 · 나머지는 확인 중)
@@ -766,6 +766,7 @@ def srow(r):
 # 📖 12/6 럭키: 비밀마다 공략 페이지 /vs/secret/<id>.html · 캡처 = assets/vs/s (럭키 플레이 · 합성은 표시)
 SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이의 두개골 · 붉은 심장 (노란색 신호 효과)'),('kissme_2.jpg','바닥의 붉은 심장 · 먼저 줍기'),('kissme_3.jpg','둘 다 들면 바닥에 파이가 생김'),('kissme_4.jpg','파이를 먹으며 계속 따라가기')],
  'CheeseAccident':[('cheese_1.jpg','일시정지 지도 · 치킨 모양 = 치즈 자리'),('cheese_2.jpg','바닥의 거대한 치즈'),('cheese_wolves.png','⚠ 합성 그림 · 늑대인간 7마리가 이렇게 몰려옴 (게임 그림으로 만듦 · 럭키 판에선 안 나옴)')],
+ 'PureHeart':[('pureheart_1.jpg','발코니 끝 · 은두자 프리타를 들고 비둘기 두 마리와 함께 · 아래에 코스모'),('pureheart_2.jpg','캐릭터 선택 화면에 코스모 파보네 해금 🎉')],
  'BringMeBackThere':[('tower_1.jpg','일시정지 지도 · 탑 아래쪽으로'),('tower_2.jpg','계속 아래로 내려가기'),('tower_3.jpg','주변이 깜깜해지기 시작'),('tower_4.jpg','시야가 좁아진 끝에 거대한 구체(레다)'),('tower_5.jpg','계속 진행')]}
 _SPG.update(r['id'] for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle')
 (R/'_src/vs/secret').mkdir(parents=True,exist_ok=True)
@@ -1199,7 +1200,7 @@ for st in dict.fromkeys(MAINST):
     if st in BSN:BRC['stages'].append({'s':st,'sn':BSN[st],'need':_stneed.get(st,[])})
 # 🟣 12/2 럭키: 지금 할 수 있는 비밀을 (need = 먼저 끝나야 하는 해금 · 12/4 반지·지아순타·우주 친구 추가) 추천 카드에 보라색 덤으로 (같은 스테이지 카드에 · 6칸에 안 셈)
 _YSK=['b-FindYellowSign']
-_SREC={'KissMe':('FOREST',[_YSK]),'CheeseAccident':('WAREHOUSE',[_YSK]),'BringMeBackThere':('TOWER',[]),'PureHeart':('CHAPEL',[_YSK,['b-FindCoffinStage5']]),
+_SREC={'KissMe':('FOREST',[_YSK]),'CheeseAccident':('WAREHOUSE',[_YSK]),'BringMeBackThere':('TOWER',[]),'PureHeart':('CHAPEL',[_YSK]),
  'BeAGoodBoy':('MOLISE',[]),'Master16':('SINKING',[]),'EdgeOfTheWorld':('GREENACRES',[_YSK]),'SlumsFlowers':('BONEZONE',[_YSK]),'BossRashBoss':('RASH',[]),
  'UppercutReaper':('WAREHOUSE',[['s-CastThiefSpell']]),'GetRingOfRings':('BATCOUNTRY',[['b-FindApoplexy'],['b-FindChaosMalachite']]),'PrincessShadow':('ASTRALSTAIR',[]),'BreakMazerellaWall':('EX_MAZERELLA',[]),
  'HearTheThunder':('TOWERBRIDGE',[]),'WinCarloCart':('CARLOCART',[]),'BreakSpaceBounds':('SPAZIE',[['b-Survive20MinutesInSpace54']]),'BatDragonsCount2':('FOREST',[_YSK,['b-BuyGreenEyesVizard']]),
