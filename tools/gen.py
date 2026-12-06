@@ -774,6 +774,7 @@ SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이
  'BossRashBoss':[('rash_1.jpg','캐릭터 설정 · 최대 무기 1개'),('rash_2.jpg','아르카나 고르기'),('rash_3.jpg','무기 하나로 보스 래쉬 버티기'),('rash_4.jpg','캐릭터 선택 화면에 교룬톤 해금 🎉')],
  'CastThiefSpell':[('thief_1.jpg','비밀 메뉴 → 주문 시전 칸에 x-x1viiq 입력'),('thief_2.jpg','획득 창 · Exdash 잠금 해제 🎉')],
  'UnderTheCoffin':[('coffin_1.jpg','예전에 열었던 관 자리 (광기의 숲)'),('coffin_2.jpg','캐릭터 선택 화면에 무작위 해금 🎉')],
+ 'GetRingOfRings':[('bat_1.jpg','유물 2개 얻은 뒤 다시 들어가면 지도에 ? 표시'),('bat_2.jpg','맵 곳곳의 금반지 (반지 중의 반지)'),('bat_3.jpg','9개 모으면 배트 배트 배트 해금 🎉')],
  'BringMeBackThere':[('tower_1.jpg','일시정지 지도 · 탑 아래쪽으로'),('tower_2.jpg','계속 아래로 내려가기'),('tower_3.jpg','주변이 깜깜해지기 시작'),('tower_4.jpg','시야가 좁아진 끝에 거대한 구체(레다)'),('tower_5.jpg','계속 진행')]}
 _SPG.update(r['id'] for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle')
 (R/'_src/vs/secret').mkdir(parents=True,exist_ok=True)
