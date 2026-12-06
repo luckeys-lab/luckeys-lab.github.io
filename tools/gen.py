@@ -781,6 +781,7 @@ SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이
  'WinCarloCart':[('cart_1.jpg','시작하자마자 왼쪽으로 → 관을 지키는 교룬톤 5마리'),('cart_2.jpg','교룬톤 처치 → 관만 남음'),('cart_3.jpg','관 열기 → 교룬틴 합류 🎉')],
  'WestwoodsPreorder':[('preorder_1.jpg','출라레로 상점 열기 → 사전 주문하세요! 49,999골드'),('preorder_2.jpg','캐릭터 선택 화면에 세크레티노 닥슨 (구입 200,000골드)')],
  'BreakSpaceBounds':[('space_1.jpg','기본 맵 시작 위치 → 아래쪽으로'),('space_2.jpg','아래에 솟은 기둥들'),('space_3.jpg','3번째 기둥 타고 우주 쪽으로'),('space_4.jpg','우주에 혼자 있는 기둥 발견'),('space_5.jpg','기둥 위에 올라서면 해금 (하트는 안 보임) 🎉')],
+ 'BatDragonsCount2':[('dragon_1.jpg','광기의 숲 · 지도 위쪽 가운데 ? 자리'),('dragon_2.jpg','? 자리에 나타난 배트 드래곤 실루엣'),('dragon_3.jpg','배트 드래곤 1마리째와 싸우기'),('dragon_4.jpg','일 몰리제 · 지도 위쪽 ? 자리'),('dragon_5.jpg','일 몰리제에도 배트 드래곤 실루엣'),('dragon_6.jpg','배트 드래곤 2마리째와 싸우기'),('dragon_7.jpg','2마리째 처치 🎉')],
  'BringMeBackThere':[('tower_1.jpg','일시정지 지도 · 탑 아래쪽으로'),('tower_2.jpg','계속 아래로 내려가기'),('tower_3.jpg','주변이 깜깜해지기 시작'),('tower_4.jpg','시야가 좁아진 끝에 거대한 구체(레다)'),('tower_5.jpg','계속 진행')]}
 _SPG.update(r['id'] for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='riddle')
 (R/'_src/vs/secret').mkdir(parents=True,exist_ok=True)
