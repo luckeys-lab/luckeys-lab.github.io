@@ -37,7 +37,7 @@ def pop(name):
 
 # ── 🗂 콘텐츠 틀 (11/26 럭키): 위 = 콘텐츠 아이콘 + 이름 · 왼쪽 = DLC 세로 탭 (모바일은 가로 줄) · 탭 주소 #base #ed … ──
 TABS=[('base','🧛','본편','#E8B23C'),('extra','➕','추가','#E8B23C'),('ms','🌙','문스펠','#78C8FF'),('fs','🌊','포스카리','#28B4AA'),('em','🚀','긴급회의','#F06EAA'),('og','🔫','작전 총기','#F58C28'),('cv','🦇','캐슬바니아','#A064DC'),('ed','💎','디오라마','#46BE5A'),('ac','🏛️','안테 챔버','#9696A0'),('bm','🌕','블러드문','#C8283C')]
-TST={'ed':'💡','base':'🧭','extra':'🧭','cv':'🧭'};TSTN={'💡':'공략 · 지도 · 추천까지','🧭':'해금 목록 + 추천','📋':'해금 · 비밀 목록만 (공략은 채우는 중)'}
+TST={'ed':'💡','base':'🧭','extra':'🧭','ms':'🧭','fs':'🧭','em':'🧭','og':'🧭','cv':'🧭','ac':'🧭','bm':'🧭'};TSTN={'💡':'공략 · 지도 · 추천까지','🧭':'해금 목록 + 추천','📋':'해금 · 비밀 목록만 (공략은 채우는 중)'}
 def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab=''):
     side=[];body=[]
     for k,ic,lb,col in TABS:
@@ -54,6 +54,8 @@ def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab=''):
 def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
     od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
     return f'<div class="rsw" data-grp="{k}"><span>🧭 <b>{lb} 추천</b><small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어가요</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
+def GBAR(lb,n):   # 12/6 럭키: DLC 칸 탭 줄 + 미해금만 보기 (본편 #fGrp 와 같은 모양)
+    return f'<div class="fbar fgx"><button type="button" class="on" data-gx="">전체</button><button type="button" data-gx="1">{esc(lb)} {n}</button><label class="only"><input type="checkbox" class="onlyLeft"> 미해금만 보기</label></div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
     f=R/'_src'/path
@@ -505,8 +507,8 @@ for _t,_d in DLCU.items():
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span><span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
-    if _t=='cv':DROWS[_t]=RSW('cv','🦇 캐슬바니아')+chr(10).join(rr)   # 12/6 럭키: OTC 🧭 추천 스위치 (본편과 같은 엔진)
-    else:DROWS[_t]='<div class="rsw rsoon"><span>'+('🧭' if _t in DRECO else '📋')+' <b>'+esc(_d['name'])+' · 해금 목록</b><small>'+('추천 순서 = 럭키 검수 중 ❓' if _t in DRECO else '공략 · 추천은 채우는 중이에요')+'</small></span></div><div class="lctl">'+_od+'<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'+chr(10).join(rr)
+    _lb=_d['name']
+    DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr))+chr(10).join(rr)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름)
     for r in rr:
         t=re.search(r'data-type="([^"]+)"',r).group(1);ALLT[t]=ALLT.get(t,0)+1
 afb=''.join(f'<button type="button" data-f="{t}">{ICA.get(t,"")} {t} {n}</button>' for t,n in sorted(ALLT.items(),key=lambda x:(x[0]=='기타',-x[1])))
@@ -514,7 +516,7 @@ NDLC=sum(len(d['rows']) for d in DLCU.values())
 (R/'_src/vs/unlocks.html').write_text(f'''title: 해금 {len(BU)+len(U["unlocks"])+NDLC}개 (본편 + DLC 전부)
 desc: 뱀파이어 서바이벌 해금 조건 전체 · 본편 · 추가 · 에메랄드 디오라마 · 문스펠 · 포스카리 · 긴급회의 · 작전 총기 · 캐슬바니아 · 안테 챔버 · 블러드문 DLC 탭으로 나눔 · 먼저 필요한 해금을 체크해야 다음 해금이 보임 · 게임 데이터 기준.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 해금</div>
-{cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+f'''<div class="fbar" id="fGrp"><button type="button" class="on" data-g="">전체</button><button type="button" data-g="main">🧛 본편 {NMAIN}</button><button type="button" data-g="extra">➕ 추가 {len(BU)-NMAIN}</button><button type="button" data-g="secret">🤫 비밀 <!--SECN--></button><label class="only"><input type="checkbox" id="onlyLeft"> 미해금만 보기</label></div>'''+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:])+'<!--SECROWS-->','ed':RSW('ed','💎 디오라마')+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows),**DROWS},hide={'extra'},xtab='<a class="cpt-b cpt-x" href="/vs/secret/spells.html" style="--tc:#C8A0FF"><i>🔑</i><b>비밀 주문</b><small>143개</small></a>',top=f'''<p class="sub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
+{cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+f'''<div class="fbar" id="fGrp"><button type="button" class="on" data-g="">전체</button><button type="button" data-g="main">🧛 본편 {NMAIN}</button><button type="button" data-g="extra">➕ 추가 {len(BU)-NMAIN}</button><button type="button" data-g="secret">🤫 비밀 <!--SECN--></button><label class="only"><input type="checkbox" id="onlyLeft"> 미해금만 보기</label></div>'''+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:])+'<!--SECROWS-->','ed':RSW('ed','💎 디오라마')+GBAR('💎 디오라마',len(U['unlocks']))+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows),**DROWS},hide={'extra'},xtab='<a class="cpt-b cpt-x" href="/vs/secret/spells.html" style="--tc:#C8A0FF"><i>🔑</i><b>비밀 주문</b><small>143개</small></a>',top=f'''<p class="sub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
 ''',wrap='id="ulist" data-group="all" data-lock="1"')}
 <p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
@@ -1240,13 +1242,13 @@ _SREC={'KissMe':('FOREST',[_YSK]),'CheeseAccident':('WAREHOUSE',[_YSK]),'BringMe
 _SRW={r['id']:r for g in json.loads((D/'secrets.json').read_text(encoding='utf-8')) if g['key']=='base' for r in g['rows']}
 BRC['secs']=[{'id':'s-'+k,'st':[v[0]],'need':v[1],'t':_SRW[k]['d'],'rw':' · '.join(_SRW[k].get('rw') or [])} for k,v in _SREC.items() if k in _SRW]
 BRC['spells']=['s-'+r['id'] for r in _SRW.values() if r['kind']=='spell']
-_CVB=json.loads((D/'dlc/cv_breco.json').read_text(encoding='utf-8'))   # 🦇 12/6 OTC 추천 카드 (tools/proto/dlcreco.py)
+_CVB=json.loads((D/'dlc/dlc_breco.json').read_text(encoding='utf-8'))   # 🧭 12/6 DLC 전부 추천 카드 (tools/proto/dlcreco.py)
 BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB['stages']
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':esc(u['text_fix']),'rw':' · '.join(u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
-for _u in DLCU['cv']['rows']:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':esc(_u['text']),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''}
+for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':esc(_u['text']),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))

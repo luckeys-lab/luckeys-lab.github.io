@@ -107,7 +107,7 @@
   if(f1)fetch('/data/free.json?v='+VER).then(function(r){return r.json()}).then(function(j){var now=Date.now(),g=j.games.filter(function(x){return Date.parse(x.start)<=now&&now<Date.parse(x.end)});
     if(g.length)f1.textContent=g[0].title+(g.length>1?' 외 '+(g.length-1)+'개':'')+' · '+left(Date.parse(g[0].end)-now)+' 남음'}).catch(function(){});
   // 🧭 추천 범위 ON/OFF (11/27) · ll_rgrp · 처음엔 본편만
-  var GRPN={base:'🧛 본편 + 추가',ed:'💎 디오라마',cv:'🦇 캐슬바니아'};
+  var GRPN={base:'🧛 본편 + 추가',ed:'💎 디오라마',ms:'🌙 문스펠',fs:'🌊 포스카리',em:'🚀 긴급회의',og:'🔫 작전 총기',cv:'🦇 캐슬바니아',ac:'🏛️ 안테 챔버',bm:'🌕 블러드문'};
   var getG=function(){try{var g=JSON.parse(localStorage.getItem('ll_rgrp')||'null');if(g)return g}catch(e){}return {base:1}};
   var setG=function(g){try{localStorage.setItem('ll_rgrp',JSON.stringify(g))}catch(e){}try{document.dispatchEvent(new CustomEvent('llchk',{detail:'grp'}))}catch(e){}};
   var swDraw=function(){var G=getG();[].forEach.call(document.querySelectorAll('.rsw[data-grp]'),function(r){var on=!!G[r.dataset.grp];r.classList.toggle('on',on);var b=r.querySelector('.sw');b.setAttribute('aria-checked',on?'true':'false')})};
@@ -158,8 +158,9 @@
     function bar(id,attr,set){var b=document.getElementById(id);if(!b)return;b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
       [].forEach.call(b.querySelectorAll('button'),function(x){x.classList.toggle('on',x===t)});set(t.dataset[attr]);apply()})}
     bar('fType','f',function(v){fT=v});bar('fGrp','g',function(v){fG=v;[].forEach.call(list.querySelectorAll('.secblk'),function(x){x.style.display=(!v||v==='secret')?'':'none'});[].forEach.call(list.querySelectorAll('.lhd:not(.sh)'),function(x){x.classList.toggle('gh',v==='main'||v==='secret')});var sp=list.querySelector('.secblk details.spells');if(sp&&v==='secret')sp.open=true});bar('fScope','s',function(v){fS=v});
-    var o=document.getElementById('onlyLeft');if(o){try{o.checked=localStorage.getItem('ll_only')==='1'}catch(e){}only=o.checked;
-      o.addEventListener('change',function(){only=o.checked;try{localStorage.setItem('ll_only',only?'1':'0')}catch(e){}apply()})}
+    var oo=[].slice.call(document.querySelectorAll('#onlyLeft, .onlyLeft'));if(oo.length){try{only=localStorage.getItem('ll_only')==='1'}catch(e){}oo.forEach(function(o){o.checked=only;   // 12/6: DLC 칸마다 같은 체크 (하나 바꾸면 전부)
+      o.addEventListener('change',function(){only=o.checked;oo.forEach(function(x){x.checked=only});try{localStorage.setItem('ll_only',only?'1':'0')}catch(e){}apply()})})}
+    document.addEventListener('click',function(e){var b=e.target.closest('.fgx button');if(!b)return;[].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)})});
     apply();
     document.addEventListener('llchk',function(e){if(e.detail!=='bar'&&e.detail!=='save')return;try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}
       rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]});apply()});
@@ -297,7 +298,7 @@
       var fast=CH.slice().sort(function(a,b){return (b.ms||1)-(a.ms||1)})[0];res.forEach(function(r){if(r.o.gen&&fast&&(fast.ms||1)>1)r.o.hint='💡 이속 빠른 캐릭터면 편함 · 예: '+fast.cn+' 👟 +'+Math.round(((fast.ms||1)-1)*100)+'%'});
       return res}
     function calc(){var S=getS(),G=getG(),parts=[];
-      if(G.ed)parts.push(calcEd(S));if((G.base||G.extra||G.cv)&&BR)parts.push(calcBase(S,G));
+      if(G.ed)parts.push(calcEd(S));if(BR&&Object.keys(G).some(function(k){return G[k]&&k!=='ed'}))parts.push(calcBase(S,G));
       var srt=function(a,b){return ((b.ncs||0)-(a.ncs||0))||((b.nak||0)-(a.nak||0))||((b.nr||0)-(a.nr||0))||(b.pk.length-a.pk.length)||((b.mo||0)-(a.mo||0))||(b.ns-a.ns)||(a.tot-b.tot)||((b.o.ms||1)-(a.o.ms||1))},seen={},top=[];
       parts.forEach(function(p){p.sort(srt)});
       parts.forEach(function(p){for(var i=0;i<p.length;i++){if(!seen[p[i].o.c]){seen[p[i].o.c]=1;top.push(p[i]);break}}});   // 켠 칸마다 1장씩
@@ -305,7 +306,7 @@
       return {top:top,S:S}}
     function head(r){var o=r.o;return '<b>'+esc(o.cn)+'</b>'+(o.ms>1?' <em class="spd">👟 +'+Math.round((o.ms-1)*100)+'%</em>':'')+(o.c==='ANY'?'':' · '+esc(o.sk))+' · '+(r.md?'<span class="binv">🔄 인버스 모드</span>':'🌍 일반')}
     function draw(){if(!bar)return;var c=calc(),top=c.top,S=c.S;pinRec(top);
-      var one=top.length?head(top[0])+' → '+top[0].pk.map(function(x){return (x.id.charAt(0)==='b'?'#':x.id.slice(0,3)==='cv-'?'🦇':'💎')+RB[x.id].n}).join(' · '):'추천할 판이 없어요',cnt=top.length?top[0].pk.length:0;
+      var one=top.length?head(top[0])+' → '+top[0].pk.map(function(x){return ({b:'#',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'}[x.id.charAt(0)==='b'?'b':x.id.split('-')[0]]||'💎')+RB[x.id].n}).join(' · '):'추천할 판이 없어요',cnt=top.length?top[0].pk.length:0;
       // 접힘 = 왼쪽 아래 둥근 버튼 (11/26 럭키: 화면엔 페이지 내용만)
       if(mode!=='open'){bar.className='rbar fab'+(first?' hint':'');bar.innerHTML='<button type="button" class="rfab" data-m="open" title="추천 해금">🧭<span class="rlab">추천 해금</span>'+(cnt?'<i class="rcnt">'+cnt+'</i>':'')+'</button>';return}
       var h='<div class="rl"><span class="rtag">🧭 추천 해금</span><span class="rone">다음 판: '+one+'</span>'+(HAS?'<button type="button" class="rs" title="연결된 세이브를 다시 읽기">🔄 세이브</button>':'')+'<a class="rhelp" href="/vs/howto.html">❓ 사용법</a><button type="button" class="rx" data-m="min">닫기 ✕</button></div>';
@@ -319,7 +320,7 @@
         if(BR&&BR.secs&&(G.base||G.extra)){var su={};top.forEach(function(r){if(!r.b||!r.o.st)return;r.sec=BR.secs.filter(function(x){return !S[x.id]&&!su[x.id]&&x.st.indexOf(r.o.st)>=0&&x.need.every(function(g){return g.some(function(k){return S[k]})})});r.sec.forEach(function(x){su[x.id]=1})});
           if(S['b-FindForbiddenScroll']&&BR.spells){var ns=BR.spells.filter(function(k){return !S[k]}).length;if(ns)h+='<p class="rn">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secrets.html#base">비밀 페이지</a></p>'}}
         top.forEach(function(r){var o=r.o;h+='<div class="rc">'+(o.ci?'<img class="sp" src="'+o.ci+'" alt="">':'')+'<div class="rcb"><div class="rh2">'+head(r)+'</div>'+(o.c==='ANY'?'<div class="rw">본편 캐릭터도 OK</div>':o.gen?'<div class="rw">'+(o.hint||'💡 어떤 캐릭터로 해도 됨')+'</div>':'<div class="rw">'+(o.wi?'<img class="ic" src="'+o.wi+'" alt="">':'🗡️ ')+'시작 스킬 '+esc(o.wn)+'</div>')+(r.mo?'<div class="rw">💡 달빛 15분 · 시작 주변 패시브를 바로 줍기 · 👑 왕관 · 🧲 매혹구 · 💀 미치광이의 두개골 먼저 (럭키)</div>':'')+'<ul>'+
-          r.pk.map(function(x){var it=RB[x.id],op=openRow===x.id;return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(PEND[x.id]?' checked':'')+' aria-label="이번 판에 해냄"><a class="ri" data-r="'+x.id+'">'+(x.id.charAt(0)==='b'?'#':x.id.slice(0,3)==='cv-'?'🦇':'💎')+it.n+' '+(it.th||esc(it.t))+'</a>'+(it.rw&&it.rw.length?' <em class="rwi">→ 🎁 '+esc(Array.isArray(it.rw)?it.rw.join(' · '):it.rw)+'</em>':'')+(x.st?' <em class="st">🗡️ 시작 스킬</em>':'')+(x.lk?' <em class="lk">🎲 상자 운</em>':'')+
+          r.pk.map(function(x){var it=RB[x.id],op=openRow===x.id;return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(PEND[x.id]?' checked':'')+' aria-label="이번 판에 해냄"><a class="ri" data-r="'+x.id+'">'+({b:'#',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'}[x.id.charAt(0)==='b'?'b':x.id.split('-')[0]]||'💎')+it.n+' '+(it.th||esc(it.t))+'</a>'+(it.rw&&it.rw.length?' <em class="rwi">→ 🎁 '+esc(Array.isArray(it.rw)?it.rw.join(' · '):it.rw)+'</em>':'')+(x.st?' <em class="st">🗡️ 시작 스킬</em>':'')+(x.lk?' <em class="lk">🎲 상자 운</em>':'')+
             (op?'<div class="rdet"><label class="rck"><input type="checkbox" data-c="'+x.id+'"'+(S[x.id]?' checked':'')+'> 해금 완료</label><p class="rw2">🎁 보상 → '+esc(it.rw)+'</p>'+it.g+'<a class="go" href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a></div>':'')+'</li>'}).join('')+(r.sec||[]).map(function(x){return '<li class="rsec"><input type="checkbox" class="rq" data-q="'+x.id+'"'+(PEND[x.id]?' checked':'')+' aria-label="이번 판에 해냄"><a href="/vs/secrets.html#'+x.id+'">🟣 비밀 · '+esc(x.t)+'</a>'+(x.rw?' <em class="st">🎁 '+esc(x.rw)+'</em>':'')+'</li>'}).join('')+'</ul></div></div>'});
         var np=Object.keys(PEND).length;if(top.length)h+='<div class="rqbar">'+(np?'<button type="button" class="rqgo">✅ 체크한 '+np+'개 해금 완료</button>':'<small>판 끝나고 해낸 줄 앞 ☐ 를 눌러 모아 두고, 한 번에 완료할 수 있어요</small>')+'</div>';
         h+='</div>'}
