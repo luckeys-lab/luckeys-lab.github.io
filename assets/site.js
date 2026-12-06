@@ -119,7 +119,12 @@
     [].forEach.call(CP.querySelectorAll('.cpt'),function(p){var b=CP.querySelector('.cpt-b[data-tab="'+p.dataset.tab+'"] .cn'),t='',its=p.querySelectorAll('[data-col],[data-kill],[data-ch],[data-evo]');
       if(its.length){var kl=p.querySelector('[data-kill]');t=(X||(C&&!kl))?p.querySelectorAll('.sok').length+' / '+its.length:''+its.length}
       else{var a=0,n=0;[].forEach.call(p.querySelectorAll('.ul'),function(r){if(r.classList.contains('lock'))return;n++;if(r.classList.contains('done'))a++});if(n)t=a+' / '+n}
-      if(b)b.textContent=t;if(p.classList.contains('on')){var c=CP.querySelector('.cpc');if(c)c.textContent=t}})}
+      if(b)b.textContent=t;if(p.classList.contains('on')){var c=CP.querySelector('.cpc'),pb=CP.querySelector('#pbar');
+        if(pb){   // 12/6 럭키: 해금 페이지 = 위 제목 줄엔 전체(작게) · 막대는 지금 칸
+          var pt=CP.querySelector('#ptxt'),m=/(\d+) \/ (\d+)/.exec(t);if(pt)pt.textContent=t;if(m)pb.style.width=(+m[1]/(+m[2]||1)*100)+'%';
+          if(c){c.classList.add('all');c.textContent=window.LLALL?'전체 '+window.LLALL:''}
+          var sb=CP.querySelector('.cpsub');if(sb&&p.dataset.intro)sb.innerHTML=p.dataset.intro}
+        else if(c)c.textContent=t}})}
   if(CP){var tabs=[].slice.call(CP.querySelectorAll('.cpt-b[data-tab]')),pans=[].slice.call(CP.querySelectorAll('.cpt'));
     var act=function(k,save){var b=tabs.filter(function(x){return x.dataset.tab===k})[0];if(!b)return false;
       tabs.forEach(function(x){x.classList.toggle('on',x===b)});pans.forEach(function(p){p.classList.toggle('on',p.dataset.tab===k)});
@@ -149,7 +154,9 @@
         var sc=sec.querySelector('.sc');if(sc)sc.textContent=a+' / '+b});cpCount();
       try{document.dispatchEvent(new CustomEvent('llchk',{detail:'list'}))}catch(e){}
       if(lb){lb.style.display=nl?'':'none';lb.textContent=showL?'🔓 숨은 해금 다시 접기':'🔒 아직 숨은 해금 '+nl+'개 · 게임처럼 먼저 필요한 해금을 체크하면 나타나요 (눌러서 미리 보기)'}
-      var pt=document.getElementById('ptxt'),pb=document.getElementById('pbar');if(pt)pt.textContent=n+' / '+rows.length;if(pb)pb.style.width=(n/rows.length*100)+'%';
+      var pt=document.getElementById('ptxt'),pb=document.getElementById('pbar');window.LLALL=n+' / '+rows.length;
+      if(pb&&pb.closest('.cp')){var cc=document.querySelector('.cp .cpc');if(cc){cc.classList.add('all');cc.textContent='전체 '+window.LLALL}}
+      else{if(pt)pt.textContent=n+' / '+rows.length;if(pb)pb.style.width=(n/rows.length*100)+'%'}
       var y=document.getElementById('yay');if(!y&&pb){y=document.createElement('div');y.id='yay';y.className='yay';y.innerHTML='<img src="/assets/mascot_yay.svg" alt=""><div><b>전부 해금! 🎉</b><br>축하합니다. 다음 열쇠도 같이 찾아봐요.</div>';var pr=pb.closest('.prog');pr.parentNode.insertBefore(y,pr)}
       if(y)y.classList.toggle('show',rows.length>0&&n===rows.length)}
     rows.forEach(function(r){var c=r.querySelector('summary input');c.checked=!!S[r.dataset.id];
