@@ -626,3 +626,7 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .sshot figcaption{font-size:13px;padding:6px 10px;background:#1E2346;color:#fff}
 .sback{margin:16px 0}
 @media(min-width:760px){.sgal{grid-template-columns:1fr 1fr}}
+
+.ul.slink>summary{list-style:none}.ul.slink>summary::-webkit-details-marker{display:none}.ul.slink .tt{color:inherit;text-decoration:none;flex:1}.ul.slink .srw{display:block;font-size:.82em;color:var(--muted,#999);margin-top:2px}.ul.slink .k{color:var(--gold2)}
+.spgo{margin:12px 0;font-weight:700}.spl code{font-size:1.05em;color:var(--gold2);background:rgba(255,255,255,.06);padding:1px 6px;border-radius:4px;user-select:all}.spl small{display:block;opacity:.7}
+.spage h1 small{font-size:.55em;color:#e66;margin-left:6px}

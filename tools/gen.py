@@ -751,15 +751,20 @@ if 'KissMe' in STIP:STIP['KissMe']+='<br>🟣 이렇게 생긴 그림자가 나�
 if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (럭키)'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 _SPG=set()   # 공략 페이지 있는 비밀 (아래에서 채움)
-def srow(r):
-    t={'riddle':'수수께끼','spell':'주문','mod':'모드'}[r['kind']]
-    title=r['d'] if r['kind']=='riddle' else (' · '.join(r['rw']) or r['d'])
-    sp=f'<p>🔑 주문: <span class="spoil" title="눌러서 보기">{esc(r["spell"])}</span></p>' if r['spell'] else ''
-    ds=f'<p class="fix">{esc(r["d"])}</p>' if r['kind']!='riddle' and r['d'] else ''
-    rw=' · '.join(link_names(x) for x in r['rw'])
+def _sline(r):   # 12/6 럭키: 목록은 한 줄 설명
+    if r['kind']=='mod':return r['d'].split(' (게임 데이터엔')[0].split(' · ')[0]
+    return ' · '.join(r['rw'])+' 해금'
+def srow(r):   # 12/6 럭키: 수수께끼 = 한 줄 → 공략 페이지 · 주문은 /vs/secret/spells.html
+    if r['kind']=='riddle':
+        rw=' · '.join(r['rw'])
+        return f'''<details class="ul slink" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통">
+<summary><input type="checkbox" aria-label="비밀 체크"><a class="tt" href="/vs/secret/{r['id'].lower()}.html">{esc(r['d'])}{('<small class="srw">🎁 '+esc(rw)+'</small>') if rw else ''}</a><span class="k">📖 공략 →</span></summary></details>'''
+    t={'spell':'주문','mod':'모드'}[r['kind']]
+    rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
+    ds=r['d'].replace(' (게임 데이터엔 설명 없음 · 위키 참고)','') if r['d'] else ''
     return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="{t}" data-scope="공통">
-<summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(title)}</span><span class="k">{'🧩' if r['kind']=='riddle' else '🔑' if r['kind']=='spell' else '🎛️'} {t}</span></summary>
-<div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{ds}{(f'<p class="smore"><a href="/vs/secret/{r["id"].lower()}.html">📖 공략 페이지 보기 →</a></p>') if r['kind']=='riddle' and r['id'] in _SPG else ''}{('<p class="guide">'+STIP[r['id']]+'</p>') if r['id'] in STIP else ''}{sp}</div></details>'''
+<summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(_sline(r))}</span><span class="k">{'🔑' if r['kind']=='spell' else '🎛️'} {t}</span></summary>
+<div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{('<p class="fix">'+esc(ds)+(' <small>(게임 데이터엔 설명 없음 · 위키 참고)</small>' if '위키 참고' in r['d'] else '')+'</p>') if ds and ds!=_sline(r) else ''}<p class="spl">🔑 주문: <code>{esc(r['spell'])}</code> <small>비밀 메뉴 → 주문 칸에 입력</small></p></div></details>'''
 # 📖 12/6 럭키: 비밀마다 공략 페이지 /vs/secret/<id>.html · 캡처 = assets/vs/s (럭키 플레이 · 합성은 표시)
 SHOT={'KissMe':[('kissme_1.jpg','일시정지 지도 · ? 자리에 미치광이의 두개골 · 붉은 심장 (노란색 신호 효과)'),('kissme_2.jpg','바닥의 붉은 심장 · 먼저 줍기'),('kissme_3.jpg','둘 다 들면 바닥에 파이가 생김'),('kissme_4.jpg','파이를 먹으며 계속 따라가기')],
  'CheeseAccident':[('cheese_1.jpg','일시정지 지도 · 치킨 모양 = 치즈 자리'),('cheese_2.jpg','바닥의 거대한 치즈'),('cheese_wolves.png','⚠ 합성 그림 · 늑대인간 7마리가 이렇게 몰려옴 (게임 그림으로 만듦 · 럭키 판에선 안 나옴)')],
@@ -797,18 +802,31 @@ desc: 뱀파이어 서바이벌 비밀 공략 · {_r['d']} · 보상 {' · '.joi
 </div>
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
-secs=[]
+secs=[];_spsec={}
 for g in SEC:
     rd=[r for r in g['rows'] if r['kind']=='riddle'];spl=[r for r in g['rows'] if r['kind']!='riddle']
-    secs.append((g['key'],f'''<h3>🧩 수수께끼 {len(rd)}</h3>
-{chr(10).join(srow(r) for r in rd)}
-<details class="spells"><summary>🔑 주문 {len(spl)}개 · 스포일러 (눌러서 펼치기)</summary>
-{chr(10).join(srow(r) for r in spl)}
-</details>'''))
+    _spsec[g['key']]=spl
+    secs.append((g['key'],f'''<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g['key']}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>'''+(f'''<h3>🧩 수수께끼 {len(rd)} · 눌러서 공략 보기</h3>
+{chr(10).join(srow(r) for r in rd)}''' if rd else '')))
+_SPN={'base':'🧛 본편','ed':'💎 디오라마'}
+(R/'_src/vs/secret/spells.html').write_text(f'''title: 비밀 주문 · 모드 목록 (스포일러)
+desc: 뱀파이어 서바이벌 비밀 주문 전체 · 주문 입력으로 열리는 캐릭터 · 스테이지 · 스킬 · 게임 효과(모드) · 게임 데이터 기준.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/secrets.html">비밀</a> › 주문</div>
+<div class="spage" id="ulist" data-group="secret">
+<h1>🔑 비밀 주문 · 모드 <small>⚠ 스포일러</small></h1>
+<p class="sub">줄을 누르면 보상 · 설명 · 주문이 나옵니다 · 주문은 비밀 메뉴(메인 화면)에서 입력</p>
+<div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
+<div class="fbar"><label class="only"><input type="checkbox" id="onlyLeft"> 못 푼 것만 보기</label></div>
+{chr(10).join(f'<section class="sec" id="sp-{k}"><h2>{_SPN.get(k,k)} · {len(v)}개</h2><input class="lfind" type="search" placeholder="🔍 이름·주문으로 찾기" autocomplete="off">'+chr(10).join(srow(r) for r in v)+'</section>' for k,v in _spsec.items() if v)}
+<p class="sback"><a href="/vs/secrets.html">← 비밀 목록으로</a></p>
+</div>
+<p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
+<div class="ad" data-slot="end"></div>
+''',encoding='utf-8')
 (R/'_src/vs/secrets.html').write_text(f'''title: 비밀 (본편 + DLC)
 desc: 뱀파이어 서바이벌 비밀 전체. 수수께끼 문구 · 보상 · 비밀 주문(접어 둠) · 본편과 DLC 칸으로 나눔 · 게임 데이터 기준.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 비밀</div>
-{cpage('🤫','비밀',dict(secs),top='''<p class="sub">수수께끼는 게임 문구 그대로 · 주문은 스포일러라 접어 뒀습니다 · 주문 글자는 눌러야 보입니다</p>
+{cpage('🤫','비밀',dict(secs),top='''<p class="sub">수수께끼는 게임 문구 그대로 · 누르면 공략 페이지 · 주문은 스포일러라 따로 모았습니다</p>
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
 <div class="fbar"><label class="only"><input type="checkbox" id="onlyLeft"> 못 푼 것만 보기</label></div>''',wrap='id="ulist" data-group="secret"')}
 <p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
@@ -818,12 +836,10 @@ json.dump([r['id'] for g in SEC for r in g['rows']],open(R/'data/vs/secret_keys.
 # 12/5 럭키: 해금 페이지 탭 = 전체 · 본편 · 추가 · 비밀 → 본편 칸 맨 끝에 본편 비밀 (같은 체크 s-ID)
 _g0=next(g for g in SEC if g['key']=='base');_rd=[r for r in _g0['rows'] if r['kind']=='riddle'];_sp=[r for r in _g0['rows'] if r['kind']!='riddle']
 _sg=lambda h:h.replace('<details class="ul" ','<details class="ul" data-grp="secret" ',1)
-_blk=f'''<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 {len(_g0['rows'])} · 🧩 수수께끼 {len(_rd)}</div>
+_blk=f'''<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(_rd)} · 눌러서 공략 보기</div>
 {chr(10).join(_sg(srow(r)) for r in _rd)}
-<details class="spells"><summary>🔑 주문 · 모드 {len(_sp)}개 · 스포일러 (눌러서 펼치기)</summary>
-{chr(10).join(_sg(srow(r)) for r in _sp)}
-</details></div>'''
-_up=R/'_src/vs/unlocks.html';_ut=_up.read_text(encoding='utf-8').replace('<!--SECROWS-->',_blk).replace('<!--SECN-->',str(len(_g0['rows'])))
+<p class="smore spgo"><a href="/vs/secret/spells.html#sp-base">🔑 주문 · 모드 {len(_sp)}개 · 스포일러 페이지 →</a></p></div>'''
+_up=R/'_src/vs/unlocks.html';_ut=_up.read_text(encoding='utf-8').replace('<!--SECROWS-->',_blk).replace('<!--SECN-->',str(len(_rd)))
 _up.write_text(_ut,encoding='utf-8')
 print('secrets',sum(len(g['rows']) for g in SEC))
 
@@ -999,7 +1015,7 @@ for g in json.loads((D/'secrets.json').read_text(encoding='utf-8')):
     for r in g['rows']:
         for rw in r.get('rw',[]):
             _p,_,nm=rw.partition(' ');k=_cn.get(nm.rstrip('.').replace(' ',''))
-            if k:_UL.setdefault(k,[]).append([(f"🤫 비밀 · {r['d'][:40]}{'…' if len(r['d'])>40 else ''}" if r['d'] else '🤫 비밀 주문'),f"/vs/secrets.html#s-{r['id']}"])
+            if k:_UL.setdefault(k,[]).append([(f"🤫 비밀 · {r['d'][:40]}{'…' if len(r['d'])>40 else ''}" if r['d'] else '🤫 비밀 주문'),(f"/vs/secret/{r['id'].lower()}.html" if r['kind']=='riddle' else f"/vs/secret/spells.html#s-{r['id']}")])
 _onmap={o['t']:m['k'] for m in BMAP for o in m['o']}
 for k in _colk:
     for f in ('ul','u0','ux'):items[k].pop(f,None)
