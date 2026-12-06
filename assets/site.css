@@ -644,3 +644,10 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .rbar .rmore{margin:6px 0 2px}.rbar .rmb{width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);color:inherit;border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}.rbar .rmore.on .rmb{border-style:solid}.rbar .rmore ul{margin-top:6px}
 /* 12/7 럭키: 층 순서 한 군데 (위 → 아래) · 팝업 카드 > 알림 제외 전부 */
 .dim{z-index:30}.rbar{z-index:38}.rbar.fab{z-index:45}.dock{z-index:46}.layer{z-index:47}.rbar.open{z-index:70}.map.full{z-index:80}.sguide{z-index:95}#popbox{z-index:110}.lltoast{z-index:120}
+
+/* 12/7 OTC 구역 · 보스 분류 */
+.cvz{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin:10px 0;background:rgba(0,0,0,.12)}.cvz h3{margin:0 0 6px;font-size:16px}.cvz h3 small{font-weight:500;opacity:.8;margin-left:4px}
+.czn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--tc,#9b6dff);color:#fff;align-items:center;justify-content:center;font-size:13px;margin-right:4px}
+.cvx{font-size:13px;opacity:.9;margin:6px 0}.cvch{white-space:nowrap}.cvzu>summary{cursor:pointer;font-weight:700;margin:6px 0}
+.bcl{font-size:11px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.08);font-weight:600}.bcl.ev{background:rgba(255,90,140,.18);color:#ff8fb0}
+.cvfb li{line-height:1.6}

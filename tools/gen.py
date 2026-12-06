@@ -534,6 +534,7 @@ for _t,_d in DLCU.items():
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
     DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr))+chr(10).join(rr)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름)
+    if _t=='cv':CVROW={re.search(r'data-id="([^"]+)"',x).group(1):x for x in rr}   # 12/7 지도 구역별 해금
     for r in rr:
         t=re.search(r'data-type="([^"]+)"',r).group(1);ALLT[t]=ALLT.get(t,0)+1
 afb=''.join(f'<button type="button" data-f="{t}">{ICA.get(t,"")} {t} {n}</button>' for t,n in sorted(ALLT.items(),key=lambda x:(x[0]=='기타',-x[1])))
@@ -733,9 +734,31 @@ def _cvrow(b):
     img=f'<img class="ic" src="{b["i"]}" alt="">' if b['i'] else '💀 '
     dr=items.get(b['drop']) if b['drop'] else None
     drh=f' · 🎁 <span class="pop" data-pop="{b["drop"]}">'+(f'<img class="ic" src="{dr["i"]}" alt="">' if dr.get('i') else '')+f'{esc(dr["n"])}</span>' if dr else ''
-    sp=' · 🧛 리히터로만 · 이기면 엔딩' if b['k']=='DEATH' else ''
+    sp=' · 🧛 리히터로만 · 왕좌의 방 · 이기면 엔딩 + 블랙 디스크 (럭키)' if b['k']=='DEATH' else ''
+    _bc=CVZ['bcls'].get(str(b['no']),{});sp=(' · <b class="bcl ev">🎭 이벤트</b>' if _bc.get('c')=='event' else ' · <b class="bcl">🏰 일반</b>')+sp
     return f'<li class="ph{b["ph"]}" data-ph="{b["ph"]}"'+(f' data-rt="{b["no"]}"' if any(r["ok"] and r["to"]==b["no"] for r in CVM.get("routes",[])) else '')+f'><em class="cbn">{b["no"]}</em>{img}<span class="pop" data-pop="{b["t"]}">{esc(b["n"])}</span>{sp}{drh}</li>'
 _cvw=[o for o in CVM['pins'] if o['k']=='w'];_cvc=[o for o in CVM['pins'] if o['k']=='cof']
+# 🗺️ 12/7 럭키: 구역 = 게이트 → 다음 게이트 (보스 번호 순 = 로드맵) · 보스 분류 🏰 일반 · ⏱️ 필드 · 🎭 이벤트 (data/vs/cv/zones.json ← tools/proto/cvzones.py)
+CVZ=json.loads((D/'cv/zones.json').read_text(encoding='utf-8'));_CB={b['no']:b for b in CVM['bosses']}
+def _cvchip(t):
+    it=items.get(t) or items.get('DW_'+t) or {};k=t if t in items else 'DW_'+t
+    return f'<span class="pop cvch" data-pop="{k}">'+(f'<img class="ic" src="{it["i"]}" alt="">' if it.get('i') else '')+esc(it.get('n',t))+'</span>' if it else ''
+def _cvzone(z):
+    bs=''.join(f'<li><em class="cbn">{n}</em>'+(f'<img class="ic" src="{_CB[n]["i"]}" alt="">' if _CB[n]['i'] else '💀 ')+f'<span class="pop" data-pop="{_CB[n]["t"]}">{esc(_CB[n]["n"])}</span>'+(' · <b class="bcl ev">🎭 이벤트</b>' if CVZ['bcls'][str(n)]['c']=='event' else '')+(f' · 🎁 {_cvchip(_CB[n]["drop"])}' if _CB[n].get('drop') else '')+'</li>' for n in z['bosses'])
+    ex=' · '.join(x for x in [_cvchip(t) for t in z['cof']+z['items']] if x)
+    ul=[CVROW[k] for k in z['ul'] if k in CVROW]
+    goal=f'🎁 {esc(z["kn"])}' if z.get('drop') else esc(z['kn'])
+    return f'''<section class="cvz" id="cz{z["z"]}" data-ph="{z["ph"]}"><h3><b class="czn">{z["z"]}</b> 구역 <small>보스 #{z["bosses"][0]}~#{z["bosses"][-1]} → {goal}</small></h3>
+<ol class="mlist cvb">{bs}</ol>{('<p class="cvx">⚰️ · 🗡️ 근처: '+ex+'</p>') if ex else ''}{('<details class="cvzu"><summary>이 구역 해금 '+str(len(ul))+'</summary>'+chr(10).join(ul)+'</details>') if ul else ''}</section>'''
+def _fmin(wh):
+    bi=[w for w in wh if w[0]!='모든 구역'];al=sorted(set(m for _,ms in wh for m in ms));cm=sorted(set.intersection(*[set(ms) for _,ms in bi])) if bi else []
+    return ('어느 구역이든 '+'·'.join(map(str,cm))+'분' if cm else '')+((' · 구역 따라 '+'·'.join(map(str,[m for m in al if m not in cm]))+'분') if [m for m in al if m not in cm] else '')
+_cvf=''.join(f'<li><b>{esc(f["n"])}</b> · ⏱️ {_fmin(f["where"])}'+(' · 🔓 '+' · '.join(f'<a href="/vs/unlocks.html#{next(u["k"] for u in DLCU["cv"]["rows"] if u["n"]==n)}">🦇{n}</a>' for n in f['ul']) if f['ul'] else '')+'</li>' for f in CVZ['field'])
+CVZONES=f'''<h3>🗺️ 구역 · 로드맵 <small>게이트 → 다음 게이트 · 보스 번호 순서대로</small></h3>
+<p class="note">구역 = 보스 번호 순서로 잡다가 게이트(순간이동 유물)가 나오는 곳까지 · 🏰 일반 = 지도 자리에 고정 · 🎭 이벤트 = 조건이 있어야 나옴 · ⏱️ 필드 = 시간표대로 웨이브에 나옴 (지도 자리 없음)</p>
+{"".join(_cvzone(z) for z in CVZ["zones"])}
+<h3>⏱️ 필드 보스 {len(CVZ["field"])} <small>시간 되면 웨이브로 나옴 · 지도 자리 없음</small></h3>
+<ul class="mlist cvfb">{_cvf}</ul>'''
 MAPCV=f'''<p class="sub">캐슬바니아(Ode to Castlevania) 성 전체 지도 · 게임 맵 데이터로 표시 · 아이콘을 누르면 설명</p>
 <div class="cvflow"><b>진행 순서</b><ol><li>🔴 빨간 서클을 밟으면 보스 등장 · 게이트 보스를 잡으면 🌀 순간이동 포탈이 열림</li><li>🧛 <b>리히터 벨몬드</b>로 탑 꼭대기 왕좌의 방 → 드라큘라 관 → <b>데스</b>와 싸움 → 이기면 <b>엔딩</b> + 블랙 디스크</li><li>🌙 엔딩 후 = 에필로그 · 블랙 디스크로 새 보스·구역이 열리고, 켜켜히 쌓인 비밀을 얻으면 마지막 보스들까지</li></ol></div>
 <section class="bmap cvm" id="m-castle" data-f="a"><h2>드라큘라 성 <small>보스 {len(CVM["bosses"])} · 관 {len(_cvc)} · 장비 {len(_cvw)}</small></h2><p class="munl">🔓 해금 : 캐슬바니아(Ode to Castlevania) DLC가 있으면 바로 열림</p>
@@ -743,6 +766,7 @@ MAPCV=f'''<p class="sub">캐슬바니아(Ode to Castlevania) 성 전체 지도 �
 <div class="bmw"><div class="bmin"><img class="bmbg" src="{CVM["img"]}?v={hashlib.md5((R/CVM["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 지도" loading="lazy" width="{CVM["w"]}" height="{CVM["h"]}"><svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">{"".join(f'<polyline id="r-cv-{r["to"]}" data-from="{esc(r.get("fromn",""))}" points="{" ".join(f"{a},{b}" for a,b in r["pts"])}"/>' for r in CVM.get("routes",[]) if r["ok"])}</svg>{"".join(_cvpin(o) for o in CVM["pins"])}{"".join(_cvboss(b) for b in CVM["bosses"])}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
 <div class="cvr" data-n="0"><button type="button" class="cvrp" aria-label="이전">◀</button><span class="cvrl">🧭 길 안내 · ▶를 누르면 #1부터</span><button type="button" class="cvrn" aria-label="다음">▶</button></div>
 <p class="note">🧭 길 = 그 보스 차례에 열려 있는 🌀 포탈 중 가장 가까운 곳에서 걷는 길 (게임 벽 데이터 · 포탈 번호 ↔ 게이트 짝 ❓ 확인 중 · 잠긴 문은 아직 반영 안 됨) · ⭐ 시작 · 🟡 관 · 🟢 유물 · 💛 노란색 신호가 있으면 나오는 숨은 아이템 · 숫자 = 보스 순서 (노랑 = 언제든 · 하늘 = 블랙 디스크 후 · 파랑 = 켜켜히 쌓인 비밀 후) · 🌀 순간이동 포탈 · 소모품은 표시 안 함 · ⛶ 크게 보기 · 말파스는 25분에 어디서든 등장(하이퍼 해금)</p>
+{CVZONES}
 <h3>💀 보스 {len(CVM["bosses"])} <small>번호 순서대로 잡으면 편함 · 번호를 누르면 🧭 길</small></h3>
 <ul class="mlist cvb">{"".join(_cvrow(b) for b in CVM["bosses"])}</ul>
 <h3>⚰️ 관 {len(_cvc)}</h3><ul class="mlist">{"".join(f'<li class="mcof"><img class="ic" src="{o["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span> · {_PHN[o["ph"]]}</li>' for o in _cvc)}</ul>
