@@ -206,7 +206,7 @@
         var RW=KK[2]||{},has=function(p){if(p[0]==='SKIN'){var c=p[1].split('/');return ((o.UnlockedSkinsV2||{})[c[0]]||[]).indexOf(c[1])>=0}return (o[p[0]]||[]).indexOf(p[1])>=0};   // 12/5 게임처럼: 보상이 이미 열려 있어도 찾은 비밀
         SK.forEach(function(id){if(SL[id.toLowerCase()]||(RW[id]||[]).some(has)){S['s-'+id]=1;r.ns++}else delete S['s-'+id]});
         try{localStorage.setItem('ll_chk',JSON.stringify(S));localStorage.setItem('ll_saveinfo',JSON.stringify({t:Date.now(),name:r.name}))}catch(e){}
-        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[]};
+        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[]};
         var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(/^EME_/.test(k))X.kc[k]=KC[k]});   // 지금은 디오라마 몹만 (본편은 우화집 만들 때)
         try{localStorage.setItem('ll_extra',JSON.stringify(X))}catch(e){}
         try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return r})},
@@ -292,7 +292,7 @@
       var vis=Object.keys(B.rows).filter(function(k){var R=B.rows[k];return G[R.g]&&!S[k]&&RB[k]&&RB[k].need.every(function(g){return g.some(has)})});
       var CH=B.chars.filter(function(c){return ok(c.need)}),ST=B.stages.filter(function(x){return ok(x.need)}),inv=has(B.invk);
       CH.forEach(function(c){ST.forEach(function(st){var L=[];
-        vis.forEach(function(id){var R=B.rows[id];if(R.nl)return;if(R.ch.length&&R.ch.indexOf(c.c)<0)return;if(R.st.length&&R.st.indexOf(st.s)<0)return;if(R.inv&&!inv)return;if(st.s==='SINKING'&&(R.sec||0)>900)return;
+        vis.forEach(function(id){var R=B.rows[id];if(R.nl||R.add||R.solo)return;if(R.ch.length&&R.ch.indexOf(c.c)<0)return;if(R.st.length&&R.st.indexOf(st.s)<0)return;if(R.inv&&!inv)return;if(st.s==='SINKING'&&(R.sec||0)>900)return;
           var sc=R.sc+(early&&R.sec>=1800?2:0),lk=false,stt=false,bad=false;
           R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
           R.it.forEach(function(w){var l=B.lock[w];if(l&&l.indexOf(id)<0&&!l.some(has))bad=true});if(bad)return;
@@ -304,6 +304,9 @@
         // 12/1 럭키: 전용 해금 없는 카드 = 🧛 아무 캐릭터 (이속은 참고만) · 스테이지 전용 없으면 아무 스테이지 (달빛 15분 묶음은 그대로)
         var o=gc?{st:st.s,c:'B_ANY',cn:'🧛 아무 캐릭터',sk:(gs&&st.s!=='SINKING')?'📍 아무 스테이지':'📍 '+st.sn,ms:1,gen:1}:{st:st.s,c:'B_'+c.c,cn:c.cn,sk:(gs&&st.s!=='SINKING')?'📍 아무 스테이지':'📍 '+st.sn,wn:c.wn,ci:c.ci,wi:c.wi,ms:c.ms||1};
         res.push({o:o,md:0,pk:pk,more:more,tot:tot,ncs:ncs,ns:ns,nak:pk.reduce(function(t,x){return t+x.ak},0),nr:pk.filter(function(x){return x.rk}).length,mo:st.s==='SINKING'?1:0,b:1})})});
+      // 12/7 럭키: 혼자 하는 판(무기 없이 30분 등) = 그 해금만 카드 한 장
+      vis.forEach(function(id){var R=B.rows[id];if(!R.solo||(R.inv&&!inv))return;var st=ST.filter(function(x){return R.st.indexOf(x.s)>=0})[0];if(!st)return;
+        res.push({o:{st:st.s,c:'B_SOLO_'+id,cn:'🧛 아무 캐릭터',sk:'📍 '+st.sn,ms:1,gen:1,hint:'💡 이 해금은 혼자 하는 판이에요'},md:0,pk:[{id:id,sc:R.sc,lk:false,st:false,rk:0,ak:R.ak||0,sp:0}],more:[],tot:R.sc,ncs:1,ns:0,nak:R.ak||0,nr:0,mo:0,b:1})});
       var fast=CH.slice().sort(function(a,b){return (b.ms||1)-(a.ms||1)})[0];res.forEach(function(r){if(r.o.gen&&fast&&(fast.ms||1)>1)r.o.hint='💡 이속 빠른 캐릭터면 편함 · 예: '+fast.cn+' 👟 +'+Math.round(((fast.ms||1)-1)*100)+'%'});
       return res}
     function calc(){var S=getS(),G=getG(),parts=[];
@@ -327,10 +330,17 @@
         if(!gl.length)h+='<p class="rn">켜진 칸이 없어요 · 해금 페이지 각 칸 맨 위 🧭 스위치를 켜 주세요</p>';
         // 🟣 12/2: 지금 할 수 있는 비밀 = 같은 스테이지 카드에 덤 (전제조건 체크 · 한 번만)
         if(BR&&BR.secs&&(G.base||G.extra)){var su={};top.forEach(function(r){if(!r.b||!r.o.st)return;r.sec=BR.secs.filter(function(x){return !S[x.id]&&!su[x.id]&&x.st.indexOf(r.o.st)>=0&&x.need.every(function(g){return g.some(function(k){return S[k]})})});r.sec.forEach(function(x){su[x.id]=1})});
+          var hs=function(k){return !!S[k]},vok=function(k){return G[BR.rows[k].g]&&!S[k]&&RB[k]};
+          var ad=Object.keys(BR.rows).filter(function(k){return BR.rows[k].add&&vok(k)&&RB[k].need.every(function(g){return g.some(hs)})}),fb=top.filter(function(r){return r.b})[0];if(fb&&ad.length)fb.add=ad;   // 12/7 어느 판에서나 같이 → 첫 본편 카드에 한 번
+          if(BR.bsec){var BS={},blk=0,need={};BR.bsec.forEach(function(k){BS[k]=1});   // 12/7 럭키: 먼저 필요한 게 비밀뿐인 해금 → 비밀만 풀면 열림
+            var walk=function(k){if(need[k]||S[k]||!RB[k])return;need[k]=1;RB[k].need.forEach(function(g){if(!g.some(hs)){var x=g.filter(function(y){return BS[y]})[0];if(x)walk(x)}})};
+            Object.keys(BR.rows).forEach(function(k){if(BS[k]||!vok(k))return;var un=RB[k].need.filter(function(g){return !g.some(hs)});if(!un.length||!un.every(function(g){return g.some(function(y){return BS[y]})}))return;
+              var sub=un.map(function(g){return g.filter(function(y){return BS[y]})[0]});if(!sub.every(function(x){return RB[x].need.every(function(g){return g.some(hs)||g.some(function(y){return BS[y]})})}))return;blk++;sub.forEach(walk)});
+            var nk=Object.keys(need).sort(function(a,b){return RB[a].n-RB[b].n});if(blk&&nk.length)h+='<p class="rn">🤫 비밀 '+nk.length+'개만 풀면 해금 '+blk+'개가 더 열려요 (눌러서 보기) · '+nk.map(function(k){return '<span class="spoil">#'+RB[k].n+' '+esc(RB[k].t)+'</span>'}).join(' → ')+'</p>'}
           if(S['b-FindForbiddenScroll']&&BR.spells){var ns=BR.spells.filter(function(k){return !S[k]}).length;if(ns)h+='<p class="rn">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secrets.html#base">비밀 페이지</a></p>'}}
         top.forEach(function(r){var o=r.o;h+='<div class="rc">'+(o.ci?'<img class="sp" src="'+o.ci+'" alt="">':'')+'<div class="rcb"><div class="rh2">'+head(r)+'</div>'+(o.c==='ANY'?'<div class="rw">본편 캐릭터도 OK</div>':o.gen?'<div class="rw">'+(o.hint||'💡 어떤 캐릭터로 해도 됨')+'</div>':'<div class="rw">'+(o.wi?'<img class="ic" src="'+o.wi+'" alt="">':'🗡️ ')+'시작 스킬 '+esc(o.wn)+'</div>')+(r.mo?'<div class="rw">💡 달빛 15분 · 시작 주변 패시브를 바로 줍기 · 👑 왕관 · 🧲 매혹구 · 💀 미치광이의 두개골 먼저 (럭키)</div>':'')+'<ul>'+
           r.pk.map(LI=function(x){var it=RB[x.id],op=openRow===x.id;return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(PEND[x.id]?' checked':'')+' aria-label="이번 판에 해냄"><a class="ri" data-r="'+x.id+'">'+({b:'#',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'}[x.id.charAt(0)==='b'?'b':x.id.split('-')[0]]||'💎')+it.n+' '+(it.th||esc(it.t))+'</a>'+(it.rw&&it.rw.length?' <em class="rwi">→ 🎁 '+esc(Array.isArray(it.rw)?it.rw.join(' · '):it.rw)+'</em>':'')+(x.st?' <em class="st">🗡️ 시작 스킬</em>':'')+(x.lk?' <em class="lk">🎲 상자 운</em>':'')+
-            (op?'<div class="rdet"><label class="rck"><input type="checkbox" data-c="'+x.id+'"'+(S[x.id]?' checked':'')+'> 해금 완료</label><p class="rw2">🎁 보상 → '+esc(it.rw)+'</p>'+it.g+'<a class="go" href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a></div>':'')+'</li>'}).join('')+(r.sec||[]).map(function(x){return '<li class="rsec"><input type="checkbox" class="rq" data-q="'+x.id+'"'+(PEND[x.id]?' checked':'')+' aria-label="이번 판에 해냄"><a href="/vs/secrets.html#'+x.id+'">🟣 비밀 · '+esc(x.t)+'</a>'+(x.rw?' <em class="st">🎁 '+esc(x.rw)+'</em>':'')+'</li>'}).join('')+'</ul>'+((r.more&&r.more.length)?(function(){var mk=r.o.c+'@'+r.o.st,op=!!MOREOPEN[mk];   // 12/7: 새 창 아님 · 카드 안에서 펼치기 (겹치는 층 없음)
+            (op?'<div class="rdet"><label class="rck"><input type="checkbox" data-c="'+x.id+'"'+(S[x.id]?' checked':'')+'> 해금 완료</label><p class="rw2">🎁 보상 → '+esc(it.rw)+'</p>'+it.g+'<a class="go" href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a></div>':'')+'</li>'}).join('')+((r.add&&r.add.length)?'<li class="raddh">➕ 어느 판에서나 같이 할 수 있는 것</li>'+r.add.map(function(k){return LI({id:k}).replace('<li>','<li class="radd">')}).join(''):'')+(r.sec||[]).map(function(x){return '<li class="rsec"><input type="checkbox" class="rq" data-q="'+x.id+'"'+(PEND[x.id]?' checked':'')+' aria-label="이번 판에 해냄"><a href="/vs/secrets.html#'+x.id+'">🟣 비밀 · '+esc(x.t)+'</a>'+(x.rw?' <em class="st">🎁 '+esc(x.rw)+'</em>':'')+'</li>'}).join('')+'</ul>'+((r.more&&r.more.length)?(function(){var mk=r.o.c+'@'+r.o.st,op=!!MOREOPEN[mk];   // 12/7: 새 창 아님 · 카드 안에서 펼치기 (겹치는 층 없음)
             return '<div class="rmore'+(op?' on':'')+'"><button type="button" class="rmb" data-mk="'+esc(mk)+'">'+(op?'➖ 접기':'➕ 이 판에서 같이 할 수 있는 것 '+r.more.length+'개 더')+'</button>'+(op?'<ul>'+r.more.map(LI).join('')+'</ul>':'')+'</div>'})():'')+'</div></div>'});
         var np=Object.keys(PEND).length;if(top.length)h+='<div class="rqbar">'+(np?'<button type="button" class="rqgo">✅ 체크한 '+np+'개 해금 완료</button>':'<small>판 끝나고 해낸 줄 앞 ☐ 를 눌러 모아 두고, 한 번에 완료할 수 있어요</small>')+'</div>';
         h+='</div>'}

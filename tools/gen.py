@@ -977,7 +977,7 @@ else:
     _gi={k:v.get('raw',{}).get('contentGroup') for k,v in _cj('item').items()}
     _G={**_gw,**_ga,**_gi}
     _WR=_cj('weapon');_nod=lambda k:(not (_WR.get(k,{}).get('raw',{}).get('description') or '').strip('- ')) and not (k=='EX_PENSHIN' or k.startswith('EX_PENSHIN_EVO') or k=='EX_PENSHIN_UNION')   # 설명 없는 내부 무기(아르카나·소모품 효과) = 컬렉션 아님
-    _skip=lambda k:k.endswith('_COUNTER') or k.startswith('FOLLOWER_KNIFE') or k not in items or _nod(k)
+    _skip=lambda k:k.endswith('_COUNTER') or k.startswith('FOLLOWER_KNIFE') or k not in items or _nod(k) or k in ('BUBBLE_SUPPORT','TETRAFORCE')   # 12/7 게임 컬렉션에 없는 숨은 무기·패시브
     _all={'sk':[k for k in _wo if not _skip(k) and items[k]['t'] in('스킬','진화 스킬')],'pa':[k for k in _wo if not _skip(k) and items[k]['t']=='패시브'],
          'ar':[k for k in _ao if k in items],'re':[k for k in _io if k.startswith('RELIC_') and k in items and items[k].get('i') and _gi.get(k) in('BASE','EXTRA')],'co':[k for k in _io if k in items and items[k].get('t')=='소모품']}
     _bc={g:{c:[k for k in ks if (_G.get(k) or 'BASE')==G] for c,ks in _all.items()} for g,G in (('base','BASE'),('extra','EXTRA'))}
@@ -1306,6 +1306,22 @@ for u in BU:
     nl=1 if not st and any(i.startswith('RELIC_') and 'b-'+u['id'] in BRC['lock'].get(i,[]) for i in c.get('items',[])) else 0   # 유물 찾기인데 위치 모름 → 추천 조합에서 빼고 따로 안내
     o=BOVR.get(u['id'],{});st=o.get('st',st);nl=o.get('nl',nl)
     BRC['rows'][k]={'g':'base','ak':_akw(u),'ch':c.get('chars',[]),'st':st,'nl':nl,'w':[w[0] for w in c.get('weap',[])],'it':c.get('items',[]),'inv':'Inverse' in c.get('mods',[]),'rk':1 if any(r.split(' ')[0] in('스킬','패시브') for r in u['reward']) else 0,'sc':_bsc(dict(c,sec=o.get('sec',c.get('sec',0)))),'sec':o.get('sec',c.get('sec',0))}
+# 🃏 12/7 럭키: 특수(조건 칸 없음)도 문구대로 조건을 채워서 추천 카드에 묶기 (다크 아르카나 · 다르카소 선행은 해금 데이터 need 그대로)
+#   solo = 혼자 하는 판(무기 없이 등) · add = 어느 판에서나 같이 (카드마다 ➕ 같이 하기 · 묶음 수에 안 셈 · 지우기)
+BSPC={'Dark_00Troubler':{'ch':['EX_BIGTROUBLER'],'st':['FOREST'],'sec':1080,'it':['RELIC_RANDOMAZZO']},
+ 'Dark_01SpaceDude':{'ch':['SPACEDUDE']},'Dark_03Gazebo':{'ch':['YOLO']},'Dark_05Appunta':{'ch':['EX_ZIAPPUNTA']},
+ 'Dark_08ParaKooleo':{'ch':['EX_PARACOOLIO'],'sec':1560},'Dark_10Santa':{'ch':['SANTA']},'Dark_12Shemoon':{'ch':['SHEMOONITA'],'sec':1800},
+ 'Dark_13Chula':{'ch':['EX_CHULAREH']},'Dark_21Robert':{'ch':['TUPU']},
+ 'Dark_18Challenge':{'st':['GREENACRES'],'inv':True,'sec':1800,'solo':1},
+ 'Dark_19Challenge':{'st':['RASH'],'inv':True,'sec':900,'it':['RELIC_TRISECTION','RELIC_BRAVESTORY']},
+ 'Banish10Items':{'add':1},'Banish20Items':{'add':1},'Banish40Items':{'add':1},'Banish80Items':{'add':1}}
+for u in BU:
+    o=BSPC.get(u['id'])
+    if not o or BCO.get(u['id'],{}).get('kind')!='특수':continue
+    BRC['rows']['b-'+u['id']]={'g':'base','ak':_akw(u),'ch':o.get('ch',[]),'st':o.get('st',[]),'nl':0,'w':[],'it':o.get('it',[]),'inv':o.get('inv',False),'rk':0,
+        'sc':_bsc({'sec':o.get('sec',0),'mods':['Inverse'] if o.get('inv') else []})+2,'sec':o.get('sec',0),**({'solo':1} if o.get('solo') else {}),**({'add':1} if o.get('add') else {})}
+# 🤫 12/7 럭키: 선행이 비밀(주문 등)에 막힌 해금 → 카드 위에 "비밀만 풀면 열림" (비밀 b- 줄 목록)
+BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀']
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
     seen=set() if seen is None else seen
