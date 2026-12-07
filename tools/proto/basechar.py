@@ -7,7 +7,7 @@ nm={k:' '.join(x for x in (v['ko'].get('charName'),v['ko'].get('surname')) if x)
 used=set();out=[]
 for i,o in enumerate(B):
     n=o['name'];cand=[k for k,v in nm.items() if v==n] or [k for k,v in nm.items() if v and (v in n or n in v)]
-    cand=[k for k in cand if k not in used] or (['SCOREJ'] if n=='스코레지오니' else [])
+    cand=[k for k in cand if k not in used] or (['SCOREJ'] if n=='스코레지 오니' else [])
     if not cand:print('??',n);continue
     k=cand[0];used.add(k);r=C[k]['raw']
     src=IMG+'CH_%03d.png'%(i+2);img=None
