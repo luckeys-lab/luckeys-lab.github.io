@@ -206,7 +206,7 @@
         var RW=KK[2]||{},has=function(p){if(p[0]==='SKIN'){var c=p[1].split('/');return ((o.UnlockedSkinsV2||{})[c[0]]||[]).indexOf(c[1])>=0}return (o[p[0]]||[]).indexOf(p[1])>=0};   // 12/5 게임처럼: 보상이 이미 열려 있어도 찾은 비밀
         SK.forEach(function(id){if(SL[id.toLowerCase()]||(RW[id]||[]).some(has)){S['s-'+id]=1;r.ns++}else delete S['s-'+id]});
         try{localStorage.setItem('ll_chk',JSON.stringify(S));localStorage.setItem('ll_saveinfo',JSON.stringify({t:Date.now(),name:r.name}))}catch(e){}
-        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[]};
+        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[]};
         var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(/^EME_/.test(k))X.kc[k]=KC[k]});   // 지금은 디오라마 몹만 (본편은 우화집 만들 때)
         try{localStorage.setItem('ll_extra',JSON.stringify(X))}catch(e){}
         try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return r})},
