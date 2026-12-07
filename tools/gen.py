@@ -436,6 +436,7 @@ for _st,_v in _SREL.items():
     for _r in _v['r']:_RELST.setdefault(_r,(_st,0))
     for _r in _v['y']:_RELST.setdefault(_r,(_st,1))
 _RELHINT={'RELIC_BANGER':'시작하면 뜨는 초록 화살표 방향','RELIC_ATLAS':'보스를 잡다 보면 떨어짐'}   # 럭키 블로그 RUN 17 · RUN 20
+_RELHTML={'RELIC_DARKASSO':'<a href="#b-CastForbiddenBox">#196</a> <b>forbiddenbox</b> 주문으로 1665호실에 들어가서 방을 따라 <b>맨 아래(남쪽) 끝 방</b>까지 내려가면 다르카소를 얻을 수 있습니다.'}   # 12/7 럭키 · 지도 데이터 위치
 BSN0=json.loads((D/'base_cond.json').read_text(encoding='utf-8'))['stn']
 
 for _u in BU:
@@ -444,7 +445,7 @@ for _u in BU:
         if not _i.startswith('RELIC_'):continue
         if not RELLOC.get(_i) and _i in _RELST:
             _st,_yl=_RELST[_i];_sn=BSN0.get(_st,_st)
-            BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(esc(_RELHINT[_i]) if _i in _RELHINT else '자리는 확인 중'+(' · 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else '')))
+            BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(_RELHTML[_i] if _i in _RELHTML else esc(_RELHINT[_i]) if _i in _RELHINT else '자리는 확인 중'+(' · 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else '')))
         for _k,_n,_d in RELLOC.get(_i,[]):
             BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_k.lower()}"><b>{esc(_n)}</b></a> · {esc(("시작에서 "+_d) if "방향" in _d else _d)}'+_crop(_u['id'],_k))
 # 📍 12/1 블로그(RUN 글) + 게임 맵 데이터로 위치 한 줄 · 사진 = 블로그 캡처(luckeys-img) · 위치 확대 = 맵 데이터
