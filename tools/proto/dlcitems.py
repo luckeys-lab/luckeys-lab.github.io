@@ -28,6 +28,11 @@ for t,cd in TAB:
         sw=(v.get('raw') or {}).get('startingWeapon')
         I['DC_'+c]={'n':nm,'t':'캐릭터 · '+DU[t]['name'],'d':ko.get('description') or '','s':wn(sw) if sw else '','si':((I.get('DW_'+sw) or {}).get('i') or ico(t,cd,'w',sw) or (I.get(sw) or {}).get('i')) if sw else None,
                     'i':ico(t,cd,'c',c),'g':t,'nl':1};n+=1
+        _sk=[];_seen={sw}   # 12/7 럭키: 스킨마다 시작 스킬 다름 (OTC) → 팝업 카드에 [스킬 이름, 아이콘]
+        for _s in (v.get('raw') or {}).get('skins') or []:
+            _w=_s.get('startingWeapon')
+            if _w and _w not in _seen:_seen.add(_w);_sk.append([wn(_w),ico(t,cd,'w',_w) or (I.get(_w) or {}).get('i')])
+        if _sk:I['DC_'+c]['skw']=_sk
     for w,v in W.items():
         ko=v.get('ko') or {};r=v['raw']
         it={'n':ko.get('name') or w,'t':'스킬 · '+DU[t]['name'],'d':ko.get('description') or '','i':ico(t,cd,'w',w),'g':t,'nl':1}

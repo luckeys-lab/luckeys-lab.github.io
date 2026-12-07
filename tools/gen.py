@@ -75,9 +75,10 @@ for _k,_v in items.items():
     if _v.get('nl'):_DLCN[(_v.get('g'),_v['n'])]=_k
 _RIC=json.loads((D/'dlc/row_icons.json').read_text(encoding='utf-8'))   # 12/6 럭키: 조건 기준 (tools/proto/rowicons.py)
 def _ui(k):return f'<span class="pop uicn" data-pop="{k}" title="{esc(items[k]["n"])}"><img src="{items[k]["i"]}" alt="{esc(items[k]["n"])}" loading="lazy"></span>' if k in items and items[k].get('i') else ''
-def uicons(rk):
+def uicons(rk,txt=''):
     gs=[]
     for g in _RIC.get(rk,[]):
+        if len(g)==1 and f'class="pop cchip" data-pop="{g[0]}"' in txt:continue   # 글 속 캐릭터 박스가 있으면 앞 아이콘은 생략
         h=''.join(('<i class="uop">'+x+'</i>') if x in('+','→') else _ui(x) for x in g)
         if h.replace('<i class="uop">+</i>','').replace('<i class="uop">→</i>',''):gs.append(f'<span class="uig{" uevo" if "→" in g else ""}">{h}</span>')
     return f'<span class="uic">{"".join(gs)}</span>' if gs else ''
@@ -89,6 +90,47 @@ def rw_skills(parts,pre=('스킬','무기'),g=None):
             k=_DLCN.get((g,nm)) if g else None
             out.append(k or name2id.get(nm) or name2id.get(nm.rstrip('.')))
     return [x for x in out if x]
+
+# 🧍 12/7 럭키: 글 속 캐릭터 이름 → 그림 박스 [그림 이름 시작무기] · 누르면 팝업 카드 (스킨별 시작 스킬은 카드에)
+_CHIPN={}
+def _chipmap(g):
+    if g in _CHIPN and _CHIPN[g][2]:return _CHIPN[g][:2]
+    full={};short={}
+    for k,v in items.items():
+        if not (v.get('t','').startswith('캐릭터') and v.get('i')):continue
+        if g=='b' and (v.get('nl') or not k.startswith('CH_')):continue
+        if g!='b' and not (k.startswith('DC_') and v.get('g')==g):continue
+        full.setdefault(v['n'],k);sp=v['n'].split(' ')[0]
+        if ' ' in v['n'] and len(sp)>=2 and '&' not in v['n']:short.setdefault(sp,set()).add(k)
+    m=dict(full)
+    for sp,ks in short.items():
+        if len(ks)==1 and sp not in m:m[sp]=next(iter(ks))
+    # 게임 문구의 다른 표기 (지오바나 ↔ 지오반나 · 루치아 ↔ 루시아 …) = 조건 캐릭터가 하나인 해금 문구의 "○○로" 앞부분
+    _src=[('b-'+u['id'],u['text_fix']) for u in globals().get('BU',[])]+[('ed-%d'%u['n'],u['text']) for u in U['unlocks']]+[(u['k'],u['text']) for d in globals().get('DLCU',{}).values() for u in d['rows']]
+    for rk,tx in _src:
+        cs=[gk[0] for gk in _RIC.get(rk,[]) if len(gk)==1 and gk[0].startswith(('CH_','DC_')) and gk[0] in items and items[gk[0]].get('i')]
+        if len(cs)!=1:continue
+        k=cs[0];kg='b' if k.startswith('CH_') else items[k].get('g')
+        if kg!=g and not (g!='b' and kg=='b'):continue
+        mm=re.match(r"^(.+?)(?:으로|로)(?: |$)",tx)
+        if mm and 2<=len(mm.group(1))<=14 and mm.group(1) not in m and '아무' not in mm.group(1):m[mm.group(1)]=k
+    rx=re.compile('(<[^>]+>)|('+'|'.join(map(re.escape,sorted((esc(n) for n in m),key=len,reverse=True)))+')') if m else None
+    _CHIPN[g]=({esc(n):k for n,k in m.items()},rx,'BU' in globals() and 'DLCU' in globals());return _CHIPN[g][:2]
+def chip(k):
+    it=items[k];return f'<span class="pop cchip" data-pop="{k}"><img class="cci" src="{it["i"]}" alt=""><b>{esc(it["n"])}</b>'+(f'<img class="ccw" src="{it["si"]}" alt="{esc(it.get("s",""))}" title="시작 스킬: {esc(it.get("s",""))}">' if it.get('si') else '')+'</span>'
+def chipify(h,g='b'):
+    """h = 이미 esc 된 글 (태그 안은 안 건드림) · 낱말 중간은 건너뜀"""
+    m,rx=_chipmap(g)
+    if not rx:return h
+    def f(mm):
+        if mm.group(1):return mm.group(1)
+        st=mm.start();prev=h[st-1] if st else ''
+        nx=h[mm.end():mm.end()+2]
+        if ' ' not in mm.group(2) and nx[:1]==' ' and '가'<=nx[1:2]<='힣':return mm.group(0)   # 짧은 이름 + 띄고 낱말 = 다른 이름의 일부 (윈드 채찍 ≠ 캐릭터 윈드)
+        return mm.group(0) if '가'<=prev<='힣' else chip(m[mm.group(2)])
+    return rx.sub(f,h)
+_POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
+def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 def link_names(text):
     """긴 이름부터 한 번에 찾기 · 이미 링크된 글자는 다시 안 건드림 (11/30 유리 가면 → 가면 쪼개짐 고침)"""
     global _LNRX
@@ -233,7 +275,7 @@ for u in U['unlocks']:
     title=fixed
     _eo=json.loads((D/'dlc/reco.json').read_text(encoding='utf-8')).get('ed',{}).get('ed-%d'%u['n'])
     rows.append(f'''<details class="ul" data-id="ed-{u['n']}" data-type="{t}" data-scope="{scope}" data-gi="{u['n']}"{(' data-ord="%s"'%_eo[0]) if _eo else ''}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span>{uicons('ed-%d'%u['n'])}<span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{hl(esc(title))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span>{uicons('ed-%d'%u['n'],chipify(hl(esc(title))))}<span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{chipify(hl(esc(title)))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {link_names(u['reward'])}</p>{q}<p>{badge}{(' · 📍 '+esc(loc)) if loc else ''}</p>{guide(u)}{need_note(u,'/vs/unlocks.html')}</div></details>''')
 types=sorted({ty(u['type']) for u in U['unlocks']},key=lambda t:(t=='기타',-sum(1 for u in U['unlocks'] if ty(u['type'])==t)))
 fb=''.join(f'<button type="button" data-f="{t}">{ICON.get(t,"")} {t} {sum(1 for u in U["unlocks"] if ty(u["type"])==t)}</button>' for t in types)
@@ -504,7 +546,7 @@ for i,u in enumerate(BU,1):
     title=u['text_fix']
     extra=''
     brows.append((u['group']!='추가',u['ord'],f'''<details class="ul" data-id="b-{u['id']}" data-grp="{'main' if u['group']!='추가' else 'extra'}" data-type="{t}" data-scope="{scope}" data-gi="{i}" data-ord="{u['ord']}"{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'])}<span class="tt">{esc(title)}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'],chipify(esc(title)))}<span class="tt">{chipify(esc(title))}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {rw}</p>{q}<p>{mode}{badge}</p>{gl}{need_note(u,'/vs/unlocks.html')}</div></details>'''))
 _bm=[h for m,o,h in sorted([x for x in brows if x[0]],key=lambda x:x[1])];_be=[h for m,o,h in sorted([x for x in brows if not x[0]],key=lambda x:x[1])];brows=_bm+_be
 btypes=sorted({bty(u['type']) for u in BU},key=lambda t:(t=='기타',-sum(1 for u in BU if bty(u['type'])==t)))
@@ -519,7 +561,7 @@ for u in U['unlocks']:
     for a,b in FIXT.items():t=t.replace(a,b)
     _th=_hlre2.sub(lambda m:f'<span class="{"hz" if m.group(0) in ZONEN else "hbx"}">{m.group(0)}</span>',esc(t))   # 추천 창: 구역 노랑 · 보스 빨강 · 링크 없음 (11/26 럭키)
     if INVM(u):_th='<span class="binv">🔄 인버스</span> '+_th
-    _rb['ed-%d'%u['n']]={'n':u['n'],'t':t,'th':_th,'rw':u['reward'],'need':u.get('need',[]),'g':guide(u)}
+    _rb['ed-%d'%u['n']]={'n':u['n'],'t':t,'th':chipify(_th),'rw':u['reward'],'need':u.get('need',[]),'g':guide(u)}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 # ── 통합 해금 페이지 /vs/unlocks.html (게임처럼 칸: 1.0 버전 · 추가 · DLC) ──
 ALLT={}
@@ -534,7 +576,7 @@ for _t,_d in DLCU.items():
         t=CATL[u['cat']];cb=' · '.join(esc(c) for c in u['char'])
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'])}<span class="tt">{esc(u['text'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'],chipify(esc(u['text']),_t))}<span class="tt">{chipify(esc(u['text']),_t)}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
@@ -802,7 +844,7 @@ _SNM={'MOLISE':'일 몰리제','BONEZONE':'뼈의 대지','GREENACRES':'푸른 �
 for _sid,_g in _SG.items():
     _mk=_g.get('m');_mn=next((m['n'] for m in _BMP if m['k']==_mk),_SNM.get(_mk,'')) if _mk else ''
     _hd=(f'🟣 <a href="/vs/map.html#m-{_mk.lower()}"><b>{esc(_mn)}</b></a>' if (_mk in _MAPK and _sid in _CROP) else (f'🟣 <b>{esc(_mn)}</b>' if _mn else ''))   # 12/2: 확대 그림 있는 비밀만 지도 링크
-    STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(link_names(x) for x in _g['g'])   # 12/4 럭키: 공략 줄에도 아이콘·설명 팝업
+    STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(popchips(link_names(x)) for x in _g['g'])   # 12/4 럭키: 공략 줄에도 아이콘·설명 팝업
 # 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 럭키 확인)
 for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 자리 · 여기서 발코니로')]:
     _c=_CROP.get(_sid)
@@ -1305,7 +1347,7 @@ for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x i
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
-    _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':esc(u['text_fix']),'rw':' · '.join(u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
-for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':esc(_u['text']),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''}
+    _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
+for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0]),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))
