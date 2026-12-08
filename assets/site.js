@@ -544,7 +544,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.bmfull');
 document.addEventListener('click',function(e){var p=e.target.closest('.bpin[data-r]');if(!p)return;var w=p.closest('.bmin'),id='r-'+p.dataset.r,on=w.querySelector('polyline.on');[].forEach.call(w.querySelectorAll('polyline.on'),function(x){x.classList.remove('on')});var t=document.getElementById(id);if(t&&(!on||on.id!==id))t.classList.add('on')});
 
 // 🗺️ #m-맵 으로 들어오면 그 지도를 화면 가운데로 · 위쪽 지도가 늦게 떠도 다시 맞춤 (11/29)
-(function(){var go=function(){var h=location.hash.slice(1);if(h.indexOf('m-')!==0)return;var el=document.getElementById(h);if(!el)return;
+(function(){var go=function(){var h=location.hash.slice(1);if(h.indexOf('m-')!==0)return;var el=document.getElementById(h);if(!el)return;var dt=el.closest('details');if(dt)dt.open=true;
   var t=el.querySelector('.bmbg');if(t)t.loading='eager';var stop=false,fit=function(){if(!stop)(el.querySelector('.bmw')||el).scrollIntoView({block:'center'})};
   ['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){stop=true},{once:true,passive:true})});
   setTimeout(fit,50);[].forEach.call(document.querySelectorAll('.bmbg'),function(i){if(!i.complete)i.addEventListener('load',fit)});setTimeout(function(){stop=true},6000)};

@@ -172,16 +172,17 @@ def need_note(u,here):
     return '<p class="need">🔒 먼저: '+' 그리고 '.join(' 또는 '.join(one(k) for k in g) for g in u['need'])+'</p>'
 
 
-# 🦇 12/8 럭키: 캐슬 보스 처치 해금 공략 = 구역 · 출발 포탈 · 길 지도 조각 (tools/proto/cvbossmap.py → assets/vs/cv/u/bossNN.jpg)
+# 🦇 12/8 럭키: 캐슬 보스 처치 해금 공략 = 구역 · 출발 포탈 · 길 지도 조각 (tools/proto/cvzonemap.py → assets/vs/cv/u/zN_bNN.jpg)
 _CVM2=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'));_CVZ2=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
 DTIP={}
 for _n,_b in {3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}.items():
     _u=next((u for u in DLCU['cv']['rows'] if u['n']==_n),None);_bo=next(x for x in _CVM2['bosses'] if x['no']==_b);_rt=next(x for x in _CVM2['routes'] if x['to']==_b)
     _z=next(z for z in _CVZ2 if _b in z['bosses']);_zi=_CVZ2.index(_z)
     _cd='시작 구역' if _z['z']==1 else (_z['kn'] if _z['z']>=8 else _CVZ2[_zi-1]['kn']+' 필요')
-    if not _u or not (R/f'assets/vs/cv/u/boss{_b:02d}.jpg').exists():continue
-    DTIP.setdefault(_u['k'],[]).append(f'📍 <b>{_z["z"]}구역</b> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
-        +f'<a class="ucrop wide" href="/assets/vs/cv/u/boss{_b:02d}.jpg"><img src="/assets/vs/cv/u/boss{_b:02d}.jpg" alt="{esc(_bo["n"])} 가는 길" loading="lazy"></a>')
+    _f=f'assets/vs/cv/u/z{_z["z"]}_b{_b:02d}.jpg'   # 12/8 럭키: 구역 지도 + 대상 하늘색 박스
+    if not _u or not (R/_f).exists():continue
+    DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
+        +f'<a class="ucrop wide" href="/vs/map.html#cz{_z["z"]}"><img src="/{_f}" alt="{esc(_bo["n"])} 위치" loading="lazy"></a>')
 # 이름 강조: 보스(빨강) · 캐릭터(파랑) · 관(금색)
 BOSSN=['스피릿 비스트','어스 드래곤','최종 황제의 악마 형태','최종 황제','아이언 메이든','이와나가히메의 유령','살아있는 고뇌','숨은 오우거','모든 보스']
 CHARN=sorted(['츠나노리 미도','보니 블레어','포미나 프랭클린','디바 5번','아메야 아이슬링','시그나스','츠나노리','보니','포미나','아메야','디바'],key=len,reverse=True)
@@ -814,12 +815,28 @@ def _cvzone(z):
     ex=' · '.join(x for x in [_cvchip(t) for t in z['cof']+z['items']] if x)
     ul=[CVROW[k] for k in z['ul'] if k in CVROW]
     goal=f'🎁 {esc(z["kn"])}' if z.get('drop') else esc(z['kn'])
-    return f'''<section class="cvz" id="cz{z["z"]}" data-ph="{z["ph"]}"><h3><b class="czn">{z["z"]}</b> 구역 <small>보스 #{z["bosses"][0]}~#{z["bosses"][-1]} → {goal}</small></h3>
-<ol class="mlist cvb">{bs}</ol>{('<p class="cvx">⚰️ · 🗡️ 근처: '+ex+'</p>') if ex else ''}{('<details class="cvzu"><summary>이 구역 해금 '+str(len(ul))+'</summary>'+chr(10).join(ul)+'</details>') if ul else ''}</section>'''
+    zm=ZM[z['z']-1]
+    return f'''<section class="cvz" id="cz{z["z"]}" data-ph="{z["ph"]}" style="--zc:{zm["col"]}"><h3><b class="czn">{z["z"]}</b> 구역 <small>🌀 {esc(zm["from"])}에서 출발 · 보스 #{z["bosses"][0]}~#{z["bosses"][-1]} → {goal}</small> <a class="czback" href="#cvmap">◀ 전체</a></h3>
+{_czview(z)}
+<details class="czleg"><summary>📋 범례 · 이 구역 보스 {len(z["bosses"])}{(' · 템 '+str(len(z["cof"])+len(z["items"]))) if ex else ''}{(' · 해금 '+str(len(ul))) if ul else ''}</summary>
+<p class="czh">💀 보스</p><ol class="mlist cvb">{bs}</ol>{('<p class="czh">⚰️ 관 · 🗡️ 템</p><p class="cvx">'+ex+'</p>') if ex else ''}{('<p class="czh">🔓 이 구역 해금</p>'+chr(10).join(ul)) if ul else ''}</details></section>'''
+# 🗺️ 12/8 럭키: 구역 지도 (data/vs/cv/zmap.json ← tools/proto/cvzonemap.py) · 전체 = 색 구역 + 번호 · 누르면 그 구역 지도(한 바퀴 로드맵 + 아이콘) · 📋 범례
+ZM=json.loads((D/'cv/zmap.json').read_text(encoding='utf-8'))['zones']
+def _czpin(p):
+    t=p.get('t');ic=p.get('i') or items.get(t,{}).get('i');pop=f' data-pop="{t}"' if t in items else ''
+    return f'<span class="bpin"{pop} title="{esc(p["n"])}" style="left:{p["pos"][0]}%;top:{p["pos"][1]}%">'+(f'<img src="{ic}" alt="">' if ic else '<i>📍</i>')+'</span>'
+def _czview(z):
+    zm=ZM[z['z']-1];bs=''.join(f'<span class="bpin cboss" data-pop="{_CB[b["no"]]["t"]}" title="#{b["no"]} {esc(_CB[b["no"]]["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">'+(f'<img src="{_CB[b["no"]]["i"]}" alt="">' if _CB[b["no"]]['i'] else '<i>💀</i>')+f'<b>{b["no"]}</b></span>' for b in zm['bosses'])
+    gs=''.join(f'<span class="bpin cgate" title="{esc(g["n"])}" style="left:{g["pos"][0]}%;top:{g["pos"][1]}%"><i>🌀</i>'+(f'<em class="cgl">출발</em>' if g['n']==zm['from'] else '')+'</span>' for g in zm['gates'])
+    return f'<div class="czw"><img src="{zm["img"]}" alt="{z["z"]}구역 지도" loading="lazy" width="{zm["w"]}" height="{zm["h"]}">{gs}{"".join(_czpin(p) for p in zm["pins"])}{bs}</div>'
 def _fmin(wh):
     bi=[w for w in wh if w[0]!='모든 구역'];al=sorted(set(m for _,ms in wh for m in ms));cm=sorted(set.intersection(*[set(ms) for _,ms in bi])) if bi else []
     return ('어느 구역이든 '+'·'.join(map(str,cm))+'분' if cm else '')+((' · 구역 따라 '+'·'.join(map(str,[m for m in al if m not in cm]))+'분') if [m for m in al if m not in cm] else '')
 _cvf=''.join(f'<li><b>{esc(f["n"])}</b> · ⏱️ {_fmin(f["where"])}'+(' · 🔓 '+' · '.join(f'<a href="/vs/unlocks.html#{next(u["k"] for u in DLCU["cv"]["rows"] if u["n"]==n)}">🦇{n}</a>' for n in f['ul']) if f['ul'] else '')+'</li>' for f in CVZ['field'])
+_czrow=lambda z:f'<li style="--zc:{ZM[z["z"]-1]["col"]}"><a href="#cz{z["z"]}"><b class="czn">{z["z"]}</b> 🌀 {esc(ZM[z["z"]-1]["from"])} · '+' · '.join(esc(_CB[n]["n"]) for n in z["bosses"])+(f' → 🎁 {esc(z["kn"])}' if z.get('drop') else '')+'</a></li>'
+CVOV=f'''<div class="cvov" id="cvmap"><img src="/assets/vs/cv/zones.jpg?v={hashlib.md5((R/'assets/vs/cv/zones.jpg').read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 구역 지도" width="2264" height="1144">{"".join(f'<a class="czb" href="#cz{z["z"]}" style="left:{z["c"][0]}%;top:{z["c"][1]}%;--zc:{z["col"]}">{z["z"]}</a>' for z in ZM)}</div>
+<p class="note">구역 번호를 누르면 그 구역 지도 · 길(금색 선)은 🌀 포탈에서 출발해 템·보스를 한 바퀴 도는 길 · 벽처럼 보여도 길이 지나가면 들어갈 수 있는 곳</p>
+<p class="czh">📖 본편</p><ol class="czlist">{"".join(_czrow(z) for z in CVZ["zones"] if z["ph"]==0)}</ol><p class="czh">🌙 에필로그</p><ol class="czlist">{"".join(_czrow(z) for z in CVZ["zones"] if z["ph"]>0)}</ol>'''
 CVZONES=f'''<h3>🗺️ 구역 · 로드맵 <small>게이트 → 다음 게이트 · 보스 번호 순서대로</small></h3>
 <p class="note">구역 = 보스 번호 순서로 잡다가 게이트(순간이동 유물)가 나오는 곳까지 · 🏰 일반 = 지도 자리에 고정 · 🎭 이벤트 = 조건이 있어야 나옴 · ⏱️ 필드 = 시간표대로 웨이브에 나옴 (지도 자리 없음)</p>
 {"".join(_cvzone(z) for z in CVZ["zones"])}
@@ -827,17 +844,19 @@ CVZONES=f'''<h3>🗺️ 구역 · 로드맵 <small>게이트 → 다음 게이�
 <ul class="mlist cvfb">{_cvf}</ul>'''
 MAPCV=f'''<p class="sub">캐슬바니아(Ode to Castlevania) 성 전체 지도 · 게임 맵 데이터로 표시 · 아이콘을 누르면 설명</p>
 <div class="cvflow"><b>진행 순서</b><ol><li>🔴 빨간 서클을 밟으면 보스 등장 · 게이트 보스를 잡으면 🌀 순간이동 포탈이 열림</li><li>🧛 <b>리히터 벨몬드</b>로 탑 꼭대기 왕좌의 방 → 드라큘라 관 → <b>데스</b>와 싸움 → 이기면 <b>엔딩</b> + 블랙 디스크</li><li>🌙 엔딩 후 = 에필로그 · 블랙 디스크로 새 보스·구역이 열리고, 켜켜히 쌓인 비밀을 얻으면 마지막 보스들까지</li></ol></div>
+{CVOV}
+{CVZONES}
+<details class="cvold"><summary>🔍 성 전체 상세 지도 · 보스·관·장비 목록 <small>PC 추천</small></summary>
 <section class="bmap cvm" id="m-castle" data-f="a"><h2>드라큘라 성 <small>보스 {len(CVM["bosses"])} · 관 {len(_cvc)} · 장비 {len(_cvw)}</small></h2><p class="munl">🔓 해금 : 캐슬바니아(Ode to Castlevania) DLC가 있으면 바로 열림</p>
 <p class="cvfs"><button type="button" class="cvf on" data-f="a">전체</button><button type="button" class="cvf" data-f="0">📖 본편</button><button type="button" class="cvf" data-f="1">🌙 에필로그</button></p>
 <div class="bmw"><div class="bmin"><img class="bmbg" src="{CVM["img"]}?v={hashlib.md5((R/CVM["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 지도" loading="lazy" width="{CVM["w"]}" height="{CVM["h"]}"><svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">{"".join(f'<polyline id="r-cv-{r["to"]}" data-from="{esc(r.get("fromn",""))}" points="{" ".join(f"{a},{b}" for a,b in r["pts"])}"/>' for r in CVM.get("routes",[]) if r["ok"])}</svg>{"".join(_cvpin(o) for o in CVM["pins"])}{"".join(_cvboss(b) for b in CVM["bosses"])}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button></div>
 <div class="cvr" data-n="0"><button type="button" class="cvrp" aria-label="이전">◀</button><span class="cvrl">🧭 길 안내 · ▶를 누르면 #1부터</span><button type="button" class="cvrn" aria-label="다음">▶</button></div>
 <p class="note">🧭 길 = 그 보스 차례에 열려 있는 🌀 포탈 중 가장 가까운 곳에서 걷는 길 (게임 벽 데이터 · 포탈 번호 ↔ 게이트 짝 ❓ 확인 중 · 잠긴 문은 아직 반영 안 됨) · ⭐ 시작 · 🟡 관 · 🟢 유물 · 💛 노란색 신호가 있으면 나오는 숨은 아이템 · 숫자 = 보스 순서 (노랑 = 언제든 · 하늘 = 블랙 디스크 후 · 파랑 = 켜켜히 쌓인 비밀 후) · 🌀 순간이동 포탈 · 소모품은 표시 안 함 · ⛶ 크게 보기 · 말파스는 25분에 어디서든 등장(하이퍼 해금)</p>
-{CVZONES}
 <h3>💀 보스 {len(CVM["bosses"])} <small>번호 순서대로 잡으면 편함 · 번호를 누르면 🧭 길</small></h3>
 <ul class="mlist cvb">{"".join(_cvrow(b) for b in CVM["bosses"])}</ul>
 <h3>⚰️ 관 {len(_cvc)}</h3><ul class="mlist">{"".join(f'<li class="mcof"><img class="ic" src="{o["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span> · {_PHN[o["ph"]]}</li>' for o in _cvc)}</ul>
 <h3>🗡️ 장비 {len(_cvw)}</h3><ul class="mlist">{"".join(f'<li><img class="ic" src="{items[o["t"]]["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>'+(' · 🔒 블랙 디스크 후' if o["ph"]==1 else '')+'</li>' for o in sorted(_cvw,key=lambda o:(o["ph"],o["n"])))}</ul>
-</section>'''
+</section></details>'''
 _mb=[m for m in BMAP if not m['k'].startswith('EX_')];_mx=[m for m in BMAP if m['k'].startswith('EX_')]
 MAPB=_mtab(_mb,'본편')+'<p class="note">일 몰리제 · 뼈의 대지 · 푸른 초원은 게임에 맵 타일이 없어서 준비 중</p>';MAPX=_mtab(_mx,'추가')
 (R/'_src/vs/map.html').write_text(f'''title: 지도 (본편 + DLC)
