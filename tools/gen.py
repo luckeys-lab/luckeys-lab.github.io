@@ -626,7 +626,7 @@ for u in U['unlocks']:
     for a,b in FIXT.items():t=t.replace(a,b)
     _th=_hlre2.sub(lambda m:f'<span class="{"hz" if m.group(0) in ZONEN else "hbx"}">{m.group(0)}</span>',esc(t))   # 추천 창: 구역 노랑 · 보스 빨강 · 링크 없음 (11/26 럭키)
     if INVM(u):_th='<span class="binv">🔄 인버스</span> '+_th
-    _rb['ed-%d'%u['n']]={'n':u['n'],'t':t,'th':chipify(_th),'rw':u['reward'],'need':u.get('need',[]),'g':guide(u)}
+    _rb['ed-%d'%u['n']]={'n':u['n'],'t':t,'th':chipify(_th),'rw':u['reward'],'rwh':link_names(u['reward']),'need':u.get('need',[]),'g':guide(u)}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 # ── 통합 해금 페이지 /vs/unlocks.html (게임처럼 칸: 1.0 버전 · 추가 · DLC) ──
 ALLT={}
@@ -1501,7 +1501,7 @@ for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x i
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
-    _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
-for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0]),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
+    _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'rwh':' · '.join(link_names(r) for r in u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
+for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0]),'rw':' · '.join(_u['rw']),'rwh':' · '.join(dlc_rw(r,_u['k'].split('-')[0]) for r in _u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))

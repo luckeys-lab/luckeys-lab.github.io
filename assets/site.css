@@ -685,3 +685,4 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 #popbox table.evt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}#popbox .evt th{white-space:nowrap;text-align:left;padding:5px 8px;background:#c9a24a22;color:#c9a24a;border:1px solid #c9a24a55;width:1%;vertical-align:top}#popbox .evt td{padding:5px 8px;border:1px solid #c9a24a55;line-height:1.7}#popbox .evt .ic{width:20px;height:20px;vertical-align:-4px;margin-right:2px;image-rendering:pixelated}
 #popbox .pop.in{display:inline}#popbox .evt .pop.in{white-space:nowrap}#popbox .evt td{min-width:180px}
 #popbox .evt .er+.er{border-top:1px dashed #c9a24a55;margin-top:4px;padding-top:4px}
+.rwi .ic,.rw2 .ic{width:auto;height:20px;max-width:24px;vertical-align:-4px;margin-right:2px;image-rendering:pixelated}
