@@ -118,8 +118,34 @@ def _chipmap(g):
     _CHIPN[g]=({esc(n):k for n,k in m.items()},rx,'BU' in globals() and 'DLCU' in globals());return _CHIPN[g][:2]
 def chip(k):
     it=items[k];return f'<span class="pop cchip" data-pop="{k}"><img class="cci" src="{it["i"]}" alt=""><b>{esc(it["n"])}</b>'+(f'<img class="ccw" src="{it["si"]}" alt="{esc(it.get("s",""))}" title="시작 스킬: {esc(it.get("s",""))}">' if it.get('si') else '')+'</span>'
+_SKRX={}
+def skillify(h,g='b'):   # 12/8 럭키: 해금 문구 안 스킬 이름 앞 아이콘 (몬스터 X · 캐릭터 칩과 겹치지 않게)
+    if g not in _SKRX:
+        m={}
+        for k,v in items.items():
+            t=v.get('t','')
+            if not v.get('i') or not (t.startswith('스킬') or t.startswith('진화 스킬') or t.startswith('패시브')):continue
+            kg=v.get('g')
+            if kg and kg!=g:continue
+            if not kg and k.startswith('DW_'):continue
+            if kg:m[v['n']]=k
+            else:m.setdefault(v['n'],k)
+        ns=sorted((n for n in m if len(n)>=2),key=len,reverse=True)
+        _SKRX[g]=(m,re.compile(r'(<span class="pop[^>]*>.*?</span>|<[^>]+>)|('+'|'.join(map(re.escape,ns))+')') if ns else None)
+    m,rx=_SKRX[g]
+    if not rx:return h
+    def f(mm):
+        if mm.group(1):return mm.group(1)
+        st=mm.start();prev=h[st-1] if st else '';nx=h[mm.end():mm.end()+1]
+        if '가'<=prev<='힣':return mm.group(0)
+        if '가'<=nx<='힣' and nx not in '을를이가은는로으와과의에도만':return mm.group(0)
+        if h[mm.end():mm.end()+4]==' 아르카':return mm.group(0)   # 아르카나 이름 (게임 킬러 아르카…)
+        k=m[mm.group(2)];return f'<span class="pop" data-pop="{k}"><img class="ic" src="{items[k]["i"]}" alt="">{mm.group(2)}</span>'
+    return rx.sub(f,h)
 def chipify(h,g='b'):
     """h = 이미 esc 된 글 (태그 안은 안 건드림) · 낱말 중간은 건너뜀"""
+    return skillify(_chipify0(h,g),g)
+def _chipify0(h,g='b'):
     m,rx=_chipmap(g)
     if not rx:return h
     def f(mm):
