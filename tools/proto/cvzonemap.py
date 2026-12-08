@@ -142,19 +142,35 @@ for z in Z:
 ov.save(R/'assets/vs/cv/zones.jpg',quality=85)
 # ── ①-2 12/9 제이: 길망 = 포탈끼리 메인 도로 먼저 → 목적지마다 가장 가까운 길에서 가지 (길을 새로 만들지 않음)
 GW=Grid(4,0.25);NET=set();EDGES=[]   # EDGES: (종류 'm' 메인 · 'b' 가지, 굵은 칸 목록, 목적지)
+NEAR=set()   # 12/9: 길망 둘레 3칸 = 여기 닿으면 바로 합류 (나란히 두 줄 생기지 않게)
 def addp(cp,kind,tgt):
-    if cp:EDGES.append((kind,cp,tgt));NET.update(cp)
+    if not cp:return
+    EDGES.append((kind,cp,tgt));NET.update(cp)
+    for r,c in cp:
+        for dr in range(-3,4):
+            for dc in range(-3,4):NEAR.add((r+dr,c+dc))
+def joinp(cp):   # 둘레에서 멈춘 길 끝 → 가장 가까운 길망 칸까지 곧게
+    if not cp:return cp
+    e=cp[-1]
+    if e in NET:return cp
+    t=min(NET,key=lambda x:abs(x[0]-e[0])+abs(x[1]-e[1]));out=list(cp);r,c=e
+    while c!=t[1]:c+=1 if t[1]>c else -1;out.append((r,c))
+    while r!=t[0]:r+=1 if t[0]>r else -1;out.append((r,c))
+    return out
 PC={nm:snap(rc) for nm,rc in POR.items()}
-_ps=list(PC);NET.add((PC[_ps[0]][0]//4,PC[_ps[0]][1]//4));left=_ps[1:]
+_ps=list(PC);addp([(PC[_ps[0]][0]//4,PC[_ps[0]][1]//4)],'m',_ps[0]);left=_ps[1:]
 while left:   # 포탈 하나씩: 지금 길망에 가장 싸게 붙는 포탈부터
-    cand=[(nm,G4.route_to(PC[nm],NET,G4.w) or GW.route_to(PC[nm],NET,GW.w)) for nm in left]
+    cand=[(nm,joinp(G4.route_to(PC[nm],NEAR or NET,G4.w) or GW.route_to(PC[nm],NEAR or NET,GW.w))) for nm in left]
     nm,cp=min(cand,key=lambda t:len(t[1]) if t[1] else 10**9);addp(cp[::-1] if cp else None,'m',nm);left.remove(nm)
 TGS=[('b',b['no'],snap(cell(b['pos']))) for b in M['bosses']]+[('p',p.get('t'),snap(cell(p['pos']))) for p in PINS]
-_d0=ndimage.distance_transform_edt(~np.isin(np.arange(G4.CH*G4.CW).reshape(G4.CH,G4.CW),[r*G4.CW+c for r,c in NET]))
-TGS.sort(key=lambda t:_d0[min(G4.CH-1,t[2][0]//4),min(G4.CW-1,t[2][1]//4)])
-JUN={}
-for t in TGS:
-    cp=G4.route_to(t[2],NET,G4.w) or GW.route_to(t[2],NET,GW.w)
+JUN={};left=list(TGS)
+while left:   # 12/9: 매번 지금 길망에서 가장 가까운 목적지부터 (나중 길이 먼저 길을 타게)
+    nm=np.ones((G4.CH,G4.CW),bool)
+    for r,c in NET:
+        if 0<=r<G4.CH and 0<=c<G4.CW:nm[r,c]=False
+    d0=ndimage.distance_transform_edt(nm)
+    t=min(left,key=lambda t:d0[min(G4.CH-1,t[2][0]//4),min(G4.CW-1,t[2][1]//4)]);left.remove(t)
+    cp=joinp(G4.route_to(t[2],NEAR,G4.w) or GW.route_to(t[2],NEAR,GW.w))
     if cp:addp(cp[::-1],'b',t[:2]);JUN[t[:2]]=cp
 def netpath(a,b):   # 길망 안에서 a → b (굵은 칸 BFS)
     a,b=(a[0]//4,a[1]//4),(b[0]//4,b[1]//4)
