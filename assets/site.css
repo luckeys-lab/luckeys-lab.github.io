@@ -677,3 +677,4 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 /* 📚 12/8 DLC 컬렉션 · 캐릭터 */
 .dcol{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:6px 0 14px}.dcrow{display:flex;flex-direction:column;align-items:center;gap:2px}.dcrow .ct{width:100%;margin:0}.dcrow small{font-size:11px;white-space:nowrap}
 .dul{font-size:11px;text-decoration:none;margin-left:2px}.dtile small{display:block;margin-top:2px}.dtile .pop{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
+.bimg .bnoimg{font-style:normal;font-size:40px;opacity:.5;display:flex;align-items:center;justify-content:center;min-height:72px}

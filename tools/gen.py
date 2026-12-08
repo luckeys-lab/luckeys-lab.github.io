@@ -1085,13 +1085,15 @@ def bcard(i,b):
     st=f"❤️ {b['hp']}{'×Lv' if b['hpxlv'] else ''} · ⚔️ {b['pw']} · 👟 {b['sp']} · ✨ XP {b['xp']}"
     res=''.join(f'<span class="rz">{ {"Freeze":"❄️ 빙결","Rosary":"📿 묵주","Debuffs":"🌀 약화","Defang":"🦷 무력화"}.get(k,k)} 저항</span>' for k in b['res'])
     return f'''<article class="bcard{' boss' if b['boss'] else ''}" data-kill="{b['id']}">
-<div class="bimg"><span class="bno">No.{i:02d}</span>{'<span class="bboss">👑 보스</span>' if b['boss'] else ''}<img src="{b['i']}" alt="{esc(b['n'])}" loading="lazy"><span class="bkill"></span></div>
+<div class="bimg"><span class="bno">No.{i:02d}</span>{'<span class="bboss">👑 보스</span>' if b['boss'] else ''}{(f'<img src="'+b['i']+'" alt="'+esc(b['n'])+'" loading="lazy">') if b.get('i') else '<i class="bnoimg">👾</i>'}<span class="bkill"></span></div>
 <div class="binfo"><h3>{esc(b['n'])}<small>{esc(b['en'])}</small></h3><p class="bst">{st}</p>{('<p class="brs">'+res+'</p>') if res else ''}
 {('<details class="blore"><summary>📖 이야기</summary><p>'+esc(b['d'])+'</p></details>') if b['d'] else ''}</div></article>'''
+DBE=json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))   # 12/8 럭키: DLC 우화집 (tools/proto/dlcbest.py · 그림은 캐슬바니아만 · 나머지는 뽑는 중)
+DBET={g:f'<p class="sub">{DLCU[g]["name"]} {len(v)}마리 · 게임 우화집 순서 · '+('그림 = 게임 원본' if any(x['i'] for x in v) else '그림은 준비 중')+f'</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(v,1))}</div>' for g,v in DBE.items()}
 (R/'_src/vs/bestiary.html').write_text(f'''title: 우화집 (본편 + DLC)
 desc: 뱀파이어 서바이벌 우화집 · DLC별 탭 · 본편 {len(BBE)}마리 · 에메랄드 디오라마 {len(BE)}마리 몹 그림 · 능력치 · 저항 · 이야기 · PC 세이브로 처치 수 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 우화집</div>
-{cpage('📖','우화집',{'base':f'<p class="sub">본편 {len(BBE)}마리 · 게임 우화집 순서 · 그림 = 게임 원본</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BBE,1))}</div>','ed':f'<p class="sub">디오라마 {len(BE)}마리 · 게임 우화집 순서</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BE,1))}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 처치 수가 붙고, 아직 못 잡은 몹은 회색으로 보여요</p>')}
+{cpage('📖','우화집',{**DBET,'base':f'<p class="sub">본편 {len(BBE)}마리 · 게임 우화집 순서 · 그림 = 게임 원본</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BBE,1))}</div>','ed':f'<p class="sub">디오라마 {len(BE)}마리 · 게임 우화집 순서</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BE,1))}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 처치 수가 붙고, 아직 못 잡은 몹은 회색으로 보여요</p>')}
 ''',encoding='utf-8')
 redir('vs/ed/bestiary.html','/vs/bestiary.html','#ed')
 print('ed collection',len(cw),'bestiary',len(BE))
