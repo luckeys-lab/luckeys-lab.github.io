@@ -205,11 +205,13 @@ def need_note(u,here):
 
 # 🦇 12/8 럭키: 캐슬 보스 처치 해금 공략 = 구역 · 출발 포탈 · 길 지도 조각 (tools/proto/cvzonemap.py → assets/vs/cv/u/zN_bNN.jpg)
 _CVM2=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'));_CVZ2=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
+_CVZ7=json.loads((R/'data/vs/cv/zones7.json').read_text(encoding='utf-8'))['zones'];_ZM7=json.loads((R/'data/vs/cv/zmap.json').read_text(encoding='utf-8'))['zones']
 DTIP={}
 for _n,_b in {3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}.items():
     _u=next((u for u in DLCU['cv']['rows'] if u['n']==_n),None);_bo=next(x for x in _CVM2['bosses'] if x['no']==_b);_rt=next(x for x in _CVM2['routes'] if x['to']==_b)
-    _z=next(z for z in _CVZ2 if _b in z['bosses']);_zi=_CVZ2.index(_z)
-    _cd='시작 구역' if _z['z']==1 else (_z['kn'] if _z['z']>=8 else _CVZ2[_zi-1]['kn']+' 필요')
+    _oz=next(z for z in _CVZ2 if _b in z['bosses']);_zi=_CVZ2.index(_oz)   # 옛 구역 = 진행 순서(게이트 필요 조건)
+    _cd='처음부터' if _oz['z']==1 else (_oz['kn'] if _oz['z']>=8 else _CVZ2[_zi-1]['kn']+' 필요')
+    _z=next(z for z in _CVZ7 if _b in z['bosses']);_rt={'fromn':_ZM7[_z['z']-1]['from']}   # 12/9 제이 7구역
     _f=f'assets/vs/cv/u/z{_z["z"]}_b{_b:02d}.jpg'   # 12/8 럭키: 구역 지도 + 대상 하늘색 박스
     if not _u or not (R/_f).exists():continue
     DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
@@ -878,6 +880,7 @@ def _cvrow(b):
 _cvw=[o for o in CVM['pins'] if o['k']=='w'];_cvc=[o for o in CVM['pins'] if o['k']=='cof']
 # 🗺️ 12/7 럭키: 구역 = 게이트 → 다음 게이트 (보스 번호 순 = 로드맵) · 보스 분류 🏰 일반 · ⏱️ 필드 · 🎭 이벤트 (data/vs/cv/zones.json ← tools/proto/cvzones.py)
 CVZ=json.loads((D/'cv/zones.json').read_text(encoding='utf-8'));_CB={b['no']:b for b in CVM['bosses']}
+CVZ['zones']=json.loads((D/'cv/zones7.json').read_text(encoding='utf-8'))['zones']   # 12/9 제이: 지도 구역 = 7개 (포탈 하나씩) · bcls · field 는 그대로
 def _cvchip(t):
     it=items.get(t) or items.get('DW_'+t) or {};k=t if t in items else 'DW_'+t
     return f'<span class="pop cvch" data-pop="{k}">'+(f'<img class="ic" src="{it["i"]}" alt="">' if it.get('i') else '')+esc(it.get('n',t))+'</span>' if it else ''
@@ -885,9 +888,9 @@ def _cvzone(z):
     bs=''.join(f'<li><em class="cbn">{n}</em>'+(f'<img class="ic" src="{_CB[n]["i"]}" alt="">' if _CB[n]['i'] else '💀 ')+f'<span class="pop" data-pop="{_CB[n]["t"]}">{esc(_CB[n]["n"])}</span>'+(' · <b class="bcl ev">🎭 이벤트</b>' if CVZ['bcls'][str(n)]['c']=='event' else '')+(f' · 🎁 {_cvchip(_CB[n]["drop"])}' if _CB[n].get('drop') else '')+'</li>' for n in z['bosses'])
     ex=' · '.join(x for x in [_cvchip(t) for t in z['cof']+z['items']] if x)
     ul=[CVROW[k] for k in z['ul'] if k in CVROW]
-    goal=f'🎁 {esc(z["kn"])}' if z.get('drop') else esc(z['kn'])
+
     zm=ZM[z['z']-1]
-    return f'''<section class="cvz" id="cz{z["z"]}" data-ph="{z["ph"]}" style="--zc:{zm["col"]}"><h3><b class="czn">{z["z"]}</b> 구역 <small>🌀 {esc(zm["from"])}에서 출발 · 보스 #{z["bosses"][0]}~#{z["bosses"][-1]} → {goal}</small> <a class="czback" href="#cvmap">◀ 전체</a></h3>
+    return f'''<section class="cvz" id="cz{z["z"]}" data-ph="{z["ph"]}" style="--zc:{zm["col"]}"><h3><b class="czn">{z["z"]}</b> 구역 <small>🌀 {esc(zm["from"])}에서 출발 · 보스 {len(z["bosses"])}</small> <a class="czback" href="#cvmap">◀ 전체</a></h3>
 {_czview(z)}
 <details class="czleg"><summary>📋 범례 · 이 구역 보스 {len(z["bosses"])}{(' · 템 '+str(len(z["cof"])+len(z["items"]))) if ex else ''}{(' · 해금 '+str(len(ul))) if ul else ''}</summary>
 <p class="czh">💀 보스</p><ol class="mlist cvb">{bs}</ol>{('<p class="czh">⚰️ 관 · 🗡️ 템</p><p class="cvx">'+ex+'</p>') if ex else ''}{('<p class="czh">🔓 이 구역 해금</p>'+chr(10).join(ul)) if ul else ''}</details></section>'''
@@ -904,12 +907,12 @@ def _fmin(wh):
     bi=[w for w in wh if w[0]!='모든 구역'];al=sorted(set(m for _,ms in wh for m in ms));cm=sorted(set.intersection(*[set(ms) for _,ms in bi])) if bi else []
     return ('어느 구역이든 '+'·'.join(map(str,cm))+'분' if cm else '')+((' · 구역 따라 '+'·'.join(map(str,[m for m in al if m not in cm]))+'분') if [m for m in al if m not in cm] else '')
 _cvf=''.join(f'<li><b>{esc(f["n"])}</b> · ⏱️ {_fmin(f["where"])}'+(' · 🔓 '+' · '.join(f'<a href="/vs/unlocks.html#{next(u["k"] for u in DLCU["cv"]["rows"] if u["n"]==n)}">🦇{n}</a>' for n in f['ul']) if f['ul'] else '')+'</li>' for f in CVZ['field'])
-_czrow=lambda z:f'<li style="--zc:{ZM[z["z"]-1]["col"]}"><a href="#cz{z["z"]}"><b class="czn">{z["z"]}</b> 🌀 {esc(ZM[z["z"]-1]["from"])} · '+' · '.join(esc(_CB[n]["n"]) for n in z["bosses"])+(f' → 🎁 {esc(z["kn"])}' if z.get('drop') else '')+'</a></li>'
+_czrow=lambda z:f'<li style="--zc:{ZM[z["z"]-1]["col"]}"><a href="#cz{z["z"]}"><b class="czn">{z["z"]}</b> 🌀 {esc(ZM[z["z"]-1]["from"])} · '+' · '.join(esc(_CB[n]["n"]) for n in z["bosses"])+'</a></li>'
 CVOV=f'''<div class="cvov" id="cvmap"><img src="/assets/vs/cv/zones.jpg?v={hashlib.md5((R/'assets/vs/cv/zones.jpg').read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 구역 지도" width="2264" height="1144">{"".join(f'<a class="czb" href="#cz{z["z"]}" style="left:{z["c"][0]}%;top:{z["c"][1]}%;--zc:{z["col"]}">{z["z"]}</a>' for z in ZM)}</div>
 <p class="note">구역 번호를 누르면 그 구역 지도 · 길(금색 선)은 🌀 포탈에서 출발해 템·보스를 한 바퀴 도는 길 · 벽처럼 보여도 길이 지나가면 들어갈 수 있는 곳</p>
-<p class="czh">📖 본편</p><ol class="czlist">{"".join(_czrow(z) for z in CVZ["zones"] if z["ph"]==0)}</ol><p class="czh">🌙 에필로그</p><ol class="czlist">{"".join(_czrow(z) for z in CVZ["zones"] if z["ph"]>0)}</ol>'''
-CVZONES=f'''<h3>🗺️ 구역 · 로드맵 <small>게이트 → 다음 게이트 · 보스 번호 순서대로</small></h3>
-<p class="note">구역 = 보스 번호 순서로 잡다가 게이트(순간이동 유물)가 나오는 곳까지 · 🏰 일반 = 지도 자리에 고정 · 🎭 이벤트 = 조건이 있어야 나옴 · ⏱️ 필드 = 시간표대로 웨이브에 나옴 (지도 자리 없음)</p>
+<ol class="czlist">{"".join(_czrow(z) for z in CVZ["zones"])}</ol>'''
+CVZONES=f'''<h3>🗺️ 구역 · 로드맵 <small>구역마다 🌀 포탈 하나</small></h3>
+<p class="note">🏰 일반 = 지도 자리에 고정 · 🎭 이벤트 = 조건이 있어야 나옴 · ⏱️ 필드 = 시간표대로 웨이브에 나옴 (지도 자리 없음)</p>
 {"".join(_cvzone(z) for z in CVZ["zones"])}
 <h3>⏱️ 필드 보스 {len(CVZ["field"])} <small>시간 되면 웨이브로 나옴 · 지도 자리 없음</small></h3>
 <ul class="mlist cvfb">{_cvf}</ul>'''

@@ -1,5 +1,5 @@
 # 🦇 12/8 럭키: 캐슬 구역 지도 (python3 -I)
-#  ① 전체 지도 = 구역 9개 색 + 번호 (assets/vs/cv/zones.jpg)
+#  ① 전체 지도 = 구역 7개 색 + 번호 (assets/vs/cv/zones.jpg)
 #  ② 구역 지도 = 그 구역만 잘라 크게 + 한 바퀴 로드맵(포탈 → 템·관·보스 가까운 순) (assets/vs/cv/z/zN.jpg) · 아이콘은 페이지 핀
 #  ③ 해금 공략 = 구역 지도 + 대상에 하늘색 박스 (assets/vs/cv/u/zN_*.jpg)
 #  벽 = 게임 타일맵 Walls+PlayerWall (/tmp/otc/c2/walls.npy ← CastleDracula.zip tp_castledraculanew) · 구역 = 그 구역 보스·템 자리에서 걸어서 가까운 칸
@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from scipy import ndimage
 R=Path(__file__).resolve().parents[2];D=R/'data/vs/cv'
-M=json.loads((D/'map.json').read_text(encoding='utf-8'));Z=json.loads((D/'zones.json').read_text(encoding='utf-8'))['zones']
+M=json.loads((D/'map.json').read_text(encoding='utf-8'));Z=json.loads((D/'zones7.json').read_text(encoding='utf-8'))['zones']   # 12/9 제이 7구역 (tools/proto/cvzones7.py)
 W,H=1132,572;walk=~np.load('/tmp/otc/c2/walls.npy')
 BG=Image.open(R/'assets/vs/cv/castle.jpg').convert('RGB');S=BG.width/W   # 그림 1칸 = S px
 F=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',40);FS=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',26)
@@ -60,20 +60,9 @@ POR={}   # 포탈 이름 → 칸 (길 데이터 출발점)
 for r in M['routes']:
     if r.get('ok'):POR.setdefault(r['fromn'],cell(r['pts'][0]))
 PINS=[p for p in M['pins'] if p['k'] in('w','cof','yel','rel')]
-def zpins(z):
-    t=set(z['items'])|set(z['cof']);return [p for p in PINS if p.get('t') in t]
-# ── 구역 칸 나누기: 구역 보스·템 자리에서 동시에 퍼지는 BFS
-lab=np.zeros((H,W),np.int8);q=collections.deque()
-for z in Z:
-    for pos in [B[n]['pos'] for n in z['bosses']]+[p['pos'] for p in zpins(z)]:
-        s=snap(cell(pos))
-        if lab[s]==0:lab[s]=z['z'];q.append(s)
-while q:
-    r,c=q.popleft()
-    for dr,dc in N8[:4]:
-        rr,cc=r+dr,c+dc
-        if 0<=rr<H and 0<=cc<W and walk[rr,cc] and lab[rr,cc]==0:lab[rr,cc]=lab[r,c];q.append((rr,cc))
-np.save('/tmp/otc/c2/zlab.npy',lab)
+lab=np.load('/tmp/otc/c2/z7lab.npy')   # 12/9: 제이 그림 선 + 틈은 붙은 구역 (cvzones7.py)
+def zpins(z):   # 12/9: 같은 템(상자 등)이 여러 구역에 있어서 구역 칸 안 핀만
+    t=set(z['items'])|set(z['cof']);return [p for p in PINS if p.get('t') in t and lab[snap(cell(p['pos']))]==z['z']]
 def zmask(n,grow=3):
     m=lab==n;m=ndimage.binary_closing(m,iterations=4);return ndimage.binary_dilation(m,iterations=grow)
 def up(m):return Image.fromarray((m*255).astype(np.uint8)).resize(BG.size,Image.NEAREST)
@@ -95,7 +84,7 @@ ov.save(R/'assets/vs/cv/zones.jpg',quality=85)
 cnt=collections.Counter
 for z in Z:
     n=z['z'];zo=out['zones'][n-1];col=rgb(COL[n-1]);m=zmask(n)
-    fr=cnt(r['fromn'] for r in M['routes'] if r.get('ok') and r['to'] in z['bosses']).most_common(1)[0][0];st=snap(POR[fr])
+    fr=next((nm for nm,rc in POR.items() if lab[snap(rc)]==n),None) or cnt(r['fromn'] for r in M['routes'] if r.get('ok') and r['to'] in z['bosses']).most_common(1)[0][0];st=snap(POR[fr])   # 12/9 구역마다 포탈 1개
     tg=[('b',x,snap(cell(B[x]['pos']))) for x in z['bosses']]+[('p',p.get('t'),snap(cell(p['pos']))) for p in zpins(z)]
     cur=st;left=list(tg);tour=[cur];order=[]
     while left:
