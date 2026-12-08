@@ -95,7 +95,7 @@ def simp(p):
         out.append(p[j]);i=j
     return out
 B={b['no']:b for b in M['bosses']}
-UB={3,4,5,6,7,9,10,13,14,17,21}   # 해금 공략에 쓰는 보스 (gen.py DTIP)
+UB={2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,21,22}   # 해금 공략에 쓰는 보스 (gen.py DTIP · 12/9 드랍 보스 추가)
 POR={}   # 포탈 이름 → 칸 (길 데이터 출발점)
 for r in M['routes']:
     if r.get('ok'):POR.setdefault(r['fromn'],cell(r['pts'][0]))

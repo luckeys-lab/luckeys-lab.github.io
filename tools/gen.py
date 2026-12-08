@@ -226,7 +226,9 @@ def _bdtip(u):   # 12/9 제이: 해금 문구에 보스 드랍 무기 → 드랍
     for w,n in CVBDROP.items():
         it=items.get('DW_'+w) or items.get(w)
         if it and it['n'] in u['text']:
-            out.append(f'🎁 <span class="pop" data-pop="{"DW_"+w if "DW_"+w in items else w}"><img class="ic" src="{it.get("i","")}" alt="">{esc(it["n"])}</span> 드랍 ← <a href="/vs/map.html#cz{_Z7[n]}"><b>{n}번 {esc(_CB7[n]["n"])}</b> ({_Z7[n]}구역)</a>')
+            z=_Z7[n];f=f'assets/vs/cv/u/z{z}_b{n:02d}.jpg'
+            out.append(f'🎁 <span class="pop" data-pop="{"DW_"+w if "DW_"+w in items else w}"><img class="ic" src="{it.get("i","")}" alt="">{esc(it["n"])}</span> 드랍 ← <b>{n}번 {esc(_CB7[n]["n"])}</b><br>📍 <a href="/vs/map.html#cz{z}"><b>{z}구역</b></a> · 🌀 <b>{esc(_ZM7[z-1]["from"])}</b>에서 출발 → <b>{n}번 {esc(_CB7[n]["n"])}</b>'
+                +(f'<a class="ucrop wide" href="/vs/map.html#cz{z}"><img src="/{f}" alt="{esc(_CB7[n]["n"])} 위치" loading="lazy"></a>' if (R/f).exists() else ''))   # 12/9 로드맵 그림
     return out
 for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 대신 드랍템 · 해금
     _k=_b['t']
