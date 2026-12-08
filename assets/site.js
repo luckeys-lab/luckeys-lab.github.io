@@ -276,14 +276,15 @@
     var HAS=false,BR=null,PEND={},TIER=[['쉬움','🟢',2,3,false],['보통','🟡',4,8,true],['지옥','🔥',999,999,true]],RB=null,RC=null,bar=null,curT=0,mode='min',openRow=null;
     var first=false;try{mode=localStorage.getItem('ll_rbar');if(!mode){mode='min';first=true}if(mode==='off')mode='min';curT=+(localStorage.getItem('ll_rtier')||0)}catch(e){}
     var getS=function(){try{return JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(e){return {}}};
+    var EDROP={EME_SPEAR:1,EME_GREATSWORD:1,EME_KNIFE:1,EME_AXE:1,EME_WAVE:1};   // 디오라마 보스 드랍 (ed_playnotes 럭키 정리표)
     function calcEd(S){var has=function(k){return !!S[k]},inv=[].concat(RC.inv).every(has),T=TIER[curT],res=[];
       var vis=Object.keys(RB).filter(function(k){return !S[k]&&RB[k].need.every(function(g){return g.some(has)})&&RC.rows[k]});
       RC.opts.forEach(function(o){if(!o.need.every(has))return;[0,1].forEach(function(md){if(md&&!inv)return;var L=[];
         vis.forEach(function(id){var R=RC.rows[id];if(R.inv&&!md)return;if(R.ch.length&&R.ch.indexOf(o.c)<0)return;
-          var sc=R.sc,lk=false,st=false;if(R.f){if(R.f===o.w)st=true;else{if(RC.wun[R.f]&&!has(RC.wun[R.f]))return;lk=true;sc+=1}}
-          L.push({id:id,sc:sc,lk:lk,st:st,sp:(R.ch.length||R.inv||R.k==='coffin'||R.k==='boss')?0:1})});
+          var sc=R.sc,lk=false,st=false,bd=0;if(R.f){if(R.f===o.w)st=true;else if(RC.wun[R.f]&&!has(RC.wun[R.f])){if(!EDROP[R.f])return;bd=1;sc+=2}else{lk=true;sc+=1}}   // 12/8 럭키: 디오라마 보스 드랍 무기는 해금 전이어도 얻음 → 🔥 지옥
+          L.push({id:id,sc:sc,lk:lk,bd:bd,st:st,sp:(R.ch.length||R.inv||R.k==='coffin'||R.k==='boss')?0:1})});
         L.sort(function(a,b){return (b.st-a.st)||(a.sp-b.sp)||(a.sc-b.sc)});var pk=[],tot=0;
-        L.forEach(function(x){if(pk.length>=T[2]||tot+x.sc>T[3]||(x.lk&&!T[4]))return;pk.push(x);tot+=x.sc});
+        L.forEach(function(x){if(pk.length>=T[2]||tot+x.sc>T[3]||(x.lk&&!T[4])||(x.bd&&curT<2))return;pk.push(x);tot+=x.sc});
         if(pk.length)res.push({o:o,md:md,pk:pk,tot:tot,ns:pk.filter(function(x){return x.st}).length})})});
       return res}
     // 🧛 본편 v1: 캐릭터 1 + 스테이지 1 조합마다 한 판에 되는 해금 묶기 (11/27)
