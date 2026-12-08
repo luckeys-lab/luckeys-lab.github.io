@@ -215,7 +215,7 @@ def _dcol(g):
     hid=[x for x in c if x['k'][3:] in HIDW and _nm(x)!=x['k'][3:] and _nm(x) not in _seen]   # 이름 없는 내부 무기 · 같은 이름 중복은 뺌
     c=[x for x in c if x['k'][3:] not in HIDW]
     grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬']),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬']),('🤫 히든',hid)]   # 12/8 순서 = 게임 컬렉션 그대로 (진화는 원래 스킬 바로 뒤)
-    li=lambda x:f'<div class="dcrow">{_dct(x["k"])}<small>{_dul(x["ul"]) or ("🎁 기본" if not x["ul"] else "")}</small></div>'
+    li=lambda x:f'<div class="dcrow">{_dct(x["k"])}<small>{_dul(x["ul"]) or ("✨ 진화" if x["k"] in EVP else "🎁 기본")}</small></div>'
     cm={x['k']:x for x in c}
     box=lambda t,v:''.join(f'<div class="dfam" style="grid-column:span {len(f)};grid-template-columns:repeat({len(f)},1fr)">{"".join(li(cm[k]) for k in f)}</div>' for f in _fams([x['k'] for x in v])) if t.endswith('스킬') else ''.join(li(x) for x in v)
     hl=lambda x:f'<div class="dcrow">{_dct(x["k"]).replace(" data-col="," data-hcol=")}</div>'
@@ -1239,6 +1239,15 @@ for k in _colk:
     elif t=='소모품':items[k]['ux']=['🍗 주우면 해금','']
     elif t=='유물' or k in('SILVER','GOLD','LEFT','RIGHT'):items[k]['ux']=(['📍 지도에서 찾으면 해금',f'/vs/map.html#m-{_onmap[k].lower()}'] if k in _onmap else ['📍 맵에서 찾으면 해금',''])
     else:items[k]['u0']=1
+for _g in DLCP:   # 12/8 럭키: DLC 템 설명 창 해금 방법 (컬렉션 🔓 줄 그대로 · 진화 · 기본)
+    for _x in DLCP[_g]['col']:
+        _it=items.get(_x['k'])
+        if not _it:continue
+        _ul=[[str(_DUN[u][0])+str(_DUN[u][1])+' '+next((r['text'] for r in DLCU[_g]['rows'] if r['k']==u),''),'/vs/unlocks.html#'+u] for u in _x['ul'] if u in _DUN]
+        if _ul:_it['ul']=_ul
+        elif _x['k'] in EVP:_it['ux']=['진화','']
+        else:_it['u0']=1
+        _it['hx']=1
 if 'DW_TP_UNIVERSITAS' in items:items['DW_TP_UNIVERSITAS']['ux']=[items['DW_TP_LIGHT2']['n']+' + '+items['DW_TP_DARK2']['n']+' 들고 레벨 업',''];items['DW_TP_UNIVERSITAS'].pop('ev',None);items['DW_TP_UNIVERSITAS']['hx']=1   # 12/8 제이 (진화 줄 없이 해금 방법만)
 for _k,_c in _H80.items():
     if _k in items and _c in items:items[_k]['ux']=[items[_c]['n']+' 80레벨',''];items[_k]['hx']=1
