@@ -199,6 +199,7 @@ def _devo(g):
     ev=DLCP[g]['evo']
     rows=''.join(f'<div class="evr" data-evo="{e["to"]}" data-parts="{",".join(e["parts"])}">{"<i class=pl>+</i>".join(_dct(x) for x in e["parts"])}<i class="ar">→</i>{_dct(e["to"])}</div>' for e in ev)
     return f'<p class="sub">{DLCU[g]["name"]} 진화 {len(ev)} · 기본 스킬 최고 레벨 + 재료를 가진 채 보물상자</p><div class="evl">{rows}</div>' if ev else f'<p class="sub">{DLCU[g]["name"]}는 진화 조합이 없습니다 (스킬마다 진화 방식이 달라 컬렉션 탭에서 확인)</p>'
+HIDW=set(json.loads((D/'hidden_w.json').read_text(encoding='utf-8')))   # 12/8 럭키: 게임 컬렉션에 없는 무기 (카드 alwaysHidden) → 맨 아래 🤫 히든
 EVP=json.loads((D/'evo_parent.json').read_text(encoding='utf-8'))   # 12/8 진화 부모 (카드 evolvesFrom · evoInto · tools: dlcpages 옆에서 뽑음)
 def _fams(ks):   # 12/8 럭키: 게임 순서 그대로 · 앞 박스에 부모가 있으면 같은 박스 (기본 → 진화 → 2단 진화)
     out=[]
@@ -210,11 +211,16 @@ def _fams(ks):   # 12/8 럭키: 게임 순서 그대로 · 앞 박스에 부모�
     return out
 def _dcol(g):
     c=DLCP[g]['col'];evt={e['to'] for e in DLCP[g]['evo']}
-    grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬']),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬'])]   # 12/8 순서 = 게임 컬렉션 그대로 (진화는 원래 스킬 바로 뒤)
+    _nm=lambda x:items[x['k']]['n'];_seen=[_nm(x) for x in c if x['k'][3:] not in HIDW]
+    hid=[x for x in c if x['k'][3:] in HIDW and _nm(x)!=x['k'][3:] and _nm(x) not in _seen]   # 이름 없는 내부 무기 · 같은 이름 중복은 뺌
+    c=[x for x in c if x['k'][3:] not in HIDW]
+    grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬']),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬']),('🤫 히든',hid)]   # 12/8 순서 = 게임 컬렉션 그대로 (진화는 원래 스킬 바로 뒤)
     li=lambda x:f'<div class="dcrow">{_dct(x["k"])}<small>{_dul(x["ul"]) or ("🎁 기본" if not x["ul"] else "")}</small></div>'
     cm={x['k']:x for x in c}
     box=lambda t,v:''.join(f'<div class="dfam" style="grid-column:span {len(f)};grid-template-columns:repeat({len(f)},1fr)">{"".join(li(cm[k]) for k in f)}</div>' for f in _fams([x['k'] for x in v])) if t.endswith('스킬') else ''.join(li(x) for x in v)
-    return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t} {len(v)}</h2><div class="dcol">{box(t,v)}</div>' for t,v in grp if v)
+    hl=lambda x:f'<div class="dcrow">{_dct(x["k"]).replace(" data-col="," data-hcol=")}</div>'
+    box2=lambda t,v:''.join(hl(x) for x in v) if t=='🤫 히든' else box(t,v)
+    return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t}{"" if t=="🤫 히든" else " "+str(len(v))}</h2><div class="dcol">{box2(t,v)}</div>' for t,v in grp if v)
 def _dch(g):
     out=[]
     for x in DLCP[g]['chars']:
@@ -1080,6 +1086,10 @@ def _ct(k):
     im=(f'<img src="{it["i"]}" alt=""'+(f' style="width:{sz[0]}px;height:{sz[1]}px"' if sz else '')+'>') if it.get('i') else ''
     return f'<span class="ct" data-col="{k}"{lkk} data-pop="{k}">{im}<b>{esc(it["n"])}</b></span>'
 _BCN=[('sk','🗡️ 스킬'),('pa','💍 패시브'),('ar','🃏 아르카나'),('re','🏺 유물'),('co','🍗 소모품')]
+_H80={'BONE2':'CH_MORTACCIO','CHERRY2':'CH_CAVALLO','CART2EVO':'CH_MARIA','FLOWER2':'CH_TATANKA'}   # 캐릭터 80레벨 진화 (제이)
+for _g in _bc:
+    _bc[_g]['hi']=[k for k in _bc[_g]['sk'] if k in HIDW];_bc[_g]['sk']=[k for k in _bc[_g]['sk'] if k not in HIDW]
+_BCN.append(('hi','🤫 히든'))
 EVR=json.loads((D/'evo_recipes.json').read_text(encoding='utf-8'))   # 12/8 럭키: 설명 창 진화 한 줄 (tools/proto/evorec.py) · 다음 진화 우선, 없으면 만드는 줄
 for _k in items:
     _nx=[[([_k]+[x for x in a if x!=_k]) if '스킬' in items[_k].get('t','') else a,b] for a,b in EVR if _k in a]
@@ -1091,9 +1101,9 @@ for _k in items:
         if not any(len(r)==2 for r in _nx):_nx=[r for r in _mk if _base(r)]+[r for r in _nx]
     if _nx or _mk:items[_k]['ev']=_nx or _mk
 def _bcol(g,lb):
-    c=_bc[g];n=sum(len(c[k]) for k,_ in _BCN)
-    box=lambda k:''.join(f'<span class="cfam">{"".join(_ct(x) for x in f)}</span>' for f in _fams(c[k])) if k=='sk' else ''.join(_ct(x) for x in c[k])
-    return f'<p class="sub">{lb} {n}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 아이콘을 누르면 설명</p>'+''.join(f'<h2>{t} {len(c[k])}</h2><div class="cline">{box(k)}</div>' for k,t in _BCN if c[k])
+    c=_bc[g];n=sum(len(c[k]) for k,_ in _BCN if k!='hi')
+    box=lambda k:''.join(f'<span class="cfam">{"".join(_ct(x) for x in f)}</span>' for f in _fams(c[k])) if k=='sk' else ''.join((_ct(x).replace(' data-col=',' data-hcol=') if k=='hi' else _ct(x)) for x in c[k])
+    return f'<p class="sub">{lb} {n}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 아이콘을 누르면 설명</p>'+''.join(f'<h2>{t}{"" if k=="hi" else " "+str(len(c[k]))}</h2><div class="cline">{box(k)}</div>' for k,t in _BCN if c[k])
 BCOL=_bcol('base','본편(1.0)');BCOLX=_bcol('extra','추가')
 (R/'_src/vs/collection.html').write_text(f'''title: 컬렉션 (본편 + DLC)
 desc: 뱀파이어 서바이벌 컬렉션 · DLC별 탭 · 에메랄드 디오라마 {len(cw)}개 스킬 진화 단계별 · PC 세이브 파일로 모은 것 표시.
@@ -1229,6 +1239,8 @@ for k in _colk:
     elif t=='소모품':items[k]['ux']=['🍗 주우면 해금','']
     elif t=='유물' or k in('SILVER','GOLD','LEFT','RIGHT'):items[k]['ux']=(['📍 지도에서 찾으면 해금',f'/vs/map.html#m-{_onmap[k].lower()}'] if k in _onmap else ['📍 맵에서 찾으면 해금',''])
     else:items[k]['u0']=1
+for _k,_c in _H80.items():
+    if _k in items and _c in items:items[_k]['ux']=[items[_c]['n']+' 80레벨',''];items[_k]['hx']=1
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('collection unlock lines',sum(1 for k in _colk if _UL.get(k)),'/',len(_colk))
 print('lockmap',len(LMAP),sum(1 for k in LMAP if k.startswith('CH_')),'chars')
