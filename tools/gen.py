@@ -188,6 +188,29 @@ for _n,_b in {3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}.it
     if not _u or not (R/_f).exists():continue
     DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
         +f'<a class="ucrop wide" href="/vs/map.html#cz{_z["z"]}"><img src="/{_f}" alt="{esc(_bo["n"])} 위치" loading="lazy"></a>')
+# 📚 12/8 럭키: DLC 7개 진화 · 컬렉션 · 캐릭터 · 비밀 탭 (data/vs/dlc/pages.json ← tools/proto/dlcpages.py · 본편·디오라마와 같은 틀)
+DLCP=json.loads((D/'dlc/pages.json').read_text(encoding='utf-8'))
+_DUN={u['k']:(_d['name'].split(' ')[0],u['n']) for _d in DLCU.values() for u in _d['rows']}
+def _dul(ks):return ' '.join(f'<a class="dul" href="/vs/unlocks.html#{k}">🔓{_DUN[k][0]}{_DUN[k][1]}</a>' for k in ks if k in _DUN)
+def _dct(k,big=False):
+    it=items[k];im=f'<img src="{it["i"]}" alt="" loading="lazy">' if it.get('i') else ''
+    return f'<span class="ct" data-col="{k[3:] if k.startswith("DW_") else k}" data-pop="{k}">{im}<b>{esc(it["n"])}</b></span>'
+def _devo(g):
+    ev=DLCP[g]['evo']
+    rows=''.join(f'<div class="evr" data-evo="{e["to"]}" data-parts="{",".join(e["parts"])}">{"<i class=pl>+</i>".join(_dct(x) for x in e["parts"])}<i class="ar">→</i>{_dct(e["to"])}</div>' for e in ev)
+    return f'<p class="sub">{DLCU[g]["name"]} 진화 {len(ev)} · 기본 스킬 최고 레벨 + 재료를 가진 채 보물상자</p><div class="evl">{rows}</div>' if ev else f'<p class="sub">{DLCU[g]["name"]}는 진화 조합이 없습니다 (스킬마다 진화 방식이 달라 컬렉션 탭에서 확인)</p>'
+def _dcol(g):
+    c=DLCP[g]['col'];evt={e['to'] for e in DLCP[g]['evo']}
+    grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬' and x['k'] not in evt]),('✨ 진화',[x for x in c if x['k'] in evt]),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬'])]
+    li=lambda x:f'<div class="dcrow">{_dct(x["k"])}<small>{_dul(x["ul"]) or ("🎁 기본" if not x["ul"] else "")}</small></div>'
+    return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t} {len(v)}</h2><div class="dcol">{"".join(li(x) for x in v)}</div>' for t,v in grp if v)
+def _dch(g):
+    out=[]
+    for x in DLCP[g]['chars']:
+        it=items[x['k']];si=f'<img class="ic" src="{it["si"]}" alt="">' if it.get('si') else ''
+        out.append(f'<div class="tile ctile dtile" data-ch="{x["k"][3:]}"><span class="pop" data-pop="{x["k"]}">'+(f'<img class="sp" src="{it["i"]}" alt="" loading="lazy">' if it.get('i') else '')+f'<b>{esc(it["n"])}</b></span><span>{si}{esc(it.get("s") or "-")}</span><small>{_dul(x["ul"])}</small></div>')
+    return f'<p class="sub">{DLCU[g]["name"]} {len(out)}명 · 이름 아래는 시작 스킬 · 누르면 설명 · 🔓 = 여는 해금</p><div class="tiles">{"".join(out)}</div>'
+DEVT={g:_devo(g) for g in DLCP};DCOLT={g:_dcol(g) for g in DLCP};DCHT={g:_dch(g) for g in DLCP}
 # 이름 강조: 보스(빨강) · 캐릭터(파랑) · 관(금색)
 BOSSN=['스피릿 비스트','어스 드래곤','최종 황제의 악마 형태','최종 황제','아이언 메이든','이와나가히메의 유령','살아있는 고뇌','숨은 오우거','모든 보스']
 CHARN=sorted(['츠나노리 미도','보니 블레어','포미나 프랭클린','디바 5번','아메야 아이슬링','시그나스','츠나노리','보니','포미나','아메야','디바'],key=len,reverse=True)
@@ -407,7 +430,7 @@ BCHT={k:f'<p class="sub">{"1.0 · 비밀" if k=="base" else "추가"} 캐릭터 
 (R/'_src/vs/chars.html').write_text(f'''title: 캐릭터 (본편 + DLC)
 desc: 뱀파이어 서바이벌 캐릭터 · DLC별 탭 · 에메랄드 디오라마 {len(EC)}명 시작 스킬 · 스킨 · PC 세이브로 해금 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 캐릭터</div>
-{cpage('🧛','캐릭터',{**BCHT,'ed':f'<p class="sub">디오라마 {len(EC)}명 · 이름 아래는 기본 시작 스킬 · 들어가면 스킨별 시작 스킬과 해금 방법</p><div class="tiles">{"".join(tiles)}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 아직 해금 안 된 캐릭터가 회색으로 보여요</p>')}
+{cpage('🧛','캐릭터',{**BCHT,**DCHT,'ed':f'<p class="sub">디오라마 {len(EC)}명 · 이름 아래는 기본 시작 스킬 · 들어가면 스킨별 시작 스킬과 해금 방법</p><div class="tiles">{"".join(tiles)}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 아직 해금 안 된 캐릭터가 회색으로 보여요</p>')}
 ''',encoding='utf-8')
 redir('vs/ed/chars.html','/vs/chars.html','#ed')
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
@@ -957,7 +980,15 @@ for g in SEC:
     _spsec[g['key']]=spl
     secs.append((g['key'],f'''<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g['key']}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>'''+(f'''<h3>🧩 수수께끼 {len(rd)} · 눌러서 공략 보기</h3>
 {chr(10).join(srow(r) for r in rd)}''' if rd else '')))
-_SPN={'base':'🧛 본편','ed':'💎 디오라마'}
+def _dsrow(r,g):   # DLC 수수께끼: 공략 페이지 없이 한 줄 + 보상
+    rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
+    return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나오는 수수께끼</p>' if r.get('pile') else ''}</div></details>'''
+for g,_dp in DLCP.items():
+    rd=[r for r in _dp['sec'] if r['kind']=='riddle'];spl=[r for r in _dp['sec'] if r['kind']!='riddle']
+    if not rd and not spl:continue
+    _spsec[g]=spl
+    secs.append((g,(f'<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>' if spl else '')+(f'<h3>🧩 수수께끼 {len(rd)}</h3>'+chr(10).join(_dsrow(r,g) for r in rd) if rd else '<p class="note">이 DLC 비밀은 주문으로만 열립니다</p>')))
+_SPN={'base':'🧛 본편','ed':'💎 디오라마',**{g:DLCU[g]['name'] for g in DLCP}}
 (R/'_src/vs/secret/spells.html').write_text(f'''title: 비밀 주문 · 모드 목록 (스포일러)
 desc: 뱀파이어 서바이벌 비밀 주문 전체 · 주문 입력으로 열리는 캐릭터 · 스테이지 · 스킬 · 게임 효과(모드) · 게임 데이터 기준.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/secrets.html">비밀</a> › 주문</div>
@@ -1045,7 +1076,7 @@ BCOL=_bcol('base','본편(1.0)');BCOLX=_bcol('extra','추가')
 (R/'_src/vs/collection.html').write_text(f'''title: 컬렉션 (본편 + DLC)
 desc: 뱀파이어 서바이벌 컬렉션 · DLC별 탭 · 에메랄드 디오라마 {len(cw)}개 스킬 진화 단계별 · PC 세이브 파일로 모은 것 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 컬렉션</div>
-{cpage('📦','컬렉션',{'base':BCOL,'extra':BCOLX,'ed':f'<p class="sub">디오라마 {len(cw)}개 · 한 줄 = 한 스킬의 진화 단계 · 아이콘을 누르면 설명</p><div class="cgrid">{"".join(tiles)}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 아직 못 모은 것이 회색으로 보여요</p>')}
+{cpage('📦','컬렉션',{'base':BCOL,'extra':BCOLX,**DCOLT,'ed':f'<p class="sub">디오라마 {len(cw)}개 · 한 줄 = 한 스킬의 진화 단계 · 아이콘을 누르면 설명</p><div class="cgrid">{"".join(tiles)}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 아직 못 모은 것이 회색으로 보여요</p>')}
 ''',encoding='utf-8')
 redir('vs/ed/collection.html','/vs/collection.html','#ed')
 BE=json.loads((D/'ed/bestiary.json').read_text(encoding='utf-8'))
@@ -1092,6 +1123,7 @@ edl=[evchain(sorted(v),lambda k:'ED_'+k) for v in efam.values() if len(v)>1]
 EVT={'base':f'<h3>기본 진화 {len(eb)}</h3><div class="evl">{"".join(eb)}</div>'+(f'<h3>합체 진화 {len(UNI)}</h3><p class="note">패시브 둘 + 하나를 모두 최고 레벨로 · 보물상자에서 합쳐집니다</p><div class="evl">{"".join(evrow(p,t) for p,t in UNI)}</div>' if UNI else ''),
      'extra':f'<h3>추가 진화 {len(ex)}</h3><div class="evl">{"".join(ex)}</div>'+(f'<h3>팔찌</h3><div class="evl">{evchain(tri,lambda k:k)}</div>' if len(tri)>1 else ''),
      'ed':f'<p class="sub">디오라마 {len(edl)}줄 · 디오라마는 패시브 대신 <b>요구 사항</b>(아이템 · "기술")을 갖추면 진화</p><div class="evl">{"".join(edl)}</div>'}
+EVT.update(DEVT)
 (R/'_src/vs/evo.html').write_text(f'''title: 진화 (본편 + DLC)
 desc: 뱀파이어 서바이벌 진화 조합 전체 · 본편 기본 · 합체 · 추가 · 에메랄드 디오라마 진화 단계 · PC 세이브로 진화한 것 표시 · 게임 데이터 기준.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 진화</div>

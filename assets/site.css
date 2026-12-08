@@ -674,3 +674,6 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 .czw .bpin{z-index:2}.czw .cboss img{width:30px;height:30px}.cgl{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;color:#fff;background:#0b1230;padding:0 4px;border-radius:4px;white-space:nowrap}
 .czleg summary{cursor:pointer;font-weight:700;padding:6px 0}
 .cvold{margin-top:16px}.cvold>summary{cursor:pointer;font-weight:700;padding:8px 0}
+/* 📚 12/8 DLC 컬렉션 · 캐릭터 */
+.dcol{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:6px 0 14px}.dcrow{display:flex;flex-direction:column;align-items:center;gap:2px}.dcrow .ct{width:100%;margin:0}.dcrow small{font-size:11px;white-space:nowrap}
+.dul{font-size:11px;text-decoration:none;margin-left:2px}.dtile small{display:block;margin-top:2px}.dtile .pop{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
