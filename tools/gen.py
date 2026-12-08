@@ -219,13 +219,25 @@ def need_note(u,here):
 _CVM2=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'));_CVZ2=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
 _CVZ7=json.loads((R/'data/vs/cv/zones7.json').read_text(encoding='utf-8'))['zones'];_ZM7=json.loads((R/'data/vs/cv/zmap.json').read_text(encoding='utf-8'))['zones']
 _BUL={3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}   # 해금 번호 → 보스 번호
+CVBDROP={'TP_EARTH1':2,'TP_ICE1':11,'TP_WIND1':12,'TP_ELEC1':15,'TP_ACID1':16,'TP_EVIL1':18,'TP_HOLY1':22}   # 12/9 보스 드랍 무기 (위키 · 게임 데이터엔 없음) · 뼈는 모름
+_CB7={b['no']:b for b in _CVM2['bosses']};_Z7={n:z['z'] for z in _CVZ7 for n in z['bosses']}
+def _bdtip(u):   # 12/9 제이: 해금 문구에 보스 드랍 무기 → 드랍하는 보스 · 구역 지도
+    out=[]
+    for w,n in CVBDROP.items():
+        it=items.get('DW_'+w) or items.get(w)
+        if it and it['n'] in u['text']:
+            out.append(f'🎁 <span class="pop" data-pop="{"DW_"+w if "DW_"+w in items else w}"><img class="ic" src="{it.get("i","")}" alt="">{esc(it["n"])}</span> 드랍 ← <a href="/vs/map.html#cz{_Z7[n]}"><b>{n}번 {esc(_CB7[n]["n"])}</b> ({_Z7[n]}구역)</a>')
+    return out
 for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 대신 드랍템 · 해금
     _k=_b['t']
     if _k not in items:continue
     _ul=[u for u in DLCU['cv']['rows'] if _BUL.get(u['n'])==_b['no'] or (_b['n'] in u['text'] and '처치' in u['text'])]
-    items[_k]['cbx']={'dr':_b.get('drop') if _b.get('drop') in items else ('DW_'+_b['drop'] if _b.get('drop') and 'DW_'+_b['drop'] in items else None),
+    _dr=[x for x in [_b.get('drop')]+[w for w,n in CVBDROP.items() if n==_b['no']] if x]
+    items[_k]['cbx']={'dr':[x if x in items else 'DW_'+x for x in _dr if x in items or 'DW_'+x in items],
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
+for _u in DLCU['cv']['rows']:
+    for _x in _bdtip(_u):DTIP.setdefault(_u['k'],[]).append(_x)
 for _n,_b in _BUL.items():
     _u=next((u for u in DLCU['cv']['rows'] if u['n']==_n),None);_bo=next(x for x in _CVM2['bosses'] if x['no']==_b);_rt=next(x for x in _CVM2['routes'] if x['to']==_b)
     _oz=next(z for z in _CVZ2 if _b in z['bosses']);_zi=_CVZ2.index(_oz)   # 옛 구역 = 진행 순서(게이트 필요 조건)
@@ -1507,6 +1519,7 @@ for _p in _CVM['pins']:
     _v=[_RK[x] for x in _nd]
     if _p['t'] not in _CVF or len(_v)<len(_CVF[_p['t']]):_CVF[_p['t']]=_v   # 같은 템 여러 자리면 제일 쉬운 곳
 BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP_ACID1','TP_EVIL1','TP_HOLY1','BONE']}}
+BRC['drop']['cv']['bb']={w:f"{n}번 {_CB7[n]['n']} ({_Z7[n]}구역)" for w,n in CVBDROP.items()}   # 12/9 제이: 드랍하는 보스 · 구역
 BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀']
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
