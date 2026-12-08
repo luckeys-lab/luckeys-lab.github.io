@@ -203,7 +203,9 @@ EVP=json.loads((D/'evo_parent.json').read_text(encoding='utf-8'))   # 12/8 진�
 def _fams(ks):   # 12/8 럭키: 게임 순서 그대로 · 앞 박스에 부모가 있으면 같은 박스 (기본 → 진화 → 2단 진화)
     out=[]
     for k in ks:
-        if out and set(EVP.get(k,[]))&set(out[-1]):out[-1].append(k)
+        p=set(EVP.get(k,[]));i=len(out)
+        while i>0 and p&set(out[i-1]):i-=1   # 합체 진화: 바로 앞에 붙은 재료 박스들까지 한 박스로
+        if i<len(out):out[i:]=[sum(out[i:],[])+[k]]
         else:out.append([k])
     return out
 def _dcol(g):
