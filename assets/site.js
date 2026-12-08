@@ -54,6 +54,11 @@
     if(it.ul&&it.ul.length)c+=(c?'<br>':'')+it.ul.map(function(u){return '<a href="'+u[1]+'">'+esc(u[0])+'</a>'}).join('<br>');return c?'<tr><th>해금 방법</th><td>'+c+'</td></tr>':''}
   function card(it,self){
     var h='<span class="ty">'+esc(it.t)+'</span><b>'+(it.i?'<img class="ic big" src="'+it.i+'" alt="">':'')+esc(it.n)+'</b>'+(it.fn?'<div class="fn">'+esc(it.fn)+'</div>':'')+'<div class="dsc">'+lk(it.d,self)+'</div>';
+    if(it.cbx){   // 12/9 제이: 캐슬 지도 보스 = 드랍템 · 해금만
+      var cb=it.cbx,dr=cb.dr&&ITEMS[cb.dr],t='';
+      t+='<tr><th>드랍</th><td>'+(dr?'<span class="pop in" data-pop="'+cb.dr+'">'+(dr.i?'<img class="ic" src="'+dr.i+'" alt="">':'')+esc(dr.n)+'</span>':'없음')+'</td></tr>';
+      t+='<tr><th>해금</th><td>'+(cb.ul.length?cb.ul.map(function(u){return '<a href="'+u[1]+'">'+esc(u[0])+'</a>'}).join('<br>'):'없음')+'</td></tr>';
+      return h.replace(/<div class="dsc">[\s\S]*?<\/div>/,'')+'<table class="evt">'+t+'</table>'}
     if(it.hx&&!it.ev){h+='<table class="evt">'+unl(it)+'</table>';return h}
     if(it.ev){   // 12/8 럭키: 진화 템 = 설명 + 아래 표(진화 · 해금 방법)만
       var ic=function(k){var x=ITEMS&&ITEMS[k];if(!x)return esc(k);return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'};

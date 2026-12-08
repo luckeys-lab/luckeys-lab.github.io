@@ -47,6 +47,46 @@ def los(a,b):
     for t in np.linspace(0,1,n*2):
         if not walk[int(round(a[0]+(b[0]-a[0])*t)),int(round(a[1]+(b[1]-a[1])*t))]:return False
     return True
+# 12/9 제이: 로드맵 = 큰 통로 따라 가로세로 직선 (꺾을수록 손해 · 통로 가운데 선호) · 4칸 묶은 굵은 칸에서 찾음
+import heapq
+class Grid:   # 12/9: 굵은 칸(G) 길찾기 · 꺾을수록 손해 · 벽에 붙을수록 손해
+    def __init__(s,G,th):
+        s.G=G;s.CH,s.CW=H//G,W//G
+        s.w=walk[:s.CH*G,:s.CW*G].reshape(s.CH,G,s.CW,G).mean(axis=(1,3))>=th
+        s.step=1+3.0/(1+ndimage.distance_transform_edt(s.w))
+    def zok(s,n):
+        G=s.G;zl=(lab==n)[:s.CH*G,:s.CW*G].reshape(s.CH,G,s.CW,G).mean(axis=(1,3))>=0.25;return s.w&ndimage.binary_dilation(zl,iterations=2)
+    def snap(s,rc,ok):
+        r,c=min(s.CH-1,rc[0]//s.G),min(s.CW-1,rc[1]//s.G)
+        if ok[r,c]:return (r,c)
+        ys,xs=np.nonzero(ok);i=np.argmin((ys-r)**2+(xs-c)**2)
+        if (ys[i]-r)**2+(xs[i]-c)**2>(12//s.G)**2:return None   # 너무 멀리 붙으면 포기
+        return (int(ys[i]),int(xs[i]))
+    def route(s,a,b,ok):
+        a,b=s.snap(a,ok),s.snap(b,ok)
+        if a is None or b is None:return None
+        if a==b:return s.corners([a])
+        best={(a[0],a[1],-1):0};pq=[(0,a[0],a[1],-1)];prev={};T=18*4/s.G
+        while pq:
+            d,r,c,k=heapq.heappop(pq)
+            if (r,c)==b:
+                out=[(r,c)];st=(r,c,k)
+                while st in prev:st=prev[st];out.append(st[:2])
+                return s.corners(out[::-1])
+            if d>best.get((r,c,k),1e18):continue
+            for kk,(dr,dc) in enumerate(((1,0),(-1,0),(0,1),(0,-1))):
+                rr,cc=r+dr,c+dc
+                if not(0<=rr<s.CH and 0<=cc<s.CW and ok[rr,cc]):continue
+                nd=d+s.step[rr,cc]+(T if k>=0 and kk!=k else 0)
+                if nd<best.get((rr,cc,kk),1e18):best[(rr,cc,kk)]=nd;prev[(rr,cc,kk)]=(r,c,k);heapq.heappush(pq,(nd,rr,cc,kk))
+        return None
+    def corners(s,cp):
+        G=s.G;out=[cp[0]]
+        for i in range(1,len(cp)-1):
+            if (cp[i][0]-cp[i-1][0],cp[i][1]-cp[i-1][1])!=(cp[i+1][0]-cp[i][0],cp[i+1][1]-cp[i][1]):out.append(cp[i])
+        if len(cp)>1:out.append(cp[-1])
+        return [(r*G+G//2,c*G+G//2) for r,c in out]
+G4,G2=Grid(4,0.4),Grid(2,0.5)
 def simp(p):
     out=[p[0]];i=0
     while i<len(p)-1:
@@ -86,12 +126,14 @@ for z in Z:
     n=z['z'];zo=out['zones'][n-1];col=rgb(COL[n-1]);m=zmask(n)
     fr=next((nm for nm,rc in POR.items() if lab[snap(rc)]==n),None) or cnt(r['fromn'] for r in M['routes'] if r.get('ok') and r['to'] in z['bosses']).most_common(1)[0][0];st=snap(POR[fr])   # 12/9 구역마다 포탈 1개
     tg=[('b',x,snap(cell(B[x]['pos']))) for x in z['bosses']]+[('p',p.get('t'),snap(cell(p['pos']))) for p in zpins(z)]
+    zk4,zk2=G4.zok(n),G2.zok(n)   # 12/9 길은 구역 안으로
     cur=st;left=list(tg);tour=[cur];order=[]
     while left:
         dist,prev=bfs(cur);best=min(left,key=lambda t:dist[t[2]] if dist[t[2]]>=0 else 10**9)
         if dist[best[2]]<0:left.remove(best);continue
-        tour+=path(prev,cur,best[2])[1:];order.append(best[:2]);cur=best[2];left.remove(best)
-    pts=simp(tour)
+        leg=G4.route(cur,best[2],zk4) or G2.route(cur,best[2],zk2) or simp(path(prev,cur,best[2]))   # 굵은 칸 → 가는 칸 → 원래 칸 길
+        tour+=leg[1:] if tour and leg and tour[-1]==leg[0] else leg;order.append(best[:2]);cur=best[2];left.remove(best)
+    pts=tour
     rr,cc=np.nonzero(m|(lab==n));ys=[p[0] for p in pts]+list(rr);xs=[p[1] for p in pts]+list(cc)
     r0,r1,c0,c1=max(0,min(ys)-14),min(H,max(ys)+14),max(0,min(xs)-14),min(W,max(xs)+14)
     if (c1-c0)<(r1-r0)*1.2:e=int(((r1-r0)*1.2-(c1-c0))/2);c0,c1=max(0,c0-e),min(W,c1+e)

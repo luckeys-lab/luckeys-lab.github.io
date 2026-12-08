@@ -686,3 +686,4 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 #popbox .pop.in{display:inline}#popbox .evt .pop.in{white-space:nowrap}#popbox .evt td{min-width:180px}
 #popbox .evt .er+.er{border-top:1px dashed #c9a24a55;margin-top:4px;padding-top:4px}
 .rwi .ic,.rw2 .ic{width:auto;height:20px;max-width:24px;vertical-align:-4px;margin-right:2px;image-rendering:pixelated}
+@media(max-width:640px){.czw .bpin{width:14px;height:14px}.czw .bpin img{width:14px;height:14px}.czw .bpin i{font-size:10px}.czw .bpin.cboss b{font-size:8px;bottom:-7px;padding:0 2px}.czw .bpin.cboss::before{inset:-2px;border-width:1.5px}.czw .cgl{font-size:8px}}

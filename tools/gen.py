@@ -206,8 +206,15 @@ def need_note(u,here):
 # 🦇 12/8 럭키: 캐슬 보스 처치 해금 공략 = 구역 · 출발 포탈 · 길 지도 조각 (tools/proto/cvzonemap.py → assets/vs/cv/u/zN_bNN.jpg)
 _CVM2=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'));_CVZ2=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
 _CVZ7=json.loads((R/'data/vs/cv/zones7.json').read_text(encoding='utf-8'))['zones'];_ZM7=json.loads((R/'data/vs/cv/zmap.json').read_text(encoding='utf-8'))['zones']
+_BUL={3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}   # 해금 번호 → 보스 번호
+for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 대신 드랍템 · 해금
+    _k=_b['t']
+    if _k not in items:continue
+    _ul=[u for u in DLCU['cv']['rows'] if _BUL.get(u['n'])==_b['no'] or (_b['n'] in u['text'] and '처치' in u['text'])]
+    items[_k]['cbx']={'dr':_b.get('drop') if _b.get('drop') in items else ('DW_'+_b['drop'] if _b.get('drop') and 'DW_'+_b['drop'] in items else None),
+      'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
-for _n,_b in {3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}.items():
+for _n,_b in _BUL.items():
     _u=next((u for u in DLCU['cv']['rows'] if u['n']==_n),None);_bo=next(x for x in _CVM2['bosses'] if x['no']==_b);_rt=next(x for x in _CVM2['routes'] if x['to']==_b)
     _oz=next(z for z in _CVZ2 if _b in z['bosses']);_zi=_CVZ2.index(_oz)   # 옛 구역 = 진행 순서(게이트 필요 조건)
     _cd='처음부터' if _oz['z']==1 else (_oz['kn'] if _oz['z']>=8 else _CVZ2[_zi-1]['kn']+' 필요')
