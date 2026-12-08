@@ -682,3 +682,4 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 .cline .cfam{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid #c9a24a66;border-radius:8px;background:#ffffff08;margin:2px}
 .dcol .dfam{border:1px solid #c9a24a66;border-radius:8px;padding:3px;background:#ffffff08;display:grid;gap:4px}
 @media(max-width:400px){.dcol .dfam{grid-column:1/-1!important}}
+.cline .cvx{display:none;border-style:dashed}html.hascv .cline .cvx{display:flex}.cline .cvx::after{content:'🦇';position:absolute;top:2px;right:4px;font-size:11px}.cline .cvx{position:relative}
