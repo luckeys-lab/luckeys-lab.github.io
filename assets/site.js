@@ -49,8 +49,15 @@
   function lk(t,self){t=esc(t);if(!NRX)return t;return t.replace(NRX,function(w){var k=NMAP[w];return (k&&k!==self)?'<span class="pop in" data-pop="'+k+'">'+w+'</span>':w})}
   function hasCV(){try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!X&&(X.cw.concat(X.uc||[])).some(function(k){return /^TP_/i.test(k)})}catch(e){return false}}
   function cvFlag(){document.documentElement.classList.toggle('hascv',hasCV())}cvFlag();addEventListener('storage',cvFlag);document.addEventListener('llchk',cvFlag);
+  function unl(it){var c='';if(it.u0)c='기본';else if(it.ux)c=(it.ux[1]?'<a href="'+it.ux[1]+'">':'')+esc(it.ux[0].replace(/^[^\uAC00-\uD7A3#A-Za-z0-9]+/,'').replace(/하면 해금$/,''))+(it.ux[1]?'</a>':'');
+    if(it.ul&&it.ul.length)c+=(c?'<br>':'')+it.ul.map(function(u){return '<a href="'+u[1]+'">'+esc(u[0])+'</a>'}).join('<br>');return c?'<tr><th>해금 방법</th><td>'+c+'</td></tr>':''}
   function card(it,self){
-    var h='<span class="ty">'+esc(it.t)+'</span><b>'+(it.i?'<img class="ic big" src="'+it.i+'" alt="">':'')+esc(it.n)+'</b>'+(it.fn?'<div class="fn">'+esc(it.fn)+'</div>':'')+lk(it.d,self);
+    var h='<span class="ty">'+esc(it.t)+'</span><b>'+(it.i?'<img class="ic big" src="'+it.i+'" alt="">':'')+esc(it.n)+'</b>'+(it.fn?'<div class="fn">'+esc(it.fn)+'</div>':'')+'<div class="dsc">'+lk(it.d,self)+'</div>';
+    if(it.ev){   // 12/8 럭키: 진화 템 = 설명 + 아래 표(진화 · 해금 방법)만
+      var ic=function(k){var x=ITEMS&&ITEMS[k];if(!x)return esc(k);return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'};
+      var rows=it.ev.map(function(r){return '<div class="er">'+r[0].map(ic).join(' + ')+' = '+ic(r[1])+'</div>'}).join('');
+      if(it.cx&&hasCV())rows+='<div class="er">🦇 '+ic(self)+' → '+it.cx.map(esc).join(' · ')+'</div>';
+      h+='<table class="evt"><tr><th>진화</th><td>'+rows+'</td></tr>'+unl(it)+'</table>';return h}
     if(it.p)h+='<div class="tip">'+lk(it.p,self)+'</div>';
     if(it.s)h+='<div class="ev">'+(it.si?'<img class="ic" src="'+it.si+'" alt="">':'🗡️ ')+'시작 스킬: '+lk(it.s,self)+'</div>';
     if(it.e)h+='<div class="ev">✨ 진화: '+lk(it.e,self)+'</div>';

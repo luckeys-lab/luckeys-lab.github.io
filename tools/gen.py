@@ -1081,6 +1081,11 @@ _BCN=[('sk','🗡️ 스킬'),('pa','💍 패시브'),('ar','🃏 아르카나')
 CVX=json.loads((D/'cv_xevo.json').read_text(encoding='utf-8'))   # 12/8 본편 진화템 → 캐슬바니아 추가 진화 (카드 evoSynergy · 제이 확인)
 for _k,_v in CVX.items():
     if _k in items:items[_k]['cx']=[items[x]['n'] for x in _v if x in items]
+EVR=json.loads((D/'evo_recipes.json').read_text(encoding='utf-8'))   # 12/8 럭키: 설명 창 진화 한 줄 (tools/proto/evorec.py) · 다음 진화 우선, 없으면 만드는 줄
+for _k in items:
+    _nx=[[([_k]+[x for x in a if x!=_k]) if '스킬' in items[_k].get('t','') else a,b] for a,b in EVR if _k in a]
+    _mk=[[a,b] for a,b in EVR if b==_k]
+    if _nx or _mk:items[_k]['ev']=_nx or _mk
 def _bcol(g,lb):
     c=_bc[g];n=sum(len(c[k]) for k,_ in _BCN)
     cx=lambda f:''.join(_ct(y).replace('<span class="ct"','<span class="ct cvx" title="🦇 캐슬바니아 추가 진화"',1) for x in f for y in CVX.get(x,[]))   # 12/8 캐슬 해금 세이브일 때만 보임
