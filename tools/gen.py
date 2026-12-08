@@ -199,11 +199,20 @@ def _devo(g):
     ev=DLCP[g]['evo']
     rows=''.join(f'<div class="evr" data-evo="{e["to"]}" data-parts="{",".join(e["parts"])}">{"<i class=pl>+</i>".join(_dct(x) for x in e["parts"])}<i class="ar">→</i>{_dct(e["to"])}</div>' for e in ev)
     return f'<p class="sub">{DLCU[g]["name"]} 진화 {len(ev)} · 기본 스킬 최고 레벨 + 재료를 가진 채 보물상자</p><div class="evl">{rows}</div>' if ev else f'<p class="sub">{DLCU[g]["name"]}는 진화 조합이 없습니다 (스킬마다 진화 방식이 달라 컬렉션 탭에서 확인)</p>'
+EVP=json.loads((D/'evo_parent.json').read_text(encoding='utf-8'))   # 12/8 진화 부모 (카드 evolvesFrom · evoInto · tools: dlcpages 옆에서 뽑음)
+def _fams(ks):   # 12/8 럭키: 게임 순서 그대로 · 앞 박스에 부모가 있으면 같은 박스 (기본 → 진화 → 2단 진화)
+    out=[]
+    for k in ks:
+        if out and set(EVP.get(k,[]))&set(out[-1]):out[-1].append(k)
+        else:out.append([k])
+    return out
 def _dcol(g):
     c=DLCP[g]['col'];evt={e['to'] for e in DLCP[g]['evo']}
     grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬']),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬'])]   # 12/8 순서 = 게임 컬렉션 그대로 (진화는 원래 스킬 바로 뒤)
     li=lambda x:f'<div class="dcrow">{_dct(x["k"])}<small>{_dul(x["ul"]) or ("🎁 기본" if not x["ul"] else "")}</small></div>'
-    return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 게임 데이터 순서 · 진화 스킬은 원래 스킬 바로 뒤 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t} {len(v)}</h2><div class="dcol">{"".join(li(x) for x in v)}</div>' for t,v in grp if v)
+    cm={x['k']:x for x in c}
+    box=lambda t,v:''.join(f'<div class="dfam" style="grid-column:span {len(f)};grid-template-columns:repeat({len(f)},1fr)">{"".join(li(cm[k]) for k in f)}</div>' for f in _fams([x['k'] for x in v])) if t.endswith('스킬') else ''.join(li(x) for x in v)
+    return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t} {len(v)}</h2><div class="dcol">{box(t,v)}</div>' for t,v in grp if v)
 def _dch(g):
     out=[]
     for x in DLCP[g]['chars']:
@@ -1071,7 +1080,8 @@ def _ct(k):
 _BCN=[('sk','🗡️ 스킬'),('pa','💍 패시브'),('ar','🃏 아르카나'),('re','🏺 유물'),('co','🍗 소모품')]
 def _bcol(g,lb):
     c=_bc[g];n=sum(len(c[k]) for k,_ in _BCN)
-    return f'<p class="sub">{lb} {n}개 · 게임 데이터 순서 · 진화 스킬은 원래 스킬 바로 옆 · 아이콘을 누르면 설명</p>'+''.join(f'<h2>{t} {len(c[k])}</h2><div class="cline">{"".join(_ct(x) for x in c[k])}</div>' for k,t in _BCN if c[k])
+    box=lambda k:''.join(f'<span class="cfam">{"".join(_ct(x) for x in f)}</span>' for f in _fams(c[k])) if k=='sk' else ''.join(_ct(x) for x in c[k])
+    return f'<p class="sub">{lb} {n}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 아이콘을 누르면 설명</p>'+''.join(f'<h2>{t} {len(c[k])}</h2><div class="cline">{box(k)}</div>' for k,t in _BCN if c[k])
 BCOL=_bcol('base','본편(1.0)');BCOLX=_bcol('extra','추가')
 (R/'_src/vs/collection.html').write_text(f'''title: 컬렉션 (본편 + DLC)
 desc: 뱀파이어 서바이벌 컬렉션 · DLC별 탭 · 에메랄드 디오라마 {len(cw)}개 스킬 진화 단계별 · PC 세이브 파일로 모은 것 표시.
