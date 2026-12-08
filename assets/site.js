@@ -294,7 +294,7 @@
       CH.forEach(function(c){ST.forEach(function(st){var L=[];
         vis.forEach(function(id){var R=B.rows[id];if(R.nl||R.add||R.solo)return;if(R.ch.length&&R.ch.indexOf(c.c)<0)return;if(R.st.length&&R.st.indexOf(st.s)<0)return;if(R.inv&&!inv)return;if(st.s==='SINKING'&&(R.sec||0)>900)return;
           var sc=R.sc+(early&&R.sec>=1800?2:0),lk=false,stt=false,bad=false,DR=(B.drop||{})[R.g],fd=0,bd=0;   // 12/8 럭키: 캐슬 필드·보스 드랍 무기는 해금 전이어도 얻음
-          R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else if(DR&&DR.f.indexOf(w)>=0){fd=1;sc+=1}else if(DR&&DR.b.indexOf(w)>=0){bd=1;sc+=2}else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
+          R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else if(DR&&DR.f[w]&&DR.f[w].every(has)){fd=1;sc+=1}else if(DR&&DR.b.indexOf(w)>=0){bd=1;sc+=2}else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
           R.it.forEach(function(w){var l=B.lock[w];if(l&&l.indexOf(id)<0&&!l.some(has))bad=true});if(bad)return;
           L.push({id:id,sc:sc,lk:lk,fd:fd,bd:bd,st:stt,rk:R.rk||0,ak:R.ak||0,sp:(R.ch.length||R.st.length)?0:1,cs:R.ch.length?1:0,ss:R.st.length?1:0})});
         L.sort(function(a,b){return (b.st-a.st)||(a.sp-b.sp)||(b.ak-a.ak)||(b.rk-a.rk)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 럭키: 스킬·패시브 보상 먼저 · 달빛 15분에 3개

@@ -1342,8 +1342,21 @@ for u in BU:
 # 🤫 12/7 럭키: 선행이 비밀(주문 등)에 막힌 해금 → 카드 위에 "비밀만 풀면 열림" (비밀 b- 줄 목록)
 # 📍🎁 12/8 럭키: 캐슬 = 해금 전 무기도 필드·보스 드랍으로 얻음 → 🟡 보통부터 필드 · 🔥 지옥은 보스 드랍까지 (위키 Stage items · 지도 데이터)
 _CVM=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'))
-# BRC['drop'] (캐슬 필드·보스 드랍)은 PC에서 구역 조건까지 맞춘 뒤 켬 · 12/8
-BRC['drop']={}
+# 📍🎁 12/8 럭키: 캐슬 = 해금 전 무기도 필드·보스 드랍으로 얻음 → 🟡 보통부터 필드 · 🔥 지옥은 보스 드랍까지
+#   필드 무기 = 지도 핀 · 그 구역 가는 게이트 유물 + 게임 맵 데이터 requiresItem(시계탑 재료 = 거대 뱀 게이트 · 도미누스/쿠스토스 등 에필로그 = 블랙 디스크) 해금이 체크돼야 추천
+#   보스 드랍 = 위키 Stage items (게임 데이터엔 보스별 무기 드랍 칸 없음)
+_CVZN=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
+_RK={'T1':'cv-TP_Teleport1','T2':'cv-TP_Teleport2','T3':'cv-TP_Teleport3','T4':'cv-TP_Teleport4','T5':'cv-TP_Teleport5','T6':'cv-TP_Teleport6','BD':'cv-TP_Relic_BlackDisk','PS':'cv-TP_Relic_PileOfSecrets'}
+_ZN={1:[],2:['T1'],3:['T2'],4:['T3'],5:['T4'],6:['BD'],7:['T5'],8:['BD'],9:['PS']}   # 구역 → 가는 데 필요한 유물
+_XN={'TP_HEADS_WEAPON':['T5'],'TP_GEARS_WEAPON':['T5'],'TP_PENDULUM_WEAPON':['T5'],'TP_ELEVATOR_WEAPON':['T5'],'TP_GRANDCROSS':['T6'],'TP_VALMANWAY':['T6'],'TP_AURABLAST_WEAPON':['PS'],'TP_SPIRITTORNADO':['PS']}
+_CVF={}
+for _p in _CVM['pins']:
+    if _p['k']!='w':continue
+    _z=next((z['z'] for z in _CVZN if _p['t'] in (z.get('items') or [])),1)
+    _nd=sorted(set(_ZN.get(_z,[])+_XN.get(_p['t'],[])+(['BD'] if _p.get('ph') and _p['t'] not in _XN else [])))
+    _v=[_RK[x] for x in _nd]
+    if _p['t'] not in _CVF or len(_v)<len(_CVF[_p['t']]):_CVF[_p['t']]=_v   # 같은 템 여러 자리면 제일 쉬운 곳
+BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP_ACID1','TP_EVIL1','TP_HOLY1','BONE']}}
 BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀']
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
