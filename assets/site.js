@@ -47,6 +47,7 @@
   function mkrx(I){Object.keys(I).forEach(function(k){var n=I[k].n;if(!n||n.length<3||NMAP[n]||n.charAt(0)==='⚰'||I[k].nl)return;NMAP[n]=k});
     var a=Object.keys(NMAP).sort(function(x,y){return y.length-x.length}).map(function(n){return esc(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});NRX=a.length?new RegExp(a.join('|'),'g'):null}
   function lk(t,self){t=esc(t);if(!NRX)return t;return t.replace(NRX,function(w){var k=NMAP[w];return (k&&k!==self)?'<span class="pop in" data-pop="'+k+'">'+w+'</span>':w})}
+  function hasG(g){try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!X&&!!ITEMS&&X.cw.concat(X.uc||[]).some(function(k){var a=ITEMS['DW_'+k]||ITEMS['DC_'+k];return a&&a.g===g})}catch(e){return false}}
   function hasCV(){try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!X&&(X.cw.concat(X.uc||[])).some(function(k){return /^TP_/i.test(k)})}catch(e){return false}}
   function cvFlag(){document.documentElement.classList.toggle('hascv',hasCV())}cvFlag();addEventListener('storage',cvFlag);document.addEventListener('llchk',cvFlag);
   function unl(it){var c='';if(it.u0)c='기본';else if(it.ux)c=(it.ux[1]?'<a href="'+it.ux[1]+'">':'')+esc(it.ux[0].replace(/^[^\uAC00-\uD7A3#A-Za-z0-9]+/,'').replace(/하면 해금$/,''))+(it.ux[1]?'</a>':'');
@@ -55,14 +56,14 @@
     var h='<span class="ty">'+esc(it.t)+'</span><b>'+(it.i?'<img class="ic big" src="'+it.i+'" alt="">':'')+esc(it.n)+'</b>'+(it.fn?'<div class="fn">'+esc(it.fn)+'</div>':'')+'<div class="dsc">'+lk(it.d,self)+'</div>';
     if(it.ev){   // 12/8 럭키: 진화 템 = 설명 + 아래 표(진화 · 해금 방법)만
       var ic=function(k){var x=ITEMS&&ITEMS[k];if(!x)return esc(k);return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'};
-      var rows=it.ev.map(function(r){return '<div class="er">'+r[0].map(ic).join(' + ')+' = '+ic(r[1])+'</div>'}).join('');
-      if(it.cx&&hasCV())rows+='<div class="er">🦇 '+ic(self)+' → '+it.cx.map(esc).join(' · ')+'</div>';
+      var DE={ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'},rows=it.ev.filter(function(r){return !r[2]||hasG(r[2])}).map(function(r){return '<div class="er">'+(r[2]?DE[r[2]]+' ':'')+r[0].map(ic).join(' + ')+' = '+ic(r[1])+'</div>'}).join('');
+      
       h+='<table class="evt"><tr><th>진화</th><td>'+rows+'</td></tr>'+unl(it)+'</table>';return h}
     if(it.p)h+='<div class="tip">'+lk(it.p,self)+'</div>';
     if(it.s)h+='<div class="ev">'+(it.si?'<img class="ic" src="'+it.si+'" alt="">':'🗡️ ')+'시작 스킬: '+lk(it.s,self)+'</div>';
     if(it.e)h+='<div class="ev">✨ 진화: '+lk(it.e,self)+'</div>';
     if(it.f)h+='<div class="ev">⬅ 재료: '+it.f.map(function(x){return lk(x,self)}).join(' / ')+'</div>';
-    if(it.cx&&hasCV())h+='<div class="ev">🦇 캐슬바니아 추가 진화: '+it.cx.map(esc).join(' · ')+'</div>';var uu=(it.u||[]).filter(function(x){return !(it.e&&it.e.indexOf(x)>=0)});if(uu.length)h+='<div class="ev">🔗 이걸로 진화: '+uu.map(function(x){return lk(x,self)}).join(' · ')+'</div>';
+    var uu=(it.u||[]).filter(function(x){return !(it.e&&it.e.indexOf(x)>=0)});if(uu.length)h+='<div class="ev">🔗 이걸로 진화: '+uu.map(function(x){return lk(x,self)}).join(' · ')+'</div>';
     if(it.sk&&it.sk.length)h+='<div class="ev">👕 스킨: '+it.sk.map(esc).join(' · ')+'</div>';
     if(it.skw&&it.skw.length)h+='<div class="ev">👕 스킨별 시작 스킬: '+it.skw.map(function(x){return (x[1]?'<img class="ic" src="'+x[1]+'" alt="">':'')+esc(x[0])}).join(' · ')+'</div>';
     if(it.x)it.x.forEach(function(t){h+='<div class="ev">'+esc(t)+'</div>'});
@@ -126,7 +127,7 @@
   // 🗂 콘텐츠 틀: 왼쪽 DLC 탭 (11/26) · #base #ed … · 다른 콘텐츠로 가도 같은 탭(ll_tab)
   var CP=document.querySelector('.cp');
   function cpCount(){if(!CP)return;var X=null,C=false;try{X=JSON.parse(localStorage.getItem('ll_extra')||'null');C=localStorage.getItem('ll_chk')&&localStorage.getItem('ll_chk')!=='{}'}catch(e){}
-    [].forEach.call(CP.querySelectorAll('.cpt'),function(p){var b=CP.querySelector('.cpt-b[data-tab="'+p.dataset.tab+'"] .cn'),t='',its=p.querySelectorAll('[data-col]:not(.cvx),[data-kill],[data-ch],[data-evo]');
+    [].forEach.call(CP.querySelectorAll('.cpt'),function(p){var b=CP.querySelector('.cpt-b[data-tab="'+p.dataset.tab+'"] .cn'),t='',its=p.querySelectorAll('[data-col],[data-kill],[data-ch],[data-evo]');
       if(its.length){var kl=p.querySelector('[data-kill]');t=(X||(C&&!kl))?p.querySelectorAll('.sok').length+' / '+its.length:''+its.length}
       else{var a=0,n=0;[].forEach.call(p.querySelectorAll('.ul'),function(r){if(r.classList.contains('lock'))return;n++;if(r.classList.contains('done'))a++});if(n)t=a+' / '+n}
       if(b)b.textContent=t;if(p.classList.contains('on')){var c=CP.querySelector('.cpc'),pb=CP.querySelector('#pbar');

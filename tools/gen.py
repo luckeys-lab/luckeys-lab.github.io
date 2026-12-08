@@ -1078,18 +1078,19 @@ def _ct(k):
     im=(f'<img src="{it["i"]}" alt=""'+(f' style="width:{sz[0]}px;height:{sz[1]}px"' if sz else '')+'>') if it.get('i') else ''
     return f'<span class="ct" data-col="{k}"{lkk} data-pop="{k}">{im}<b>{esc(it["n"])}</b></span>'
 _BCN=[('sk','🗡️ 스킬'),('pa','💍 패시브'),('ar','🃏 아르카나'),('re','🏺 유물'),('co','🍗 소모품')]
-CVX=json.loads((D/'cv_xevo.json').read_text(encoding='utf-8'))   # 12/8 본편 진화템 → 캐슬바니아 추가 진화 (카드 evoSynergy · 제이 확인)
-for _k,_v in CVX.items():
-    if _k in items:items[_k]['cx']=[items[x]['n'] for x in _v if x in items]
 EVR=json.loads((D/'evo_recipes.json').read_text(encoding='utf-8'))   # 12/8 럭키: 설명 창 진화 한 줄 (tools/proto/evorec.py) · 다음 진화 우선, 없으면 만드는 줄
 for _k in items:
     _nx=[[([_k]+[x for x in a if x!=_k]) if '스킬' in items[_k].get('t','') else a,b] for a,b in EVR if _k in a]
     _mk=[[a,b] for a,b in EVR if b==_k]
+    _base=lambda r:not any(x.startswith('DW_') for x in r[0]+[r[1]])
+    if not items[_k].get('g'):   # 12/8 본편 템: DLC 조합 줄은 맨 뒤 + 표시 (그 DLC 해금이 세이브에 있을 때만 · 12/8 제이)
+        _dg=lambda r:next(items[x].get('g') for x in r[0]+[r[1]] if x.startswith('DW_'))
+        _nx=[r for r in _nx if _base(r)]+[r+[_dg(r)] for r in _nx if not _base(r)]
+        if not any(len(r)==2 for r in _nx):_nx=[r for r in _mk if _base(r)]+[r for r in _nx]
     if _nx or _mk:items[_k]['ev']=_nx or _mk
 def _bcol(g,lb):
     c=_bc[g];n=sum(len(c[k]) for k,_ in _BCN)
-    cx=lambda f:''.join(_ct(y).replace('<span class="ct"','<span class="ct cvx" title="🦇 캐슬바니아 추가 진화"',1) for x in f for y in CVX.get(x,[]))   # 12/8 캐슬 해금 세이브일 때만 보임
-    box=lambda k:''.join(f'<span class="cfam">{"".join(_ct(x) for x in f)}{cx(f)}</span>' for f in _fams(c[k])) if k=='sk' else ''.join(_ct(x) for x in c[k])
+    box=lambda k:''.join(f'<span class="cfam">{"".join(_ct(x) for x in f)}</span>' for f in _fams(c[k])) if k=='sk' else ''.join(_ct(x) for x in c[k])
     return f'<p class="sub">{lb} {n}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 아이콘을 누르면 설명</p>'+''.join(f'<h2>{t} {len(c[k])}</h2><div class="cline">{box(k)}</div>' for k,t in _BCN if c[k])
 BCOL=_bcol('base','본편(1.0)');BCOLX=_bcol('extra','추가')
 (R/'_src/vs/collection.html').write_text(f'''title: 컬렉션 (본편 + DLC)

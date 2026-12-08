@@ -682,7 +682,6 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 .cline .cfam{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:2px solid #d4a63a;border-radius:10px;background:#d4a63a1f;margin:2px}
 .dcol .dfam{border:2px solid #d4a63a;border-radius:10px;padding:4px;background:#d4a63a1f;display:grid;gap:4px}
 @media(max-width:400px){.dcol .dfam{grid-column:1/-1!important}}
-.cline .cvx{display:none;border-style:dashed}html.hascv .cline .cvx{display:flex}.cline .cvx::after{content:'🦇';position:absolute;top:2px;right:4px;font-size:11px}.cline .cvx{position:relative}
 #popbox table.evt{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}#popbox .evt th{white-space:nowrap;text-align:left;padding:5px 8px;background:#c9a24a22;color:#c9a24a;border:1px solid #c9a24a55;width:1%;vertical-align:top}#popbox .evt td{padding:5px 8px;border:1px solid #c9a24a55;line-height:1.7}#popbox .evt .ic{width:20px;height:20px;vertical-align:-4px;margin-right:2px;image-rendering:pixelated}
 #popbox .pop.in{display:inline}#popbox .evt .pop.in{white-space:nowrap}#popbox .evt td{min-width:180px}
 #popbox .evt .er+.er{border-top:1px dashed #c9a24a55;margin-top:4px;padding-top:4px}
