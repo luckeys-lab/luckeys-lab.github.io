@@ -172,6 +172,16 @@ def need_note(u,here):
     return '<p class="need">🔒 먼저: '+' 그리고 '.join(' 또는 '.join(one(k) for k in g) for g in u['need'])+'</p>'
 
 
+# 🦇 12/8 럭키: 캐슬 보스 처치 해금 공략 = 구역 · 출발 포탈 · 길 지도 조각 (tools/proto/cvbossmap.py → assets/vs/cv/u/bossNN.jpg)
+_CVM2=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'));_CVZ2=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
+DTIP={}
+for _n,_b in {3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}.items():
+    _u=next((u for u in DLCU['cv']['rows'] if u['n']==_n),None);_bo=next(x for x in _CVM2['bosses'] if x['no']==_b);_rt=next(x for x in _CVM2['routes'] if x['to']==_b)
+    _z=next(z for z in _CVZ2 if _b in z['bosses']);_zi=_CVZ2.index(_z)
+    _cd='시작 구역' if _z['z']==1 else (_z['kn'] if _z['z']>=8 else _CVZ2[_zi-1]['kn']+' 필요')
+    if not _u or not (R/f'assets/vs/cv/u/boss{_b:02d}.jpg').exists():continue
+    DTIP.setdefault(_u['k'],[]).append(f'📍 <b>{_z["z"]}구역</b> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
+        +f'<a class="ucrop wide" href="/assets/vs/cv/u/boss{_b:02d}.jpg"><img src="/assets/vs/cv/u/boss{_b:02d}.jpg" alt="{esc(_bo["n"])} 가는 길" loading="lazy"></a>')
 # 이름 강조: 보스(빨강) · 캐릭터(파랑) · 관(금색)
 BOSSN=['스피릿 비스트','어스 드래곤','최종 황제의 악마 형태','최종 황제','아이언 메이든','이와나가히메의 유령','살아있는 고뇌','숨은 오우거','모든 보스']
 CHARN=sorted(['츠나노리 미도','보니 블레어','포미나 프랭클린','디바 5번','아메야 아이슬링','시그나스','츠나노리','보니','포미나','아메야','디바'],key=len,reverse=True)
@@ -586,7 +596,7 @@ for _t,_d in DLCU.items():
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'],chipify(esc(u['text']),_t))}<span class="tt">{chipify(esc(u['text']),_t)}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
-<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}</div></details>''')
+<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
     DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr))+chr(10).join(rr)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름)
@@ -1330,6 +1340,10 @@ for u in BU:
     BRC['rows']['b-'+u['id']]={'g':'base','ak':_akw(u),'ch':o.get('ch',[]),'st':o.get('st',[]),'nl':0,'w':[],'it':o.get('it',[]),'inv':o.get('inv',False),'rk':0,
         'sc':_bsc({'sec':o.get('sec',0),'mods':['Inverse'] if o.get('inv') else []})+2,'sec':o.get('sec',0),**({'solo':1} if o.get('solo') else {}),**({'add':1} if o.get('add') else {})}
 # 🤫 12/7 럭키: 선행이 비밀(주문 등)에 막힌 해금 → 카드 위에 "비밀만 풀면 열림" (비밀 b- 줄 목록)
+# 📍🎁 12/8 럭키: 캐슬 = 해금 전 무기도 필드·보스 드랍으로 얻음 → 🟡 보통부터 필드 · 🔥 지옥은 보스 드랍까지 (위키 Stage items · 지도 데이터)
+_CVM=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'))
+# BRC['drop'] (캐슬 필드·보스 드랍)은 PC에서 구역 조건까지 맞춘 뒤 켬 · 12/8
+BRC['drop']={}
 BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀']
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
@@ -1373,6 +1387,6 @@ for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x i
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
-for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0]),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''}
+for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0]),'rw':' · '.join(_u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))
