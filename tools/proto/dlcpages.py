@@ -31,10 +31,12 @@ for g,fd in DL.items():
         ks=[ik(x) or ik(x,'') for x in parts];tk=ik(to)
         if tk and all(ks):evo.append({'parts':ks,'to':tk})
     # 📦 컬렉션 (그 DLC 스킬·패시브·유물 = items.json DW_ 중 그 DLC)
-    col=[]
-    for k,v in I.items():
-        if not k.startswith('DW_') or v.get('g')!=g:continue
-        col.append({'k':k,'t':v['t'].split(' · ')[0],'ul':byrw.get(v['n'],[])})
+    col=[];seen=set()   # 12/8 순서 = 게임 데이터(카드 weapon → item) 순서 그대로
+    for k in list(W)+list(IT)+[k for k,v in I.items() if k.startswith('DW_') and v.get('g')==g]:
+        kk=k if k.startswith('DW_') else 'DW_'+k
+        v=I.get(kk)
+        if not v or v.get('g')!=g or kk in seen:continue
+        seen.add(kk);col.append({'k':kk,'t':v['t'].split(' · ')[0],'ul':byrw.get(v['n'],[])})
     # 🧛 캐릭터
     chs=[]
     for k,v in I.items():

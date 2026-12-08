@@ -201,9 +201,9 @@ def _devo(g):
     return f'<p class="sub">{DLCU[g]["name"]} 진화 {len(ev)} · 기본 스킬 최고 레벨 + 재료를 가진 채 보물상자</p><div class="evl">{rows}</div>' if ev else f'<p class="sub">{DLCU[g]["name"]}는 진화 조합이 없습니다 (스킬마다 진화 방식이 달라 컬렉션 탭에서 확인)</p>'
 def _dcol(g):
     c=DLCP[g]['col'];evt={e['to'] for e in DLCP[g]['evo']}
-    grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬' and x['k'] not in evt]),('✨ 진화',[x for x in c if x['k'] in evt]),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬'])]
+    grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬']),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬'])]   # 12/8 순서 = 게임 컬렉션 그대로 (진화는 원래 스킬 바로 뒤)
     li=lambda x:f'<div class="dcrow">{_dct(x["k"])}<small>{_dul(x["ul"]) or ("🎁 기본" if not x["ul"] else "")}</small></div>'
-    return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t} {len(v)}</h2><div class="dcol">{"".join(li(x) for x in v)}</div>' for t,v in grp if v)
+    return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 게임 데이터 순서 · 진화 스킬은 원래 스킬 바로 뒤 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t} {len(v)}</h2><div class="dcol">{"".join(li(x) for x in v)}</div>' for t,v in grp if v)
 def _dch(g):
     out=[]
     for x in DLCP[g]['chars']:
@@ -1076,7 +1076,7 @@ BCOL=_bcol('base','본편(1.0)');BCOLX=_bcol('extra','추가')
 (R/'_src/vs/collection.html').write_text(f'''title: 컬렉션 (본편 + DLC)
 desc: 뱀파이어 서바이벌 컬렉션 · DLC별 탭 · 에메랄드 디오라마 {len(cw)}개 스킬 진화 단계별 · PC 세이브 파일로 모은 것 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 컬렉션</div>
-{cpage('📦','컬렉션',{'base':BCOL,'extra':BCOLX,**DCOLT,'ed':f'<p class="sub">디오라마 {len(cw)}개 · 한 줄 = 한 스킬의 진화 단계 · 아이콘을 누르면 설명</p><div class="cgrid">{"".join(tiles)}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 아직 못 모은 것이 회색으로 보여요</p>')}
+{cpage('📦','컬렉션',{'base':BCOL,'extra':BCOLX,**DCOLT,'ed':f'<p class="sub">디오라마 {len(cw)}개 · 한 줄 = 한 스킬의 진화 단계 · 아이콘을 누르면 설명</p><div class="cgrid">{"".join(tiles)}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 아직 못 모은 것이 회색으로 보입니다</p>')}
 ''',encoding='utf-8')
 redir('vs/ed/collection.html','/vs/collection.html','#ed')
 BE=json.loads((D/'ed/bestiary.json').read_text(encoding='utf-8'))
