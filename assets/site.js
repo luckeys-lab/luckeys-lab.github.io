@@ -367,6 +367,14 @@
         h+='</div>'}
       bar.className='rbar '+mode;bar.innerHTML=h}
     var MOREOPEN={},LI;
+    // 12/8 럭키: 폰에서 추천 창 = 전체화면 · 뒤 페이지 스크롤 잠금 · 뒤로가기로 닫기 (PC는 그대로)
+    var MOB=function(){return window.matchMedia&&matchMedia('(max-width:640px)').matches},HST=false;
+    function rlock(on){document.documentElement.classList.toggle('rlock',!!on)}
+    function setMode(v,fromPop){mode=v;try{localStorage.setItem('ll_rbar',mode)}catch(x){}
+      if(mode==='open'&&MOB()){rlock(1);if(!HST){try{history.pushState({rbar:1},'');HST=true}catch(x){}}}
+      else{rlock(0);if(HST){HST=false;if(!fromPop)try{history.back()}catch(x){}}}
+      draw()}
+    window.addEventListener('popstate',function(){if(HST&&mode==='open'){HST=false;setMode('min',true)}else HST=false});
     function chSel(r){var mk='CH@'+r.key,op=!!MOREOPEN[mk],sh=op?r.opts:r.opts.slice(0,SHOWN),b=r.opts[r.sel];
       return '<div class="rch"><p class="rchh">👤 캐릭터 한 명 고르기 <small>고른 캐릭터 해금이 공통에 더해집니다</small></p>'+sh.map(function(p,i){var on=i===r.sel,c0=p.cs[0];
         return '<label class="rco'+(on?' on':'')+'"><input type="radio" name="rc_'+esc(r.key)+'" data-rk="'+esc(r.key)+'" value="'+i+'"'+(on?' checked':'')+'>'+(c0&&c0.ci?'<img class="sp" src="'+c0.ci+'" alt="">':'')+'<span>'+(p.cs.length?p.cs.map(function(o){return esc(o.cn)}).join(' · '):'아무 캐릭터')+'</span><em>+'+p.ext.length+'</em></label>'}).join('')+
@@ -376,12 +384,12 @@
     document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rbar .rmb');if(!b)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-mk');MOREOPEN[k]=!MOREOPEN[k];draw()},true);
     var _rp='';function pinRec(top){var sig=top.map(function(r){return r.o.c+':'+r.pk.map(function(x){return x.id}).join(',')}).join('|');if(sig===_rp)return;_rp=sig;try{document.dispatchEvent(new CustomEvent('llreco',{detail:top.map(function(r){return {lb:r.o.cn+(r.o.c==='ANY'?'':' · '+r.o.sk),ids:r.pk.map(function(x){return x.id})}})}))}catch(e){}}
     Promise.all([fetch('/data/vs/ed/rbar.json?v='+VER).then(function(r){return r.json()}),fetch('/data/vs/ed/reco.json?v='+VER).then(function(r){return r.json()}),fetch('/data/vs/breco.json?v='+VER).then(function(r){return r.json()}).catch(function(){return null})]).then(function(j){RB=j[0];RC=j[1];BR=j[2];
-      bar=document.createElement('div');(document.getElementById('dkReco')||document.body).appendChild(bar);
+      bar=document.createElement('div');(document.getElementById('dkReco')||document.body).appendChild(bar);if(mode==='open'&&MOB()){rlock(1);try{history.pushState({rbar:1},'');HST=true}catch(x){}}
       bar.addEventListener('click',function(e){var q=e.target.closest('.rq');if(q){if(q.checked)PEND[q.dataset.q]=1;else delete PEND[q.dataset.q];draw();return}
         if(e.target.closest('.rqgo')){var S2=getS();Object.keys(PEND).forEach(function(k){S2[k]=1});PEND={};try{localStorage.setItem('ll_chk',JSON.stringify(S2))}catch(x){}draw();try{document.dispatchEvent(new CustomEvent('llchk',{detail:'bar'}))}catch(x){}return}
         var m=e.target.closest('[data-m]'),t=e.target.closest('[data-t]'),ri=e.target.closest('.ri'),ck=e.target.closest('[data-c]');
         if(e.target.closest('.rs')){var b=e.target.closest('.rs');b.textContent='⏳';SAVE.reread(true,true).then(function(r){b.textContent=r&&r.need?'🔒 허락 필요':'✅ '+(r&&r.mod?hhmm(r.mod):'');setTimeout(draw,1500)}).catch(function(){b.textContent='⚠'});return}
-        if(m){mode=m.dataset.m;try{localStorage.setItem('ll_rbar',mode)}catch(x){}draw();return}
+        if(m){setMode(m.dataset.m);return}
         if(t){curT=+t.dataset.t;try{localStorage.setItem('ll_rtier',curT)}catch(x){}draw();return}
         if(ri){openRow=openRow===ri.dataset.r?null:ri.dataset.r;draw();return}
         if(ck){var S=getS();if(ck.checked)S[ck.dataset.c]=1;else delete S[ck.dataset.c];try{localStorage.setItem('ll_chk',JSON.stringify(S))}catch(x){}
@@ -389,10 +397,10 @@
       if(first){try{localStorage.setItem('ll_rbar','min')}catch(x){}setTimeout(function(){first=false;draw()},6000)}
       // 띠 밖을 누르거나 ESC → 접기 (펼친 채 남아 화면을 가리지 않게)
       document.addEventListener('click',function(e){if(!e.target.isConnected)return;   // 띠를 다시 그리면서 사라진 버튼 클릭 = 띠 안 클릭
-        if(mode==='open'&&!bar.contains(e.target)&&!e.target.closest('#popbox')){mode='min';try{localStorage.setItem('ll_rbar',mode)}catch(x){}draw()}});
-      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mode==='open'){mode='min';try{localStorage.setItem('ll_rbar',mode)}catch(x){}draw()}});
+        if(mode==='open'&&!bar.contains(e.target)&&!e.target.closest('#popbox')){setMode('min')}});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mode==='open'){setMode('min')}});
       // 카드 머리(캐릭터 이름·그림)를 눌러도 접기
-      bar.addEventListener('click',function(e){if(e.target.closest('.rh2')||e.target.closest('.rc img.sp')){mode='min';try{localStorage.setItem('ll_rbar',mode)}catch(x){}draw()}});
+      bar.addEventListener('click',function(e){if(e.target.closest('.rh2')||e.target.closest('.rc img.sp')){setMode('min')}});
       document.addEventListener('llchk',function(e){if(e.detail==='list'||e.detail==='save'||e.detail==='grp')draw()});
       SAVE.getH().then(function(h){HAS=!!h;draw()});draw()})}
   // 🔒 해금 표시 (11/26): ☑ 체크(모바일 OK) → 해금/미해금 · 💾 세이브 → 모음(금테)/아직(흐림) · 아무것도 없으면 전부 원래 색
