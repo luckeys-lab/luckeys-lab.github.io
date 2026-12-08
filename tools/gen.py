@@ -57,8 +57,20 @@ def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab='',intro=None):
 def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
     od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
     return f'<div class="rsw" data-grp="{k}"><span>🧭 <b>{lb} 추천</b><small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어가요</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
-def GBAR(lb,n):   # 12/6 럭키: DLC 칸 탭 줄 + 미해금만 보기 (본편 #fGrp 와 같은 모양)
-    return f'<div class="fbar fgx"><button type="button" class="on" data-gx="">전체</button><button type="button" data-gx="1">{esc(lb)} {n}</button><label class="only"><input type="checkbox" class="onlyLeft"> 미해금만 보기</label></div>'
+def GBAR(lb,n,ns=0):   # 12/6 럭키: DLC 칸 탭 줄 + 미해금만 보기 (본편 #fGrp 와 같은 모양) · 12/9 🤫 비밀 칩
+    return f'<div class="fbar fgx"><button type="button" class="on" data-gx="">전체</button><button type="button" data-gx="1">{esc(lb)} {n}</button>'+(f'<button type="button" data-gx="s">🤫 비밀 {ns}</button>' if ns else '')+'<label class="only"><input type="checkbox" class="onlyLeft"> 미해금만 보기</label></div>'
+_SECJ=json.loads((R/'data/vs/secrets.json').read_text(encoding='utf-8'));_DPJ=json.loads((R/'data/vs/dlc/pages.json').read_text(encoding='utf-8'))
+def _DRL(g):   # 12/9 제이: DLC 🤫 비밀 = 게임 수수께끼만 (주문 · 히든은 나중에)
+    rows=_DPJ[g]['sec'] if g in _DPJ else next((x['rows'] for x in _SECJ if x['key']==g),[])
+    return [r for r in rows if r['kind']=='riddle']
+_DRD=lambda g:len(_DRL(g))
+def _DSB(g):
+    rd=_DRL(g)
+    if not rd:return ''
+    def row(r):
+        rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
+        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''
+    return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div>'+chr(10).join(row(r) for r in rd)+'</div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
     f=R/'_src'/path
@@ -680,7 +692,7 @@ for _t,_d in DLCU.items():
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
-    DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr))+chr(10).join(rr)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름)
+    DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr),_DRD(_t))+chr(10).join(rr)+_DSB(_t)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름) · 12/9 🤫 비밀 = 게임 수수께끼
     if _t=='cv':CVROW={re.search(r'data-id="([^"]+)"',x).group(1):x for x in rr}   # 12/7 지도 구역별 해금
     for r in rr:
         t=re.search(r'data-type="([^"]+)"',r).group(1);ALLT[t]=ALLT.get(t,0)+1
@@ -692,7 +704,7 @@ _INTRO.update({_t:f'{_d["name"]} 해금 {len(_d["rows"])}개 · 🧭 추천 순�
 (R/'_src/vs/unlocks.html').write_text(f'''title: 해금 {len(BU)+len(U["unlocks"])+NDLC}개 (본편 + DLC 전부)
 desc: 뱀파이어 서바이벌 해금 조건 전체 · 본편 · 추가 · 에메랄드 디오라마 · 문스펠 · 포스카리 · 긴급회의 · 작전 총기 · 캐슬바니아 · 안테 챔버 · 블러드문 DLC 탭으로 나눔 · 먼저 필요한 해금을 체크해야 다음 해금이 보임 · 게임 데이터 기준.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 해금</div>
-{cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+f'''<div class="fbar" id="fGrp"><button type="button" class="on" data-g="">전체</button><button type="button" data-g="main">🧛 본편 {NMAIN}</button><button type="button" data-g="extra">➕ 추가 {len(BU)-NMAIN}</button><button type="button" data-g="secret">🤫 비밀 <!--SECN--></button><label class="only"><input type="checkbox" id="onlyLeft"> 미해금만 보기</label></div>'''+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:])+'<!--SECROWS-->','ed':RSW('ed','💎 디오라마')+GBAR('💎 디오라마',len(U['unlocks']))+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows),**DROWS},hide={'extra'},intro=_INTRO,xtab='<a class="cpt-b cpt-x" href="/vs/secret/spells.html" style="--tc:#C8A0FF"><i>🔑</i><b>비밀 주문</b><small>143개</small></a>',top=f'''<p class="sub cpsub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
+{cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+f'''<div class="fbar" id="fGrp"><button type="button" class="on" data-g="">전체</button><button type="button" data-g="main">🧛 본편 {NMAIN}</button><button type="button" data-g="extra">➕ 추가 {len(BU)-NMAIN}</button><button type="button" data-g="secret">🤫 비밀 <!--SECN--></button><label class="only"><input type="checkbox" id="onlyLeft"> 미해금만 보기</label></div>'''+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:])+'<!--SECROWS-->','ed':RSW('ed','💎 디오라마')+GBAR('💎 디오라마',len(U['unlocks']),_DRD('ed'))+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows)+_DSB('ed'),**DROWS},hide={'extra'},intro=_INTRO,xtab='<a class="cpt-b cpt-x" href="/vs/secret/spells.html" style="--tc:#C8A0FF"><i>🔑</i><b>비밀 주문</b><small>143개</small></a>',top=f'''<p class="sub cpsub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
 ''',wrap='id="ulist" data-group="all" data-lock="1"')}
 <p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
@@ -1531,6 +1543,8 @@ _SREC={'KissMe':('FOREST',[_YSK]),'CheeseAccident':('WAREHOUSE',[_YSK]),'BringMe
 _SRW={r['id']:r for g in json.loads((D/'secrets.json').read_text(encoding='utf-8')) if g['key']=='base' for r in g['rows']}
 BRC['secs']=[{'id':'s-'+k,'st':[v[0]],'need':v[1],'t':_SRW[k]['d'],'rw':' · '.join(_SRW[k].get('rw') or [])} for k,v in _SREC.items() if k in _SRW]
 BRC['spells']=['s-'+r['id'] for r in _SRW.values() if r['kind']=='spell']
+_PILE=next((u['k'] for u in DLCU['cv']['rows'] if any('쌓인' in x for x in u['rw'])),None)
+BRC['dsecs']={g:[{'id':'s-'+r['id'],'need':[[_PILE]] if r.get('pile') and _PILE else [],'t':r['d'],'rw':' · '.join(x for x in r['rw'] if x!='게임 효과(모드)')} for r in _DRL(g)] for g in ['cv','ed'] if _DRL(g)}   # 12/9 제이: DLC 비밀도 추천 (본편처럼 그 칸 카드에 덤)
 _CVB=json.loads((D/'dlc/dlc_breco.json').read_text(encoding='utf-8'))   # 🧭 12/6 DLC 전부 추천 카드 (tools/proto/dlcreco.py)
 BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB['stages']
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
