@@ -131,6 +131,11 @@ def chipify(h,g='b'):
     return rx.sub(f,h)
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
+def dlc_rw(x,g):
+    """12/8 럭키: DLC 보상은 그 DLC 이름 전체로 먼저 (연금술 채찍 ≠ 본편 채찍) · 아이콘은 이름 앞"""
+    p_,_,nm=x.partition(' ');k=_DLCN.get((g,nm))
+    if not k:return link_names(x)
+    ic=items[k].get('i');return esc(p_)+' '+f'<span class="pop" data-pop="{k}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+esc(nm)+'</span>'
 def link_names(text):
     """긴 이름부터 한 번에 찾기 · 이미 링크된 글자는 다시 안 건드림 (11/30 유리 가면 → 가면 쪼개짐 고침)"""
     global _LNRX
@@ -597,7 +602,7 @@ for _t,_d in DLCU.items():
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'],chipify(esc(u['text']),_t))}<span class="tt">{chipify(esc(u['text']),_t)}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
-<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(link_names(x) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}</div></details>''')
+<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
     DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr))+chr(10).join(rr)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름)
