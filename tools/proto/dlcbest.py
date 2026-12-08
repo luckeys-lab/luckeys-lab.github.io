@@ -1,6 +1,6 @@
 # 12/8 럭키: DLC 우화집 → data/vs/dlc/bestiary.json (python3 -I)
 # 입력: 새 추출본 BundledAssets/dlc/<폴더>/persistent/data/json/enemyData_*.json · Resources/I2Languages.asset (한글 = 11번째)
-# 그림: 캐슬바니아만 C:\vs_rip\otc_out.zip e/*.png (다른 DLC는 그림 뽑기 전 · 글 카드)
+# 그림: 캐슬바니아 = otc_out.zip e/*.png · 나머지 = yuhwa\vs_unit\Assets\dlc\<폴더>.zip 스프라이트 잘라냄 (/home/claude/tools2/dsprite.py 방식 · assets/vs/<g>/e)
 import json,shutil
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
@@ -29,6 +29,8 @@ for g,(fd,nm) in DL.items():
         v=v[0] if isinstance(v,list) else v
         if not v.get('bInclude'):continue
         im=None
+        f2=R/f'assets/vs/{g}/e/{k.lower()}.png'
+        if g!='cv' and f2.exists():im=f'/assets/vs/{g}/e/{k.lower()}.png'
         if g=='cv':
             f=OTC/f'{k.lower()}.png'
             if f.exists():

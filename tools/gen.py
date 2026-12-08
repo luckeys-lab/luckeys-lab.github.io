@@ -1089,7 +1089,7 @@ def bcard(i,b):
 <div class="binfo"><h3>{esc(b['n'])}<small>{esc(b['en'])}</small></h3><p class="bst">{st}</p>{('<p class="brs">'+res+'</p>') if res else ''}
 {('<details class="blore"><summary>📖 이야기</summary><p>'+esc(b['d'])+'</p></details>') if b['d'] else ''}</div></article>'''
 DBE=json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))   # 12/8 럭키: DLC 우화집 (tools/proto/dlcbest.py · 그림은 캐슬바니아만 · 나머지는 뽑는 중)
-DBET={g:f'<p class="sub">{DLCU[g]["name"]} {len(v)}마리 · 게임 우화집 순서 · '+('그림 = 게임 원본' if any(x['i'] for x in v) else '그림은 준비 중')+f'</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(v,1))}</div>' for g,v in DBE.items()}
+DBET={g:f'<p class="sub">{DLCU[g]["name"]} {len(v)}마리 · 게임 우화집 순서 · '+'그림 = 게임 원본'+f'</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(v,1))}</div>' for g,v in DBE.items()}
 (R/'_src/vs/bestiary.html').write_text(f'''title: 우화집 (본편 + DLC)
 desc: 뱀파이어 서바이벌 우화집 · DLC별 탭 · 본편 {len(BBE)}마리 · 에메랄드 디오라마 {len(BE)}마리 몹 그림 · 능력치 · 저항 · 이야기 · PC 세이브로 처치 수 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 우화집</div>
