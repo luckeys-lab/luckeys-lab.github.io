@@ -12,7 +12,7 @@ def I_n(k):return (IT.get(k) or {}).get('n',k)
 KN={None:'시작 (게이트 없이)','TP_RELIC_TELEPORT1':'종마 게이트','TP_RELIC_TELEPORT2':'스콜피온 게이트','TP_RELIC_TELEPORT3':'카프라 게이트','TP_RELIC_TELEPORT4':'킹스 게이트','TP_RELIC_TELEPORT5':'거대 뱀 게이트','TP_RELIC_TELEPORT6':'비스트 게이트','TP_RELIC_BLACK_DISK':'블랙 디스크'}
 # 구역 = 보스 번호 순서로 "게이트 → 다음 게이트" (12/7 제이) · 게임 SoftBounds 칸은 경계라 칸 나누기엔 안 씀
 SEG=[(1,3),(4,7),(8,9),(10,13),(14,14),(15,17),(18,21),(22,23),(24,31)]
-EV={'DEATH':'🧛 리히터로만 · 왕좌의 방 · 이기면 엔딩 + 블랙 디스크 (럭키)'}
+EV={'DEATH':'🧛 리히터로만 · 왕좌의 방 · 이기면 엔딩 + 블랙 디스크'}
 B={b['no']:b for b in M['bosses']}
 zones=[]
 for i,(a_,b_) in enumerate(SEG,1):

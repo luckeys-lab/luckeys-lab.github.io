@@ -156,7 +156,7 @@ def _needinfo():
 DLCU=json.loads((D/'dlc/unlocks.json').read_text(encoding='utf-8'))   # 11/27 · tools/proto/dlcall.py
 NEEDI=_needinfo()
 # 💡 본편 공략 한 줄 (확인된 것만 · 11/27)
-_BATD='📍 박쥐 드래곤 나오는 곳: <a href="/vs/map.html#m-forest"><b>광기의 숲</b></a> 위쪽 가운데 · <b>일 몰리제</b> 위쪽 · 일시정지 지도에 <b>?</b> 표시가 있어서 찾기 쉬움 (럭키)'   # 12/7
+_BATD='📍 박쥐 드래곤 나오는 곳: <a href="/vs/map.html#m-forest"><b>광기의 숲</b></a> 위쪽 가운데 · <b>일 몰리제</b> 위쪽 · 일시정지 지도에 <b>?</b> 표시가 있어서 찾기 쉬움'   # 12/7
 BTIP={'BuyGlassMask':['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> 시작에서 <b>9시(왼쪽)로 한참</b> 달리면 상인 크산티아 (1분 반쯤 · 럭키 확인) · <b>10,000골드</b> · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열림<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 상인이 사라져요 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나와요'],
       'FindYellowSign':['📍 <b>달빛</b>에서 15분 → 트리나크리아 보스 → <b>Holy Forbidden</b>으로 이동 → 거기서 획득','⚠ 시간 제한 켜고 · 비밀 캐릭터 말고 · 노란색 신호를 얻을 때까지 15분마다 다시 보내져요','🏃 추천: <b>이동 속도 빠르고 잘 안 죽는 캐릭터</b>로 달리기 · 예: <span class="pop" data-pop="CH_CROCI">크로치 프리토</span> (이속 +30% · 부활 +1) · 럭키 추천','🔁 가다 죽어도 괜찮음 · 한 번 들어간 뒤엔 스테이지 선택에 <b>Hidden Ground</b>(Holy Forbidden)로 떠서 바로 다시 들어감 (럭키 확인)']}
 for _t,_d in DLCU.items():
@@ -417,16 +417,16 @@ def _crop(uid,k):
     return f'<a class="ucrop" href="/vs/map.html#m-{k.lower()}"><img src="{c["img"]}" alt="위치 확대" loading="lazy"></a>' if c and c['st']==k else ''
 _COFTXT={1:'출발하자마자 대각선으로 북동쪽 끝까지 · 관을 둘러싼 적을 다 잡아야 열림',2:'옆으로 긴 맵 · 출발점에서 동쪽으로 직진',3:'남동쪽 · 같은 맵 남쪽의 은하수 지도를 먼저 주우면 다른 맵에서도 관이 지도에 잘 보임',4:'⚠ 지도 물음표를 따라가면 헤맴 · 복도 왼쪽 벽을 따라 북쪽으로 → 반짝이는 거울로 들어가면 비밀방에 관',5:'남쪽으로 계속 · 줄지어 있는 묵주 3개를 지나 더 아래 · 5분쯤 강한 보스가 관 주변을 휩쓸어서 시작하자마자 내려가기'}   # 럭키 블로그 맵 ① (11/29)
 for _k in ('DefeatBatDragons','Dark_00Troubler'):BTIP.setdefault(_k,[]).insert(0,_BATD)
-BTIP.setdefault('Dark_01SpaceDude',[]).extend(['🌙 <a href="/vs/map.html#m-sinking"><b>달빛</b></a>에서 하면 빠름 · 시작 주변에 패시브가 깔려 있어서 바로 주워서 쿨타임 올리기 (럭키)<a class="ucrop wide" href="/assets/vs/u/spacedude_cd.jpg"><img src="/assets/vs/u/spacedude_cd.jpg" alt="달빛 시작 주변 패시브 · 쿨타임 -90%" loading="lazy"></a>','⏱️ 아르카나 <span class="pop" data-pop="ARCANA_20">XX - 고요한 옛 성역</span> = 빈 무기 슬롯마다 쿨타임 -8% → <b>무기는 한 칸만</b> 쓰고 <span class="pop" data-pop="COOLDOWN">빈 책</span> + <span class="pop" data-pop="SV_DRAFT1">서바로트</span> (럭키)'])   # 12/7
-BTIP.setdefault('Dark_05Appunta',[]).append('💬 <span class="pop" data-pop="TREASURE"><img class="ic" src="/assets/vs/i/BoxGold.png" alt="" loading="lazy"><b>노란색</b> 보물상자</span>만 10개로 셉니다. (럭키)');BTIP.setdefault('Dark_05Appunta',[]).append('✏️ 게임 문구엔 "지아순타"로 나오지만 조건 캐릭터는 <b>지아푼타</b> (게임 데이터 기준 · 지아순타와 다른 캐릭터)')   # 12/7 럭키
-BTIP.setdefault('Dark_03Gazebo',[]).append('🍗 <b>협동 농장</b>에서 하면 <span class="pop" data-pop="ROAST"><img class="ic" src="/assets/vs/i/Roast.png" alt="" loading="lazy">치킨</span>이 잘 떨어집니다. (럭키)')   # 12/8 럭키
-BTIP.setdefault('Dark_08ParaKooleo',[]).append('✨ <span class="pop" data-pop="EX_PENSHIN"><img class="ic" src="/assets/vs/i/penshin_selector.png" alt="" loading="lazy">펜신 파차</span> 만렙 → 자동 진화 후 <span class="pop" data-pop="VACUUM"><img class="ic" src="/assets/vs/i/Vacuum1.png" alt="" loading="lazy">흡입기</span>를 먹으면 라바트릭스 마키나가 발동합니다. (럭키)')   # 12/8 럭키
-BTIP.setdefault('Dark_13Chula',[]).append('🍀 <b>웨스트우드</b>에서 시작 무기 + <span class="pop" data-pop="LUCK"><img class="ic" src="/assets/vs/i/Clover.png" alt="" loading="lazy">클로버</span>만 들어도 초반만 버티면 행운이 넘칩니다. (럭키)')   # 12/8 럭키
-BTIP.setdefault('Dark_18Challenge',[]).append('🛡️ <span class="pop" data-pop="CH_PAVONE"><img class="ic" src="/assets/vs/c/pavone.png" alt="" loading="lazy">코스모 파보네</span> + <span class="pop" data-pop="ARCANA_7"><img class="ic" src="/assets/vs/i/arc_07.png" alt="" loading="lazy">VII - 푸른 강철의 의지</span> + <span class="pop" data-pop="ARMOR"><img class="ic" src="/assets/vs/i/ArmorIron.png" alt="" loading="lazy">방어력</span>으로 버티면 됩니다. (럭키)')   # 12/8 럭키
-BTIP.setdefault('Dark_19Challenge',[]).append('👑 <span class="pop" data-pop="CH_SIGMA"><img class="ic" src="/assets/vs/c/sigma.png" alt="" loading="lazy">시그마</span>로 세워만 둬도 됩니다. (럭키)')   # 12/8 럭키
-BTIP.setdefault('Dark_21Robert',[]).append('🦇 #207과 같은 방식으로 버티면 되고, <b>협동 농장</b>에서 하면 더 수월합니다. (럭키)')   # 12/8 럭키
-BTIP.setdefault('Dark_12Shemoon',[]).append('✨ <span class="pop" data-pop="ICELANCE"><img class="ic" src="/assets/vs/i/SpearIce.png" alt="" loading="lazy">유리 판당고</span> + <span class="pop" data-pop="MOVESPEED"><img class="ic" src="/assets/vs/i/Wing.png" alt="" loading="lazy">날개</span> → <span class="pop" data-pop="ICELANCE2"><img class="ic" src="/assets/vs/i/SpearIce2.png" alt="" loading="lazy">천상의 장창</span> 진화 후 <span class="pop" data-pop="OROLOGION"><img class="ic" src="/assets/vs/i/PocketWatch1.png" alt="" loading="lazy">회중시계</span>를 먹으면 별빛 천국이 발동합니다. (럭키)')   # 12/7 럭키
-BTIP.setdefault('Dark_10Santa',[]).append('✨ <span class="pop" data-pop="SANTAJAVELIN"><img class="ic" src="/assets/vs/i/sjavelin.png" alt="" loading="lazy">산타 재블린</span> + <span class="pop" data-pop="LUCK"><img class="ic" src="/assets/vs/i/Clover.png" alt="" loading="lazy">클로버</span> → <span class="pop" data-pop="SANTAJAVELIN2"><img class="ic" src="/assets/vs/i/sjavelin2.png" alt="" loading="lazy">세라픽 크라이</span> 진화 후 <span class="pop" data-pop="ROSARY"><img class="ic" src="/assets/vs/i/Rosary1.png" alt="" loading="lazy">묵주</span>를 먹으면 이상한 영혼 정화기가 발동합니다. (럭키)')   # 12/7 럭키
+BTIP.setdefault('Dark_01SpaceDude',[]).extend(['🌙 <a href="/vs/map.html#m-sinking"><b>달빛</b></a>에서 하면 빠름 · 시작 주변에 패시브가 깔려 있어서 바로 주워서 쿨타임 올리기<a class="ucrop wide" href="/assets/vs/u/spacedude_cd.jpg"><img src="/assets/vs/u/spacedude_cd.jpg" alt="달빛 시작 주변 패시브 · 쿨타임 -90%" loading="lazy"></a>','⏱️ 아르카나 <span class="pop" data-pop="ARCANA_20">XX - 고요한 옛 성역</span> = 빈 무기 슬롯마다 쿨타임 -8% → <b>무기는 한 칸만</b> 쓰고 <span class="pop" data-pop="COOLDOWN">빈 책</span> + <span class="pop" data-pop="SV_DRAFT1">서바로트</span>'])   # 12/7
+BTIP.setdefault('Dark_05Appunta',[]).append('💬 <span class="pop" data-pop="TREASURE"><img class="ic" src="/assets/vs/i/BoxGold.png" alt="" loading="lazy"><b>노란색</b> 보물상자</span>만 10개로 셉니다.');BTIP.setdefault('Dark_05Appunta',[]).append('✏️ 게임 문구엔 "지아순타"로 나오지만 조건 캐릭터는 <b>지아푼타</b> (게임 데이터 기준 · 지아순타와 다른 캐릭터)')   # 12/7 럭키
+BTIP.setdefault('Dark_03Gazebo',[]).append('🍗 <b>협동 농장</b>에서 하면 <span class="pop" data-pop="ROAST"><img class="ic" src="/assets/vs/i/Roast.png" alt="" loading="lazy">치킨</span>이 잘 떨어집니다.')   # 12/8 럭키
+BTIP.setdefault('Dark_08ParaKooleo',[]).append('✨ <span class="pop" data-pop="EX_PENSHIN"><img class="ic" src="/assets/vs/i/penshin_selector.png" alt="" loading="lazy">펜신 파차</span> 만렙 → 자동 진화 후 <span class="pop" data-pop="VACUUM"><img class="ic" src="/assets/vs/i/Vacuum1.png" alt="" loading="lazy">흡입기</span>를 먹으면 라바트릭스 마키나가 발동합니다.')   # 12/8 럭키
+BTIP.setdefault('Dark_13Chula',[]).append('🍀 <b>웨스트우드</b>에서 시작 무기 + <span class="pop" data-pop="LUCK"><img class="ic" src="/assets/vs/i/Clover.png" alt="" loading="lazy">클로버</span>만 들어도 초반만 버티면 행운이 넘칩니다.')   # 12/8 럭키
+BTIP.setdefault('Dark_18Challenge',[]).append('🛡️ <span class="pop" data-pop="CH_PAVONE"><img class="ic" src="/assets/vs/c/pavone.png" alt="" loading="lazy">코스모 파보네</span> + <span class="pop" data-pop="ARCANA_7"><img class="ic" src="/assets/vs/i/arc_07.png" alt="" loading="lazy">VII - 푸른 강철의 의지</span> + <span class="pop" data-pop="ARMOR"><img class="ic" src="/assets/vs/i/ArmorIron.png" alt="" loading="lazy">방어력</span>으로 버티면 됩니다.')   # 12/8 럭키
+BTIP.setdefault('Dark_19Challenge',[]).append('👑 <span class="pop" data-pop="CH_SIGMA"><img class="ic" src="/assets/vs/c/sigma.png" alt="" loading="lazy">시그마</span>로 세워만 둬도 됩니다.')   # 12/8 럭키
+BTIP.setdefault('Dark_21Robert',[]).append('🦇 #207과 같은 방식으로 버티면 되고, <b>협동 농장</b>에서 하면 더 수월합니다.')   # 12/8 럭키
+BTIP.setdefault('Dark_12Shemoon',[]).append('✨ <span class="pop" data-pop="ICELANCE"><img class="ic" src="/assets/vs/i/SpearIce.png" alt="" loading="lazy">유리 판당고</span> + <span class="pop" data-pop="MOVESPEED"><img class="ic" src="/assets/vs/i/Wing.png" alt="" loading="lazy">날개</span> → <span class="pop" data-pop="ICELANCE2"><img class="ic" src="/assets/vs/i/SpearIce2.png" alt="" loading="lazy">천상의 장창</span> 진화 후 <span class="pop" data-pop="OROLOGION"><img class="ic" src="/assets/vs/i/PocketWatch1.png" alt="" loading="lazy">회중시계</span>를 먹으면 별빛 천국이 발동합니다.')   # 12/7 럭키
+BTIP.setdefault('Dark_10Santa',[]).append('✨ <span class="pop" data-pop="SANTAJAVELIN"><img class="ic" src="/assets/vs/i/sjavelin.png" alt="" loading="lazy">산타 재블린</span> + <span class="pop" data-pop="LUCK"><img class="ic" src="/assets/vs/i/Clover.png" alt="" loading="lazy">클로버</span> → <span class="pop" data-pop="SANTAJAVELIN2"><img class="ic" src="/assets/vs/i/sjavelin2.png" alt="" loading="lazy">세라픽 크라이</span> 진화 후 <span class="pop" data-pop="ROSARY"><img class="ic" src="/assets/vs/i/Rosary1.png" alt="" loading="lazy">묵주</span>를 먹으면 이상한 영혼 정화기가 발동합니다.')   # 12/7 럭키
 BTIP.setdefault('CastForbiddenBox',[]).append('✏️ 게임 문구엔 "fobiddenbox"로 오타 · 실제 주문은 <b>forbiddenbox</b> (비밀 메뉴에 입력)')   # 12/7 럭키
 for _i,_st in enumerate(['FOREST','LIBRARY','WAREHOUSE','TOWER','CHAPEL'],1):   # 관 해금 (11/29)
     _m=next((m for m in _BMP if m['k']==_st),None);_c=next((o for o in _m['o'] if o['t']=='CFF'),None) if _m else None
@@ -468,7 +468,7 @@ _UX={
  'BuyGreenEyesVizard':['🛒 <a href="/vs/map.html#m-ex_lycaeum"><b>라이케움</b></a> <b>맨 위 끝 상인</b> · 물음표(?)를 따라 올라가기 (블로그 RUN 35)'],
  'BuySurvarocchi':['🛒 <a href="/vs/map.html#m-ex_lycaeum"><b>라이케움</b></a> <b>맨 위 끝 상인</b> · 녹색 눈의 가면과 같은 상인 (블로그 RUN 35)'],
  'FindMagicBanger':['🟢 <b>푸른 초원</b> 맵 안 · 초록 화살표(유물 이정표)를 따라가기 (블로그 RUN 17)'],
- 'FindForbiddenScroll':['🟢 <b>노란색 신호</b>가 있으면 <b>뼈의 대지 남쪽</b>에 <b>스케타마리</b>(덩어리 스켈레톤)가 굴러다님 → 잡으면 나옴 (블로그 RUN 27)','💬 펜신 파차로 끌어오면 편함 (럭키)'+_uimg('bone_sketamari.jpg','스케타마리')],
+ 'FindForbiddenScroll':['🟢 <b>노란색 신호</b>가 있으면 <b>뼈의 대지 남쪽</b>에 <b>스케타마리</b>(덩어리 스켈레톤)가 굴러다님 → 잡으면 나옴 (블로그 RUN 27)','💬 펜신 파차로 끌어오면 편함'+_uimg('bone_sketamari.jpg','스케타마리')],
  'FindGGospel':['🟢 <a href="/vs/map.html#m-chapel"><b>마그나 예배당</b></a> <b>30분</b>에 나오는 <b>디 엔더</b>(사신들이 합쳐진 보스)를 잡으면 떨어짐 (블로그 RUN 28)'+_uimg('chapel_ender.jpg','디 엔더')],
  'ObtainGraciasMirror':['🟢 <b>에우다이모니아 M.</b> 디렉터에게 <b>"너무 쉬워"</b> → 그라시아의 거울(반전 모드) · 처음엔 하나만 · 일반 맵 한 판 하고 다시 오면 나머지 (블로그 RUN 30)'+_uimg('eud_director.jpg','디렉터')],
  'ObtainSeventhTrumpet':['🟢 <b>에우다이모니아 M.</b> 디렉터에게 <b>"너무 어려워"</b> → 일곱 번째 나팔(무한 모드) · 처음엔 하나만 · 일반 맵 한 판 하고 다시 오면 나머지 (블로그 RUN 30)'],
@@ -735,7 +735,7 @@ def _munl(n):
     u=_SUNL.get(n)
     if not u:return '<p class="munl">🔓 해금 : 기본 해금</p>'
     return f'<p class="munl">🔓 해금 : <a href="/vs/unlocks.html#b-{u[1]}">{esc(u[2])}</a></p>'
-_MTIP={'WHITEOUT':'💬 무기는 룬 트레이서 하나면 끝. 방어력 + 복제 반지 같이 올리고, 아르카나는 진주의 왈츠 · 근원 추천. 동굴 안에서 버티다가 회중시계 먹고, 적이 얼어 있을 때 다음 동굴로 달리기 (럭키)',
+_MTIP={'WHITEOUT':'💬 무기는 룬 트레이서 하나면 끝. 방어력 + 복제 반지 같이 올리고, 아르카나는 진주의 왈츠 · 근원 추천. 동굴 안에서 버티다가 회중시계 먹고, 적이 얼어 있을 때 다음 동굴로 달리기',
  'MACHINE':'⚠ 들어가면 아르카나 · 유물 · 황금알을 뺏김 → 기본 무기가 센 캐릭터(레다 · 분 마라비오) 추천 · 디렉터는 알아서 거리를 두니 그냥 계속 때리기 · 가면이 다 깨지면 해골 → 해골까지 다 깨면 끝 · 중간에 강제로 죽어도 디렉터가 살려줌'}   # 12/3 럭키 플레이 팁 · 12/4 에우다이모니아(럭키가 준 공략 글)
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 럭키: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
@@ -743,7 +743,7 @@ def _mcard(m):
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
     if m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
     else:how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
-    if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천 (럭키)'
+    if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천'
     grp={}
     for o in ob:
         if m.get('ins') and o['xm']==0 and o['ym']==0:continue   # 시작 칸 = 아래 확대 지도
@@ -790,7 +790,7 @@ def _cvrow(b):
     img=f'<img class="ic" src="{b["i"]}" alt="">' if b['i'] else '💀 '
     dr=items.get(b['drop']) if b['drop'] else None
     drh=f' · 🎁 <span class="pop" data-pop="{b["drop"]}">'+(f'<img class="ic" src="{dr["i"]}" alt="">' if dr.get('i') else '')+f'{esc(dr["n"])}</span>' if dr else ''
-    sp=' · 🧛 리히터로만 · 왕좌의 방 · 이기면 엔딩 + 블랙 디스크 (럭키)' if b['k']=='DEATH' else ''
+    sp=' · 🧛 리히터로만 · 왕좌의 방 · 이기면 엔딩 + 블랙 디스크' if b['k']=='DEATH' else ''
     _bc=CVZ['bcls'].get(str(b['no']),{});sp=(' · <b class="bcl ev">🎭 이벤트</b>' if _bc.get('c')=='event' else ' · <b class="bcl">🏰 일반</b>')+sp
     return f'<li class="ph{b["ph"]}" data-ph="{b["ph"]}"'+(f' data-rt="{b["no"]}"' if any(r["ok"] and r["to"]==b["no"] for r in CVM.get("routes",[])) else '')+f'><em class="cbn">{b["no"]}</em>{img}<span class="pop" data-pop="{b["t"]}">{esc(b["n"])}</span>{sp}{drh}</li>'
 _cvw=[o for o in CVM['pins'] if o['k']=='w'];_cvc=[o for o in CVM['pins'] if o['k']=='cof']
@@ -863,7 +863,7 @@ _YS='<span class="ysn">🔒 먼저: <a href="/vs/unlocks.html#b-FindYellowSign">
 for _sid in ('KissMe','SlumsFlowers','EdgeOfTheWorld','KillThaReapa','CheeseAccident','PureHeart'):
     if _sid in STIP:STIP[_sid]=_YS+STIP[_sid]
 if 'KissMe' in STIP:STIP['KissMe']+='<br>🟣 이렇게 생긴 그림자가 나와요 (게임 그림 · 네스프리토를 검게)<img class="shd" src="/assets/vs/u/shadow_nesuferit.png" alt="그림자 네스프리토" loading="lazy">'   # 12/6 럭키
-if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨 (럭키)'
+if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 _SPG=set()   # 공략 페이지 있는 비밀 (아래에서 채움)
 def _sline(r):   # 12/6 럭키: 목록은 한 줄 설명
@@ -1184,7 +1184,7 @@ TIPS=f"""<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 
 <section class="tsec"><h2>🗺️ 하이퍼 개수 → 특수 맵</h2>{t2}</section>
 <section class="tsec"><h2>⬆️ 레벨로 열리는 것</h2>{t3}</section>
 <section class="tsec"><h2>📦 컬렉션 개수로 열리는 것</h2>{t4}<p class="note">🕶️ 코주부 안경 = 게임 시작 전 <b>최대 무기 수</b> 설정 → 해금에 필요한 무기만 들고 가기</p></section>
-<section class="tsec"><h2>🛒 달빛 상인 크산티아</h2>{t5}<p class="note">달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">하이퍼 4개</a> · 시작에서 9시(왼쪽)로 한참(1분 반쯤) · 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에 · 💬 이미 산 물건은 목록에서 빠짐 (럭키)</p><p><img class="tshot" src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"> <img class="tshot" src="/assets/vs/u/moon_shop.jpg" alt="크산티아 상점 · 유리 가면을 산 뒤" loading="lazy"></p></section>
+<section class="tsec"><h2>🛒 달빛 상인 크산티아</h2>{t5}<p class="note">달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">하이퍼 4개</a> · 시작에서 9시(왼쪽)로 한참(1분 반쯤) · 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에 · 💬 이미 산 물건은 목록에서 빠짐</p><p><img class="tshot" src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"> <img class="tshot" src="/assets/vs/u/moon_shop.jpg" alt="크산티아 상점 · 유리 가면을 산 뒤" loading="lazy"></p></section>
 <section class="tsec"><h2>🔑 먼저 챙기면 편한 유물</h2>{t8}</section>
 <section class="tsec"><h2>🃏 아르카나 (본편)</h2><p class="sub">💬 <b>아르카나만 다 열어도 게임이 완전 꿀</b> · ⭐ = 럭키가 주로 쓰는 것</p>{t6}</section>
 <section class="tsec"><h2>💬 추가 아르카나 · 럭키 추천 순서</h2>{t7}</section>
