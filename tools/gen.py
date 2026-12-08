@@ -1239,6 +1239,7 @@ for k in _colk:
     elif t=='소모품':items[k]['ux']=['🍗 주우면 해금','']
     elif t=='유물' or k in('SILVER','GOLD','LEFT','RIGHT'):items[k]['ux']=(['📍 지도에서 찾으면 해금',f'/vs/map.html#m-{_onmap[k].lower()}'] if k in _onmap else ['📍 맵에서 찾으면 해금',''])
     else:items[k]['u0']=1
+if 'DW_TP_UNIVERSITAS' in items:items['DW_TP_UNIVERSITAS']['ux']=[items['DW_TP_LIGHT2']['n']+' + '+items['DW_TP_DARK2']['n']+' 들고 레벨 업',''];items['DW_TP_UNIVERSITAS'].pop('ev',None);items['DW_TP_UNIVERSITAS']['hx']=1   # 12/8 제이 (진화 줄 없이 해금 방법만)
 for _k,_c in _H80.items():
     if _k in items and _c in items:items[_k]['ux']=[items[_c]['n']+' 80레벨',''];items[_k]['hx']=1
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
