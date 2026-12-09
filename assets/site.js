@@ -401,7 +401,7 @@
         return '<label class="rco'+(on?' on':'')+'"><input type="radio" name="rc_'+esc(r.key)+'" data-rk="'+esc(r.key)+'" value="'+i+'"'+(on?' checked':'')+'>'+(c0&&c0.ci?'<img class="sp" src="'+c0.ci+'" alt="">':'')+'<span>'+(p.cs.length?p.cs.map(function(o){return esc(o.cn)}).join(' · '):'아무 캐릭터')+'</span><em>+'+p.ext.length+'</em></label>'}).join('')+
         (r.opts.length>SHOWN?'<button type="button" class="rmb" data-mk="'+esc(mk)+'">'+(op?'➖ 접기':'➕ 캐릭터 '+(r.opts.length-SHOWN)+'명 더보기')+'</button>':'')+
         (b?'<ul class="rchl">'+(b.cs[0]&&b.cs[0].wn?'<li class="raddh">'+(b.cs[0].wi?'<img class="ic" src="'+b.cs[0].wi+'" alt="">':'🗡️ ')+'시작 스킬 '+esc(b.cs[0].wn)+'</li>':'')+b.ext.map(LI).join('')+'</ul>':'')+'</div>'}
-    document.addEventListener('change',function(e){var t=e.target;if(!t||!t.matches||!t.matches('.rbar input[data-rk]'))return;RSEL[t.getAttribute('data-rk')]=+t.value;draw()},true);
+    document.addEventListener('change',function(e){var t=e.target;if(!t||!t.matches||!t.matches('.rbar input[data-rk]'))return;RSEL[t.getAttribute('data-rk')]=+t.value;FZ=null;draw()},true);   // 12/9 캐릭터 고르면 바로 새 추천
     document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rbar .rmb');if(!b)return;e.preventDefault();e.stopPropagation();var k=b.getAttribute('data-mk');MOREOPEN[k]=!MOREOPEN[k];draw()},true);
     var _rp='';function pinRec(top){var sig=top.map(function(r){return r.o.c+':'+r.pk.map(function(x){return x.id}).join(',')}).join('|');if(sig===_rp)return;_rp=sig;try{document.dispatchEvent(new CustomEvent('llreco',{detail:top.map(function(r){return {lb:r.o.cn+(r.o.c==='ANY'?'':' · '+r.o.sk),ids:r.pk.map(function(x){return x.id})}})}))}catch(e){}}
     Promise.all([fetch('/data/vs/ed/rbar.json?v='+VER).then(function(r){return r.json()}),fetch('/data/vs/ed/reco.json?v='+VER).then(function(r){return r.json()}),fetch('/data/vs/breco.json?v='+VER).then(function(r){return r.json()}).catch(function(){return null})]).then(function(j){RB=j[0];RC=j[1];BR=j[2];
@@ -422,7 +422,7 @@
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mode==='open'){setMode('min')}});
       // 카드 머리(캐릭터 이름·그림)를 눌러도 접기
       bar.addEventListener('click',function(e){if(e.target.closest('.rh2')||e.target.closest('.rc img.sp')){setMode('min')}});
-      document.addEventListener('llchk',function(e){if(e.detail==='list'||e.detail==='save'||e.detail==='grp')draw()});
+      document.addEventListener('llchk',function(e){if(e.detail==='list'||e.detail==='save'||e.detail==='grp'){FZ=null;draw()}});   // 12/9 범위·세이브·목록 바뀌면 새 추천
       SAVE.getH().then(function(h){HAS=!!h;draw()});draw()})}
   // 🔒 해금 표시 (11/26): ☑ 체크(모바일 OK) → 해금/미해금 · 💾 세이브 → 모음(금테)/아직(흐림) · 아무것도 없으면 전부 원래 색
   var LM=null,LMing=false;
