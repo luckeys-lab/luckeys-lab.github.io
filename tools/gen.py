@@ -1578,6 +1578,20 @@ BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
 BRC['dx']={g:v for g,v in BRC['dx'].items() if v}
+_DXM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))   # 12/9 제이: ➕ 칸 정리 (tools/proto/dlcdx.py)
+_EVR={}
+for _a,_b in json.loads((D/'evo_recipes.json').read_text(encoding='utf-8')):
+    for _x in _a:
+        if _x.startswith('DW_') and _b.startswith('DW_') and _x[3:]!=_b[3:]:_EVR.setdefault(_x[3:],_b[3:])
+for _g,_v in BRC['dx'].items():
+    for _x in _v:
+        _u=next(u for u in DLCU[_g]['rows'] if u['k']==_x['id'])
+        def _hit(nm,t=_u['text']):   # 이름 뒤가 '띄어쓰기 + 한글'이면 다른 낱말 일부 (알루카드 창 등)
+            return len(nm)>=2 and any(not re.match(r' [가-힣]',t[m.end():m.end()+2]) for m in re.finditer(re.escape(nm),t))
+        _x['ch']=sorted({c['c'] for c in BRC['chars'] if c.get('cn') and (_hit(c['cn']) or (' ' in c['cn'] and _hit(c['cn'].split()[0]) and len(c['cn'].split()[0])>=3))})
+        _cn={c['c']:c['cn'] for c in BRC['chars']};_x['ch']=[k for k in _x['ch'] if not any(k2!=k and _cn[k] in _cn[k2] for k2 in _x['ch'])]   # 메가미앙 ⊃ 미앙
+        if _x['id'] in _DXM['wpn']:_x['w']=_DXM['wpn'][_x['id']]
+        if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
