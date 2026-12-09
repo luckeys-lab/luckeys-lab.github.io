@@ -224,8 +224,13 @@ def need_note(u,here):
 # 🦇 12/8 럭키: 캐슬 보스 처치 해금 공략 = 구역 · 출발 포탈 · 길 지도 조각 (tools/proto/cvzonemap.py → assets/vs/cv/u/zN_bNN.jpg)
 _CVM2=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'));_CVZ2=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
 _CVZ7=json.loads((R/'data/vs/cv/zones7.json').read_text(encoding='utf-8'))['zones'];_ZM7=json.loads((R/'data/vs/cv/zmap.json').read_text(encoding='utf-8'))['zones']
-_BUL={3:4,4:5,6:6,12:13,13:10,21:3,22:7,23:9,24:13,25:17,26:21,27:14}   # 해금 번호 → 보스 번호
-CVBDROP={'TP_EARTH1':2,'TP_ICE1':11,'TP_WIND1':12,'TP_ELEC1':15,'TP_ACID1':16,'TP_EVIL1':18,'TP_HOLY1':22}   # 12/9 보스 드랍 무기 (위키 · 게임 데이터엔 없음) · 뼈는 모름
+_BUL={3:4,4:5,6:6,12:12,13:8,21:3,22:7,23:9,24:12,25:20,26:16,27:14}   # 해금 번호 → 보스 번호
+CVBDROP={'TP_EARTH1':2,'TP_ICE1':13,'TP_WIND1':11,'TP_ELEC1':19,'TP_ACID1':17,'TP_EVIL1':23,'TP_HOLY1':15}   # 12/9 보스 드랍 무기 (위키 · 게임 데이터엔 없음) · 뼈는 모름
+_GKN={'T1':'종마 게이트','T2':'스콜피온 게이트','T3':'카프라 게이트','T4':'킹스 게이트','T5':'거대 뱀 게이트','T6':'비스트 게이트','BD':'블랙 디스크','PS':'켜켜이 쌓인 비밀'}
+_GST=['T1','T2','T3','T4','BD','T6','T5','PS']   # 12/10 제이: 진행 순 (블랙 디스크 → 거대 뱀·비스트 → 비밀)
+def _z7need(z,ph=0):   # 12/10 제이: 구역 조건 = 7구역 하나 (data/vs/cv/zones7.json need) + 단계(ph)
+    zz=next((x for x in _CVZ7 if x['z']==z),{'need':[]});return sorted(set(zz['need']+(['BD'] if ph==1 else ['PS'] if ph==2 else [])),key=_GST.index)
+def _z7txt(z,ph=0):n=_z7need(z,ph);return _GKN[n[-1]]+' 이후' if n else '처음부터'
 _CB7={b['no']:b for b in _CVM2['bosses']};_Z7={n:z['z'] for z in _CVZ7 for n in z['bosses']}
 def _bdtip(u):   # 12/9 제이: 해금 문구에 보스 드랍 무기 → 드랍하는 보스 · 구역 지도
     out=[]
@@ -248,9 +253,8 @@ for _u in DLCU['cv']['rows']:
     for _x in _bdtip(_u):DTIP.setdefault(_u['k'],[]).append(_x)
 for _n,_b in _BUL.items():
     _u=next((u for u in DLCU['cv']['rows'] if u['n']==_n),None);_bo=next(x for x in _CVM2['bosses'] if x['no']==_b);_rt=next(x for x in _CVM2['routes'] if x['to']==_b)
-    _oz=next(z for z in _CVZ2 if _b in z['bosses']);_zi=_CVZ2.index(_oz)   # 옛 구역 = 진행 순서(게이트 필요 조건)
-    _cd='처음부터' if _oz['z']==1 else (_oz['kn'] if _oz['z']>=8 else _CVZ2[_zi-1]['kn']+' 필요')
-    _z=next(z for z in _CVZ7 if _b in z['bosses']);_rt={'fromn':_ZM7[_z['z']-1]['from']}   # 12/9 제이 7구역
+    _z=next(z for z in _CVZ7 if _b in z['bosses']);_cd=_z7txt(_z['z'],_bo['ph'])   # 12/10 제이: 7구역 하나로 통일
+    _rt={'fromn':_ZM7[_z['z']-1]['from']}   # 12/9 제이 7구역
     _f=f'assets/vs/cv/u/z{_z["z"]}_b{_b:02d}.jpg'   # 12/8 럭키: 구역 지도 + 대상 하늘색 박스
     if not _u or not (R/_f).exists():continue
     DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
@@ -1522,15 +1526,13 @@ _CVM=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'))
 # 📍🎁 12/8 럭키: 캐슬 = 해금 전 무기도 필드·보스 드랍으로 얻음 → 🟡 보통부터 필드 · 🔥 지옥은 보스 드랍까지
 #   필드 무기 = 지도 핀 · 그 구역 가는 게이트 유물 + 게임 맵 데이터 requiresItem(시계탑 재료 = 거대 뱀 게이트 · 도미누스/쿠스토스 등 에필로그 = 블랙 디스크) 해금이 체크돼야 추천
 #   보스 드랍 = 위키 Stage items (게임 데이터엔 보스별 무기 드랍 칸 없음)
-_CVZN=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
 _RK={'T1':'cv-TP_Teleport1','T2':'cv-TP_Teleport2','T3':'cv-TP_Teleport3','T4':'cv-TP_Teleport4','T5':'cv-TP_Teleport5','T6':'cv-TP_Teleport6','BD':'cv-TP_Relic_BlackDisk','PS':'cv-TP_Relic_PileOfSecrets'}
-_ZN={1:[],2:['T1'],3:['T2'],4:['T3'],5:['T4'],6:['BD'],7:['T5'],8:['BD'],9:['PS']}   # 구역 → 가는 데 필요한 유물
 _XN={'TP_HEADS_WEAPON':['T5'],'TP_GEARS_WEAPON':['T5'],'TP_PENDULUM_WEAPON':['T5'],'TP_ELEVATOR_WEAPON':['T5'],'TP_GRANDCROSS':['T6'],'TP_VALMANWAY':['T6'],'TP_AURABLAST_WEAPON':['PS'],'TP_SPIRITTORNADO':['PS']}
 _CVF={}
 for _p in _CVM['pins']:
     if _p['k']!='w':continue
-    _z=next((z['z'] for z in _CVZN if _p['t'] in (z.get('items') or [])),1)
-    _nd=sorted(set(_ZN.get(_z,[])+_XN.get(_p['t'],[])+(['BD'] if _p.get('ph') and _p['t'] not in _XN else [])))
+    _z=next((z['z'] for z in _CVZ7 if _p['t'] in (z.get('items') or [])),1)   # 12/10 제이: 7구역 하나로 통일
+    _nd=sorted(set(_z7need(_z,_p.get('ph',0))+_XN.get(_p['t'],[])))
     _v=[_RK[x] for x in _nd]
     if _p['t'] not in _CVF or len(_v)<len(_CVF[_p['t']]):_CVF[_p['t']]=_v   # 같은 템 여러 자리면 제일 쉬운 곳
 BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP_ACID1','TP_EVIL1','TP_HOLY1','BONE']}}
@@ -1599,13 +1601,10 @@ for _g,_v in BRC['dx'].items():
         if _g=='cv':   # 12/10 제이: 필드에서 줍는 보상 → 📍 구역 · 단계 · 게이트
             _u0=next(u for u in DLCU['cv']['rows'] if u['k']==_x['id'])
             _wk=_DXM.get('rwd',{}).get(_x['id'])
-            for _oz in _CVZ2:
-                if _wk and _wk in _oz['items']:
-                    _p=next((p for p in _CVM2['pins'] if p.get('t')==_wk),None)
-                    _z7=next((z['z'] for z in _CVZ7 if _wk in z['items']),None)
-                    _zi=_CVZ2.index(_oz);_cd='' if _oz['z']==1 else (_oz['kn'] if _oz['z']>=8 else _CVZ2[_zi-1]['kn'])
-                    _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7}구역</a>'+(' · 에필로그' if _oz['ph'] else '')+(f' · {esc(_cd)} 이후' if _cd else '')
-                    break
+            _z7=next((z['z'] for z in _CVZ7 if _wk and _wk in z['items']),None)   # 12/10 제이: 7구역 하나로 통일
+            if _z7:
+                _p=next((p for p in _CVM2['pins'] if p.get('t')==_wk),{})
+                _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7}구역</a> · '+esc(_z7txt(_z7,_p.get('ph',0)))
         if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))

@@ -37,7 +37,7 @@ for t,cd in TAB:
 # 🦇 OTC 추가 조건 ❓ (럭키 검수 전): 조건 칸 없는 "전부 진화 · 모든 스테이지 · 모험 완료" = 다른 해금이 다 끝나야 → 맨 뒤
 CU=DU['cv']['rows']
 for u in CU:
-    if u['n'] in (19,98,99,100,101,102,103,104):out['cv'][u['k']][0]+=900
+    if u["n"] in (98,99,100,101,102,103,104):out["cv"][u["k"]][0]+=900   # 12/10 제이: 19(마리아)는 뺌 = 리히터·블랙 디스크로 이어지는 사슬 (extra_cond 샤노아·쥬스트로 순서 잡힘)
 json.dump(out,open(D+'dlc/reco.json','w'),ensure_ascii=False,separators=(',',':'))
 print({k:len(v) for k,v in out.items()})
 # ── 🧭 추천 카드 엔진(breco)용 DLC 데이터 → data/vs/dlc/dlc_breco.json (gen.py 가 breco.json · rbar.json 에 합침)

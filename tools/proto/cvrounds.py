@@ -1,7 +1,7 @@
 import json,numpy as np,collections
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
-C='/tmp/cards/cards/thosepeople/';R='/home/claude/luckeys-lab.github.io/data/vs/cv/'
+C='/tmp/cards/cards/thosepeople/';R='/home/claude/luckeys-lab.github.io/data/vs/cv/'   # 12/10 실행: python3 -I tools/proto/cvrounds.py → tools/proto/cv_rounds.md
 A=json.load(open(C+'achievement.json'));CH=json.load(open(C+'character.json'));WP=json.load(open(C+'weapon.json'));IT=json.load(open(C+'item.json'))
 M=json.load(open(R+'map.json'));lab=np.load('/tmp/otc/c2/z7lab.npy');H,W=lab.shape
 AN={k:i+1 for i,k in enumerate(A)}
@@ -25,21 +25,19 @@ PH={0:None,1:'TP_RELIC_BLACK_DISK',2:'TP_RELIC_PILEOFSECRETS'}
 PINS=[p for p in M['pins'] if p['k'] in('w','rel','cof','yel')]
 for p in PINS:p['z']=zone(p['pos'])
 COF={p['t'][4:]:p for p in PINS if p['k']=='cof'}
-CVBDROP={'TP_EARTH1':2,'TP_ICE1':11,'TP_WIND1':12,'TP_ELEC1':15,'TP_ACID1':16,'TP_EVIL1':18,'TP_HOLY1':22}
+CVBDROP={'TP_EARTH1':2,'TP_ICE1':13,'TP_WIND1':11,'TP_ELEC1':19,'TP_ACID1':17,'TP_EVIL1':23,'TP_HOLY1':15}   # 12/10 새 번호
 NO={b['no']:k for k,b in BOSS.items()}
 BDROP={w:NO[n] for w,n in CVBDROP.items()}
 GATEITEM={'TP_HEART_REFRESH':1,'TP_KARMA_COIN':2,'TP_MIRROR_OF_TRUTH':3,'TP_NEUTRON_BOMB':4}
-def zones(S):
-    z={1,2}
-    for k in range(1,5):
-        if 'TP_RELIC_TELEPORT%d'%k in S['rel']:z.add(k+2)
-    if 'TP_RELIC_TELEPORT5' in S['rel']:z.add(7)
-    return z
+# 12/10 제이: 구역 조건 = data/vs/cv/zones7.json need 하나 · 빠진 캐릭터 = data/vs/dlc/extra_cond.json 하나 (gen.py 와 같은 파일)
+Z7=json.load(open(R+'zones7.json'))['zones'];XC=json.load(open('/home/claude/luckeys-lab.github.io/data/vs/dlc/extra_cond.json'))
+GK={'T%d'%i:'TP_RELIC_TELEPORT%d'%i for i in range(1,7)}
+def zones(S):return {z['z'] for z in Z7 if all(GK[n] in S['rel'] for n in z['need'])}
 def phok(S,ph):return ph==0 or PH[ph] in S['rel']
 def bossok(S,bt):
     b=BOSS.get(bt)
     if not b:return False
-    if b['t']=='CVB_DEATH':return b['z'] in zones(S) and 'TP_RICHTER' in S['ch']
+    if b['t']=='CVB_DEATH':return b['z'] in zones(S) and set(XC['cv-TP_Relic_BlackDisk']['chars'])<=S['ch']
     return b['z'] in zones(S) and phok(S,b['ph'])
 CLOCK={'TP_HEADS_WEAPON','TP_GEARS_WEAPON','TP_PENDULUM_WEAPON','TP_ELEVATOR_WEAPON'}
 def pinok(S,p):return p['z'] in zones(S) and phok(S,p['ph']) and (p.get('t') not in CLOCK or 'TP_RELIC_TELEPORT5' in S['rel'])
@@ -67,7 +65,7 @@ def cond(S,k):
             return ([],next((c for c in sorted(S['ch']) if SW.get(c)==w),None) if w not in S['w'] else None)
         if k=='TP_Selector_FamiliarForge':
             p=FIELDW['TP_FAMILIARFORGE'];return ([p],None) if pinok(S,p) else None
-        if k=='TP_Maria_unlock':return ([],None) if {'TP_SHANOA','TP_JUSTE'}<=S['ch'] else None
+        if k=='TP_Maria_unlock':return ([],None) if set(XC['cv-TP_Maria_unlock']['chars'])<=S['ch'] else None
         return None
     for c in cs:
         t=c.get('AchievementUnlockType')
@@ -149,7 +147,7 @@ for rn in range(1,30):
     if 'TP_RELIC_PILEOFSECRETS' in S['rel'] and 'TP_RELIC_STONES' not in S['rel']:new['rel'].add('TP_RELIC_STONES');acts.append(('relq','TP_RELIC_STONES'))
     for k in new:S[k]|=new[k]
     rounds.append((rn,acts,new))
-json.dump({'rounds':[(rn,[[a[0],a[1]['t'] if a[0] in('boss','pin') else (a[1]['id'] if a[0]=='sec' else a[1])] for a in acts]) for rn,acts,new in rounds]},open('rounds.json','w'),ensure_ascii=False)
+json.dump({'rounds':[(rn,[[a[0],a[1]['t'] if a[0] in('boss','pin') else (a[1]['id'] if a[0]=='sec' else a[1])] for a in acts]) for rn,acts,new in rounds]},open('/tmp/rd/rounds.json','w'),ensure_ascii=False)
 for rn,acts,new in rounds:
     print('=== 라운드',rn,len(acts),'| 새:',[cn(c) for c in new['ch']],[wn(w) for w in new['w']],[IT.get(r,{}).get('ko',{}).get('name',r) for r in new['rel']])
 left=[k for k in A if k not in done and not A[k]['raw'].get('relicToUnlock')]
@@ -183,7 +181,7 @@ def ro(n):
     return n+'로'
 IC={'w':'🎁','yel':'🟡','rel':'💠','cof':'⚰️'}
 S2={'rel':set()}
-L=['# 🦇 캐슬 추천 해금 라운드 (자동 계산 · 검수용)','','- 라운드 = 지금 열린 것 전부 한 바퀴 → 새로 열린 것으로 다음 라운드','- 길 순서 = 시작 위치에서 실제 걷는 길로 가까운 순 (열린 포탈 순간이동 포함)','- 구역 가정: 1·2구역 기본 · 게이트 1→3구역 · 2→4 · 3→5 · 4→6 · 거대 뱀(5)→7 · ⚫ 블랙 디스크 / 📜 비밀 단계는 게임 데이터','- 보스 드랍 무기는 그 판에서 주워 쓸 수 있는 걸로 침','- 데스 = 리히터로 (블랙 디스크 조건 \"리히터와 함께 결투\")','- 🤫 비밀 수수께끼 54개 = 게임 데이터엔 풀이 조건이 없음 → 📚 비밀 얻은 다음 라운드에 한꺼번에 · 메가 4개는 원래 캐릭터 다음 · 카오스는 맨 끝\n- 비밀·교본 위치는 데이터에 없음 → 블랙 디스크 다음 라운드에 얻는 걸로 둠','']
+L=['# 🦇 캐슬 추천 해금 라운드 (자동 계산 · 검수용)','','- 라운드 = 지금 열린 것 전부 한 바퀴 → 새로 열린 것으로 다음 라운드','- 길 순서 = 시작 위치에서 실제 걷는 길로 가까운 순 (열린 포탈 순간이동 포함) · 기준일 뿐 · 같은 캐릭터로 한 판에 묶이거나 가는 길에 있으면 살짝 돌아가도 됨','- 구역 조건 = data/vs/cv/zones7.json need (1·2구역 처음부터 · 게이트 n → n+2구역 · 거대 뱀 → 7구역) · ⚫ 블랙 디스크 / 📜 비밀 단계는 게임 데이터\n- 보스 번호 = 12/10 새 번호 (이 라운드에서 처음 잡는 순 · data/vs/cv/bossno.json)','- 보스 드랍 무기는 그 판에서 주워 쓸 수 있는 걸로 침','- 빠진 캐릭터(데스 = 리히터로 · 19번 = 샤노아·쥬스트) = data/vs/dlc/extra_cond.json','- 🤫 비밀 수수께끼 54개 = 게임 데이터엔 풀이 조건이 없음 → 📚 비밀 얻은 다음 라운드에 한꺼번에 · 메가 4개는 원래 캐릭터 다음 · 카오스는 맨 끝\n- 비밀·교본 위치는 데이터에 없음 → 블랙 디스크 다음 라운드에 얻는 걸로 둠','']
 relnow=set()
 for rn,acts,new in rounds:
     have={0}|{int(r[-1]) for r in relnow if r.startswith('TP_RELIC_TELEPORT')}
@@ -229,4 +227,4 @@ for rn,acts,new in rounds:
     relnow|=new['rel']
 L.append('## 계산이 안 된 것');L.append('')
 for k in left_ if False else [k for k in A if k not in done and not A[k]['raw'].get('relicToUnlock')]:L.append('- '+desc(k))
-open('/tmp/rd/cv_rounds.md','w').write('\n'.join(L))
+open('/home/claude/luckeys-lab.github.io/tools/proto/cv_rounds.md','w').write('\n'.join(L))
