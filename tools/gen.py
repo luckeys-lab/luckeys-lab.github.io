@@ -1570,6 +1570,8 @@ BRC['dsecs']={g:[{'id':'s-'+r['id'],'need':[[_PILE]] if r.get('pile') and _PILE 
 _CVB=json.loads((D/'dlc/dlc_breco.json').read_text(encoding='utf-8'))   # 🧭 12/6 DLC 전부 추천 카드 (tools/proto/dlcreco.py)
 BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB['stages']
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
+BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
+BRC['dx']={g:v for g,v in BRC['dx'].items() if v}
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:

@@ -688,3 +688,4 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 .rwi .ic,.rw2 .ic{width:auto;height:20px;max-width:24px;vertical-align:-4px;margin-right:2px;image-rendering:pixelated}
 @media(max-width:640px){.czw .bpin{width:14px;height:14px}.czw .bpin img{width:14px;height:14px}.czw .bpin i{font-size:10px}.czw .bpin.cboss b{font-size:8px;bottom:-7px;padding:0 2px}.czw .bpin.cboss::before{inset:-2px;border-width:1.5px}.czw .cgl{font-size:8px}}
 .sec[data-gx="1"] .secblk{display:none}.sec[data-gx="s"] details.ul:not([data-grp="secret"]),.sec[data-gx="s"] .lhd:not(.sh){display:none!important}
+.rbar .rdx{margin:8px 0;border:1px dashed #c9a24a88;border-radius:8px;padding:6px 8px}.rbar .rdx summary{cursor:pointer;color:#c9a24a;font-weight:700}.rbar .rdx li{margin:4px 0;list-style:none}
