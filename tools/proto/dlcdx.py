@@ -13,6 +13,9 @@ for g,fd in FD.items():
         x=AC.get(u['id'],{}).get('raw',{})
         w=x.get('weaponToUnlock')
         if w and ('피해' in u['text'] or '처치' in u['text']):out['wpn'][u['k']]=w
+        if w:out.setdefault('rwd',{})[u['k']]=w
+        if x.get('requiresChar') or x.get('requiresItem'):out.setdefault('req',{})[u['k']]=[x.get('requiresChar'),x.get('requiresItem')]
+        if 'adventure' in (x.get('description') or '').lower() or '모험' in u['text']:out.setdefault('adv',[]).append(u['k'])
     if g=='cv':
         cat={}
         for u in U[g]['rows']:

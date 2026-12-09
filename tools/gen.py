@@ -1591,6 +1591,21 @@ for _g,_v in BRC['dx'].items():
         _x['ch']=sorted({c['c'] for c in BRC['chars'] if c.get('cn') and (_hit(c['cn']) or (' ' in c['cn'] and _hit(c['cn'].split()[0]) and len(c['cn'].split()[0])>=3))})
         _cn={c['c']:c['cn'] for c in BRC['chars']};_x['ch']=[k for k in _x['ch'] if not any(k2!=k and _cn[k] in _cn[k2] for k2 in _x['ch'])]   # 메가미앙 ⊃ 미앙
         if _x['id'] in _DXM['wpn']:_x['w']=_DXM['wpn'][_x['id']]
+        _rq=_DXM.get('req',{}).get(_x['id'])
+        if _rq:
+            if _rq[0]:_x['ch']=sorted(set(_x['ch'])|{_rq[0]})
+            if _rq[1]:_x['ri']=_rq[1]
+        if _x['id'] in _DXM.get('adv',[]):_x['adv']=1   # 12/10 제이: 어드벤처는 추천에서 뺌 (나중에 정함)
+        if _g=='cv':   # 12/10 제이: 필드에서 줍는 보상 → 📍 구역 · 단계 · 게이트
+            _u0=next(u for u in DLCU['cv']['rows'] if u['k']==_x['id'])
+            _wk=_DXM.get('rwd',{}).get(_x['id'])
+            for _oz in _CVZ2:
+                if _wk and _wk in _oz['items']:
+                    _p=next((p for p in _CVM2['pins'] if p.get('t')==_wk),None)
+                    _z7=next((z['z'] for z in _CVZ7 if _wk in z['items']),None)
+                    _zi=_CVZ2.index(_oz);_cd='' if _oz['z']==1 else (_oz['kn'] if _oz['z']>=8 else _CVZ2[_zi-1]['kn'])
+                    _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7}구역</a>'+(' · 에필로그' if _oz['ph'] else '')+(f' · {esc(_cd)} 이후' if _cd else '')
+                    break
         if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
