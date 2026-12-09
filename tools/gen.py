@@ -1536,6 +1536,7 @@ for _p in _CVM['pins']:
     _v=[_RK[x] for x in _nd]
     if _p['t'] not in _CVF or len(_v)<len(_CVF[_p['t']]):_CVF[_p['t']]=_v   # 같은 템 여러 자리면 제일 쉬운 곳
 BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP_ACID1','TP_EVIL1','TP_HOLY1','BONE']}}
+BRC['drop']['cv']['bn']={w:[_RK[x] for x in _z7need(_Z7[n],_CB7[n]['ph'])] for w,n in CVBDROP.items()}   # 12/10 제이: 보스 드랍도 그 보스를 잡을 수 있어야 (구역 게이트 · ⚫/📜 단계) · 풀구르 = 19 크리처 = 블랙 디스크
 BRC['drop']['cv']['bb']={w:f"{n}번 {_CB7[n]['n']} ({_Z7[n]}구역)" for w,n in CVBDROP.items()}   # 12/9 제이: 드랍하는 보스 · 구역
 BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀']
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
@@ -1605,6 +1606,7 @@ for _g,_v in BRC['dx'].items():
             if _z7:
                 _p=next((p for p in _CVM2['pins'] if p.get('t')==_wk),{})
                 _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7}구역</a> · '+esc(_z7txt(_z7,_p.get('ph',0)))
+                _x['nd']=[_RK[k] for k in _z7need(_z7,_p.get('ph',0))]   # 12/10 제이: 그 자리에 갈 수 있어야 추천 (97 사역마 대장간 = 블랙 디스크)
         if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))

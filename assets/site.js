@@ -312,7 +312,7 @@
       CH.forEach(function(c){ST.forEach(function(st){var L=[];
         vis.forEach(function(id){var R=B.rows[id];if(R.nl||R.add||R.solo)return;if(R.ch.length&&R.ch.indexOf(c.c)<0)return;if(R.st.length&&R.st.indexOf(st.s)<0)return;if(R.inv&&!inv)return;if(st.s==='SINKING'&&(R.sec||0)>900)return;
           var sc=R.sc+(early&&R.sec>=1800?2:0),lk=false,stt=false,bad=false,DR=(B.drop||{})[R.g],fd=0,bd=0,bw=[];   // 12/8 럭키: 캐슬 필드·보스 드랍 무기는 해금 전이어도 얻음
-          R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else if(DR&&DR.f[w]&&DR.f[w].every(has)){fd=1;sc+=1}else if(DR&&DR.b.indexOf(w)>=0){bd=1;sc+=2;bw.push(w)}else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
+          R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else if(DR&&DR.f[w]&&DR.f[w].every(has)){fd=1;sc+=1}else if(DR&&DR.b.indexOf(w)>=0&&!(DR.bn&&DR.bn[w]&&!DR.bn[w].every(has))){bd=1;sc+=2;bw.push(w)}else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
           R.it.forEach(function(w){var l=B.lock[w];if(l&&l.indexOf(id)<0&&!l.some(has))bad=true});if(bad)return;
           L.push({id:id,sc:sc,lk:lk,fd:fd,bd:bd,bw:bw,dg:R.g,st:stt,rk:R.rk||0,ak:R.ak||0,sp:(R.ch.length||R.st.length)?0:1,cs:R.ch.length?1:0,ss:R.st.length?1:0})});
         L.sort(function(a,b){return (b.st-a.st)||(a.sp-b.sp)||(b.ak-a.ak)||(b.rk-a.rk)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 럭키: 스킬·패시브 보상 먼저 · 달빛 15분에 3개
@@ -403,7 +403,7 @@
             wOK=function(w){var l=BR.lock[w];return !l||l.some(hasS)},CX={};try{var XX=JSON.parse(localStorage.getItem('ll_extra')||'null');(XX&&XX.cw||[]).forEach(function(k){CX[k]=1})}catch(e){}
             var wic=function(w,cls){var it=ITEMS&&(ITEMS['DW_'+w]||ITEMS[w]);return '<span class="pop dxw '+cls+'" data-pop="'+(ITEMS&&ITEMS['DW_'+w]?'DW_'+w:w)+'" title="'+esc(it?it.n:w)+'">'+(it&&it.i?'<img class="ic" src="'+it.i+'" alt="">':esc(it?it.n:w))+'</span>'};
           Object.keys(BR.dx).forEach(function(g){if(!G2[g])return;   // 12/9 🔥 지옥: DLC 누적·특수 · 잠긴 캐릭터 필요하면 숨김 · 누구로 할지 · 📦 모으기
-          var L=[],M=[];BR.dx[g].forEach(function(x){if(S[x.id]||x.adv)return;if((x.ch||[]).some(function(c){return !chOK(c)}))return;if(x.ri&&!wOK(x.ri))return;   // 12/10 어드벤처 X · 필요 캐릭터·유물
+          var L=[],M=[];BR.dx[g].forEach(function(x){if(S[x.id]||x.adv)return;if((x.ch||[]).some(function(c){return !chOK(c)}))return;if(x.ri&&!wOK(x.ri))return;if(x.nd&&!x.nd.every(hasS))return;   // 12/10 어드벤처 X · 필요 캐릭터·유물 · 갈 수 있는 자리(구역·단계)
             if(x.ln){M.push(x);return}
             if(x.w&&!wOK(x.w))return;   // 12/10 제이: 시작 캐릭터로 해야 하는 줄 = 👤 캐릭터 고르기로 옮김
             L.push({x:x,who:x.hint?' <em class="lk">'+x.hint+'</em>':''})});
