@@ -100,6 +100,15 @@ def cond(S,k):
                 if not wget(S,w):return None
         else:return None
     return (loc,who)
+SEC=json.load(open(C+'secret.json'))
+RID=[r for r in json.load(open('/home/claude/luckeys-lab.github.io/data/vs/dlc/pages.json'))['cv']['sec'] if r['kind']=='riddle']
+MEGA={'tp_olroxmega':'TP_OLROX','tp_deathmega':'TP_DEATH','tp_draculamega':'TP_DRACULA','tp_elizabethmega':'TP_ELIZABETH'}
+def secok(S,r):
+    if 'TP_RELIC_PILEOFSECRETS' not in S['rel']:return False
+    if r['id'] in MEGA:return MEGA[r['id']] in S['ch']
+    if r['id']=='tp_chaos':return all(x['id'] in sdone for x in RID if x['id']!='tp_chaos')
+    return True
+sdone=set()
 S={'ch':set(),'w':set(),'rel':set(),'gain':set(),'kill':set()}
 done=set();rounds=[]
 for rn in range(1,30):
@@ -114,6 +123,8 @@ for rn in range(1,30):
         if k in done or A[k]['raw'].get('relicToUnlock'):continue
         x=cond(S,k)
         if x is not None:acts.append(('ach',k,x))
+    for r in RID:
+        if r['id'] not in sdone and secok(S,r):acts.append(('sec',r))
     if not acts:break
     # 적용
     new={'ch':set(),'w':set(),'rel':set()}
@@ -124,6 +135,9 @@ for rn in range(1,30):
         elif a[0]=='pin':
             S['kill'].add(('pin',a[1]['t'],a[1]['pos'][0]))
             if a[1]['k']=='rel':new['rel'].add(a[1]['t'])
+        elif a[0]=='sec':
+            sdone.add(a[1]['id']);c=SEC.get(a[1]['id'],{}).get('raw',{}).get('characterToUnlock')
+            if c:new['ch'].add(c)
         else:
             k=a[1];done.add(k);r=A[k]['raw']
             if r.get('characterToUnlock'):new['ch'].add(r['characterToUnlock'])
@@ -135,7 +149,7 @@ for rn in range(1,30):
     if 'TP_RELIC_PILEOFSECRETS' in S['rel'] and 'TP_RELIC_STONES' not in S['rel']:new['rel'].add('TP_RELIC_STONES');acts.append(('relq','TP_RELIC_STONES'))
     for k in new:S[k]|=new[k]
     rounds.append((rn,acts,new))
-json.dump({'rounds':[(rn,[[a[0],a[1]['t'] if a[0] in('boss','pin') else a[1]] for a in acts]) for rn,acts,new in rounds]},open('rounds.json','w'),ensure_ascii=False)
+json.dump({'rounds':[(rn,[[a[0],a[1]['t'] if a[0] in('boss','pin') else (a[1]['id'] if a[0]=='sec' else a[1])] for a in acts]) for rn,acts,new in rounds]},open('rounds.json','w'),ensure_ascii=False)
 for rn,acts,new in rounds:
     print('=== 라운드',rn,len(acts),'| 새:',[cn(c) for c in new['ch']],[wn(w) for w in new['w']],[IT.get(r,{}).get('ko',{}).get('name',r) for r in new['rel']])
 left=[k for k in A if k not in done and not A[k]['raw'].get('relicToUnlock')]
@@ -169,17 +183,18 @@ def ro(n):
     return n+'로'
 IC={'w':'🎁','yel':'🟡','rel':'💠','cof':'⚰️'}
 S2={'rel':set()}
-L=['# 🦇 캐슬 추천 해금 라운드 (자동 계산 · 검수용)','','- 라운드 = 지금 열린 것 전부 한 바퀴 → 새로 열린 것으로 다음 라운드','- 길 순서 = 시작 위치에서 실제 걷는 길로 가까운 순 (열린 포탈 순간이동 포함)','- 구역 가정: 1·2구역 기본 · 게이트 1→3구역 · 2→4 · 3→5 · 4→6 · 거대 뱀(5)→7 · ⚫ 블랙 디스크 / 📜 비밀 단계는 게임 데이터','- 보스 드랍 무기는 그 판에서 주워 쓸 수 있는 걸로 침','- 데스 = 리히터로 (블랙 디스크 조건 \"리히터와 함께 결투\")','- 비밀·교본 위치는 데이터에 없음 → 블랙 디스크 다음 라운드에 얻는 걸로 둠','']
+L=['# 🦇 캐슬 추천 해금 라운드 (자동 계산 · 검수용)','','- 라운드 = 지금 열린 것 전부 한 바퀴 → 새로 열린 것으로 다음 라운드','- 길 순서 = 시작 위치에서 실제 걷는 길로 가까운 순 (열린 포탈 순간이동 포함)','- 구역 가정: 1·2구역 기본 · 게이트 1→3구역 · 2→4 · 3→5 · 4→6 · 거대 뱀(5)→7 · ⚫ 블랙 디스크 / 📜 비밀 단계는 게임 데이터','- 보스 드랍 무기는 그 판에서 주워 쓸 수 있는 걸로 침','- 데스 = 리히터로 (블랙 디스크 조건 \"리히터와 함께 결투\")','- 🤫 비밀 수수께끼 54개 = 게임 데이터엔 풀이 조건이 없음 → 📚 비밀 얻은 다음 라운드에 한꺼번에 · 메가 4개는 원래 캐릭터 다음 · 카오스는 맨 끝\n- 비밀·교본 위치는 데이터에 없음 → 블랙 디스크 다음 라운드에 얻는 걸로 둠','']
 relnow=set()
 for rn,acts,new in rounds:
     have={0}|{int(r[-1]) for r in relnow if r.startswith('TP_RELIC_TELEPORT')}
     stops={}
-    play=[]
+    play=[];sec=[]
     for a in acts:
         if a[0]=='boss':
             b=a[1];key=('b',b['no']);stops.setdefault(key,{'pos':b['pos'],'t':'👹 %d %s'%(b['no'],b['n'])+(' → 💠 '+IT.get(b['drop'],{}).get('ko',{}).get('name',b['drop']) if b.get('drop') else ''),'a':[]})
         elif a[0]=='pin':
             p=a[1];stops.setdefault(('p',p['t'],p['pos'][0]),{'pos':p['pos'],'t':IC[p['k']]+' '+p['n'],'a':[]})
+        elif a[0]=='sec':sec.append('🧩 '+a[1]['d'].strip()+' → '+' · '.join(x for x in a[1]['rw'] if x!='게임 효과(모드)'))
         elif a[0]=='relq':play.append('💠 '+IT.get(a[1],{}).get('ko',{}).get('name',a[1])+' (위치 미상)')
         else:
             k,(loc,who)=a[1],a[2]
@@ -206,6 +221,9 @@ for rn,acts,new in rounds:
     if play:
         L.append('');L.append('**🎮 플레이 과제 (어디서든)**')
         for x in sorted(play):L.append('- '+x)
+    if sec:
+        L.append('');L.append('**🤫 비밀 수수께끼 (📚 켜켜이 쌓인 비밀 필요)**')
+        for x in sec:L.append('- '+x)
     nn=[cn(c) for c in new['ch']]+[wn(w) for w in new['w']]
     L.append('');L.append('➡️ 새로 열림: '+(' · '.join(nn) or '-')+(' · 💠 '+' · '.join(IT.get(r,{}).get('ko',{}).get('name',r) for r in new['rel']) if new['rel'] else ''));L.append('')
     relnow|=new['rel']
