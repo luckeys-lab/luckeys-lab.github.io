@@ -64,7 +64,7 @@ def cond(S,k):
         if k.startswith('TP_Weapon_WEAPON'):
             w=r['weaponToUnlock']
             if not wuse(S,w):return None
-            return ([],START.get(w) if w not in S['w'] else None)
+            return ([],next((c for c in sorted(S['ch']) if SW.get(c)==w),None) if w not in S['w'] else None)
         if k=='TP_Selector_FamiliarForge':
             p=FIELDW['TP_FAMILIARFORGE'];return ([p],None) if pinok(S,p) else None
         if k=='TP_Maria_unlock':return ([],None) if {'TP_SHANOA','TP_JUSTE'}<=S['ch'] else None
@@ -81,7 +81,7 @@ def cond(S,k):
         elif t in('HaveLeveledWeaponToSpecificLevel','HaveLeveledWeaponToSpecificLevelOrEvolved'):
             for w in c['RequiredWeapons']:
                 if not wuse(S,w):return None
-                if w not in S['w'] and START.get(w) in S['ch'] and not FIELDW.get(w):who=who or START[w]
+                if w not in S['w'] and not FIELDW.get(w):who=who or next((c for c in sorted(S['ch']) if SW.get(c)==w),None)
                 if FIELDW.get(w) and w not in S['w'] and not any(SW.get(x)==w for x in S['ch']):loc.append(FIELDW[w])
             for w in c.get('RequiredEvolvedWeapons',[]):
                 if not wget(S,w):return None
