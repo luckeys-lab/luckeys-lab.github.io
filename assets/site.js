@@ -59,6 +59,7 @@
       t+='<tr><th>드랍</th><td>'+(dl.length?dl.map(function(k){var d=ITEMS[k];return '<span class="pop in" data-pop="'+k+'">'+(d.i?'<img class="ic" src="'+d.i+'" alt="">':'')+esc(d.n)+'</span>'}).join('<br>'):'없음')+'</td></tr>';
       t+='<tr><th>해금</th><td>'+(cb.ul.length?cb.ul.map(function(u){return '<a href="'+u[1]+'">'+esc(u[0])+'</a>'}).join('<br>'):'없음')+'</td></tr>';
       return h.replace(/<div class="dsc">[\s\S]*?<\/div>/,'')+'<table class="evt">'+t+'</table>'}
+    if(it.evx){h+='<table class="evt"><tr><th>진화</th><td>'+it.evx.map(function(x){return '<div class="er">'+x+'</div>'}).join('')+'</td></tr>'+unl(it)+'</table>';return h}   // 12/9 손으로 적은 진화 (알루카드 쉴드)
     if(it.hx&&!it.ev){h+='<table class="evt">'+unl(it)+'</table>';return h}
     if(it.ev){   // 12/8 럭키: 진화 템 = 설명 + 아래 표(진화 · 해금 방법)만
       var ic=function(k){var x=ITEMS&&ITEMS[k];if(!x)return esc(k);return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'};

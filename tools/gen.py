@@ -1310,6 +1310,13 @@ for _g in DLCP:   # 12/8 럭키: DLC 템 설명 창 해금 방법 (컬렉션 �
         elif _x['k'] in EVP:_it['ux']=['진화','']
         else:_it['u0']=1
         _it['hx']=1
+def _ici(k):
+    v=items[k];return f'<span class="pop in" data-pop="{k}">'+(f'<img class="ic" src="{v["i"]}" alt="">' if v.get('i') else '')+f'{esc(v["n"])}</span>'
+if 'DW_TP_ALUCARDSHIELD' in items:   # 12/9 제이 플레이 확인: 알루카드 검 2단계 진화 (데이터엔 조건 없음)
+    _a1,_a2,_a3='DW_TP_ALUCARDSWORD1','DW_TP_ALUCARDSWORD2','DW_TP_ALUCARDSHIELD'
+    _ex=[f'{_ici(_a1)} (최대 레벨) = {_ici(_a2)}',f'{_ici(_a2)} (8레벨) + 진화 무기 6개 + 패시브 6개 최대 레벨 → 상자 = {_ici(_a3)}','⚠ 들고 있던 진화 무기는 사라지고 쉴드가 대신 발동 (진화 없는 무기는 남음)']
+    for _k in (_a1,_a2,_a3):items[_k]['evx']=_ex;items[_k]['hx']=1
+    items[_a2]['ux']=items[_a3]['ux']=['진화',''];items[_a2].pop('u0',None);items[_a3].pop('u0',None)
 if 'DW_TP_UNIVERSITAS' in items:items['DW_TP_UNIVERSITAS']['ux']=[items['DW_TP_LIGHT2']['n']+' + '+items['DW_TP_DARK2']['n']+' 들고 레벨 업',''];items['DW_TP_UNIVERSITAS'].pop('ev',None);items['DW_TP_UNIVERSITAS']['hx']=1   # 12/8 제이 (진화 줄 없이 해금 방법만)
 for _k,_c in _H80.items():
     if _k in items and _c in items:items[_k]['ux']=[items[_c]['n']+' 80레벨',''];items[_k]['hx']=1
