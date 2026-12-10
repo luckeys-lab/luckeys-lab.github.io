@@ -1,7 +1,17 @@
 {
  "_about": "🎁 이번주 무료게임 카드 · 시간은 UTC(Z) · 페이지 JS가 지금 시각으로 '지금 무료 / 곧 무료 / 지난 무료' 자동 분류 · 매주 금요일 아침 예약 작업이 갱신 · 출처 = 각 스토어 공식(에픽 freeGamesPromotions API)",
- "updated": "2026-12-07T20:15:00Z",
+ "updated": "2026-12-10T22:19:34Z",
  "games": [
+  {
+   "store": "epic",
+   "title": "미스터리 게임 2 (홀리데이 세일)",
+   "start": "2026-12-17T16:00:00Z",
+   "end": "2026-12-18T16:00:00Z",
+   "img": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "url": "https://store.epicgames.com/ko/free-games",
+   "genre": "공개 전",
+   "desc": "에픽 홀리데이 세일 미스터리 게임입니다. 어떤 게임인지는 무료가 시작될 때 공개됩니다."
+  },
   {
    "store": "epic",
    "title": "Strange Antiquities",
@@ -15,13 +25,14 @@
   },
   {
    "store": "epic",
-   "title": "미스터리 게임 1 (홀리데이 세일)",
+   "title": "Skull and Bones Deluxe Edition",
    "start": "2026-12-10T16:00:00Z",
    "end": "2026-12-17T16:00:00Z",
-   "img": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "url": "https://store.epicgames.com/ko/free-games",
-   "genre": "공개 전",
-   "desc": "에픽 홀리데이 세일 첫 번째 미스터리 게임입니다. 어떤 게임인지는 무료가 시작될 때 공개됩니다."
+   "img": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
+   "url": "https://store.epicgames.com/ko/p/skull-and-bones--deluxe-edition",
+   "genre": "해적 · 오픈월드 해전 액션",
+   "desc": "인도양을 무대로 자기 배를 키우고 무역선과 요새를 습격하며 해적 세력을 넓혀 가는 게임입니다. 디럭스 에디션이라 추가 배 장식과 보너스 아이템이 함께 들어 있습니다.",
+   "fit": "대포 쏘며 배끼리 붙는 해전과 약탈·성장 반복을 좋아하는 사람"
   },
   {
    "store": "epic",
