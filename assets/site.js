@@ -326,13 +326,28 @@
       // 12/7 럭키: 혼자 하는 판(무기 없이 30분 등) = 그 해금만 카드 한 장
       vis.forEach(function(id){var R=B.rows[id];if(!R.solo||(R.inv&&!inv))return;var st=ST.filter(function(x){return R.st.indexOf(x.s)>=0})[0];if(!st)return;
         res.push({o:{st:st.s,c:'B_SOLO_'+id,cn:'🧛 아무 캐릭터',sk:'📍 '+st.sn,ms:1,gen:1,hint:'💡 이 해금은 혼자 하는 판이에요'},md:0,pk:[{id:id,sc:R.sc,lk:false,st:false,rk:0,ak:R.ak||0,sp:0}],more:[],tot:R.sc,ncs:1,ns:0,nak:R.ak||0,nr:0,mo:0,b:1})});
-      if(curT===2&&B.dx)Object.keys(B.dx).forEach(function(g){if(!G[g])return;   // 12/10 제이: 81 철퇴처럼 시작 캐릭터로 해야 하는 누적형 → 👤 캐릭터 고르기 선택지
-        var base=res.filter(function(r){return r.pk.some(function(x){return x.id.indexOf(g+'-')===0})})[0];if(!base)return;
-        B.dx[g].forEach(function(x){if(!x.w||has(x.id)||x.adv)return;var l=B.lock[x.w];if(!l||l.some(has))return;if(x.ri&&B.lock[x.ri]&&!B.lock[x.ri].some(has))return;
-          CH.filter(function(c){return c.w.indexOf(x.w)>=0}).forEach(function(c){var it={id:x.id,sc:1,lk:false,st:true,rk:0,ak:0,sp:0,cs:1};
-            var r=res.filter(function(r){return r.o.c==='B_'+c.c&&r.o.st===base.o.st&&r.md===base.md})[0];
-            if(r){if(!r.pk.some(function(y){return y.id===x.id}))r.pk.push(it)}
-            else res.push({o:{st:base.o.st,c:'B_'+c.c,cn:c.cn,sk:base.o.sk,wn:c.wn,ci:c.ci,wi:c.wi,ms:c.ms||1},md:base.md,pk:[it],more:[],tot:1,ncs:1,ns:1,nak:0,nr:0,mo:base.mo,b:1})})})});
+      // 12/12 제이: 해금 가능한 건 전부 추천 (누적 · 특수도 같은 카드에 🔁/⭐ 표시만) · 따로 떨어진 ➕ 칸 없음
+      if(B.dx)Object.keys(B.dx).forEach(function(g){if(!G[g])return;
+        var cok=function(ck){return CH.some(function(c){return c.c===ck})},wok=function(w){var l=B.lock[w];return !l||l.some(has)};
+        var base=res.filter(function(r){return r.pk.some(function(x){return x.id.indexOf(g+'-')===0})})[0],gst=null;
+        if(!base)Object.keys(B.rows).some(function(k){var R=B.rows[k];if(R.g!==g||!R.st.length)return false;gst=ST.filter(function(s){return R.st.indexOf(s.s)>=0})[0];return !!gst});
+        var bst=base?base.o.st:gst&&gst.s,bsk=base?base.o.sk:gst?'📍 '+gst.sn:'',bmd=base?base.md:0,bmo=base?base.mo:0,gen=null;if(!bst)return;
+        B.dx[g].forEach(function(x){if(has(x.id)||x.adv||x.ln)return;var rb=RB[x.id];if(!rb||!rb.need.every(function(gg){return gg.some(has)}))return;if(x.ri&&!wok(x.ri))return;
+          var hh=x.hint||'',chs=(x.ch||[]).slice();
+          if(x.nd&&!x.nd.every(has)){if(x.alt&&cok(x.alt.ch)){chs=[x.alt.ch];hh=x.alt.t}else return}
+          if(chs.some(function(c){return !cok(c)}))return;
+          var tg=x.k==='cum'?'🔁 여러 판':x.k==='spc'?'⭐ 특수':'',it={id:x.id,sc:1,lk:false,st:false,rk:0,ak:0,sp:1,cs:0,tg:tg,hh:hh};
+          var who=chs.length===1?chs:[];if(chs.length>1)it.hh=(hh?hh+' · ':'')+'👤 '+chs.map(function(ck){return CH.filter(function(c){return c.c===ck})[0].cn}).join(' · ');
+          if(x.w&&!wok(x.w)){who=CH.filter(function(c){return c.w.indexOf(x.w)>=0}).map(function(c){return c.c});if(!who.length)return}   // 12/10 제이: 시작 캐릭터로 해야 하는 줄 = 👤 캐릭터 고르기
+          if(who.length){who.forEach(function(ck){var c=CH.filter(function(c){return c.c===ck})[0],i2=Object.assign({},it,{st:!!(x.w&&!wok(x.w)),cs:1,sp:0});
+              var r=res.filter(function(r){return r.o.c==='B_'+c.c&&r.o.st===bst&&r.md===bmd})[0];
+              if(r){if(!r.pk.some(function(y){return y.id===x.id}))r.pk.push(i2)}
+              else res.push({o:{st:bst,c:'B_'+c.c,cn:c.cn,sk:bsk,wn:c.wn,ci:c.ci,wi:c.wi,ms:c.ms||1},md:bmd,pk:[i2],more:[],tot:1,ncs:1,ns:1,nak:0,nr:0,mo:bmo,b:1})});return}
+          var tg2=res.filter(function(r){return r.o.st===bst&&r.md===bmd});   // 누구로 해도 됨 = 같은 판 카드 전부에 (✅ 공통으로 모임)
+          if(!tg2.length){gen={o:{st:bst,c:'B_ANY',cn:'🧛 아무 캐릭터',sk:bsk,ms:1,gen:1},md:bmd,pk:[],more:[],tot:0,ncs:0,ns:0,nak:0,nr:0,mo:bmo,b:1};res.push(gen);tg2=[gen]}
+          tg2.forEach(function(r){if(!r.pk.concat(r.more).some(function(y){return y.id===x.id})){if(r.pk.length<T[2])r.pk.push(it);else r.more.push(it)}})})});
+      if(B.cum&&(G.base||G.extra)){var fb=res.filter(function(r){return r.pk.some(function(x){return x.id.indexOf('b-')===0})})[0];   // 12/12 제이: 본편 누적도 같이 (🔁)
+        if(fb)B.cum.forEach(function(k){if(has(k)||!RB[k]||!RB[k].need.every(function(gg){return gg.some(has)}))return;if(!fb.pk.concat(fb.more).some(function(y){return y.id===k}))fb.more.push({id:k,sc:1,lk:false,st:false,rk:0,ak:0,sp:1,cs:0,tg:'🔁 여러 판'})})}
       var fast=CH.slice().sort(function(a,b){return (b.ms||1)-(a.ms||1)})[0];res.forEach(function(r){if(r.o.gen&&fast&&(fast.ms||1)>1)r.o.hint='💡 이속 빠른 캐릭터면 편함 · 예: '+fast.cn+' 👟 +'+Math.round(((fast.ms||1)-1)*100)+'%'});
       return res}
     // 12/8 럭키: 같은 판(스테이지)에서 캐릭터만 바뀌는 카드 → 한 장으로 · ✅ 공통 + 👤 캐릭터 한 명 고르기
@@ -370,11 +385,11 @@
       // 접힘 = 왼쪽 아래 둥근 버튼 (11/26 럭키: 화면엔 페이지 내용만)
       if(mode!=='open'){bar.className='rbar fab'+(first?' hint':'');bar.innerHTML='<button type="button" class="rfab" data-m="open" title="추천 해금">🧭<span class="rlab">추천 해금</span>'+(cnt?'<i class="rcnt">'+cnt+'</i>':'')+'</button>';return}
       var h='<div class="rl"><span class="rtag">🧭 추천 해금</span><span class="rone">다음 판: '+one+'</span>'+(HAS?'<button type="button" class="rs" title="연결된 세이브를 다시 읽기">🔄 세이브</button>':'')+'<a class="rhelp" href="/vs/howto.html">❓ 사용법</a><button type="button" class="rx" data-m="min">닫기 ✕</button></div>';
-      if(mode==='open'){h+='<div class="rbody"><p class="rintro">체크한 해금을 보고, <b>다음 판에 한 번에 노릴 수 있는 해금</b>을 골라 줘요. 줄을 누르면 공략과 ☑ 체크가 펼쳐져요.</p><div class="rtabs">'+TIER.map(function(t,i){return '<button type="button" data-t="'+i+'" class="'+(i===curT?'on':'')+'">'+t[1]+' '+t[0]+'</button>'}).join('')+'</div>';
+      if(mode==='open'){h+='<div class="rbody"><p class="rintro">체크한 해금을 보고 <b>지금 노릴 수 있는 해금</b>을 우선순위대로 추천합니다. 줄을 누르면 공략과 ☑ 체크가 펼쳐집니다.</p><div class="rtabs">'+TIER.map(function(t,i){return '<button type="button" data-t="'+i+'" class="'+(i===curT?'on':'')+'">'+t[1]+' '+t[0]+'</button>'}).join('')+'</div>';
         var G=getG(),gl=Object.keys(GRPN).filter(function(k){return G[k]});
         h+='<p class="rscope">추천 범위: '+(gl.length?gl.map(function(k){return '<b>'+GRPN[k]+'</b>'}).join(' · '):'<b>없음</b>')+' · <a href="/vs/unlocks.html">해금 페이지 맨 위에서 켜기/끄기</a></p>';
-        if((G.base||G.extra)&&BR){var nc=BR.cum.filter(function(k){return !S[k]&&RB[k]&&RB[k].need.every(function(g){return g.some(function(x){return S[x]})})}).length;var nlc=Object.keys(BR.rows).filter(function(k){var R=BR.rows[k];return R.nl&&G[R.g]&&!S[k]&&RB[k]&&RB[k].need.every(function(g){return g.some(function(x){return S[x]})})}).length;if(nc)h+='<p class="rn">🔁 아무 판에서나 쌓이는 해금 '+nc+'개는 따로 · <a href="/vs/unlocks.html#base">해금 목록</a> · 🧛 본편 추천은 v1이라 같이 다듬는 중</p>';if(nlc)h+='<p class="rn">📍 위치를 알아야 하는 유물 찾기 '+nlc+'개는 위치 공략을 채우는 중이라 추천에서 뺐어요</p>'}
-        if(!top.length&&gl.length)h+='<p class="rn">지금 체크 상태로는 추천할 판이 없어요.</p>';
+        if((G.base||G.extra)&&BR){var nc=BR.cum.filter(function(k){return !S[k]&&RB[k]&&RB[k].need.every(function(g){return g.some(function(x){return S[x]})})}).length;var nlc=Object.keys(BR.rows).filter(function(k){var R=BR.rows[k];return R.nl&&G[R.g]&&!S[k]&&RB[k]&&RB[k].need.every(function(g){return g.some(function(x){return S[x]})})}).length;if(nlc)h+='<p class="rn">📍 위치를 알아야 하는 유물 찾기 '+nlc+'개는 위치 공략을 채우는 중이라 추천에서 뺐어요</p>'}
+        if(!top.length&&gl.length)h+='<p class="rn">지금 체크 상태로는 추천할 해금이 없습니다.</p>';
         if(!gl.length)h+='<p class="rn">켜진 칸이 없어요 · 해금 페이지 각 칸 맨 위 🧭 스위치를 켜 주세요</p>';
         // 🟣 12/2: 지금 할 수 있는 비밀 = 같은 스테이지 카드에 덤 (전제조건 체크 · 한 번만)
         if(BR&&BR.dsecs){Object.keys(BR.dsecs).forEach(function(g){if(!G[g])return;var c=top.filter(function(r){return r.pk&&r.pk.some(function(x){return x.id.indexOf(g+'-')===0})})[0];if(!c)return;   // 12/9 DLC 비밀 = 그 칸 첫 카드에 덤
@@ -395,21 +410,9 @@
               return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(SN[x.id]?' checked':'')+' aria-label="해금 완료"><a href="/vs/unlocks.html#'+x.id+'">'+x.n+'. '+x.t+'</a>'+(x.rw?' <em class="rwi">→ 🎁 '+x.rw+'</em>':'')+'<div class="dxl">'+ic+' <b>'+n+'/'+x.ln.length+'</b></div></li>'}).join('')+'<li class="dxh"><small>✅ = 세이브에 진화형 기록 · 흐림 = 아직 잠긴 무기 (누르면 해금 방법)</small></li></ul></details></li>'})}
         var MUSED={};
         top.forEach(function(r){var o=r.o,rg=(((r.pk||[]).concat(r.all||[],((r.opts||[])[0]||{}).ext||[])[0]||{}).id||'').split('-')[0],mb=(MBX[rg]&&!MUSED[rg])?(MUSED[rg]=1,MBX[rg]):'';h+='<div class="rc">'+(o.ci?'<img class="sp" src="'+o.ci+'" alt="">':'')+'<div class="rcb"><div class="rh2">'+head(r)+'</div>'+(o.c==='ANY'?'<div class="rw">본편 캐릭터도 OK</div>':o.gen?'<div class="rw">'+(o.hint||'💡 어떤 캐릭터로 해도 됨')+'</div>':'<div class="rw">'+(o.wi?'<img class="ic" src="'+o.wi+'" alt="">':'🗡️ ')+'시작 스킬 '+esc(o.wn)+'</div>')+(r.mo?'<div class="rw">💡 달빛 15분 · 시작 주변 패시브를 바로 줍기 · 👑 왕관 · 🧲 매혹구 · 💀 미치광이의 두개골 먼저</div>':'')+'<ul>'+mb+
-          r.pk.map(LI=function(x){var it=RB[x.id],op=openRow===x.id;return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(SN[x.id]?' checked':'')+' aria-label="해금 완료"><a class="ri" data-r="'+x.id+'">'+({b:'#',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'}[x.id.charAt(0)==='b'?'b':x.id.split('-')[0]]||'💎')+it.n+' '+(it.th||esc(it.t))+'</a>'+(it.rw&&it.rw.length?' <em class="rwi">→ 🎁 '+(it.rwh||esc(Array.isArray(it.rw)?it.rw.join(' · '):it.rw))+'</em>':'')+(x.st?' <em class="st">🗡️ 시작 스킬</em>':'')+(x.lk?' <em class="lk">🎲 상자 운</em>':'')+(x.fd?' <em class="lk">📍 필드</em>':'')+(x.bd?' <em class="lk">🎁 보스 드랍'+((x.bw||[]).map(function(w){var bb=(((BR||{}).drop||{})[x.dg]||{}).bb||{};return bb[w]?' · '+esc(bb[w]):''}).join(''))+'</em>':'')+
+          r.pk.map(LI=function(x){var it=RB[x.id],op=openRow===x.id;return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(SN[x.id]?' checked':'')+' aria-label="해금 완료"><a class="ri" data-r="'+x.id+'">'+({b:'#',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'}[x.id.charAt(0)==='b'?'b':x.id.split('-')[0]]||'💎')+it.n+' '+(it.th||esc(it.t))+'</a>'+(it.rw&&it.rw.length?' <em class="rwi">→ 🎁 '+(it.rwh||esc(Array.isArray(it.rw)?it.rw.join(' · '):it.rw))+'</em>':'')+(x.st?' <em class="st">🗡️ 시작 스킬</em>':'')+(x.tg?' <em class="lk">'+x.tg+'</em>':'')+(x.hh?' <em class="lk">'+x.hh+'</em>':'')+(x.lk?' <em class="lk">🎲 상자 운</em>':'')+(x.fd?' <em class="lk">📍 필드</em>':'')+(x.bd?' <em class="lk">🎁 보스 드랍'+((x.bw||[]).map(function(w){var bb=(((BR||{}).drop||{})[x.dg]||{}).bb||{};return bb[w]?' · '+esc(bb[w]):''}).join(''))+'</em>':'')+
             (op?'<div class="rdet"><label class="rck"><input type="checkbox" data-c="'+x.id+'"'+(SN[x.id]?' checked':'')+'> 해금 완료</label><p class="rw2">🎁 보상 → '+(it.rwh||esc(it.rw))+'</p>'+it.g+'<a class="go" href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a></div>':'')+'</li>'}).join('')+((r.add&&r.add.length)?'<li class="raddh">➕ 어느 판에서나 같이 할 수 있는 것</li>'+r.add.map(function(k){return LI({id:k}).replace('<li>','<li class="radd">')}).join(''):'')+(r.sec||[]).map(function(x){return '<li class="rsec"><input type="checkbox" class="rq" data-q="'+x.id+'"'+(SN[x.id]?' checked':'')+' aria-label="해금 완료"><a href="'+(x.dl?'/vs/unlocks.html#':'/vs/secrets.html#')+x.id+'">🟣 비밀 · '+esc(x.t)+'</a>'+(x.rw?' <em class="st">🎁 '+esc(x.rw)+'</em>':'')+'</li>'}).join('')+'</ul>'+((r.more&&r.more.length)?(function(){var mk=r.o.c+'@'+r.o.st,op=!!MOREOPEN[mk];   // 12/7: 새 창 아님 · 카드 안에서 펼치기 (겹치는 층 없음)
             return '<div class="rmore'+(op?' on':'')+'"><button type="button" class="rmb" data-mk="'+esc(mk)+'">'+(op?'➖ 접기':(r.grp?'➕ 공통 '+r.more.length+'개 더보기':'➕ 이 판에서 같이 할 수 있는 것 '+r.more.length+'개 더'))+'</button>'+(op?'<ul>'+r.more.map(LI).join('')+'</ul>':'')+'</div>'})():'')+(r.grp&&r.opts.length?chSel(r):'')+'</div></div>'});
-        if(curT===2&&BR&&BR.dx&&!ITEMS)load().then(function(){draw()});
-        if(curT===2&&BR&&BR.dx){var G2=getG(),hasS=function(k){return !!S[k]},chOK=function(ck){var c=BR.chars.filter(function(c){return c.c===ck})[0];return !c||!c.need.length||c.need.some(hasS)},
-            wOK=function(w){var l=BR.lock[w];return !l||l.some(hasS)},CX={};try{var XX=JSON.parse(localStorage.getItem('ll_extra')||'null');(XX&&XX.cw||[]).forEach(function(k){CX[k]=1})}catch(e){}
-            var wic=function(w,cls){var it=ITEMS&&(ITEMS['DW_'+w]||ITEMS[w]);return '<span class="pop dxw '+cls+'" data-pop="'+(ITEMS&&ITEMS['DW_'+w]?'DW_'+w:w)+'" title="'+esc(it?it.n:w)+'">'+(it&&it.i?'<img class="ic" src="'+it.i+'" alt="">':esc(it?it.n:w))+'</span>'};
-          Object.keys(BR.dx).forEach(function(g){if(!G2[g])return;   // 12/9 🔥 지옥: DLC 누적·특수 · 잠긴 캐릭터 필요하면 숨김 · 누구로 할지 · 📦 모으기
-          var L=[],M=[];BR.dx[g].forEach(function(x){if(S[x.id]||x.adv)return;if((x.ch||[]).some(function(c){return !chOK(c)}))return;if(x.ri&&!wOK(x.ri))return;if(x.nd&&!x.nd.every(hasS))return;   // 12/10 어드벤처 X · 필요 캐릭터·유물 · 갈 수 있는 자리(구역·단계)
-            if(x.ln){M.push(x);return}
-            if(x.w&&!wOK(x.w))return;   // 12/10 제이: 시작 캐릭터로 해야 하는 줄 = 👤 캐릭터 고르기로 옮김
-            L.push({x:x,who:x.hint?' <em class="lk">'+x.hint+'</em>':''})});
-          var row=function(x,extra){return '<li><input type="checkbox" class="rq" data-q="'+x.id+'"'+(SN[x.id]?' checked':'')+' aria-label="해금 완료"><a href="/vs/unlocks.html#'+x.id+'">'+x.n+'. '+x.t+'</a>'+(x.rw?' <em class="rwi">→ 🎁 '+x.rw+'</em>':'')+(extra||'')+'</li>'};
-          if(L.length)h+='<details class="rdx"><summary>➕ '+esc(GRPN[g]||g)+' 누적·특수 '+L.length+'개</summary><ul class="rli">'+L.map(function(o){return row(o.x,o.who)}).join('')+'</ul></details>';
-          })}
         if(top.length)h+='<div class="rqbar"><small>☐ 를 누르면 해금 목록에 바로 체크됩니다 · 추천은 창을 닫으면 새로 고칩니다</small></div>';
         h+='</div>'}
       bar.className='rbar '+mode;bar.innerHTML=h}

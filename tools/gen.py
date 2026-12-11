@@ -1581,6 +1581,7 @@ BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
 BRC['dx']={g:v for g,v in BRC['dx'].items() if v}
+_XCND=json.loads((D/'dlc/extra_cond.json').read_text(encoding='utf-8'))
 _DXM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))   # 12/9 제이: ➕ 칸 정리 (tools/proto/dlcdx.py)
 _EVR={}
 for _a,_b in json.loads((D/'evo_recipes.json').read_text(encoding='utf-8')):
@@ -1593,6 +1594,7 @@ for _g,_v in BRC['dx'].items():
             return len(nm)>=2 and any(not re.match(r' [가-힣]',t[m.end():m.end()+2]) for m in re.finditer(re.escape(nm),t))
         _x['ch']=sorted({c['c'] for c in BRC['chars'] if c.get('cn') and (_hit(c['cn']) or (' ' in c['cn'] and _hit(c['cn'].split()[0]) and len(c['cn'].split()[0])>=3))})
         _cn={c['c']:c['cn'] for c in BRC['chars']};_x['ch']=[k for k in _x['ch'] if not any(k2!=k and _cn[k] in _cn[k2] for k2 in _x['ch'])]   # 메가미앙 ⊃ 미앙
+        if _x['id'] in _XCND:_x['ch']=sorted(set(_x['ch'])|set(_XCND[_x['id']].get('chars',[])))   # 12/12: 빠진 캐릭터 = extra_cond.json 하나 (룰 7)
         if _x['id'] in _DXM['wpn']:_x['w']=_DXM['wpn'][_x['id']]
         _rq=_DXM.get('req',{}).get(_x['id'])
         if _rq:
@@ -1607,6 +1609,8 @@ for _g,_v in BRC['dx'].items():
                 _p=next((p for p in _CVM2['pins'] if p.get('t')==_wk),{})
                 _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7}구역</a> · '+esc(_z7txt(_z7,_p.get('ph',0)))
                 _x['nd']=[_RK[k] for k in _z7need(_z7,_p.get('ph',0))]   # 12/10 제이: 그 자리에 갈 수 있어야 추천 (97 사역마 대장간 = 블랙 디스크)
+        _cat=_u.get('cat');_x['k']='cum' if re.search(r'총|[0-9][0-9,]{2,}|[0-9]+개를|[0-9]+회',_u['text']) else ('spc' if _cat=='special' else '')   # 12/12 제이: 🔁 여러 판 · ⭐ 특수 표시만 (추천에 전부 같이)
+        if _x['id']=='cv-TP_Selector_FamiliarForge':_x['alt']={'ch':'TP_HECTOR','t':'👤 헥터로 레벨 10 · 고유 능력 사역마'}   # 12/12 제이: 블랙 디스크 전에도 헥터 고유 능력으로 해금
         if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
