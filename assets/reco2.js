@@ -84,9 +84,9 @@
       (x0.w||[]).forEach(function(w){if(wlock(w))why.push(nm(w))});
       if(x0.id==='s-tp_chaos'&&BR.dsecs[g].some(function(y){return y!==x0&&!(y.ids||[y.id]).every(has)}))why.push('나머지 비밀 전부');
       var x={id:x0.id,ids:ids,sec:1,dl:1,t:x0.t,rw:x0.rw,g:x0.g,q:x0.q,who:wh.length?wh:null,tg:[]};
-      if(why.length){x.why=why;var cd=gcard(g);(cd.lk=cd.lk||[]).push(x)}else pushIt(gcard(g),x)})});
+      if(!why.length)pushIt(gcard(g),x)/* 12/12 제이: 못 하는 건 안 보임 */})});
     // 정렬 · 판 순서
-    var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box||c.clk||c.lk});
+    var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box||c.clk});
     L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
     L.sort(function(a,b){return ((b.box||b.clk?1:0)-(a.box||a.clk?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
     // 👤 추천 캐릭터
@@ -133,7 +133,6 @@
       var adds=L.filter(function(x){return x.add}),main=L.filter(function(x){return !x.add});
       h+='<section class="r2card"><h3>'+(GI[c.g]||'')+' '+esc(c.title)+'</h3>'+((c.box||c.clk)?mbx(c):'')+'<ul>'+main.slice(0,cut).map(line).join('')+'</ul>';
       if(main.length>cut)h+='<button type="button" class="r2more" data-o="'+esc(mk)+'">'+(mo?'➖ 접기':'➕ '+(main.length-cut)+'개 더보기')+'</button>'+(mo?'<ul>'+main.slice(cut).map(line).join('')+'</ul>':'');
-      if(c.lk){var lk2='lk|'+c.key;h+='<details class="r2lk" data-o="'+esc(lk2)+'"'+(OPEN[lk2]===1?' open':'')+'><summary>🔒 아직 못 하는 비밀 '+c.lk.length+'개</summary><ul>'+c.lk.map(function(x){return '<li>🟣 '+esc(x.t)+' <em class="r2t">'+esc(x.why.join(' · '))+' 해금 필요</em></li>'}).join('')+'</ul></details>'}
       if(adds.length)h+='<p class="r2addh">➕ 어느 판에서나 같이 할 수 있는 것</p><ul>'+adds.map(line).join('')+'</ul>';
       h+='</section>'});
     h+='<p class="r2foot">☐ 를 누르면 해금 목록에 바로 체크됩니다 · 🔄 를 누르면 체크를 반영해 다시 추천합니다</p>';
@@ -147,7 +146,7 @@
     if(t=e.target.closest('.r2c')){FOC=FOC===t.dataset.c?null:t.dataset.c;draw();return}
     if(t=e.target.closest('.r2more')){var k=t.dataset.o;OPEN[k]=OPEN[k]===1?0:1;SV('ll_r2open',OPEN);draw();return}
     if(t=e.target.closest('.r2l')){var k2='ln|'+t.dataset.l;OPEN[k2]=OPEN[k2]===1?0:1;SV('ll_r2open',OPEN);draw();return}});
-  root.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&(d.classList.contains('r2box')||d.classList.contains('r2lk'))){OPEN[d.dataset.o]=d.open?1:0;SV('ll_r2open',OPEN)}},true);   // 접고 편 상태 기억
+  root.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('r2box')){OPEN[d.dataset.o]=d.open?1:0;SV('ll_r2open',OPEN)}},true);   // 접고 편 상태 기억
 }
   var DATA=null;function data(){if(!DATA)DATA=Promise.all([J('/data/vs/breco.json'),J('/data/vs/ed/rbar.json'),J('/data/vs/dlc/reco.json').catch(function(){return null}),J('/data/vs/items.json')]).then(function(j){BR=j[0];RB=j[1];ORD=j[2];IT=j[3]});return DATA}
   // 12/12 제이: 추천 창(왼쪽 아래 🧭)과 테스트 페이지가 같은 걸 씀 · mount(자리, {close}) · 열 때마다 새로 계산
