@@ -1604,7 +1604,60 @@ _SRW={r['id']:r for g in json.loads((D/'secrets.json').read_text(encoding='utf-8
 BRC['secs']=[{'id':'s-'+k,'st':[v[0]],'need':v[1],'t':_SRW[k]['d'],'rw':' · '.join(_SRW[k].get('rw') or [])} for k,v in _SREC.items() if k in _SRW]
 BRC['spells']=['s-'+r['id'] for r in _SRW.values() if r['kind']=='spell']
 _PILE=next((u['k'] for u in DLCU['cv']['rows'] if any('쌓인' in x for x in u['rw'])),None)
-BRC['dsecs']={g:[{'id':'s-'+r['id'],'need':[[_PILE]] if r.get('pile') and _PILE else [],'t':r['d'],'rw':' · '.join(x for x in r['rw'] if x!='게임 효과(모드)')} for r in _DRL(g)] for g in ['cv','ed'] if _DRL(g)}   # 12/9 제이: DLC 비밀도 추천 (본편처럼 그 칸 카드에 덤)
+_CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
+ 'tp_clocktower':([],'시계탑 무기 4종을 모아 합체',1,[]),
+ 'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[]),
+ 'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 피치원 · 에보니 윙 진화',0,[]),
+ 'tp_familiar':(['TP_JULIA'],'한 판에 사역마 대장간 2번 획득',0,[]),
+ 'tp_bluecornell':(['TP_CORNELL'],'쿠스토스 3종 진화 → 변신 상태로 적 10만 처치',0,[]),
+ 'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[]),
+ 'tp_librarian':([],'마스터 사서 상점 물건을 전부 한 번씩 구매',0,[]),
+ 'tp_hammer':([],'문장 무기 6개를 진화한 상태로 30분 생존',0,[]),
+ 'tp_wind':(['TP_ERIC'],'빈사 능력(버닝 알카드) 3번 발동',0,[]),
+ 'tp_stella':([],'레펙시오 + 클로버 진화 → 로레타 · 스텔라 보스 처치',0,[]),
+ 'tp_brauner':([],'블러드 아스트로노미아 아르카나 → 24~28분쯤 갤러리 그림 적 처치',0,[]),
+ 'tp_soleil':([],'레펙시오 + 클로버 진화 → 솔레이유 보스 처치',0,[]),
+ 'tp_dario':([],'레이징 파이어 하나만 들고 스테이지 클리어',0,[]),
+ 'tp_dmitri':(['TP_CELIA'],'하수도 거대 좀비 보스 처치',0,[['s-tp_celia']]),
+ 'tp_celia':([],'볼 루미나시오 + 볼 움브라 최대 → 대학 진화',0,[]),
+ 'tp_graham':([],'성 보스 전부 처치 (무한 모드 추천 · 여러 판 누적인지 확인 중)',1,[]),
+ 'tp_joachim':(['TP_SARA'],'비밀 얼음 동굴 요아힘 보스 처치',0,[]),
+ 'tp_walter':(['TP_RINALDO'],'성 테라스 발터 보스 처치',0,[]),
+ 'tp_carmilla':([],'헥스 + 미치광이의 두개골 → 악몽 진화 → 왕의 문 근처 카밀라 보스 처치',0,[]),
+ 'tp_olrox':([],'마스터 사서에게 다크 리프트 구매 → 성 동쪽 올록스 보스 처치',0,[]),
+ 'tp_cavetroll':([],'동굴 트롤 대량 처치 (숫자 확인 중)',1,[]),
+ 'tp_fleaman':([],'벼룩맨 대량 처치 (숫자 확인 중)',1,[]),
+ 'tp_axearmor':([],'원반 + 파마산 보호구 진화 → 올록스 잡은 곳 근처 액스 아머 대량 처치',0,[]),
+ 'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 진화 → 얼음 동굴 프로즌 셰이드 대량 처치',0,[]),
+ 'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[]),
+ 'tp_keremet':(['TP_CHARLOTTE','TP_JONATHAN'],'샬롯 & 조나단으로 케레멧 보스 처치',0,[]),
+ 'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[]),
+ 'tp_blackmore':(['TP_BARLOWE'],'라인하르트 관 근처 블랙모어 보스 처치',0,[]),
+ 'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[]),
+ 'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[]),
+ 'tp_galamoth':([],'도미누스 3종(분노 · 증오 · 고뇌) 최대 진화 → 갈라모스 보스 처치',0,[]),
+ 'tp_elizabethmega':(['TP_ELIZABETH'],'변신 상태로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']]),
+ 'tp_olroxmega':([],'올록스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_olrox']]),
+ 'tp_deathmega':([],'데스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']]),
+ 'tp_draculamega':(['TP_DRACULA'],'적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']]),
+ 'tp_chaos':([],'나머지 비밀 전부 해금',0,[]),
+}
+_CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella'}   # 같은 문장 = 같은 조건 → 한 줄
+def _dsec(g,r):
+    x={'id':'s-'+r['id'],'need':[[_PILE]] if r.get('pile') and _PILE else [],'t':r['d'],'rw':' · '.join(x for x in r['rw'] if x!='게임 효과(모드)')}
+    v=_CVSEC.get(r['id']) if g=='cv' else None
+    if v:
+        x['ch'],x['g'],x['q']=v[0],v[1],v[2];x['need']+=v[3]
+    return x
+BRC['dsecs']={}
+for _g in ['cv','ed']:
+    _L=[];_by={}
+    for r in _DRL(_g):
+        x=_dsec(_g,r)
+        if _g=='cv' and r['id'] in _CVDUP and 's-'+_CVDUP[r['id']] in _by:
+            y=_by['s-'+_CVDUP[r['id']]];y.setdefault('ids',[y['id']]).append(x['id']);y['rw']+=' · '+x['rw'];continue
+        _by[x['id']]=x;_L.append(x)
+    if _L:BRC['dsecs'][_g]=_L   # 12/9 제이: DLC 비밀도 추천 · 12/12 공략 · 캐릭터 · 중복 합치기
 _CVB=json.loads((D/'dlc/dlc_breco.json').read_text(encoding='utf-8'))   # 🧭 12/6 DLC 전부 추천 카드 (tools/proto/dlcreco.py)
 BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB['stages']
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
