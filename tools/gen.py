@@ -1105,7 +1105,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_hammer':([],'문장 무기 6개를 진화한 상태로 30분 생존',0,[],['TP_COATOFARMS']),
  'tp_wind':(['TP_ERIC'],'빈사 능력(버닝 알카드) 3번 발동',0,[],[]),
  'tp_stella':([],'레펙시오 + 클로버 진화 → 로레타 · 스텔라 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
- 'tp_brauner':([],'피 묻은 그림 2000마리 처치',0,[],['ASTRONOMIA']),
+ 'tp_brauner':([],'블러드 아스트로노미아 아르카나 → 피 묻은 그림 2000마리 처치',0,[['b-ReachLV99WithPoe']],[]),   # 12/13 제이: 아르카나가 먼저
  'tp_soleil':([],'레펙시오 + 클로버 진화 → 솔레이유 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
  'tp_dario':(['TP_CHARLOTTE','TP_CHARLOTTE_AND_JONATHAN'],'레이징 파이어 하나만 들고 스테이지 클리어 (시작 무기가 레이징 파이어인 캐릭터)',0,[],['TP_FIRE1']),
  'tp_dmitri':(['TP_CELIA'],'메나스(거대 좀비) 보스 처치',0,[['s-tp_celia']],[]),
@@ -1674,7 +1674,7 @@ def _dsec(g,r):
         x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['gh']=esc(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
     elif g=='cv':return None   # 12/12 제이: 공략 데이터 없는 비밀은 추천에서 뺌
     return x
-_SNM={'s-tp_librarian':'🟣 마스터 사서','s-tp_celia':'🟣 셀리아','s-tp_olrox':'🟣 올록스','s-tp_death':'🟣 데스','cv-TP_Relic_EbonyCrimsonStone':'흑단석 · 진홍석'}
+_SNM={'b-ReachLV99WithPoe':'아르카나 XXI 블러드 아스트로노미아','s-tp_librarian':'🟣 마스터 사서','s-tp_celia':'🟣 셀리아','s-tp_olrox':'🟣 올록스','s-tp_death':'🟣 데스','cv-TP_Relic_EbonyCrimsonStone':'흑단석 · 진홍석'}
 BRC['dsecs']={};BRC['pile']=_PILE
 for _g in ['cv','ed']:
     _L=[];_by={}
