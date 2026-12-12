@@ -36,6 +36,8 @@ for g,fd in DL.items():
         kk=k if k.startswith('DW_') else 'DW_'+k
         v=I.get(kk)
         if not v or v.get('g')!=g or kk in seen:continue
+        _src=IT.get(k[3:] if k.startswith('DW_') else k)
+        if _src and raw(_src).get('hidden'):continue   # 12/13 제이: 게임 내부용(hidden) 아이템은 컬렉션에서 뺌 (TP_ENEMYSOUL 등)
         seen.add(kk);col.append({'k':kk,'t':v['t'].split(' · ')[0],'ul':byrw.get(v['n'],[])})
     # 🧛 캐릭터
     chs=[]
