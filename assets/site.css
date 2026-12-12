@@ -698,3 +698,8 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 .gshot figure{margin:0 0 12px}.gshot figure:last-child{margin-bottom:0}
 .gshot img{display:block;width:100%;max-width:640px;height:auto;border-radius:6px;image-rendering:auto}
 .gshot figcaption{font-size:13px;margin-top:4px;line-height:1.5}
+/* 12/12 제이: 카드 목록 하나 · 👤 표시 · 무기 모으기 강조 */
+.rbar em.who{font-style:normal;font-size:.86em;padding:1px 7px;border-radius:9px;background:#7c5cff22;border:1px solid #7c5cff77;color:inherit;font-weight:700;white-space:nowrap}
+.rbar li.rmbx .rdx{border:2px solid #ffd27a;background:linear-gradient(180deg,#ffd27a26,#ffd27a0d);padding:8px 10px;border-radius:10px;box-shadow:0 0 0 1px #00000040,0 0 12px #ffd27a33}
+.rbar li.rmbx .rdx summary{font-size:1.06em;color:#ffe08a}
+.rbar li.rmbx .dxw img{width:26px;height:26px}
