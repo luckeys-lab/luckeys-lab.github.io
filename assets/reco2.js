@@ -1,7 +1,7 @@
 // 🧭 추천 해금 v2 (12/12 제이 "최적화" · 설계도 = claude/reco_design.md)
 // 예전 추천 창(site.js calcBase/grpBase)은 안 가져옴 · 설계도만 보고 새로 만든 것
 (function(){
-  var root=document.getElementById('reco2');if(!root)return;
+  var root=null,OPT={};
   var VER=(function(){var c=document.querySelector('script[src*="site.js?v="]');return c?c.src.split('v=')[1]:''})();
   var J=function(u){return fetch(u+'?v='+VER).then(function(r){return r.json()})};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -111,7 +111,7 @@
 
   var R=null;
   function draw(re){if(re||!R)R=calc();var h='';
-    h+='<div class="r2top"><span class="r2tt">🧭 추천 해금 <small>v2 테스트</small></span><button type="button" class="r2re" title="체크 반영해서 다시 계산">🔄</button><a class="r2help" href="/vs/howto.html" title="사용법">❓</a></div>';
+    h+='<div class="r2top"><span class="r2tt">🧭 추천 해금</span><button type="button" class="r2re" title="체크 반영해서 다시 계산">🔄</button><a class="r2help" href="/vs/howto.html" title="사용법">❓</a>'+(OPT.close?'<button type="button" class="r2x" title="닫기">✕</button>':'')+'</div>';
     if(R.chs.length)h+='<div class="r2ch">👤 추천 캐릭터 '+R.chs.map(function(c){var k=ckey(c.c),it=IT&&IT[k];return '<button type="button" class="r2c'+(FOC===c.c?' on':'')+'" data-c="'+c.c+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':'')+esc(it?it.n:c.cn)+' <b>'+c.n+'</b></button>'}).join('')+'</div>';
     h+=infoLines();
     if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
@@ -125,14 +125,21 @@
     h+='<p class="r2foot">☐ 를 누르면 해금 목록에 바로 체크됩니다 · 🔄 를 누르면 체크를 반영해 다시 추천합니다</p>';
     root.innerHTML=h}
 
-  root.addEventListener('click',function(e){var t;
+  function bind(){root.addEventListener('click',function(e){var t;
     if(t=e.target.closest('.rq')){var S0=LS('ll_chk',{});if(t.checked)S0[t.dataset.q]=1;else delete S0[t.dataset.q];SV('ll_chk',S0);S=S0;t.closest('li')&&t.closest('li').classList.toggle('done',t.checked);try{document.dispatchEvent(new CustomEvent('llchk',{detail:'reco2'}))}catch(x){}return}
     if(e.target.closest('.pop'))return;
+    if(e.target.closest('.r2x')){OPT.close&&OPT.close();return}
     if(t=e.target.closest('.r2re')){FOC=null;draw(1);return}
     if(t=e.target.closest('.r2c')){FOC=FOC===t.dataset.c?null:t.dataset.c;draw();return}
     if(t=e.target.closest('.r2more')){var k=t.dataset.o;OPEN[k]=OPEN[k]===1?0:1;SV('ll_r2open',OPEN);draw();return}
     if(t=e.target.closest('.r2l')){var k2='ln|'+t.dataset.l;OPEN[k2]=OPEN[k2]===1?0:1;SV('ll_r2open',OPEN);draw();return}});
   root.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('r2box')){OPEN[d.dataset.o]=d.open?1:0;SV('ll_r2open',OPEN)}},true);   // 접고 편 상태 기억
-  root.innerHTML='<p class="r2n">불러오는 중…</p>';
-  Promise.all([J('/data/vs/breco.json'),J('/data/vs/ed/rbar.json'),J('/data/vs/dlc/reco.json').catch(function(){return null}),J('/data/vs/items.json')]).then(function(j){BR=j[0];RB=j[1];ORD=j[2];IT=j[3];draw(1)}).catch(function(e){root.innerHTML='<p class="r2n">불러오기 실패: '+esc(e)+'</p>'});
+}
+  var DATA=null;function data(){if(!DATA)DATA=Promise.all([J('/data/vs/breco.json'),J('/data/vs/ed/rbar.json'),J('/data/vs/dlc/reco.json').catch(function(){return null}),J('/data/vs/items.json')]).then(function(j){BR=j[0];RB=j[1];ORD=j[2];IT=j[3]});return DATA}
+  // 12/12 제이: 추천 창(왼쪽 아래 🧭)과 테스트 페이지가 같은 걸 씀 · mount(자리, {close}) · 열 때마다 새로 계산
+  function mount(el,opt){root=el;OPT=opt||{};root.classList.add('reco2');if(!root.dataset.r2b){root.dataset.r2b=1;bind()}
+    if(!BR)root.innerHTML='<p class="r2n">불러오는 중…</p>';FOC=null;OPEN=LS('ll_r2open',{});
+    data().then(function(){draw(1)}).catch(function(e){root.innerHTML='<p class="r2n">불러오기 실패: '+esc(e)+'</p>'})}
+  window.RECO2={mount:mount};
+  var pg=document.getElementById('reco2');if(pg)mount(pg);
 })();
