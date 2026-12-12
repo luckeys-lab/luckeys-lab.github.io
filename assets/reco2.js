@@ -105,10 +105,9 @@
   function line(x){var rb=RB[x.id]||{},o=OPEN['ln|'+x.id]===1,foc=FOC&&x.who&&x.who.indexOf(FOC)>=0;
     var gi=x.id.charAt(0)==='b'?'#':(GI[x.id.split('-')[0]]||'');
     var txt=x.sec?'🟣 '+esc(x.t):(gi+(rb.n||'')+' '+(rb.th||esc(rb.t)));
-    var who=x.who?x.who.map(function(c){var it=IT&&IT[ckey(c)];return '<span class="pop r2who" data-pop="'+ckey(c)+'">👤 '+esc(ro(it?it.n:c))+'</span>'}).join(x.who.length>1?' <small>또는</small> ':''):'';
     var tags=(x.tg||[]).map(function(t){return '<em class="r2t">'+esc(t)+'</em>'}).join('')+(x.hint?'<em class="r2t">'+x.hint+'</em>':'');
     var det=o?'<div class="r2det">'+(x.sec?(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':'')+'<a href="'+(x.dl?'/vs/unlocks.html#':'/vs/secrets.html#')+x.id+'">목록에서 보기 →</a>':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
-    return '<li class="'+(foc?'foc':'')+(S[x.id]?' done':'')+'"><input type="checkbox" class="rq" data-q="'+x.id+'"'+(S[x.id]?' checked':'')+' aria-label="해금 완료"><a class="r2l" data-l="'+x.id+'">'+txt+'</a> '+who+tags+det+'</li>'}
+    return '<li class="'+(foc?'foc':'')+(S[x.id]?' done':'')+'"><input type="checkbox" class="rq" data-q="'+x.id+'"'+(S[x.id]?' checked':'')+' aria-label="해금 완료"><a class="r2l" data-l="'+x.id+'">'+txt+'</a> '+tags+det+'</li>'}   // 12/12 제이: 👤 ○○로 X (중복 · 통합 카드 · 추천 캐릭터에서 보임)
 
   var R=null;
   function draw(re){if(re||!R)R=calc();var h='';
