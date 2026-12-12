@@ -337,7 +337,7 @@
           if(x.nd&&!x.nd.every(has)){if(x.alt&&cok(x.alt.ch)){chs=[x.alt.ch];hh=x.alt.t}else return}
           if(chs.some(function(c){return !cok(c)}))return;
           var tg=x.k==='cum'?'🔁 여러 판':x.k==='spc'?'⭐ 특수':'',it={id:x.id,sc:1,lk:false,st:false,rk:0,ak:0,sp:1,cs:0,tg:tg,hh:hh};
-          var who=chs.length===1?chs:[];if(chs.length>1)it.hh=(hh?hh+' · ':'')+'👤 '+chs.map(function(ck){return CH.filter(function(c){return c.c===ck})[0].cn}).join(' · ');
+          var who=chs.length===1?chs:[];   // 12/12 제이: 여러 캐릭터 "함께"는 문구에 이미 칩으로 나옴 → 👤 표시 X
           if(x.w&&!wok(x.w)){who=CH.filter(function(c){return c.w.indexOf(x.w)>=0}).map(function(c){return c.c});if(!who.length)return}   // 12/10 제이: 시작 캐릭터로 해야 하는 줄 = 👤 캐릭터 고르기
           if(who.length){who.forEach(function(ck){var c=CH.filter(function(c){return c.c===ck})[0],i2=Object.assign({},it,{st:!!(x.w&&!wok(x.w)),cs:1,sp:0});
               var r=res.filter(function(r){return r.o.c==='B_'+c.c&&r.o.st===bst&&r.md===bmd})[0];

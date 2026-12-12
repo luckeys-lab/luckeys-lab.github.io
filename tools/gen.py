@@ -249,6 +249,9 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
     items[_k]['cbx']={'dr':[x if x in items else 'DW_'+x for x in _dr if x in items or 'DW_'+x in items],
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
+# 12/12 제이 플레이로 확인한 해금 팁 (짧게 · 습니다체)
+for _k,_t in {'cv-TP_Maria_unlock':'💡 무한 모드를 끄고 샤노아 · 쥬스트로 각각 30분 (사신에게 죽으면 완료)',
+              'cv-TP_Selector_FamiliarForge':'💡 블랙 디스크 전: 헥터로 레벨 10 (고유 능력 = 10레벨마다 사역마)'}.items():DTIP.setdefault(_k,[]).append(_t)
 for _u in DLCU['cv']['rows']:
     for _x in _bdtip(_u):DTIP.setdefault(_u['k'],[]).append(_x)
 for _n,_b in _BUL.items():
@@ -1610,6 +1613,7 @@ for _g,_v in BRC['dx'].items():
                 _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7}구역</a> · '+esc(_z7txt(_z7,_p.get('ph',0)))
                 _x['nd']=[_RK[k] for k in _z7need(_z7,_p.get('ph',0))]   # 12/10 제이: 그 자리에 갈 수 있어야 추천 (97 사역마 대장간 = 블랙 디스크)
         _cat=_u.get('cat');_x['k']='cum' if re.search(r'총|[0-9][0-9,]{2,}|[0-9]+개를|[0-9]+회',_u['text']) else ('spc' if _cat=='special' else '')   # 12/12 제이: 🔁 여러 판 · ⭐ 특수 표시만 (추천에 전부 같이)
+        if _x['id']=='cv-TP_Maria_unlock':_x['hint']='💡 무한 모드 끄고 각각 30분 (사신까지)'   # 12/12 제이
         if _x['id']=='cv-TP_Selector_FamiliarForge':_x['alt']={'ch':'TP_HECTOR','t':'👤 헥터로 레벨 10 · 고유 능력 사역마'}   # 12/12 제이: 블랙 디스크 전에도 헥터 고유 능력으로 해금
         if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
