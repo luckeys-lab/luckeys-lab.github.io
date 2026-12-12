@@ -70,15 +70,16 @@
         if(x0.w){var sc=starters(x0.w);if(sc.length&&!x.who)x.who=sc;else if(wlock(x0.w))return}
         if(x0.k==='cum')x.tg.push('🔁 여러 판');else if(x0.k==='spc')x.tg.push('⭐ 특수');
         if(hint)x.hint=hint;pushIt(gcard(g),x)})});
+    if(G.cv&&BR.dx&&BR.dx.cv){var cc=gcard('cv');cc.clk=1}   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
     // 3) 본편 누적
     if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;var c=cards['any|base']||gcard('base');pushIt(c,{id:k,sc:3,tg:['🔁 여러 판']})});
     // 4) 🟣 비밀 (조건 되는 것만)
     if(BR.secs&&(G.base||G.extra))BR.secs.forEach(function(x0){if(has(x0.id)||!x0.need.every(function(g){return g.some(has)}))return;var s0=x0.st.filter(function(s){return stn[s]})[0];if(!s0)return;pushIt(card(s0,'📍 '+stn[s0],'base'),{id:x0.id,sec:1,t:x0.t,rw:x0.rw,tg:['🟣 비밀']})});
     if(BR.dsecs)Object.keys(BR.dsecs).forEach(function(g){if(!G[g])return;BR.dsecs[g].forEach(function(x0){if(has(x0.id)||!x0.need.every(function(gg){return gg.some(has)}))return;pushIt(gcard(g),{id:x0.id,sec:1,dl:1,t:x0.t,rw:x0.rw,tg:['🟣 비밀']})})});
     // 정렬 · 판 순서
-    var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box});
+    var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box||c.clk});
     L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
-    L.sort(function(a,b){return ((b.box?1:0)-(a.box?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
+    L.sort(function(a,b){return ((b.box||b.clk?1:0)-(a.box||a.clk?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
     // 👤 추천 캐릭터
     var cnt={};L.forEach(function(c){c.L.forEach(function(x){(x.who||[]).forEach(function(w){cnt[w]=(cnt[w]||0)+1})})});
     var chs=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(c){return {c:c,n:cnt[c],cn:(own[c]||{}).cn||c}});
@@ -97,9 +98,12 @@
   function mbx(c){var X=LS('ll_extra',null),CW={};(X&&X.cw||[]).forEach(function(k){CW[k]=1});
     var wok=function(w){var l=BR.lock[w];return !l||l.some(has)};
     var wic=function(w,cl){var k=IT&&IT['DW_'+w]?'DW_'+w:w,it=IT&&IT[k];return '<span class="pop r2w '+cl+'" data-pop="'+k+'" title="'+esc(it?it.n:w)+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':esc(it?it.n:w))+'</span>'};
+    var CLK=['TP_GEARS_WEAPON','TP_PENDULUM_WEAPON','TP_ELEVATOR_WEAPON','TP_HEADS_WEAPON'],clk='';
+    if(c.clk){var cn=CLK.filter(function(w){return CW[w]}).length;clk='<div class="r2bx r2clk"><a href="/vs/unlocks.html#s-tp_clocktower">🕰️ 시계탑 4종 · 📍 거대 뱀 게이트 이후 필드</a><div class="r2wl">'+CLK.map(function(w){return wic(w,CW[w]?'ok':'')}).join('')+' <b>'+cn+'/4</b>'+(cn===4?' ✅':'')+'</div></div>'}
+    var bx=c.box||[];
     var k='box|'+c.key,op=OPEN[k]!==0;
-    return '<details class="r2box" data-o="'+esc(k)+'"'+(op?' open':'')+'><summary>⭐ 강추 · 📦 무기 모으기 '+c.box.length+'개 · 판마다 하나씩 진화</summary>'+c.box.map(function(x){var n=0,ic=x.ln.map(function(w){var ev=x.ev&&x.ev[w],d=ev?CW[ev]:CW[w];if(d)n++;return wic(w,d?'ok':(wok(w)?'':'lock'))}).join('');
-      return '<div class="r2bx"><label><input type="checkbox" class="rq" data-q="'+x.id+'"'+(S[x.id]?' checked':'')+'> <a href="/vs/unlocks.html#'+x.id+'">'+x.n+'. '+x.t+'</a></label><div class="r2wl">'+ic+' <b>'+n+'/'+x.ln.length+'</b></div></div>'}).join('')+
+    return '<details class="r2box" data-o="'+esc(k)+'"'+(op?' open':'')+'><summary>⭐ 강추 · 📦 무기 모으기 '+(bx.length+(c.clk?1:0))+'개 · 판마다 하나씩 진화</summary>'+bx.map(function(x){var n=0,ic=x.ln.map(function(w){var ev=x.ev&&x.ev[w],d=ev?CW[ev]:CW[w];if(d)n++;return wic(w,d?'ok':(wok(w)?'':'lock'))}).join('');
+      return '<div class="r2bx"><label><input type="checkbox" class="rq" data-q="'+x.id+'"'+(S[x.id]?' checked':'')+'> <a href="/vs/unlocks.html#'+x.id+'">'+x.n+'. '+x.t+'</a></label><div class="r2wl">'+ic+' <b>'+n+'/'+x.ln.length+'</b></div></div>'}).join('')+clk+
       '<p class="r2h">✅ = 세이브에 진화형 기록 · 흐림 = 아직 잠긴 무기 (누르면 해금 방법)</p></details>'}
 
   function line(x){var rb=RB[x.id]||{},o=OPEN['ln|'+x.id]===1,foc=FOC&&x.who&&x.who.indexOf(FOC)>=0;
@@ -118,7 +122,7 @@
     R.L.forEach(function(c){var L=c.L.slice();if(FOC){L.sort(function(a,b){var fa=a.who&&a.who.indexOf(FOC)>=0?0:1,fb=b.who&&b.who.indexOf(FOC)>=0?0:1;return fa-fb})}
       var nch=FOC?L.filter(function(x){return (x.who&&x.who.indexOf(FOC)>=0)||cls(x)===0}).length:c.nch,cut=Math.max(SHOWN,nch),mk='more|'+c.key,mo=OPEN[mk]===1;
       var adds=L.filter(function(x){return x.add}),main=L.filter(function(x){return !x.add});
-      h+='<section class="r2card"><h3>'+(GI[c.g]||'')+' '+esc(c.title)+'</h3>'+(c.box?mbx(c):'')+'<ul>'+main.slice(0,cut).map(line).join('')+'</ul>';
+      h+='<section class="r2card"><h3>'+(GI[c.g]||'')+' '+esc(c.title)+'</h3>'+((c.box||c.clk)?mbx(c):'')+'<ul>'+main.slice(0,cut).map(line).join('')+'</ul>';
       if(main.length>cut)h+='<button type="button" class="r2more" data-o="'+esc(mk)+'">'+(mo?'➖ 접기':'➕ '+(main.length-cut)+'개 더보기')+'</button>'+(mo?'<ul>'+main.slice(cut).map(line).join('')+'</ul>':'');
       if(adds.length)h+='<p class="r2addh">➕ 어느 판에서나 같이 할 수 있는 것</p><ul>'+adds.map(line).join('')+'</ul>';
       h+='</section>'});
