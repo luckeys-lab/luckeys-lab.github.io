@@ -314,8 +314,9 @@
           var sc=R.sc+(early&&R.sec>=1800?2:0),lk=false,stt=false,bad=false,DR=(B.drop||{})[R.g],fd=0,bd=0,bw=[];   // 12/8 럭키: 캐슬 필드·보스 드랍 무기는 해금 전이어도 얻음
           R.w.forEach(function(w){if(c.w.indexOf(w)>=0)stt=true;else if(DR&&DR.f[w]&&DR.f[w].every(has)){fd=1;sc+=1}else if(DR&&DR.b.indexOf(w)>=0&&!(DR.bn&&DR.bn[w]&&!DR.bn[w].every(has))){bd=1;sc+=2;bw.push(w)}else{var l=B.lock[w];if(l&&!l.some(has))bad=true;lk=true;sc+=1}});
           R.it.forEach(function(w){var l=B.lock[w];if(l&&l.indexOf(id)<0&&!l.some(has))bad=true});if(bad)return;
-          L.push({id:id,sc:sc,lk:lk,fd:fd,bd:bd,bw:bw,dg:R.g,st:stt,rk:R.rk||0,ak:R.ak||0,sp:(R.ch.length||R.st.length)?0:1,cs:R.ch.length?1:0,ss:R.st.length?1:0})});
-        L.sort(function(a,b){return (b.st-a.st)||(a.sp-b.sp)||(b.ak-a.ak)||(b.rk-a.rk)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 럭키: 스킬·패시브 보상 먼저 · 달빛 15분에 3개
+          var rw0=(RB&&RB[id]&&RB[id].rw)||'';rw0=Array.isArray(rw0)?rw0.join(' '):String(rw0);
+          L.push({id:id,sc:sc,lk:lk,fd:fd,bd:bd,bw:bw,dg:R.g,crk:/캐릭터/.test(rw0)?1:0,st:stt,rk:R.rk||0,ak:R.ak||0,sp:(R.ch.length||R.st.length)?0:1,cs:R.ch.length?1:0,ss:R.st.length?1:0})});
+        L.sort(function(a,b){return (b.st-a.st)||(b.crk-a.crk)||(a.sp-b.sp)||(b.ak-a.ak)||(b.rk-a.rk)||(a.sc-b.sc)});var pk=[],tot=0,cap=st.s==='SINKING'?Math.min(3,T[2]):T[2];   // 11/30 럭키: 스킬·패시브 보상 먼저 · 달빛 15분에 3개
         var tok=function(x){return !(x.lk&&!T[4])&&!(x.fd&&curT<1)&&!(x.bd&&curT<2)};
         L.forEach(function(x){if(pk.length>=cap||tot+x.sc>T[3]||!tok(x))return;pk.push(x);tot+=x.sc});
         if(!pk.length)return;var more=L.filter(function(x){return pk.indexOf(x)<0&&tok(x)});   // 12/7 럭키: 같은 판에 더 할 수 있는 것 (➕ 펼치기)
@@ -364,6 +365,10 @@
         var gx=[];if(opts.some(function(p){return p.cs.length})){opts=opts.filter(function(p){if(p.cs.length)return true;gx=gx.concat(p.ext);return false})}   // 캐릭터 없는 칸은 공통 더보기로
         opts.sort(function(a,b){return (b.ext.length-a.ext.length)||(a.sc-b.sc)||(b.ms-a.ms)});
         var mu={},more=[];gx.forEach(function(x){if(!mu[x.id]&&!cm[x.id]){mu[x.id]=1;more.push(x)}});L.forEach(function(r){(r.more||[]).forEach(function(x){if(!x.cs&&!cm[x.id]&&!ex[x.id]&&!mu[x.id]){mu[x.id]=1;more.push(x)}})});
+        // 12/12 제이: 🎁 캐릭터 보상 → 유물 → 스킬 순 (캐릭터 해금이 늘 위에 · 더보기에 묻힌 캐릭터도 꺼냄)
+        var rkR=function(x){var w=(RB&&RB[x.id]&&RB[x.id].rw)||'';w=Array.isArray(w)?w.join(' '):String(w);return /캐릭터/.test(w)?0:/유물/.test(w)?1:2},srk=function(L){return L.map(function(x,i){return [x,i]}).sort(function(a,b){return (rkR(a[0])-rkR(b[0]))||(a[1]-b[1])}).map(function(a){return a[0]})};
+        common=srk(common.concat(more.filter(function(x){return rkR(x)===0})));more=more.filter(function(x){return rkR(x)!==0});
+        opts.forEach(function(p){p.ext=srk(p.ext);p.hc=p.ext.some(function(x){return rkR(x)===0})?1:0});opts.sort(function(a,b){return (b.hc-a.hc)||(b.ext.length-a.ext.length)||(a.sc-b.sc)||(b.ms-a.ms)});
         var sel=Math.min(RSEL[k]||0,Math.max(opts.length-1,0)),best=opts[sel],all=common.concat(best?best.ext:[]);
         var stn=g.sk.replace('📍 ','');
         out.push({grp:1,key:k,o:{st:g.st,c:'G_'+k,cn:'📍 '+stn,sk:'',gen:1,hint:!common.length?'👤 아래에서 캐릭터를 한 명 고르세요':opts.length?'✅ 공통 · 누구로 해도 됩니다':'✅ 공통 · 어떤 캐릭터로 해도 됩니다'},md:g.md,mo:g.mo,b:1,
