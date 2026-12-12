@@ -1094,9 +1094,64 @@ for g in SEC:
     _spsec[g['key']]=spl
     secs.append((g['key'],f'''<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g['key']}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>'''+(f'''<h3>🧩 수수께끼 {len(rd)} · 눌러서 공략 보기</h3>
 {chr(10).join(srow(r) for r in rd)}''' if rd else '')))
+_CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
+ 'tp_clocktower':([],'시계탑 무기 4종을 모아 합체',1,[],[]),
+ 'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[['s-tp_librarian']],[]),
+ 'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 피치원 · 에보니 윙 진화',0,[],[]),
+ 'tp_familiar':(['TP_JULIA'],'한 판에 사역마 대장간 2번 획득',0,[],['TP_FAMILIARFORGE']),
+ 'tp_bluecornell':(['TP_CORNELL'],'쿠스토스 3종 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
+ 'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[],['TP_RAPIDUS1', 'MOVESPEED']),
+ 'tp_librarian':([],'마스터 사서 상점 물건을 전부 한 번씩 구매',0,[],[]),
+ 'tp_hammer':([],'문장 무기 6개를 진화한 상태로 30분 생존',0,[],['TP_COATOFARMS']),
+ 'tp_wind':(['TP_ERIC'],'빈사 능력(버닝 알카드) 3번 발동',0,[],[]),
+ 'tp_stella':([],'레펙시오 + 클로버 진화 → 로레타 · 스텔라 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
+ 'tp_brauner':([],'피 묻은 그림 2000마리 처치',0,[],['ASTRONOMIA']),
+ 'tp_soleil':([],'레펙시오 + 클로버 진화 → 솔레이유 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
+ 'tp_dario':(['TP_CHARLOTTE','TP_CHARLOTTE_AND_JONATHAN'],'레이징 파이어 하나만 들고 스테이지 클리어 (시작 무기가 레이징 파이어인 캐릭터)',0,[],['TP_FIRE1']),
+ 'tp_dmitri':(['TP_CELIA'],'메나스(거대 좀비) 보스 처치',0,[['s-tp_celia']],[]),
+ 'tp_celia':([],'볼 루미나시오 + 볼 움브라 최대 → 대학 진화',0,[],['TP_LIGHT1', 'TP_DARK1']),
+ 'tp_graham':([],'성 보스 전부 처치 (무한 모드 추천 · 여러 판 누적인지 확인 중)',1,[],[]),
+ 'tp_joachim':(['TP_SARA'],'요아힘 보스 처치',0,[],[]),
+ 'tp_walter':(['TP_RINALDO'],'발터 보스 처치',0,[],[]),
+ 'tp_carmilla':([],'헥스 + 미치광이의 두개골 → 악몽 진화 → 카밀라 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
+ 'tp_olrox':([],'마스터 사서에게 다크 리프트 구매 → 올록스 보스 처치',0,[],['TP_DARKRIFT']),
+ 'tp_cavetroll':([],'동굴 트롤 대량 처치 (숫자 확인 중)',1,[],[]),
+ 'tp_fleaman':([],'벼룩맨 대량 처치 (숫자 확인 중)',1,[],[]),
+ 'tp_axearmor':([],'원반 + 파마산 보호구 진화 → 올록스 자리 근처 액스 아머 대량 처치',0,[],['TP_DISCUS1', 'PARMA']),
+ 'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 진화 → 얼음 동굴 프로즌 셰이드 대량 처치',0,[],['TP_GUN1', 'DOMINION']),
+ 'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
+ 'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'샬롯 & 조나단 (또는 조나단 & 샬롯)으로 케레멧 보스 처치',0,[],[]),
+ 'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
+ 'tp_blackmore':(['TP_BARLOWE'],'블랙모어 보스 처치',0,[],[]),
+ 'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
+ 'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[],[]),
+ 'tp_galamoth':([],'도미누스 3종(분노 · 증오 · 고뇌) 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),
+ 'tp_elizabethmega':(['TP_ELIZABETH'],'변신 상태로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
+ 'tp_olroxmega':([],'올록스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_olrox']],[]),
+ 'tp_deathmega':([],'데스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']],[]),
+ 'tp_draculamega':(['TP_DRACULA'],'적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
+ 'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
+}
+_CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
+_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':27,'tp_sniper':28,'tp_brauner':('z',2,'TP_BRAUNERSPAINTING')}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
+_CVZB={n:z['z'] for z in json.loads((D/'cv/zones7.json').read_text(encoding='utf-8'))['zones'] for n in z['bosses']}
+def _cvloc(k):
+    v=_CVLOC.get(k)
+    if v is None:return ''
+    if isinstance(v,tuple):
+        e=next((b for b in json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))['cv'] if b['id']==v[2]),None)
+        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f' · <a class="sen" href="/vs/bestiary.html#cv">👾 {esc(e["n"])} <small>❤️ {e["hp"]} · ⚔️ {e["pw"]} · 👟 {e["sp"]}</small></a>' if e else '')
+    b=next(b for b in CVM['bosses'] if b['no']==v)
+    return f' · <a class="sloc" href="/vs/map.html#cz{_CVZB.get(v,1)}">📍 {_CVZB.get(v,1)}구역</a> · <span class="pop" data-pop="{b["t"]}">'+(f'<img class="ic" src="{b["i"]}" alt="">' if b.get('i') else '💀 ')+f'#{v} {esc(b["n"])}</span>'
+_CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella'}   # 같은 문장 = 같은 조건 → 한 줄
+def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
+    k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
+    if not v:return ''
+    ch=' / '.join(link_names(items['DC_'+c]['n']) if 'DC_'+c in items else c for c in v[0])
+    return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{esc(v[1])}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
 def _dsrow(r,g):   # DLC 수수께끼: 공략 페이지 없이 한 줄 + 보상
     rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-    return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나오는 수수께끼</p>' if r.get('pile') else ''}</div></details>'''
+    return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{_cvsg(r) if g=='cv' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나오는 수수께끼</p>' if r.get('pile') else ''}</div></details>'''
 for g,_dp in DLCP.items():
     rd=[r for r in _dp['sec'] if r['kind']=='riddle'];spl=[r for r in _dp['sec'] if r['kind']!='riddle']
     if not rd and not spl:continue
@@ -1611,52 +1666,12 @@ _SRW={r['id']:r for g in json.loads((D/'secrets.json').read_text(encoding='utf-8
 BRC['secs']=[{'id':'s-'+k,'st':[v[0]],'need':v[1],'t':_SRW[k]['d'],'rw':' · '.join(_SRW[k].get('rw') or [])} for k,v in _SREC.items() if k in _SRW]
 BRC['spells']=['s-'+r['id'] for r in _SRW.values() if r['kind']=='spell']
 _PILE=next((u['k'] for u in DLCU['cv']['rows'] if any('쌓인' in x for x in u['rw'])),None)
-_CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
- 'tp_clocktower':([],'시계탑 무기 4종을 모아 합체',1,[],[]),
- 'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[['s-tp_librarian']],[]),
- 'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 피치원 · 에보니 윙 진화',0,[],[]),
- 'tp_familiar':(['TP_JULIA'],'한 판에 사역마 대장간 2번 획득',0,[],['TP_FAMILIARFORGE']),
- 'tp_bluecornell':(['TP_CORNELL'],'쿠스토스 3종 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
- 'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[],['TP_RAPIDUS1', 'MOVESPEED']),
- 'tp_librarian':([],'마스터 사서 상점 물건을 전부 한 번씩 구매',0,[],[]),
- 'tp_hammer':([],'문장 무기 6개를 진화한 상태로 30분 생존',0,[],['TP_COATOFARMS']),
- 'tp_wind':(['TP_ERIC'],'빈사 능력(버닝 알카드) 3번 발동',0,[],[]),
- 'tp_stella':([],'레펙시오 + 클로버 진화 → 로레타 · 스텔라 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
- 'tp_brauner':([],'블러드 아스트로노미아 아르카나 → 24~28분쯤 갤러리 그림 적 처치',0,[],['ASTRONOMIA']),
- 'tp_soleil':([],'레펙시오 + 클로버 진화 → 솔레이유 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
- 'tp_dario':(['TP_CHARLOTTE','TP_CHARLOTTE_AND_JONATHAN'],'레이징 파이어 하나만 들고 스테이지 클리어 (시작 무기가 레이징 파이어인 캐릭터)',0,[],['TP_FIRE1']),
- 'tp_dmitri':(['TP_CELIA'],'하수도 거대 좀비 보스 처치',0,[['s-tp_celia']],[]),
- 'tp_celia':([],'볼 루미나시오 + 볼 움브라 최대 → 대학 진화',0,[],['TP_LIGHT1', 'TP_DARK1']),
- 'tp_graham':([],'성 보스 전부 처치 (무한 모드 추천 · 여러 판 누적인지 확인 중)',1,[],[]),
- 'tp_joachim':(['TP_SARA'],'비밀 얼음 동굴 요아힘 보스 처치',0,[],[]),
- 'tp_walter':(['TP_RINALDO'],'성 테라스 발터 보스 처치',0,[],[]),
- 'tp_carmilla':([],'헥스 + 미치광이의 두개골 → 악몽 진화 → 왕의 문 근처 카밀라 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
- 'tp_olrox':([],'마스터 사서에게 다크 리프트 구매 → 성 동쪽 올록스 보스 처치',0,[],['TP_DARKRIFT']),
- 'tp_cavetroll':([],'동굴 트롤 대량 처치 (숫자 확인 중)',1,[],[]),
- 'tp_fleaman':([],'벼룩맨 대량 처치 (숫자 확인 중)',1,[],[]),
- 'tp_axearmor':([],'원반 + 파마산 보호구 진화 → 올록스 잡은 곳 근처 액스 아머 대량 처치',0,[],['TP_DISCUS1', 'PARMA']),
- 'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 진화 → 얼음 동굴 프로즌 셰이드 대량 처치',0,[],['TP_GUN1', 'DOMINION']),
- 'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
- 'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'샬롯 & 조나단 (또는 조나단 & 샬롯)으로 케레멧 보스 처치',0,[],[]),
- 'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
- 'tp_blackmore':(['TP_BARLOWE'],'라인하르트 관 근처 블랙모어 보스 처치',0,[],[]),
- 'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
- 'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[],[]),
- 'tp_galamoth':([],'도미누스 3종(분노 · 증오 · 고뇌) 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),
- 'tp_elizabethmega':(['TP_ELIZABETH'],'변신 상태로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
- 'tp_olroxmega':([],'올록스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_olrox']],[]),
- 'tp_deathmega':([],'데스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']],[]),
- 'tp_draculamega':(['TP_DRACULA'],'적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
- 'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
-}
-_CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
-_CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella'}   # 같은 문장 = 같은 조건 → 한 줄
 def _dsec(g,r):
     x={'id':'s-'+r['id'],'need':[[_PILE]] if r.get('pile') and _PILE else [],'t':r['d'],'rw':' · '.join(x for x in r['rw'] if x!='게임 효과(모드)')}
     v=_CVSEC.get(r['id']) if g=='cv' else None
     if v:
         _sr=_CVSR.get(r['id'],{});x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_sr['characterToUnlock']] if _sr.get('characterToUnlock') else []
-        x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
+        x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['gh']=esc(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
     elif g=='cv':return None   # 12/12 제이: 공략 데이터 없는 비밀은 추천에서 뺌
     return x
 _SNM={'s-tp_librarian':'🟣 마스터 사서','s-tp_celia':'🟣 셀리아','s-tp_olrox':'🟣 올록스','s-tp_death':'🟣 데스','cv-TP_Relic_EbonyCrimsonStone':'흑단석 · 진홍석'}
