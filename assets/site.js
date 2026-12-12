@@ -52,6 +52,10 @@
   function cvFlag(){document.documentElement.classList.toggle('hascv',hasCV())}cvFlag();addEventListener('storage',cvFlag);document.addEventListener('llchk',cvFlag);
   function unl(it){var c='';if(it.u0)c='기본';else if(it.ux)c=(it.ux[1]?'<a href="'+it.ux[1]+'">':'')+esc(it.ux[0].replace(/^[^\uAC00-\uD7A3#A-Za-z0-9]+/,'').replace(/하면 해금$/,''))+(it.ux[1]?'</a>':'');
     if(it.ul&&it.ul.length)c+=(c?'<br>':'')+it.ul.map(function(u){return '<a href="'+u[1]+'">'+esc(u[0])+'</a>'}).join('<br>');return c?'<tr><th>해금 방법</th><td>'+c+'</td></tr>':''}
+  // 12/12 제이: 통합 카드 = 스킬 · 시작 캐릭터 · 진화 한 장
+  function chip(k){var x=ITEMS&&ITEMS[k];if(!x)return '';return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'}
+  function evRows(w){var x=ITEMS&&ITEMS[w];if(!x||!x.ev)return '';var DE={ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'};return x.ev.filter(function(r){return !r[2]||hasG(r[2])}).map(function(r){return '<div class="er">'+(r[2]?DE[r[2]]+' ':'')+r[0].map(chip).join(' + ')+' = '+chip(r[1])+'</div>'}).join('')}
+  function scsRow(it){return (it.scs&&it.scs.length)?'<tr><th>시작 캐릭터</th><td>'+it.scs.map(chip).join(' ')+'</td></tr>':''}
   function card(it,self){
     var h='<span class="ty">'+esc(it.t)+'</span><b>'+(it.i?'<img class="ic big" src="'+it.i+'" alt="">':'')+esc(it.n)+'</b>'+(it.fn?'<div class="fn">'+esc(it.fn)+'</div>':'')+'<div class="dsc">'+lk(it.d,self)+'</div>';
     if(it.cbx){   // 12/9 제이: 캐슬 지도 보스 = 드랍템 · 해금만
@@ -59,15 +63,17 @@
       t+='<tr><th>드랍</th><td>'+(dl.length?dl.map(function(k){var d=ITEMS[k];return '<span class="pop in" data-pop="'+k+'">'+(d.i?'<img class="ic" src="'+d.i+'" alt="">':'')+esc(d.n)+'</span>'}).join('<br>'):'없음')+'</td></tr>';
       t+='<tr><th>해금</th><td>'+(cb.ul.length?cb.ul.map(function(u){return '<a href="'+u[1]+'">'+esc(u[0])+'</a>'}).join('<br>'):'없음')+'</td></tr>';
       return h.replace(/<div class="dsc">[\s\S]*?<\/div>/,'')+'<table class="evt">'+t+'</table>'}
-    if(it.evx){h+='<table class="evt"><tr><th>진화</th><td>'+it.evx.map(function(x){return '<div class="er">'+x+'</div>'}).join('')+'</td></tr>'+unl(it)+'</table>';return h}   // 12/9 손으로 적은 진화 (알루카드 쉴드)
-    if(it.hx&&!it.ev){h+='<table class="evt">'+unl(it)+'</table>';return h}
+    if(it.evx){h+='<table class="evt"><tr><th>진화</th><td>'+it.evx.map(function(x){return '<div class="er">'+x+'</div>'}).join('')+'</td></tr>'+scsRow(it)+unl(it)+'</table>';return h}   // 12/9 손으로 적은 진화 (알루카드 쉴드)
+    if(it.hx&&!it.ev){h+='<table class="evt">'+scsRow(it)+unl(it)+'</table>';return h}
     if(it.ev){   // 12/8 럭키: 진화 템 = 설명 + 아래 표(진화 · 해금 방법)만
       var ic=function(k){var x=ITEMS&&ITEMS[k];if(!x)return esc(k);return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'};
       var DE={ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'},rows=it.ev.filter(function(r){return !r[2]||hasG(r[2])}).map(function(r){return '<div class="er">'+(r[2]?DE[r[2]]+' ':'')+r[0].map(ic).join(' + ')+' = '+ic(r[1])+'</div>'}).join('');
       
-      h+='<table class="evt"><tr><th>진화</th><td>'+rows+'</td></tr>'+unl(it)+'</table>';return h}
+      h+='<table class="evt"><tr><th>진화</th><td>'+rows+'</td></tr>'+scsRow(it)+unl(it)+'</table>';return h}
     if(it.p)h+='<div class="tip">'+lk(it.p,self)+'</div>';
-    if(it.s)h+='<div class="ev">'+(it.si?'<img class="ic" src="'+it.si+'" alt="">':'🗡️ ')+'시작 스킬: '+lk(it.s,self)+'</div>';
+    if(it.sw&&ITEMS[it.sw]){var er=evRows(it.sw);h+='<table class="evt"><tr><th>시작 스킬</th><td>'+chip(it.sw)+'</td></tr>'+(er?'<tr><th>진화</th><td>'+er+'</td></tr>':'')+'</table>'}
+    else if(it.s)h+='<div class="ev">'+(it.si?'<img class="ic" src="'+it.si+'" alt="">':'🗡️ ')+'시작 스킬: '+lk(it.s,self)+'</div>';
+    if(!it.sw&&it.scs&&it.scs.length)h+='<table class="evt">'+scsRow(it)+'</table>';
     if(it.e)h+='<div class="ev">✨ 진화: '+lk(it.e,self)+'</div>';
     if(it.f)h+='<div class="ev">⬅ 재료: '+it.f.map(function(x){return lk(x,self)}).join(' / ')+'</div>';
     var uu=(it.u||[]).filter(function(x){return !(it.e&&it.e.indexOf(x)>=0)});if(uu.length)h+='<div class="ev">🔗 이걸로 진화: '+uu.map(function(x){return lk(x,self)}).join(' · ')+'</div>';

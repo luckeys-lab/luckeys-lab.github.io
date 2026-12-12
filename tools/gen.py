@@ -1348,6 +1348,17 @@ if 'DW_TP_ALUCARDSHIELD' in items:   # 12/9 제이 플레이 확인: 알루카�
 if 'DW_TP_UNIVERSITAS' in items:items['DW_TP_UNIVERSITAS']['ux']=[items['DW_TP_LIGHT2']['n']+' + '+items['DW_TP_DARK2']['n']+' 들고 레벨 업',''];items['DW_TP_UNIVERSITAS'].pop('ev',None);items['DW_TP_UNIVERSITAS']['hx']=1   # 12/8 제이 (진화 줄 없이 해금 방법만)
 for _k,_c in _H80.items():
     if _k in items and _c in items:items[_k]['ux']=[items[_c]['n']+' 80레벨',''];items[_k]['hx']=1
+# 12/12 제이: 통합 카드 (스킬 · 시작 캐릭터 · 진화 한 장) · 스킬 ↔ 시작 캐릭터 잇기 (아이콘 그림으로 짝)
+_WI={}
+for _k,_v in items.items():
+    _v.pop('scs',None)
+    if _v.get('i') and (_k.startswith('DW_') or str(_v.get('t','')).startswith('스킬')):_WI.setdefault(_v['i'],_k)
+for _k,_v in items.items():
+    if _v.get('si') and (_k.startswith('DC_') or _k.startswith('CH_')):
+        _w=_WI.get(_v['si'])
+        if _w:
+            _v['sw']=_w;_sc=items[_w].setdefault('scs',[])
+            if _k not in _sc:_sc.append(_k)
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('collection unlock lines',sum(1 for k in _colk if _UL.get(k)),'/',len(_colk))
 print('lockmap',len(LMAP),sum(1 for k in LMAP if k.startswith('CH_')),'chars')

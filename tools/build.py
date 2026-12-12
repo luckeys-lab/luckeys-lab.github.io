@@ -8,7 +8,7 @@ HEAD=(R/'tools/head.html').read_text(encoding='utf-8')
 FOOT=(R/'tools/foot.html').read_text(encoding='utf-8')
 # 캐시 번호 자동: css·js·items.json 내용이 바뀌면 ?v= 도 자동으로 바뀜 (손으로 안 올려도 됨)
 import hashlib
-V=hashlib.md5(b''.join((R/f).read_bytes() for f in ['assets/site.css','assets/site.js','data/free.json']+sorted(str(x.relative_to(R)) for x in (R/'data/vs').rglob('*.json')))).hexdigest()[:8]   # 12/9: 사이트가 읽는 데이터 json 전부 (폰 캐시에 옛 데이터 섞이지 않게)
+V=hashlib.md5(b''.join((R/f).read_bytes() for f in ['assets/site.css','assets/site.js','assets/reco2.js','data/free.json']+sorted(str(x.relative_to(R)) for x in (R/'data/vs').rglob('*.json')))).hexdigest()[:8]   # 12/9: 사이트가 읽는 데이터 json 전부 (폰 캐시에 옛 데이터 섞이지 않게)
 HEAD=re.sub(r'site\.css\?v=\w+','site.css?v='+V,HEAD);FOOT=re.sub(r'site\.js\?v=\w+','site.js?v='+V,FOOT)
 # [[이름]] 태그 → 카드 링크 (카드집 이름으로 찾음 · 캐릭터는 앞 이름만 써도 됨)
 import json,html as _h
@@ -35,6 +35,7 @@ for src in sorted((R/'_src').rglob('*.html')):
     title=meta.get('title',"LucKey's Lab");desc=meta.get('desc','게임 공략 연구소')
     full=f"{title} · LucKey's Lab" if title!="LucKey's Lab" else "LucKey's Lab · 게임 공략 연구소"
     out=HEAD.replace('{{TITLE}}',full).replace('{{DESC}}',desc)+'\n'.join(lines)+FOOT
+    out=re.sub(r'reco2\.js\?v=\w+','reco2.js?v='+V,out)   # 12/12 추천 v2 테스트
     dst=R/rel;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(out,encoding='utf-8');print('찍음',rel)
 
 # 사이트맵 + robots.txt (검색엔진용, 404는 제외)

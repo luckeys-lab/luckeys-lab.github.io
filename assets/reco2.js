@@ -1,0 +1,139 @@
+// 🧭 추천 해금 v2 (12/12 제이 "최적화" · 설계도 = claude/reco_design.md)
+// 예전 추천 창(site.js calcBase/grpBase)은 안 가져옴 · 설계도만 보고 새로 만든 것
+(function(){
+  var root=document.getElementById('reco2');if(!root)return;
+  var VER=(function(){var c=document.querySelector('script[src*="site.js?v="]');return c?c.src.split('v=')[1]:''})();
+  var J=function(u){return fetch(u+'?v='+VER).then(function(r){return r.json()})};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var LS=function(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+  var SV=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  var SHOWN=6,GI={base:'🧛',extra:'🧛',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'},GN={base:'본편',extra:'본편 추가',ms:'문스펠',fs:'포스카리',em:'긴급회의',og:'작전 총기',cv:'캐슬바니아',ac:'안테 챔버',bm:'블러드문'};
+  var BR,RB,ORD,IT,S,G,FOC=null,OPEN=LS('ll_r2open',{});
+  var has=function(k){return !!S[k]},ok=function(nd){return !nd||!nd.length||nd.some(has)},needOK=function(k){return RB[k]&&RB[k].need.every(function(g){return g.some(has)})};
+  var ro=function(n){var c=n.charCodeAt(n.length-1)-0xAC00;return n+((c>=0&&c<11172&&c%28&&c%28!==8)?'으로':'로')};
+  var ckey=function(c){return IT&&IT['DC_'+c]?'DC_'+c:'CH_'+c};
+  // 보상 종류 → 순서 (🎁 캐릭터 → 유물 → 스킬 → 나머지)
+  var cls=function(x){var w=x.rw!=null?x.rw:(RB[x.id]&&RB[x.id].rw)||'';w=Array.isArray(w)?w.join(' '):String(w);return /캐릭터/.test(w)?0:/유물/.test(w)?1:/스킬/.test(w)?2:3};
+  var ord=function(x){var g=x.id.split('-')[0],o=ORD&&ORD[g]&&ORD[g][x.id];return o?o[0]:(x.sc||1)*10+(RB[x.id]?RB[x.id].n:0)/1000};
+
+  function calc(){
+    S=LS('ll_chk',{});G=LS('ll_rgrp',{base:1});
+    var CH=BR.chars.filter(function(c){return ok(c.need)}),own={};CH.forEach(function(c){own[c.c]=c});
+    var ST=BR.stages.filter(function(x){return ok(x.need)}),stn={};ST.forEach(function(x){stn[x.s]=x.sn});
+    var inv=has(BR.invk),cards={},corder=[];
+    var card=function(key,title,g){if(!cards[key]){cards[key]={key:key,title:title,g:g,L:[],box:null};corder.push(key)}return cards[key]};
+    var starters=function(w){return CH.filter(function(c){return c.w.indexOf(w)>=0}).map(function(c){return c.c})};
+    var wlock=function(w){var l=BR.lock[w];return !!l&&!l.some(has)};
+    var pushIt=function(cd,x){if(!cd.L.some(function(y){return y.id===x.id}))cd.L.push(x)};
+    var gStage={};   // 그룹 → 기본 판 (스테이지 조건 없는 줄)
+    // 1) 해금 줄 (카드 데이터에 있는 것)
+    var multi=[];
+    Object.keys(BR.rows).forEach(function(k){var R=BR.rows[k];if(!G[R.g]||has(k)||!needOK(k)||R.nl)return;
+      if(R.inv&&!inv)return;
+      var x={id:k,sc:R.sc,tg:[],who:null};
+      // 캐릭터 조건
+      if(R.ch.length){var oc=R.ch.filter(function(c){return own[c]});if(!oc.length)return;x.who=oc}
+      // 스킬 조건: 시작 캐릭터 · 필드 · 보스 드랍 · 상자 운
+      var bad=false,DR=(BR.drop||{})[R.g];
+      R.w.forEach(function(w){var sc=starters(w),wc=x.who?sc.filter(function(c){return x.who.indexOf(c)>=0}):sc;
+        if(x.who&&wc.length){x.who=wc;return}   // 그 캐릭터 시작 스킬
+        if(!x.who&&sc.length){x.who=sc;return}   // 시작 스킬로 들고 있는 캐릭터 추천 (확정)
+        if(DR&&DR.f&&DR.f[w]&&DR.f[w].every(has)){x.tg.push('📍 필드');return}
+        if(DR&&DR.b&&DR.b.indexOf(w)>=0&&!(DR.bn&&DR.bn[w]&&!DR.bn[w].every(has))){x.tg.push('🎁 보스 드랍'+(DR.bb&&DR.bb[w]?' · '+DR.bb[w]:''));return}
+        if(wlock(w)){bad=true;return}
+        x.tg.push('🎲 상자 운')});
+      R.it.forEach(function(w){var l=BR.lock[w];if(l&&l.indexOf(k)<0&&!l.some(has))bad=true});
+      if(bad)return;
+      if(R.solo){var s0=R.st.filter(function(s){return stn[s]})[0];if(!s0)return;x.tg.push('🧍 혼자 하는 판');pushIt(card('solo|'+k,'📍 '+stn[s0]+' · 혼자 하는 판',R.g),x);return}
+      if(R.add){x.add=1}
+      if(R.inv)x.tg.push('🔄 인버스');
+      var sts=R.st.filter(function(s){return stn[s]});if(R.st.length&&!sts.length)return;
+      x.g=R.g;x.inv=!!R.inv;
+      if(sts.length===1)pushIt(card(sts[0]+(R.inv?'|inv':''),'📍 '+stn[sts[0]]+(R.inv?' · 🔄 인버스':''),R.g),x);
+      else if(sts.length>1){x.sts=sts;multi.push(x)}
+      else pushIt(card('any|'+R.g,'📍 아무 스테이지 · '+GN[R.g],R.g),x)});
+    // 여러 스테이지 중 하나 = 줄이 많은 판으로
+    multi.forEach(function(x){var best=x.sts.map(function(s){var c=cards[s+(x.inv?'|inv':'')];return [s,c?c.L.length:0]}).sort(function(a,b){return b[1]-a[1]})[0][0];
+      x.tg.push('📍 '+x.sts.map(function(s){return stn[s]}).join(' · ')+' 중');pushIt(card(best+(x.inv?'|inv':''),'📍 '+stn[best]+(x.inv?' · 🔄 인버스':''),x.g),x)});
+    // 2) DLC 누적 · 특수 (dx) · ⭐ 무기 모으기
+    var gcard=function(g){var c=corder.map(function(k){return cards[k]}).filter(function(c){return c.g===g&&c.key.indexOf('solo|')<0})[0];
+      if(c)return c;var s0=null;Object.keys(BR.rows).some(function(k){var R=BR.rows[k];if(R.g!==g||!R.st.length)return false;s0=R.st.filter(function(s){return stn[s]})[0];return !!s0});
+      return s0?card(s0,'📍 '+stn[s0],g):card('any|'+g,'📍 '+GN[g],g)};
+    if(BR.dx)Object.keys(BR.dx).forEach(function(g){if(!G[g])return;
+      BR.dx[g].forEach(function(x0){if(has(x0.id)||x0.adv)return;
+        if(x0.ln){var c=gcard(g);(c.box=c.box||[]).push(x0);return}
+        if(!needOK(x0.id))return;if(x0.ri&&wlock(x0.ri))return;
+        var who=(x0.ch||[]).slice(),hint=x0.hint||'';
+        if(x0.nd&&!x0.nd.every(has)){if(x0.alt&&own[x0.alt.ch]){who=[x0.alt.ch];hint=x0.alt.t}else return}
+        if(who.some(function(c){return !own[c]}))return;
+        var x={id:x0.id,sc:1,tg:[],who:who.length===1?who:null};
+        if(x0.w){var sc=starters(x0.w);if(sc.length&&!x.who)x.who=sc;else if(wlock(x0.w))return}
+        if(x0.k==='cum')x.tg.push('🔁 여러 판');else if(x0.k==='spc')x.tg.push('⭐ 특수');
+        if(hint)x.hint=hint;pushIt(gcard(g),x)})});
+    // 3) 본편 누적
+    if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;var c=cards['any|base']||gcard('base');pushIt(c,{id:k,sc:3,tg:['🔁 여러 판']})});
+    // 4) 🟣 비밀 (조건 되는 것만)
+    if(BR.secs&&(G.base||G.extra))BR.secs.forEach(function(x0){if(has(x0.id)||!x0.need.every(function(g){return g.some(has)}))return;var s0=x0.st.filter(function(s){return stn[s]})[0];if(!s0)return;pushIt(card(s0,'📍 '+stn[s0],'base'),{id:x0.id,sec:1,t:x0.t,rw:x0.rw,tg:['🟣 비밀']})});
+    if(BR.dsecs)Object.keys(BR.dsecs).forEach(function(g){if(!G[g])return;BR.dsecs[g].forEach(function(x0){if(has(x0.id)||!x0.need.every(function(gg){return gg.some(has)}))return;pushIt(gcard(g),{id:x0.id,sec:1,dl:1,t:x0.t,rw:x0.rw,tg:['🟣 비밀']})})});
+    // 정렬 · 판 순서
+    var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box});
+    L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
+    L.sort(function(a,b){return ((b.box?1:0)-(a.box?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
+    // 👤 추천 캐릭터
+    var cnt={};L.forEach(function(c){c.L.forEach(function(x){(x.who||[]).forEach(function(w){cnt[w]=(cnt[w]||0)+1})})});
+    var chs=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(c){return {c:c,n:cnt[c],cn:(own[c]||{}).cn||c}});
+    return {L:L,chs:chs,own:own}}
+
+  function infoLines(){var h='';if(!(G.base||G.extra))return h;
+    if(BR.bsec){var BS={},blk=0,need={};BR.bsec.forEach(function(k){BS[k]=1});
+      var walk=function(k){if(need[k]||S[k]||!RB[k])return;need[k]=1;RB[k].need.forEach(function(g){if(!g.some(has)){var x=g.filter(function(y){return BS[y]})[0];if(x)walk(x)}})};
+      Object.keys(BR.rows).forEach(function(k){if(BS[k]||!G[BR.rows[k].g]||S[k]||!RB[k])return;var un=RB[k].need.filter(function(g){return !g.some(has)});if(!un.length||!un.every(function(g){return g.some(function(y){return BS[y]})}))return;
+        var sub=un.map(function(g){return g.filter(function(y){return BS[y]})[0]});if(!sub.every(function(x){return RB[x].need.every(function(g){return g.some(has)||g.some(function(y){return BS[y]})})}))return;blk++;sub.forEach(walk)});
+      var nk=Object.keys(need).sort(function(a,b){return RB[a].n-RB[b].n});
+      if(blk&&nk.length)h+='<p class="r2n">🤫 비밀 '+nk.length+'개만 풀면 해금 '+blk+'개가 더 열립니다 · '+nk.map(function(k){return '<span class="spoil">#'+RB[k].n+' '+esc(RB[k].t)+'</span>'}).join(' → ')+'</p>'}
+    if(S['b-FindForbiddenScroll']&&BR.spells){var ns=BR.spells.filter(function(k){return !S[k]}).length;if(ns)h+='<p class="r2n">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secrets.html#base">비밀 페이지</a></p>'}
+    return h}
+
+  function mbx(c){var X=LS('ll_extra',null),CW={};(X&&X.cw||[]).forEach(function(k){CW[k]=1});
+    var wok=function(w){var l=BR.lock[w];return !l||l.some(has)};
+    var wic=function(w,cl){var k=IT&&IT['DW_'+w]?'DW_'+w:w,it=IT&&IT[k];return '<span class="pop r2w '+cl+'" data-pop="'+k+'" title="'+esc(it?it.n:w)+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':esc(it?it.n:w))+'</span>'};
+    var k='box|'+c.key,op=OPEN[k]!==0;
+    return '<details class="r2box" data-o="'+esc(k)+'"'+(op?' open':'')+'><summary>⭐ 강추 · 📦 무기 모으기 '+c.box.length+'개 · 판마다 하나씩 진화</summary>'+c.box.map(function(x){var n=0,ic=x.ln.map(function(w){var ev=x.ev&&x.ev[w],d=ev?CW[ev]:CW[w];if(d)n++;return wic(w,d?'ok':(wok(w)?'':'lock'))}).join('');
+      return '<div class="r2bx"><label><input type="checkbox" class="rq" data-q="'+x.id+'"'+(S[x.id]?' checked':'')+'> <a href="/vs/unlocks.html#'+x.id+'">'+x.n+'. '+x.t+'</a></label><div class="r2wl">'+ic+' <b>'+n+'/'+x.ln.length+'</b></div></div>'}).join('')+
+      '<p class="r2h">✅ = 세이브에 진화형 기록 · 흐림 = 아직 잠긴 무기 (누르면 해금 방법)</p></details>'}
+
+  function line(x){var rb=RB[x.id]||{},o=OPEN['ln|'+x.id]===1,foc=FOC&&x.who&&x.who.indexOf(FOC)>=0;
+    var gi=x.id.charAt(0)==='b'?'#':(GI[x.id.split('-')[0]]||'');
+    var txt=x.sec?'🟣 '+esc(x.t):(gi+(rb.n||'')+' '+(rb.th||esc(rb.t)));
+    var who=x.who?x.who.map(function(c){var it=IT&&IT[ckey(c)];return '<span class="pop r2who" data-pop="'+ckey(c)+'">👤 '+esc(ro(it?it.n:c))+'</span>'}).join(x.who.length>1?' <small>또는</small> ':''):'';
+    var tags=(x.tg||[]).map(function(t){return '<em class="r2t">'+esc(t)+'</em>'}).join('')+(x.hint?'<em class="r2t">'+x.hint+'</em>':'');
+    var det=o?'<div class="r2det">'+(x.sec?(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':'')+'<a href="'+(x.dl?'/vs/unlocks.html#':'/vs/secrets.html#')+x.id+'">목록에서 보기 →</a>':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
+    return '<li class="'+(foc?'foc':'')+(S[x.id]?' done':'')+'"><input type="checkbox" class="rq" data-q="'+x.id+'"'+(S[x.id]?' checked':'')+' aria-label="해금 완료"><a class="r2l" data-l="'+x.id+'">'+txt+'</a> '+who+tags+det+'</li>'}
+
+  var R=null;
+  function draw(re){if(re||!R)R=calc();var h='';
+    h+='<div class="r2top"><span class="r2tt">🧭 추천 해금 <small>v2 테스트</small></span><button type="button" class="r2re" title="체크 반영해서 다시 계산">🔄</button><a class="r2help" href="/vs/howto.html" title="사용법">❓</a></div>';
+    if(R.chs.length)h+='<div class="r2ch">👤 추천 캐릭터 '+R.chs.map(function(c){var k=ckey(c.c),it=IT&&IT[k];return '<button type="button" class="r2c'+(FOC===c.c?' on':'')+'" data-c="'+c.c+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':'')+esc(it?it.n:c.cn)+' <b>'+c.n+'</b></button>'}).join('')+'</div>';
+    h+=infoLines();
+    if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
+    R.L.forEach(function(c){var L=c.L.slice();if(FOC){L.sort(function(a,b){var fa=a.who&&a.who.indexOf(FOC)>=0?0:1,fb=b.who&&b.who.indexOf(FOC)>=0?0:1;return fa-fb})}
+      var nch=FOC?L.filter(function(x){return (x.who&&x.who.indexOf(FOC)>=0)||cls(x)===0}).length:c.nch,cut=Math.max(SHOWN,nch),mk='more|'+c.key,mo=OPEN[mk]===1;
+      var adds=L.filter(function(x){return x.add}),main=L.filter(function(x){return !x.add});
+      h+='<section class="r2card"><h3>'+(GI[c.g]||'')+' '+esc(c.title)+'</h3>'+(c.box?mbx(c):'')+'<ul>'+main.slice(0,cut).map(line).join('')+'</ul>';
+      if(main.length>cut)h+='<button type="button" class="r2more" data-o="'+esc(mk)+'">'+(mo?'➖ 접기':'➕ '+(main.length-cut)+'개 더보기')+'</button>'+(mo?'<ul>'+main.slice(cut).map(line).join('')+'</ul>':'');
+      if(adds.length)h+='<p class="r2addh">➕ 어느 판에서나 같이 할 수 있는 것</p><ul>'+adds.map(line).join('')+'</ul>';
+      h+='</section>'});
+    h+='<p class="r2foot">☐ 를 누르면 해금 목록에 바로 체크됩니다 · 🔄 를 누르면 체크를 반영해 다시 추천합니다</p>';
+    root.innerHTML=h}
+
+  root.addEventListener('click',function(e){var t;
+    if(t=e.target.closest('.rq')){var S0=LS('ll_chk',{});if(t.checked)S0[t.dataset.q]=1;else delete S0[t.dataset.q];SV('ll_chk',S0);S=S0;t.closest('li')&&t.closest('li').classList.toggle('done',t.checked);try{document.dispatchEvent(new CustomEvent('llchk',{detail:'reco2'}))}catch(x){}return}
+    if(e.target.closest('.pop'))return;
+    if(t=e.target.closest('.r2re')){FOC=null;draw(1);return}
+    if(t=e.target.closest('.r2c')){FOC=FOC===t.dataset.c?null:t.dataset.c;draw();return}
+    if(t=e.target.closest('.r2more')){var k=t.dataset.o;OPEN[k]=OPEN[k]===1?0:1;SV('ll_r2open',OPEN);draw();return}
+    if(t=e.target.closest('.r2l')){var k2='ln|'+t.dataset.l;OPEN[k2]=OPEN[k2]===1?0:1;SV('ll_r2open',OPEN);draw();return}});
+  root.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('r2box')){OPEN[d.dataset.o]=d.open?1:0;SV('ll_r2open',OPEN)}},true);   // 접고 편 상태 기억
+  root.innerHTML='<p class="r2n">불러오는 중…</p>';
+  Promise.all([J('/data/vs/breco.json'),J('/data/vs/ed/rbar.json'),J('/data/vs/dlc/reco.json').catch(function(){return null}),J('/data/vs/items.json')]).then(function(j){BR=j[0];RB=j[1];ORD=j[2];IT=j[3];draw(1)}).catch(function(e){root.innerHTML='<p class="r2n">불러오기 실패: '+esc(e)+'</p>'});
+})();
