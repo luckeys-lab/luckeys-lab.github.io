@@ -249,8 +249,23 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
     items[_k]['cbx']={'dr':[x if x in items else 'DW_'+x for x in _dr if x in items or 'DW_'+x in items],
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
+# 12/12 제이 스샷 공략 (해금 목록 줄 펼치면 · 추천 창엔 안 넣음 = 무거움) · assets/vs/cv/g
+DGAL={'cv-TP_Relic_BlackDisk':('📖 페이지 1 마지막 · 데스 결투',[
+  ('death_01','리히터로 5구역 왕좌의 방에 들어가면 드라큘라가 생존자 무리에 합류합니다.'),
+  ('death_02','데스가 나타납니다.'),
+  ('death_03','1단계 · 거대한 데스가 화면 위를 차지합니다.'),
+  ('death_04','큰 낫이 가로로 휩쓸고 지나갑니다. 낫 사이 빈칸으로 피합니다.'),
+  ('death_05','2단계 · 우주 공간으로 바뀌고 능력을 모두 빼앗깁니다.'),
+  ('death_06','디렉터의 조각 7개를 다시 주우면 이동 · 체력 · 무기 칸 · 경험치 · 골드가 하나씩 돌아옵니다.'),
+  ('death_07','데스를 처치하면 모든 캐릭터가 모이는 엔딩이 나옵니다.'),
+  ('death_08','블랙 디스크를 얻고, 캐릭터 선택 화면에 다음 캐릭터들이 실루엣으로 추가됩니다.')])}
+def dgal(k):
+    g=DGAL.get(k)
+    if not g:return ''
+    return f'<div class="gshot"><p class="gst">{g[0]}</p>'+''.join(f'<figure><img loading="lazy" src="/assets/vs/cv/g/{f}.jpg" alt="{esc(c)}"><figcaption>{i}. {esc(c)}</figcaption></figure>' for i,(f,c) in enumerate(g[1],1))+'</div>'
 # 12/12 제이 플레이로 확인한 해금 팁 (짧게 · 습니다체)
 for _k,_t in {'cv-TP_Maria_unlock':'💡 무한 모드를 끄고 샤노아 · 쥬스트로 각각 30분 (사신에게 죽으면 완료)',
+              'cv-TP_Richter_EvoBeasts':'💡 아이언 실드 + 파마산 보호구 → 수호 방패 · 리히터가 해금되면 다음은 <a href="#cv-TP_Relic_BlackDisk">27 데스 결투</a>',
               'cv-TP_Selector_FamiliarForge':'💡 블랙 디스크 전: 헥터로 레벨 10 (고유 능력 = 10레벨마다 사역마)'}.items():DTIP.setdefault(_k,[]).append(_t)
 for _u in DLCU['cv']['rows']:
     for _x in _bdtip(_u):DTIP.setdefault(_u['k'],[]).append(_x)
@@ -716,7 +731,7 @@ for _t,_d in DLCU.items():
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'],chipify(esc(u['text']),_t))}<span class="tt">{chipify(esc(u['text']),_t)}{oyeok(_t,u['n'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
-<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}</div></details>''')
+<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}{dgal(u['k'])}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
     DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr),_DRD(_t))+chr(10).join(rr)+_DSB(_t)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름) · 12/9 🤫 비밀 = 게임 수수께끼
