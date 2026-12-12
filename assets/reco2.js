@@ -76,6 +76,7 @@
     // 4) 🟣 비밀 (조건 되는 것만)
     if(BR.secs&&(G.base||G.extra))BR.secs.forEach(function(x0){if(has(x0.id)||!x0.need.every(function(g){return g.some(has)}))return;var s0=x0.st.filter(function(s){return stn[s]})[0];if(!s0)return;pushIt(card(s0,'📍 '+stn[s0],'base'),{id:x0.id,sec:1,t:x0.t,rw:x0.rw,tg:['🟣 비밀']})});
     var CHK={};BR.chars.forEach(function(c){CHK[c.c]=1});
+    var X2=LS('ll_extra',null),CW2={};(X2&&X2.cw||[]).forEach(function(k){CW2[k]=1});
     var nm=function(k){var it=IT&&(IT['DW_'+k]||IT[k]||IT[ckey(k)]);return it?it.n:k};
     if(BR.dsecs)Object.keys(BR.dsecs).forEach(function(g){if(!G[g])return;BR.dsecs[g].forEach(function(x0){var ids=x0.ids||[x0.id];if(ids.every(has))return;
       var un=x0.need.filter(function(gg){return !gg.some(has)});if(un.some(function(gg){return gg.indexOf(BR.pile)>=0}))return;   // 비밀 더미 전엔 아예 없음
@@ -83,6 +84,7 @@
       var ch=x0.ch||[],wh=ch.filter(function(c){return !CHK[c]||own[c]});if(ch.length&&!wh.length)why.push(ch.map(nm).join(' / '));   // 12/12 제이: 비밀 데이터 = 조건 사슬
       (x0.w||[]).forEach(function(w){if(wlock(w))why.push(nm(w))});
       if(x0.id==='s-tp_chaos'&&BR.dsecs[g].some(function(y){return y!==x0&&!(y.ids||[y.id]).every(has)}))why.push('나머지 비밀 전부');
+      var rw=x0.rkw||[],rc=x0.rkc||[];if((rw.length||rc.length)&&rw.every(function(k){return !wlock(k)||CW2[k]})&&rc.every(function(k){return own[k]}))return;/* 12/13 제이: 보상을 이미 다 가짐 */
       var x={id:x0.id,ids:ids,sec:1,dl:1,t:x0.t,rw:x0.rw,g:x0.g,q:x0.q,who:wh.length?wh:null,tg:[]};
       if(!why.length)pushIt(gcard(g),x)/* 12/12 제이: 못 하는 건 안 보임 */})});
     // 정렬 · 판 순서
@@ -119,7 +121,7 @@
     var gi=x.id.charAt(0)==='b'?'#':(GI[x.id.split('-')[0]]||'');
     var txt=x.sec?'🟣 '+esc(x.t):(gi+(rb.n||'')+' '+(rb.th||esc(rb.t)));
     var tags=(x.tg||[]).map(function(t){return '<em class="r2t">'+esc(t)+'</em>'}).join('')+(x.hint?'<em class="r2t">'+x.hint+'</em>':'');
-    var det=o?'<div class="r2det">'+(x.sec?(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':'')+(x.g?'<p>💡 '+(x.who&&x.who.length===1?(function(c){var it=IT&&IT[ckey(c)];return esc(ro(it?it.n:c))+' '})(x.who[0]):'')+esc(x.g)+(x.q?' · 🟡 확인 중':'')+'</p>':'')+'<a href="'+(x.dl?'/vs/unlocks.html#':'/vs/secrets.html#')+x.id+'">목록에서 보기 →</a>':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
+    var det=o?'<div class="r2det">'+(x.sec?(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':'')+(x.g?'<p>💡 '+(x.who&&x.who.length===1?(function(c){var it=IT&&IT[ckey(c)];return esc(ro(it?it.n:c))+' '})(x.who[0]):'')+esc(x.g)+(x.q?' · 🟡 확인 중':'')+'</p>':'')+'':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
     return '<li class="'+(foc?'foc':'')+(S[x.id]?' done':'')+'"><input type="checkbox" class="rq" data-q="'+(x.ids||[x.id]).join(',')+'"'+(S[x.id]?' checked':'')+' aria-label="해금 완료"><a class="r2l" data-l="'+x.id+'">'+txt+'</a> '+tags+det+'</li>'}   // 12/12 제이: 👤 ○○로 X (중복 · 통합 카드 · 추천 캐릭터에서 보임)
 
   var R=null;
@@ -128,7 +130,7 @@
     if(R.chs.length)h+='<div class="r2ch">👤 추천 캐릭터 '+R.chs.map(function(c){var k=ckey(c.c),it=IT&&IT[k];return '<button type="button" class="r2c'+(FOC===c.c?' on':'')+'" data-c="'+c.c+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':'')+esc(it?it.n:c.cn)+' <b>'+c.n+'</b></button>'}).join('')+'</div>';
     h+=infoLines();
     if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
-    R.L.forEach(function(c){var L=c.L.slice();if(FOC){L.sort(function(a,b){var fa=a.who&&a.who.indexOf(FOC)>=0?0:1,fb=b.who&&b.who.indexOf(FOC)>=0?0:1;return fa-fb})}
+    R.L.forEach(function(c){var L=c.L.slice();if(FOC){L=L.filter(function(x){return !x.who||x.who.indexOf(FOC)>=0});/* 12/13 제이: 다른 캐릭터 줄 숨김 */L.sort(function(a,b){var fa=a.who&&a.who.indexOf(FOC)>=0?0:1,fb=b.who&&b.who.indexOf(FOC)>=0?0:1;return fa-fb})}
       var nch=FOC?L.filter(function(x){return (x.who&&x.who.indexOf(FOC)>=0)||cls(x)===0}).length:c.nch,cut=Math.max(SHOWN,nch),mk='more|'+c.key,mo=OPEN[mk]===1;
       var adds=L.filter(function(x){return x.add}),main=L.filter(function(x){return !x.add});
       h+='<section class="r2card"><h3>'+(GI[c.g]||'')+' '+esc(c.title)+'</h3>'+((c.box||c.clk)?mbx(c):'')+'<ul>'+main.slice(0,cut).map(line).join('')+'</ul>';

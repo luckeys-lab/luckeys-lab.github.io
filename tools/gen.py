@@ -1649,11 +1649,13 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_draculamega':(['TP_DRACULA'],'적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
+_CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
 _CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella'}   # 같은 문장 = 같은 조건 → 한 줄
 def _dsec(g,r):
     x={'id':'s-'+r['id'],'need':[[_PILE]] if r.get('pile') and _PILE else [],'t':r['d'],'rw':' · '.join(x for x in r['rw'] if x!='게임 효과(모드)')}
     v=_CVSEC.get(r['id']) if g=='cv' else None
     if v:
+        _sr=_CVSR.get(r['id'],{});x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_sr['characterToUnlock']] if _sr.get('characterToUnlock') else []
         x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
     elif g=='cv':return None   # 12/12 제이: 공략 데이터 없는 비밀은 추천에서 뺌
     return x
