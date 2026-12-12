@@ -730,3 +730,4 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 
 .rbar.open .reco2{max-width:none;margin:0}
 .reco2 .r2x{background:none;border:1px solid #c9a24a88;border-radius:8px;padding:2px 8px;cursor:pointer;color:inherit;font-size:1em}
+.reco2 .r2lk{margin:.6em 0 .2em;opacity:.75}.reco2 .r2lk summary{cursor:pointer;font-size:.9em}.reco2 .r2lk li{font-size:.88em;margin:.25em 0}
