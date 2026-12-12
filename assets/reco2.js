@@ -127,6 +127,7 @@
   var R=null;
   function draw(re){if(re||!R)R=calc();var h='';
     h+='<div class="r2top"><span class="r2tt">🧭 추천 해금</span><button type="button" class="r2re" title="체크 반영해서 다시 계산">🔄</button><a class="r2help" href="/vs/howto.html" title="사용법">❓</a>'+(OPT.close?'<button type="button" class="r2x" title="닫기">✕</button>':'')+'</div>';
+    if(FOC&&!R.chs.some(function(c){return c.c===FOC}))FOC=null;
     if(R.chs.length)h+='<div class="r2ch">👤 추천 캐릭터 '+R.chs.map(function(c){var k=ckey(c.c),it=IT&&IT[k];return '<button type="button" class="r2c'+(FOC===c.c?' on':'')+'" data-c="'+c.c+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':'')+esc(it?it.n:c.cn)+' <b>'+c.n+'</b></button>'}).join('')+'</div>';
     h+=infoLines();
     if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
@@ -144,8 +145,8 @@
     if(t=e.target.closest('.rq')){var S0=LS('ll_chk',{});t.dataset.q.split(',').forEach(function(q){if(t.checked)S0[q]=1;else delete S0[q]});SV('ll_chk',S0);S=S0;t.closest('li')&&t.closest('li').classList.toggle('done',t.checked);try{document.dispatchEvent(new CustomEvent('llchk',{detail:'reco2'}))}catch(x){}return}
     if(e.target.closest('.pop'))return;
     if(e.target.closest('.r2x')){OPT.close&&OPT.close();return}
-    if(t=e.target.closest('.r2re')){FOC=null;draw(1);return}
-    if(t=e.target.closest('.r2c')){FOC=FOC===t.dataset.c?null:t.dataset.c;draw();return}
+    if(t=e.target.closest('.r2re')){draw(1);return}
+    if(t=e.target.closest('.r2c')){FOC=FOC===t.dataset.c?null:t.dataset.c;try{localStorage.setItem('ll_r2foc',FOC||'')}catch(_){}draw();return}
     if(t=e.target.closest('.r2more')){var k=t.dataset.o;OPEN[k]=OPEN[k]===1?0:1;SV('ll_r2open',OPEN);draw();return}
     if(t=e.target.closest('.r2l')){var k2='ln|'+t.dataset.l;OPEN[k2]=OPEN[k2]===1?0:1;SV('ll_r2open',OPEN);draw();return}});
   root.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('r2box')){OPEN[d.dataset.o]=d.open?1:0;SV('ll_r2open',OPEN)}},true);   // 접고 편 상태 기억
@@ -153,7 +154,7 @@
   var DATA=null;function data(){if(!DATA)DATA=Promise.all([J('/data/vs/breco.json'),J('/data/vs/ed/rbar.json'),J('/data/vs/dlc/reco.json').catch(function(){return null}),J('/data/vs/items.json')]).then(function(j){BR=j[0];RB=j[1];ORD=j[2];IT=j[3]});return DATA}
   // 12/12 제이: 추천 창(왼쪽 아래 🧭)과 테스트 페이지가 같은 걸 씀 · mount(자리, {close}) · 열 때마다 새로 계산
   function mount(el,opt){root=el;OPT=opt||{};root.classList.add('reco2');if(!root.dataset.r2b){root.dataset.r2b=1;bind()}
-    if(!BR)root.innerHTML='<p class="r2n">불러오는 중…</p>';FOC=null;OPEN=LS('ll_r2open',{});
+    if(!BR)root.innerHTML='<p class="r2n">불러오는 중…</p>';try{FOC=localStorage.getItem('ll_r2foc')||null}catch(_){FOC=null}/* 12/13 제이: 고른 캐릭터 기억 */OPEN=LS('ll_r2open',{});
     data().then(function(){draw(1)}).catch(function(e){root.innerHTML='<p class="r2n">불러오기 실패: '+esc(e)+'</p>'})}
   window.RECO2={mount:mount};
   var pg=document.getElementById('reco2');if(pg)mount(pg);
