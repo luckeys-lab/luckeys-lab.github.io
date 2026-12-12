@@ -874,7 +874,7 @@ _SUNL={}
 for _i,_u in enumerate(json.loads((D/'base_unlocks.json').read_text(encoding='utf-8')),1):
     for _r in (_u['reward'] if isinstance(_u['reward'],list) else [_u['reward']]):
         if _r.startswith('스테이지 '):_SUNL.setdefault(_r[5:],(_i,_u['id'],_u.get('text_fix') or _u['text']))
-_MUNLX={'Holy Forbidden':'달빛에서 15분 버티면 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground'}
+_MUNLX={'Foscari 심연':'케이타로 호수의 봉인 파괴','Holy Forbidden':'달빛에서 15분 버티면 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground'}
 def _munl(n):
     if n in _MUNLX:return f'<p class="munl">🔓 해금 : {esc(_MUNLX[n])}</p>'
     u=_SUNL.get(n)
@@ -884,9 +884,13 @@ _MTIP={'WHITEOUT':'💬 무기는 룬 트레이서 하나면 끝. 방어력 + �
  'MACHINE':'⚠ 들어가면 아르카나 · 유물 · 황금알을 뺏김 → 기본 무기가 센 캐릭터(레다 · 분 마라비오) 추천 · 디렉터는 알아서 거리를 두니 그냥 계속 때리기 · 가면이 다 깨지면 해골 → 해골까지 다 깨면 끝 · 중간에 강제로 죽어도 디렉터가 살려줌'}   # 12/3 럭키 플레이 팁 · 12/4 에우다이모니아(럭키가 준 공략 글)
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 럭키: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
+    _by={}
+    for o in ob:_by.setdefault(o['t'],[]).append(o)
+    ob=[o for L in _by.values() for o in ([x for x in L if x.get('ch') is None or x['ch']>=1] or [max(L,key=lambda x:x['ch'])])]   # 12/12 제이: 확률 자리 = 확정 하나만
     ob.sort(key=lambda o:(0 if o['t'].startswith('RELIC') else 1 if o['t'] in('CFF','Coffin','COFFIN_LYCA') else 2,o['n']))
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
-    if m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
+    if m['k']=='FB_HIGHWAY':how='오른쪽으로만 자동 진행하는 고속도로 맵 · 뒤로 못 감 · 관은 오른쪽으로 2분쯤 달리면 나오고, 지나치면 다시 시작해야 합니다';ob=[o for o in ob if o['t']=='CFF'];m=dict(m,o=ob)
+    elif m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
     else:how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
     if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천'
     grp={}
@@ -993,11 +997,14 @@ MAPCV=f'''<p class="sub">캐슬바니아(Ode to Castlevania) 성 전체 지도 �
 <h3>🗡️ 장비 {len(_cvw)}</h3><ul class="mlist">{"".join(f'<li><img class="ic" src="{items[o["t"]]["i"]}" alt=""><span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>'+(' · 🔒 블랙 디스크 후' if o["ph"]==1 else '')+'</li>' for o in sorted(_cvw,key=lambda o:(o["ph"],o["n"])))}</ul>
 </section></details>'''
 _mb=[m for m in BMAP if not m['k'].startswith('EX_')];_mx=[m for m in BMAP if m['k'].startswith('EX_')]
+DMAP=json.loads((D/'dlc/maps.json').read_text(encoding='utf-8'))   # 12/12 DLC 지도 (tools/proto/map/dlcr.py → dlcmapdata.py)
+_DGN={'ms':'문스펠','fs':'포스카리','em':'긴급회의','og':'작전 총기','ac':'안테 챔버','bm':'블러드문'}
+MAPD={g:_mtab([m for m in DMAP if m['g']==g],n)+'<p class="note">봉인 · 발판 · 텔레포트 = 📍 · 같은 장비가 여러 자리에 확률로 나오면 확정 자리 하나만 표시</p>' for g,n in _DGN.items()}
 MAPB=_mtab(_mb,'본편')+'<p class="note">일 몰리제 · 뼈의 대지 · 푸른 초원은 게임에 맵 타일이 없어서 준비 중</p>';MAPX=_mtab(_mx,'추가')
 (R/'_src/vs/map.html').write_text(f'''title: 지도 (본편 + DLC)
 desc: 뱀파이어 서바이벌 지도 · 본편 {len(_mb)}곳 · 추가 {len(_mx)}곳 유물·관·아이템 위치 · 에메랄드 디오라마 지도. 관 2개 위치와 정션(허브) · 구역 6곳의 보스 · 패시브 위치를 게임 데이터로 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 지도</div>
-{cpage('🗺️','지도',{'base':MAPB,'extra':MAPX,'cv':MAPCV,'ed':MAPED})}
+{cpage('🗺️','지도',dict({'base':MAPB,'extra':MAPX,'cv':MAPCV,'ed':MAPED},**MAPD))}
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
 redir('vs/ed/map.html','/vs/map.html','#ed')
