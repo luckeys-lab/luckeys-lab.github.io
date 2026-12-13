@@ -85,8 +85,14 @@
       (x0.w||[]).forEach(function(w){if(wlock(w))why.push(nm(w))});
       if(x0.id==='s-tp_chaos'&&BR.dsecs[g].some(function(y){return y!==x0&&!(y.ids||[y.id]).every(has)}))why.push('나머지 비밀 전부');
       var rw=x0.rkw||[],rc=x0.rkc||[];if((rw.length||rc.length)&&rw.every(function(k){return !wlock(k)||CW2[k]})&&rc.every(function(k){return own[k]}))return;/* 12/13 제이: 보상을 이미 다 가짐 */
-      var x={id:x0.id,ids:ids,sec:1,dl:1,t:x0.t,rw:x0.rw,g:x0.g,gh:x0.gh,q:x0.q,who:wh.length?wh:null,tg:[]};
+      var x={si:BR.dsecs[g].indexOf(x0),id:x0.id,ids:ids,sec:1,dl:1,t:x0.t,rw:x0.rw,g:x0.g,gh:x0.gh,q:x0.q,who:wh.length?wh:null,tg:[]};
       if(!why.length)pushIt(gcard(g),x)/* 12/12 제이: 못 하는 건 안 보임 */})});
+    // 12/13 제이: 비밀은 나중에 · 하나씩 = 그 DLC 일반 해금이 남아 있으면 비밀 X · 다 끝나면 다음 비밀 하나만 (👤 고른 캐릭터로 할 수 있는 것 우선)
+    var gs={};corder.forEach(function(k){var c=cards[k];(gs[c.g]=gs[c.g]||[]).push(c)});
+    Object.keys(gs).forEach(function(g){var cs=gs[g],rest=cs.some(function(c){return c.L.some(function(x){return !x.sec})}),sec=[];
+      cs.forEach(function(c){c.L.forEach(function(x){if(x.sec)sec.push(x)})});if(!sec.length)return;
+      var keep=null;if(!rest){sec.sort(function(a,b){return a.si-b.si});keep=(FOC&&sec.filter(function(x){return x.who&&x.who.indexOf(FOC)>=0})[0])||sec.filter(function(x){return !x.who||!FOC})[0]||sec[0]}
+      cs.forEach(function(c){c.L=c.L.filter(function(x){return !x.sec||x===keep})})});
     // 정렬 · 판 순서
     var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box||c.clk});
     L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
