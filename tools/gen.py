@@ -170,9 +170,9 @@ def _chipify0(h,g='b'):
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
-OYEOK_N={('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
-def oyeok(g,n):
-    L=OYEOK_N.get((g,n))
+OYEOK_N={('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
+def oyeok(g,n,L=None):
+    L=L or OYEOK_N.get((g,n))
     if not L:return ''
     return '<small class="oyk">오역: '+' · '.join(f'{esc(a)} → <b>{esc(b)}</b>' for a,b in L)+'</small>'
 def dlc_rw(x,g):
@@ -416,11 +416,10 @@ for u in U['unlocks']:
     mp=u.get('map','');mp=mp.replace('둘다','일반·인버스').replace('❓','')
     z=u.get('zone');zt=ZONE.get(z,'') if z not in (None,'❓') else ''
     loc=' · '.join(x for x in [mp,zt] if x)
-    q=f'<div class="fix">게임 원문: {esc(raw)}</div>' if fixed!=raw else ''
-    title=fixed
+    q='';title=raw;_oyl=[(a,b) for a,b in FIXT.items() if a in raw]   # 12/13 basic §2: 원문 그대로 + 오역 줄
     _eo=json.loads((D/'dlc/reco.json').read_text(encoding='utf-8')).get('ed',{}).get('ed-%d'%u['n'])
     rows.append(f'''<details class="ul" data-id="ed-{u['n']}" data-type="{t}" data-scope="{scope}" data-gi="{u['n']}"{(' data-ord="%s"'%_eo[0]) if _eo else ''}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span>{uicons('ed-%d'%u['n'],chipify(hl(esc(title))))}<span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{chipify(hl(esc(title)))}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">💎{u['n']}</span>{uicons('ed-%d'%u['n'],chipify(hl(esc(title))))}<span class="tt">{'<span class="binv">🔄 인버스</span> ' if INVM(u) else ''}{chipify(hl(esc(title)))}{oyeok('ed',u['n'],_oyl)}</span>{'<span class="gi" title="공략 있음">💡</span>' if guide(u) else ''}<span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {link_names(u['reward'])}</p>{q}<p>{badge}{(' · 📍 '+esc(loc)) if loc else ''}</p>{guide(u)}{need_note(u,'/vs/unlocks.html')}</div></details>''')
 types=sorted({ty(u['type']) for u in U['unlocks']},key=lambda t:(t=='기타',-sum(1 for u in U['unlocks'] if ty(u['type'])==t)))
 fb=''.join(f'<button type="button" data-f="{t}">{ICON.get(t,"")} {t} {sum(1 for u in U["unlocks"] if ty(u["type"])==t)}</button>' for t in types)
@@ -700,7 +699,7 @@ for i,u in enumerate(BU,1):
     title=u['text_fix']
     extra=''
     brows.append((u['group']!='추가',u['ord'],f'''<details class="ul" data-id="b-{u['id']}" data-grp="{'main' if u['group']!='추가' else 'extra'}" data-type="{t}" data-scope="{scope}" data-gi="{i}" data-ord="{u['ord']}"{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'],chipify(esc(title)))}<span class="tt">{chipify(esc(title))}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'],chipify(esc(title)))}<span class="tt">{chipify(esc(title))}{oyeok('base',u['id'])}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {rw}</p>{q}<p>{mode}{badge}</p>{gl}{need_note(u,'/vs/unlocks.html')}</div></details>'''))
 _bm=[h for m,o,h in sorted([x for x in brows if x[0]],key=lambda x:x[1])];_be=[h for m,o,h in sorted([x for x in brows if not x[0]],key=lambda x:x[1])];brows=_bm+_be
 btypes=sorted({bty(u['type']) for u in BU},key=lambda t:(t=='기타',-sum(1 for u in BU if bty(u['type'])==t)))
