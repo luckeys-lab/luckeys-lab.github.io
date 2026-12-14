@@ -1131,7 +1131,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
  'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'샬롯 & 조나단 (또는 조나단 & 샬롯)으로 케레멧 보스 처치',0,[],[]),
  'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
- 'tp_blackmore':(['TP_BARLOWE'],'🚪 무늬 벽 통과 → 로드맵 따라 이동 → 블랙모어 처치',0,[],[]),
+ 'tp_blackmore':(['TP_BARLOWE'],'🌀 4구역 포탈 → 로드맵 따라 이동 → 🚪 무늬 벽 통과 → 블랙모어 처치',0,[],[]),
  'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
  'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[],[]),
  'tp_galamoth':([],'도미누스 3종(분노 · 증오 · 고뇌) 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),
