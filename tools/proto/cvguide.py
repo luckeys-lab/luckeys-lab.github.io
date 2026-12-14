@@ -12,8 +12,9 @@ WALL=np.load('/tmp/otc/c2/walls.npy');GH,GW=WALL.shape
 DT=ndimage.distance_transform_edt(~WALL)
 def gpath(a,b):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (벽에 가까울수록 비쌈) · 무늬 벽은 지나감
     cell=lambda p:(min(GH-1,int(p[1]/100*GH)),min(GW-1,int(p[0]/100*GW)))
+    R0=30
     def near(c):
-        ys,xs=np.where(~WALL[max(0,c[0]-8):c[0]+9,max(0,c[1]-8):c[1]+9]);k=np.argmin((ys-8)**2+(xs-8)**2);return (max(0,c[0]-8)+ys[k],max(0,c[1]-8)+xs[k])
+        ys,xs=np.where(~WALL[max(0,c[0]-R0):c[0]+R0+1,max(0,c[1]-R0):c[1]+R0+1]);k=np.argmin((ys-min(R0,c[0]))**2+(xs-min(R0,c[1]))**2);return (max(0,c[0]-R0)+ys[k],max(0,c[1]-R0)+xs[k])
     s,t=near(cell(a)),near(cell(b));D={s:0};P={};q=[(0,s)]
     while q:
         d,u=heapq.heappop(q)
@@ -56,4 +57,25 @@ def guide(out,to,start_pos,doors,pad=70,scale=2):
     d.text((x-40,y+34),f'#{to} {b["n"]}',font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     if im.width>1200:im=im.resize((1200,int(im.height*1200/im.width)),Image.LANCZOS)
     im.save(R+out,quality=85);print(out,im.size)
-for g in DOOR['guides']:guide(g['out'],g['to'],g['from'],[x for x in DOOR['doors'] if x['id'] in g['doors']])
+def guide2(g,pad=60,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 공략 (페리맨 = 도개교 아래 강) · 출발 → 길 → 하늘색 박스
+    seg=gpath(g['from'],g['dest']);b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
+    xs=[px(p)[0] for p in seg]+[b0[0],b1[0]];ys=[px(p)[1] for p in seg]+[b0[1],b1[1]]
+    box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
+    im=BG.crop(box).resize(((box[2]-box[0])*scale,(box[3]-box[1])*scale),Image.NEAREST)
+    from PIL import ImageEnhance;im=ImageEnhance.Brightness(im).enhance(1.5);d=ImageDraw.Draw(im)
+    tr=lambda p:((px(p)[0]-box[0])*scale,(px(p)[1]-box[1])*scale)
+    L=[tr(p) for p in seg]
+    d.line(L,fill=(0,0,0),width=11,joint='curve');d.line(L,fill=(255,214,90),width=6,joint='curve')
+    e=tr(g['dest']);a0=L[-1];n=12   # 대시 구간 = 주황 점선 + 화살촉
+    for k in range(0,n,2):d.line([(a0[0]+(e[0]-a0[0])*k/n,a0[1]+(e[1]-a0[1])*k/n),(a0[0]+(e[0]-a0[0])*(k+1)/n,a0[1]+(e[1]-a0[1])*(k+1)/n)],fill=(240,120,30),width=7)
+    import math;ang=math.atan2(e[1]-a0[1],e[0]-a0[0]);d.polygon([e,(e[0]-22*math.cos(ang-0.5),e[1]-22*math.sin(ang-0.5)),(e[0]-22*math.cos(ang+0.5),e[1]-22*math.sin(ang+0.5))],fill=(240,120,30))
+    f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',24,index=1)
+    a,c=tr(g['dbox'][0]),tr(g['dbox'][1])
+    d.rectangle((a[0],a[1],c[0],c[1]),outline=(20,30,60),width=9);d.rectangle((a[0],a[1],c[0],c[1]),outline=(120,210,255),width=5)
+    d.text((a[0],a[1]-36),g['dest_n'],font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
+    x,y=L[0];d.ellipse((x-11,y-11,x+11,y+11),fill=(60,140,255),outline=(255,255,255),width=3);d.text((x-20,y+14),g.get('from_n','출발'),font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
+    if im.width>1200:im=im.resize((1200,int(im.height*1200/im.width)),Image.LANCZOS)
+    im.save(R+g['out'],quality=85);print(g['out'],im.size)
+for g in DOOR['guides']:
+    if 'dest' in g:guide2(g)
+    else:guide(g['out'],g['to'],g['from'],[x for x in DOOR['doors'] if x['id'] in g['doors']])

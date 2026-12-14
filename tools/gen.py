@@ -929,12 +929,12 @@ def _mtab(ms,lb):
 # 🦇 캐슬바니아 지도 (11/30 · data/vs/cv/map.json ← tools/proto/cvmap.py · 위치 = 게임 맵 데이터(tp_castledraculanew) · 보스 번호 = 위키 지도 순서 · 단계 = 게임 데이터 requiresItem)
 CVM=json.loads((D/'cv/map.json').read_text(encoding='utf-8'))
 CVDOOR=json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))   # 12/14 제이: 무늬 벽(통과) · 공략 확대 지도 (tools/proto/cvguide.py)
-CVM['pins']+=[{'k':'door','n':d['n'],'pos':d['pos'],'ph':0} for d in CVDOOR['doors']]
+CVM['pins']+=[{'k':'door','n':d['n'],'pos':d['pos'],'ph':0,'ic':d.get('ic','🚪')} for d in CVDOOR['doors']]
 _PHN=['📖 본편','🌙 에필로그 · 블랙 디스크 후','🔷 에필로그 · 켜켜히 쌓인 비밀 후']
 def _cvpin(o):
     k=o['k'];ph=o.get('ph',0);t=o.get('t');pop=f' data-pop="{t}"' if t and t in items else ''
     if k=='st':return f'<span class="bpin bst" data-ph="0" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">⭐</span>'
-    if k=='door':return f'<span class="bpin cdoor" data-ph="0" title="{esc(o.get("n","무늬 벽 (통과)"))}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>🚪</i></span>'
+    if k=='door':return f'<span class="bpin cdoor" data-ph="0" title="{esc(o.get("n","무늬 벽 (통과)"))}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>{o.get("ic","🚪")}</i></span>'
     if k=='gate':return f'<span class="bpin cgate" data-ph="0" title="순간이동 포탈" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>🌀</i></span>'
     ic=o.get('i') or items.get(t,{}).get('i')
     img=f'<img src="{ic}" alt="">' if ic else '<i>📍</i>'
@@ -975,7 +975,7 @@ for _z in ZM:   # 무늬 벽 → 구역 지도에도 (구역 box = 성 지도 px
     for _d in CVDOOR['doors']:
         if _d['z']==_z['z']:
             _x=_d['pos'][0]/100*CVM['w'];_y=_d['pos'][1]/100*CVM['h']
-            _z['pins'].append({'k':'door','n':_d['n'],'pos':[round((_x-_bx[0])/(_bx[2]-_bx[0])*100,2),round((_y-_bx[1])/(_bx[3]-_bx[1])*100,2)],'ph':0})
+            _z['pins'].append({'k':'door','ic':_d.get('ic','🚪'),'n':_d['n'],'pos':[round((_x-_bx[0])/(_bx[2]-_bx[0])*100,2),round((_y-_bx[1])/(_bx[3]-_bx[1])*100,2)],'ph':0})
 def _czpin(p):
     if p.get('k')=='door':return _cvpin(p)
     t=p.get('t');ic=p.get('i') or items.get(t,{}).get('i');pop=f' data-pop="{t}"' if t in items else ''
@@ -1116,7 +1116,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 하얀 비둘기 · 검은 비둘기 최대 → 파괴자 합체 진화',0,[],['SILF','SILF2']),   # 12/14 제이 · gamejay
  'tp_familiar':(['TP_JULIA'],'🎲 바닥 사역마 대장간 1개 + 주사위로 1개 → 한 판에 사역마 2마리 (사역마 · 이노선트 데빌 비밀이 같이 풀림)',0,[],['TP_FAMILIARFORGE']),   # 12/14 제이
  'tp_bluecornell':(['TP_CORNELL'],'덱스트로 쿠스토스 → 시니스트로 쿠스토스 → 센트럴리스 쿠스토스 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
- 'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[],['TP_RAPIDUS1', 'MOVESPEED']),
+ 'tp_ferryman':([],'소닉 질주 + 날개 → 라피두스 피오 진화 → 🌊 도개교 아래 강으로 대시 (진화하자마자 해금 · 강 근처에서 진화)',0,[],['TP_RAPIDUS1', 'MOVESPEED']),   # 12/14 제이 확인 (두 번 다 여기)
  'tp_hammer':([],'문장 무기 16종 (채찍 · 도끼 · 단검 · 성수 · 룬 트레이서 · 성경 · 십자가 · 번개 반지 · 곡선 단검 · 수리검 · 투창 · 아이언 볼 · 원반 · 은색 리볼버 · 손 수류탄 · 와인 잔) 중 6개 진화 → 30분 생존',0,[],[]),   # 12/14 제이: 문장 무기 풀어 씀 · 문장(선택 무기) 해금은 필요 없음
  'tp_wind':(['TP_ERIC'],'빈사 능력(버닝 알카드) 3번 발동',0,[],[]),
  'tp_stella':([],'레펙시오 + 클로버 진화 → 로레타 · 스텔라 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
@@ -1148,12 +1148,15 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
-_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':27,'tp_sniper':28,'tp_brauner':('z',2,'TP_BRAUNERSPAINTING')}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
-_CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides']}
+_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':27,'tp_sniper':28,'tp_brauner':('z',2,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1)}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
+_CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'to' in g}
+_CVGSEC={g['sec']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'sec' in g}   # 12/14 자리로 가는 공략 그림 (페리맨)
 _CVZB={n:z['z'] for z in json.loads((D/'cv/zones7.json').read_text(encoding='utf-8'))['zones'] for n in z['bosses']}
 def _cvloc(k):
     v=_CVLOC.get(k)
     if v is None:return ''
+    if isinstance(v,tuple) and v[0]=='img':   # 12/14 자리 공략 = 📍 구역 + 확대 그림
+        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f'<img class="gshot" src="{_CVGSEC[k]}" alt="가는 길" loading="lazy">' if k in _CVGSEC else '')
     if isinstance(v,tuple):
         e=next((b for b in json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))['cv'] if b['id']==v[2]),None)
         return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f' · <a class="sen" href="/vs/bestiary.html#cv">👾 {esc(e["n"])} <small>❤️ {e["hp"]} · ⚔️ {e["pw"]} · 👟 {e["sp"]}</small></a>' if e else '')
