@@ -1106,7 +1106,7 @@ for g in SEC:
 _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
  'tp_clocktower':([],'시계탑 무기 4종을 모아 합체',1,[],[]),
  'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[['s-tp_librarian']],[]),
- 'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 피치원 · 에보니 윙 진화',0,[],[]),
+ 'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 하얀 비둘기 · 검은 비둘기 최대 → 파괴자 합체 진화',0,[],['SILF','SILF2']),   # 12/14 제이 · gamejay
  'tp_familiar':(['TP_JULIA'],'한 판에 사역마 대장간 2번 획득',0,[],['TP_FAMILIARFORGE']),
  'tp_bluecornell':(['TP_CORNELL'],'쿠스토스 3종 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
  'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[],['TP_RAPIDUS1', 'MOVESPEED']),
