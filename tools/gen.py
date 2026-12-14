@@ -69,7 +69,7 @@ def _DSB(g):
     if not rd:return ''
     def row(r):
         rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''
+        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
     return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div>'+chr(10).join(row(r) for r in rd)+'</div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
@@ -1216,6 +1216,9 @@ _sg=lambda h:h.replace('<details class="ul" ','<details class="ul" data-grp="sec
 _blk=f'''<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(_rd)} · 눌러서 공략 보기</div>
 {chr(10).join(_sg(srow(r)) for r in _rd)}</div>'''
 _up=R/'_src/vs/unlocks.html';_ut=_up.read_text(encoding='utf-8').replace('<!--SECROWS-->',_blk).replace('<!--SECN-->',str(len(_rd)))
+for _r in _DRL('cv'):   # 12/14 제이: 해금 목록 성 비밀도 보상 체크 목록 + 공략 한 줄
+    _rw=' · '.join(link_names(x) for x in _r['rw'] if x!='게임 효과(모드)')
+    _ut=_ut.replace(f"<!--CVB:{_r['id']}-->",(_swl(_r['id']) or (('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''))+_cvsg(_r))
 _up.write_text(_ut,encoding='utf-8')
 print('secrets',sum(len(g['rows']) for g in SEC))
 
