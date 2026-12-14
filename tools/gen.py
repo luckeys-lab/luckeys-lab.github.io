@@ -1199,6 +1199,12 @@ for _g in ['ms','fs','em','og','cv','ac','bm']:   # 12/14 제이: DLC 수수께�
     try:_SK+=[r['id'] for r in _DRL(_g) if r['id'] not in _SK]
     except Exception:pass
 json.dump(_SK,open(R/'data/vs/secret_keys.json','w'),ensure_ascii=False)
+# 12/14 제이: 게임처럼 "보상을 이미 가지면 푼 비밀" · 성 비밀 보상 = data/vs/cv/secret_raw.json (본편은 tools/proto/secret_reward.py)
+_SRW=json.loads((D/'secret_reward.json').read_text(encoding='utf-8'))
+for _k,_v in json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8')).items():
+    _l=[['UnlockedWeapons',w] for w in (_v.get('weaponListToUnlock') or [])]+([['UnlockedCharacters',_v['characterToUnlock']]] if _v.get('characterToUnlock') else [])
+    if _l:_SRW[_k]=_l
+(D/'secret_reward.json').write_text(json.dumps(_SRW,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 # 12/5 럭키: 해금 페이지 탭 = 전체 · 본편 · 추가 · 비밀 → 본편 칸 맨 끝에 본편 비밀 (같은 체크 s-ID)
 _g0=next(g for g in SEC if g['key']=='base');_rd=[r for r in _g0['rows'] if r['kind']=='riddle'];_sp=[r for r in _g0['rows'] if r['kind']!='riddle']
 _sg=lambda h:h.replace('<details class="ul" ','<details class="ul" data-grp="secret" ',1)
