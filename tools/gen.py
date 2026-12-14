@@ -284,10 +284,17 @@ def _dul(ks):return ' '.join(f'<a class="dul" href="/vs/unlocks.html#{k}">🔓{_
 def _dct(k,big=False):
     it=items[k];im=f'<img src="{it["i"]}" alt="" loading="lazy">' if it.get('i') else ''
     return f'<span class="ct" data-col="{k[3:] if k.startswith("DW_") else k}" data-pop="{k}">{im}<b>{esc(it["n"])}</b></span>'
-def _devo(g):
-    ev=DLCP[g]['evo']
-    rows=''.join(f'<div class="evr" data-evo="{e["to"]}" data-parts="{",".join(e["parts"])}">{"<i class=pl>+</i>".join(_dct(x) for x in e["parts"])}<i class="ar">→</i>{_dct(e["to"])}</div>' for e in ev)
-    return f'<p class="sub">{DLCU[g]["name"]} 진화 {len(ev)} · 기본 스킬 최고 레벨 + 재료를 가진 채 보물상자</p><div class="evl">{rows}</div>' if ev else f'<p class="sub">{DLCU[g]["name"]}는 진화 조합이 없습니다 (스킬마다 진화 방식이 달라 컬렉션 탭에서 확인)</p>'
+_EVREC=json.loads((D/'evo_recipes.json').read_text(encoding='utf-8'))
+_EVSHOWN={(tuple(sorted(e['parts'])),e['to']) for _g in DLCP for e in DLCP[_g]['evo']}
+_EVBASE={e['to'] for e in json.loads((D/'evo_rows.json').read_text(encoding='utf-8'))}|{'TRIASSO3'}
+def _devo(g):   # 12/14 제이: 카드에만 있던 진화(본편 진화 무기 + DLC 무기 · 합체 등)도 진화 페이지에
+    ev=DLCP[g]['evo'];_r=lambda e:f'<div class="evr" data-evo="{e["to"]}" data-parts="{",".join(e["parts"])}">{"<i class=pl>+</i>".join(_dct(x) for x in e["parts"])}<i class="ar">→</i>{_dct(e["to"])}</div>'
+    xs=[{'parts':p,'to':t} for p,t in _EVREC if t in items and items[t].get('g')==g and (tuple(sorted(p)),t) not in _EVSHOWN and all(x in items for x in p)]
+    x2=[e for e in xs if any(x in _EVBASE for x in e['parts'])];xo=[e for e in xs if e not in x2]
+    h=(f'<p class="sub">{DLCU[g]["name"]} 진화 {len(ev)} · 기본 스킬 최고 레벨 + 재료를 가진 채 보물상자</p><div class="evl">{"".join(_r(e) for e in ev)}</div>' if ev else (f'<p class="sub">{DLCU[g]["name"]}는 기본 진화 조합이 없습니다 (스킬마다 진화 방식이 달라 컬렉션 탭에서 확인)</p>' if not xs else ''))
+    if x2:h+=f'<h3>2단계 진화 {len(x2)}</h3><p class="note">본편 진화 무기를 재료로 한 번 더 진화합니다</p><div class="evl">{"".join(_r(e) for e in x2)}</div>'
+    if xo:h+=f'<h3>그 밖의 진화 {len(xo)}</h3><div class="evl">{"".join(_r(e) for e in xo)}</div>'
+    return h
 HIDW=set(json.loads((D/'hidden_w.json').read_text(encoding='utf-8')))   # 12/8 럭키: 게임 컬렉션에 없는 무기 (카드 alwaysHidden) → 맨 아래 🤫 히든
 EVP=json.loads((D/'evo_parent.json').read_text(encoding='utf-8'))   # 12/8 진화 부모 (카드 evolvesFrom · evoInto · tools: dlcpages 옆에서 뽑음)
 def _fams(ks):   # 12/8 럭키: 게임 순서 그대로 · 앞 박스에 부모가 있으면 같은 박스 (기본 → 진화 → 2단 진화)
@@ -1107,7 +1114,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_clocktower':([],'보상 무기 4종을 한 판에 모아 합체',1,[],[]),
  'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[['s-tp_librarian']],[]),
  'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 하얀 비둘기 · 검은 비둘기 최대 → 파괴자 합체 진화',0,[],['SILF','SILF2']),   # 12/14 제이 · gamejay
- 'tp_familiar':(['TP_JULIA'],'한 판에 사역마 대장간 2번 획득',0,[],['TP_FAMILIARFORGE']),
+ 'tp_familiar':(['TP_JULIA'],'🎲 바닥 사역마 대장간 1개 + 주사위로 1개 → 한 판에 사역마 2마리 (사역마 · 이노선트 데빌 비밀이 같이 풀림)',0,[],['TP_FAMILIARFORGE']),   # 12/14 제이
  'tp_bluecornell':(['TP_CORNELL'],'덱스트로 쿠스토스 → 시니스트로 쿠스토스 → 센트럴리스 쿠스토스 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
  'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[],['TP_RAPIDUS1', 'MOVESPEED']),
  'tp_librarian':([],'마스터 사서 상점 물건을 전부 한 번씩 구매',0,[],[]),
