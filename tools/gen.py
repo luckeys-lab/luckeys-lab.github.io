@@ -1104,11 +1104,11 @@ for g in SEC:
     secs.append((g['key'],f'''<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g['key']}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>'''+(f'''<h3>🧩 수수께끼 {len(rd)} · 눌러서 공략 보기</h3>
 {chr(10).join(srow(r) for r in rd)}''' if rd else '')))
 _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
- 'tp_clocktower':([],'시계탑 무기 4종을 모아 합체',1,[],[]),
+ 'tp_clocktower':([],'보상 무기 4종을 한 판에 모아 합체',1,[],[]),
  'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[['s-tp_librarian']],[]),
  'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 하얀 비둘기 · 검은 비둘기 최대 → 파괴자 합체 진화',0,[],['SILF','SILF2']),   # 12/14 제이 · gamejay
  'tp_familiar':(['TP_JULIA'],'한 판에 사역마 대장간 2번 획득',0,[],['TP_FAMILIARFORGE']),
- 'tp_bluecornell':(['TP_CORNELL'],'쿠스토스 3종 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
+ 'tp_bluecornell':(['TP_CORNELL'],'덱스트로 쿠스토스 → 시니스트로 쿠스토스 → 센트럴리스 쿠스토스 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
  'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[],['TP_RAPIDUS1', 'MOVESPEED']),
  'tp_librarian':([],'마스터 사서 상점 물건을 전부 한 번씩 구매',0,[],[]),
  'tp_hammer':([],'문장 무기 6개를 진화한 상태로 30분 생존',0,[],['TP_COATOFARMS']),
@@ -1134,7 +1134,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_blackmore':(['TP_BARLOWE'],'🌀 4구역 포탈 → 로드맵 따라 이동 → 🚪 무늬 벽 통과 → 블랙모어 처치',0,[],[]),
  'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
  'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[],[]),
- 'tp_galamoth':([],'도미누스 3종(분노 · 증오 · 고뇌) 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),
+ 'tp_galamoth':([],'도미누스의 분노 · 도미누스의 증오 · 도미누스의 고뇌 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),
  'tp_elizabethmega':(['TP_ELIZABETH'],'변신 상태로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
  'tp_olroxmega':([],'올록스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_olrox']],[]),
  'tp_deathmega':([],'데스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']],[]),
@@ -1160,11 +1160,33 @@ _CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella'}   # 같은 문장 
 def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
     k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
     if not v:return ''
-    ch=' / '.join(link_names(items['DC_'+c]['n']) if 'DC_'+c in items else c for c in v[0])
-    return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{esc(v[1])}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
+    ch=' / '.join((f'<span class="pop" data-pop="DC_{c}"><img class="ic" src="{items["DC_"+c]["i"]}" alt="">{esc(items["DC_"+c]["n"])}</span>' if items['DC_'+c].get('i') else link_names(items['DC_'+c]['n'])) if 'DC_'+c in items else c for c in v[0])   # 12/14 캐릭터도 아이콘
+    return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{_cvic(v[1])}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
+_CVICM=None
+def _cvic(t):   # 12/14 제이: 성 비밀 공략 한 줄 = 캐릭터 · 아르카나 · 스킬 이름 앞 아이콘 (글만 있으면 심심)
+    global _CVICM
+    if _CVICM is None:
+        m={}
+        for k,v in items.items():
+            if k.startswith(('DW_TP_','DC_TP_')) and v.get('i') and not k.endswith(('_MEGA','_BCM')):m.setdefault(v['n'],k)
+            if k.startswith('ARCANA_') and v.get('i'):m.setdefault(v['n'].split(' - ')[-1],k)
+        for n,k in name2id.items():
+            if len(n)>=2 and items[k].get('i'):m.setdefault(n,k)
+        ns=sorted(m,key=len,reverse=True);_CVICM=(m,re.compile('|'.join(map(re.escape,ns))))
+    m,rx=_CVICM;out=[];i=0
+    for mm in rx.finditer(t):
+        a,b=mm.start(),mm.end();pv=t[a-1] if a else '';nx=t[b:b+1]
+        if '가'<=pv<='힣' or ('가'<=nx<='힣' and nx not in '을를이가은는로으와과의에도만'):continue
+        k=m[mm.group(0)];out.append(esc(t[i:a])+f'<span class="pop" data-pop="{k}"><img class="ic" src="{items[k]["i"]}" alt="">{esc(mm.group(0))}</span>');i=b
+    return ''.join(out)+esc(t[i:])
+_SWCUM={'tp_arsenal'}   # 12/14 제이: 체크 목록 = 여러 판 누적 비밀만 (책 전부) · 합체형(시계탑)은 아이콘 나열만
 def _swl(sid):   # 12/14 제이: 보상 무기가 여러 개인 비밀 = 아이콘 + 체크 목록 (세이브 = 해금된 무기 · 모바일 = 직접 체크 · 키 sw:무기)
     v=_CVSR.get(sid,{});ws=[w for w in (v.get('weaponListToUnlock') or []) if 'DW_'+w in items]
-    if len(ws)<2:return ''
+    if len(ws)<2 or sid not in _SWCUM:   # 12/14 제이: 보상도 아이콘 (캐릭터 · 스킬)
+        cs=[c for c in ([v['characterToUnlock']] if isinstance(v.get('characterToUnlock'),str) else (v.get('characterToUnlock') or [])) if 'DC_'+c in items]
+        ks=['DC_'+c for c in cs]+['DW_'+w for w in ws]
+        if not ks:return ''
+        return '<p class="rw">🎁 보상 → '+' · '.join(f'<span class="pop" data-pop="{k}">'+(f'<img class="ic" src="{items[k]["i"]}" alt="">' if items[k].get('i') else '')+f'{esc(items[k]["n"])}</span>' for k in ks)+'</p>'
     li=''.join(f'<li><label><input type="checkbox" class="swk" data-k="sw:{w}"> <span class="pop" data-pop="DW_{w}">'+(f'<img class="ic" src="{items["DW_"+w]["i"]}" alt="">' if items['DW_'+w].get('i') else '')+f'{esc(items["DW_"+w]["n"])}</span></label></li>' for w in ws)
     return f'<div class="swl" data-n="{len(ws)}"><p class="rw">🎁 보상 <b class="swc">0 / {len(ws)}</b></p><ul>{li}</ul></div>'
 def _dsrow(r,g):   # DLC 수수께끼: 공략 페이지 없이 한 줄 + 보상
@@ -1703,7 +1725,7 @@ def _dsec(g,r):
     v=_CVSEC.get(r['id']) if g=='cv' else None
     if v:
         _sr=_CVSR.get(r['id'],{});x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_sr['characterToUnlock']] if _sr.get('characterToUnlock') else []
-        x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['swl']=_swl(r['id']);x['gh']=esc(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
+        x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['swl']=_swl(r['id']);x['gh']=_cvic(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
     elif g=='cv':return None   # 12/12 제이: 공략 데이터 없는 비밀은 추천에서 뺌
     return x
 _SNM={'b-ReachLV99WithPoe':'아르카나 XXI 블러드 아스트로노미아','s-tp_librarian':'🟣 마스터 사서','s-tp_celia':'🟣 셀리아','s-tp_olrox':'🟣 올록스','s-tp_death':'🟣 데스','cv-TP_Relic_EbonyCrimsonStone':'흑단석 · 진홍석'}
