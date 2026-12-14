@@ -1194,7 +1194,11 @@ desc: 뱀파이어 서바이벌 비밀 전체. 수수께끼 문구 · 보상 · 
 <p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
-json.dump([r['id'] for g in SEC for r in g['rows']],open(R/'data/vs/secret_keys.json','w'),ensure_ascii=False)
+_SK=[r['id'] for g in SEC for r in g['rows']]
+for _g in ['ms','fs','em','og','cv','ac','bm']:   # 12/14 제이: DLC 수수께끼(성 tp_ 등)도 세이브 → 체크 (빠져 있었음)
+    try:_SK+=[r['id'] for r in _DRL(_g) if r['id'] not in _SK]
+    except Exception:pass
+json.dump(_SK,open(R/'data/vs/secret_keys.json','w'),ensure_ascii=False)
 # 12/5 럭키: 해금 페이지 탭 = 전체 · 본편 · 추가 · 비밀 → 본편 칸 맨 끝에 본편 비밀 (같은 체크 s-ID)
 _g0=next(g for g in SEC if g['key']=='base');_rd=[r for r in _g0['rows'] if r['kind']=='riddle'];_sp=[r for r in _g0['rows'] if r['kind']!='riddle']
 _sg=lambda h:h.replace('<details class="ul" ','<details class="ul" data-grp="secret" ',1)
