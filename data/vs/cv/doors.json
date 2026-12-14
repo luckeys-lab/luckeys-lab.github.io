@@ -1,0 +1,27 @@
+{
+ "_about": "12/14 제이: 무늬 벽(통과 가능한 벽 · 비밀의 문) · 위치 = 성 지도 % · guides = 공략 확대 지도 (tools/proto/cvguide.py)",
+ "doors": [
+  {
+   "id": "d1",
+   "z": 4,
+   "pos": [
+    55.0,
+    20.28
+   ],
+   "n": "무늬 벽 (통과)"
+  }
+ ],
+ "guides": [
+  {
+   "out": "/assets/vs/cv/g/g_blackmore.jpg",
+   "to": 10,
+   "from": [
+    57.16,
+    23.25
+   ],
+   "doors": [
+    "d1"
+   ]
+  }
+ ]
+}

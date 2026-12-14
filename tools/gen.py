@@ -921,10 +921,13 @@ def _mtab(ms,lb):
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
 # 🦇 캐슬바니아 지도 (11/30 · data/vs/cv/map.json ← tools/proto/cvmap.py · 위치 = 게임 맵 데이터(tp_castledraculanew) · 보스 번호 = 위키 지도 순서 · 단계 = 게임 데이터 requiresItem)
 CVM=json.loads((D/'cv/map.json').read_text(encoding='utf-8'))
+CVDOOR=json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))   # 12/14 제이: 무늬 벽(통과) · 공략 확대 지도 (tools/proto/cvguide.py)
+CVM['pins']+=[{'k':'door','n':d['n'],'pos':d['pos'],'ph':0} for d in CVDOOR['doors']]
 _PHN=['📖 본편','🌙 에필로그 · 블랙 디스크 후','🔷 에필로그 · 켜켜히 쌓인 비밀 후']
 def _cvpin(o):
     k=o['k'];ph=o.get('ph',0);t=o.get('t');pop=f' data-pop="{t}"' if t and t in items else ''
     if k=='st':return f'<span class="bpin bst" data-ph="0" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">⭐</span>'
+    if k=='door':return f'<span class="bpin cdoor" data-ph="0" title="{esc(o.get("n","무늬 벽 (통과)"))}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>🚪</i></span>'
     if k=='gate':return f'<span class="bpin cgate" data-ph="0" title="순간이동 포탈" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>🌀</i></span>'
     ic=o.get('i') or items.get(t,{}).get('i')
     img=f'<img src="{ic}" alt="">' if ic else '<i>📍</i>'
@@ -960,7 +963,14 @@ def _cvzone(z):
 <p class="czh">💀 보스</p><ol class="mlist cvb">{bs}</ol>{('<p class="czh">⚰️ 관 · 🗡️ 템</p><p class="cvx">'+ex+'</p>') if ex else ''}{('<p class="czh">🔓 이 구역 해금</p>'+chr(10).join(ul)) if ul else ''}</details></section>'''
 # 🗺️ 12/8 럭키: 구역 지도 (data/vs/cv/zmap.json ← tools/proto/cvzonemap.py) · 전체 = 색 구역 + 번호 · 누르면 그 구역 지도(한 바퀴 로드맵 + 아이콘) · 📋 범례
 ZM=json.loads((D/'cv/zmap.json').read_text(encoding='utf-8'))['zones']
+for _z in ZM:   # 무늬 벽 → 구역 지도에도 (구역 box = 성 지도 px)
+    _bx=_z['box']
+    for _d in CVDOOR['doors']:
+        if _d['z']==_z['z']:
+            _x=_d['pos'][0]/100*CVM['w'];_y=_d['pos'][1]/100*CVM['h']
+            _z['pins'].append({'k':'door','n':_d['n'],'pos':[round((_x-_bx[0])/(_bx[2]-_bx[0])*100,2),round((_y-_bx[1])/(_bx[3]-_bx[1])*100,2)],'ph':0})
 def _czpin(p):
+    if p.get('k')=='door':return _cvpin(p)
     t=p.get('t');ic=p.get('i') or items.get(t,{}).get('i');pop=f' data-pop="{t}"' if t in items else ''
     return f'<span class="bpin"{pop} title="{esc(p["n"])}" style="left:{p["pos"][0]}%;top:{p["pos"][1]}%">'+(f'<img src="{ic}" alt="">' if ic else '<i>📍</i>')+'</span>'
 def _czview(z):
@@ -1121,7 +1131,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
  'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'샬롯 & 조나단 (또는 조나단 & 샬롯)으로 케레멧 보스 처치',0,[],[]),
  'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
- 'tp_blackmore':(['TP_BARLOWE'],'블랙모어 보스 처치',0,[],[]),
+ 'tp_blackmore':(['TP_BARLOWE'],'🚪 무늬 벽 통과 → 로드맵 따라 이동 → 블랙모어 처치',0,[],[]),
  'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
  'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[],[]),
  'tp_galamoth':([],'도미누스 3종(분노 · 증오 · 고뇌) 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),
@@ -1133,6 +1143,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
 _CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':27,'tp_sniper':28,'tp_brauner':('z',2,'TP_BRAUNERSPAINTING')}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
+_CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides']}
 _CVZB={n:z['z'] for z in json.loads((D/'cv/zones7.json').read_text(encoding='utf-8'))['zones'] for n in z['bosses']}
 def _cvloc(k):
     v=_CVLOC.get(k)
@@ -1141,6 +1152,9 @@ def _cvloc(k):
         e=next((b for b in json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))['cv'] if b['id']==v[2]),None)
         return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f' · <a class="sen" href="/vs/bestiary.html#cv">👾 {esc(e["n"])} <small>❤️ {e["hp"]} · ⚔️ {e["pw"]} · 👟 {e["sp"]}</small></a>' if e else '')
     b=next(b for b in CVM['bosses'] if b['no']==v)
+    _gi=f'<img class="gshot" src="{_CVGIMG[v]}" alt="{esc(b["n"])} 가는 길" loading="lazy">' if v in _CVGIMG else ''
+    return _gi and (_cvloc_main(v,b)+_gi) or _cvloc_main(v,b)
+def _cvloc_main(v,b):
     return f' · <a class="sloc" href="/vs/map.html#cz{_CVZB.get(v,1)}">📍 {_CVZB.get(v,1)}구역</a> · <span class="pop" data-pop="{b["t"]}">'+(f'<img class="ic" src="{b["i"]}" alt="">' if b.get('i') else '💀 ')+f'#{v} {esc(b["n"])}</span>'
 _CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella'}   # 같은 문장 = 같은 조건 → 한 줄
 def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
