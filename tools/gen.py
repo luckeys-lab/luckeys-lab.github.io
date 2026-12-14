@@ -1111,7 +1111,7 @@ for g in SEC:
     secs.append((g['key'],f'''<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g['key']}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>'''+(f'''<h3>🧩 수수께끼 {len(rd)} · 눌러서 공략 보기</h3>
 {chr(10).join(srow(r) for r in rd)}''' if rd else '')))
 _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
- 'tp_clocktower':([],'보상 무기 4종을 한 판에 모아 합체',1,[],[]),
+ 'tp_clocktower':([],'엔도 기어 + 페리 진자 + 마이오 리프트 + 에피 헤드 → 시계탑 합체 진화',0,[],[]),   # 12/14 제이: 그냥 진화
  'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[['s-tp_librarian']],[]),
  'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 하얀 비둘기 · 검은 비둘기 최대 → 파괴자 합체 진화',0,[],['SILF','SILF2']),   # 12/14 제이 · gamejay
  'tp_familiar':(['TP_JULIA'],'🎲 바닥 사역마 대장간 1개 + 주사위로 1개 → 한 판에 사역마 2마리 (사역마 · 이노선트 데빌 비밀이 같이 풀림)',0,[],['TP_FAMILIARFORGE']),   # 12/14 제이
