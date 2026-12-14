@@ -230,7 +230,7 @@
         SK.forEach(function(id){var rw=RW[id]||[];if(SL[id.toLowerCase()]||(/^tp_/.test(id)?(rw.length&&rw.every(has)):rw.some(has)))/* 12/14 성 비밀 = 보상 전부 있어야 (게임 화면 기준) */{S['s-'+id]=1;r.ns++}else delete S['s-'+id]});
         var UW={};(o.UnlockedWeapons||[]).forEach(function(w){UW[w]=1});Object.keys(RW).forEach(function(id){var ws=(RW[id]||[]).filter(function(p){return p[0]==='UnlockedWeapons'});if(!/^tp_/.test(id)||ws.length<2)return;ws.forEach(function(p){if(UW[p[1]])S['sw:'+p[1]]=1;else delete S['sw:'+p[1]]})});   /* 12/14 보상 체크 목록 */
         try{localStorage.setItem('ll_chk',JSON.stringify(S));localStorage.setItem('ll_saveinfo',JSON.stringify({t:Date.now(),name:r.name}))}catch(e){}
-        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[]};
+        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[],uw:o.UnlockedWeapons||[]};   /* 12/14 진화: 해금(UnlockedWeapons)도 봄 */
         var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(/^EME_/.test(k))X.kc[k]=KC[k]});   // 지금은 디오라마 몹만 (본편은 우화집 만들 때)
         try{localStorage.setItem('ll_extra',JSON.stringify(X))}catch(e){}
         try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return r})},
@@ -324,15 +324,15 @@
   var showExtra=function(){var X=null,S={};try{X=JSON.parse(localStorage.getItem('ll_extra')||'null');S=JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(e){}
     var C=Object.keys(S).length>0,els=document.querySelectorAll('[data-col],[data-kill],[data-ch],[data-evo],[data-ek]');if(!els.length)return;
     if(C&&!LM){if(!LMing){LMing=true;fetch('/data/vs/lockmap.json?v='+VER).then(function(r){return r.json()}).then(function(j){LM=j;showExtra()}).catch(function(){})}if(!X)return}
-    var U=function(k){return String(k).toUpperCase().replace(/^ED_/,'')},cw={},uc={},bc={};
-    if(X){X.cw.forEach(function(k){cw[U(k)]=1});X.uc.forEach(function(k){uc[k]=1});X.bc.forEach(function(k){bc[k]=1})}
+    var U=function(k){return String(k).toUpperCase().replace(/^(ED_|DW_)/,'')},cw={},uc={},bc={};
+    var uw={};if(X){X.cw.forEach(function(k){cw[U(k)]=1});X.uc.forEach(function(k){uc[k]=1});X.bc.forEach(function(k){bc[k]=1});(X.uw||[]).forEach(function(k){uw[U(k)]=1})}
     var lk=function(k){var a=C&&LM&&LM[k];return !!a&&!a.some(function(x){return S[x]})};
     var T=function(el,c,v){el.classList.toggle(c,!!v)};
     [].forEach.call(document.querySelectorAll('[data-col]'),function(el){var L=lk(el.dataset.lk||('ED_'+el.dataset.col)),g=X&&cw[U(el.dataset.col)];T(el,'locked',L&&!g);T(el,'got',g);T(el,'miss',X&&!g&&!L);T(el,'sok',X?g:!L)});
     [].forEach.call(document.querySelectorAll('[data-kill]'),function(el){var n=X?(X.kc[el.dataset.kill]||0):0;T(el,'miss',X&&!n);T(el,'sok',n);var b=el.querySelector('.bkill');if(b)b.textContent=!X?'':n>0?'처치 '+n.toLocaleString():n<0?'처치함':'아직 못 잡음'});
     [].forEach.call(document.querySelectorAll('[data-ch]'),function(el){var id=el.dataset.ch,L=lk('CH_'+id)||(X&&!uc[id]);T(el,'locked',L);T(el,'unbought',X&&!L&&!bc[id]);T(el,'sok',(X||C)&&!L)});
     [].forEach.call(document.querySelectorAll('[data-ek]'),function(el){T(el,'locked',lk(el.dataset.ek))});
-    [].forEach.call(document.querySelectorAll('[data-evo]'),function(el){var g=X&&cw[U(el.dataset.evo)],L=!g&&el.dataset.parts.split(',').some(function(p){return lk(p)||(X&&!cw[U(p)])});
+    [].forEach.call(document.querySelectorAll('[data-evo]'),function(el){var g=X&&cw[U(el.dataset.evo)],L=!g&&!(X&&uw[U(el.dataset.evo)])&&el.dataset.parts.split(',').some(function(p){return lk(p)||(X&&!cw[U(p)]&&!uw[U(p)])});   /* 12/14 제이: 세이브에 해금된 진화 = 🔒 말고 회색 */
       T(el,'got',g);T(el,'locked',L);T(el,'miss',X&&!g&&!L);T(el,'sok',X?g:!L)});
     cpCount()};
   showExtra();document.addEventListener('llchk',function(){setTimeout(showExtra,0)});
@@ -342,7 +342,7 @@
     b64:function(u8){var s='';u8.forEach(function(b){s+=String.fromCharCode(b)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
     unb64:function(t){t=t.replace(/-/g,'+').replace(/_/g,'/');var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u},
     make:function(){return SYNC.keys().then(function(K){var S={},X=null;try{S=JSON.parse(localStorage.getItem('ll_chk')||'{}');X=JSON.parse(localStorage.getItem('ll_extra')||'null')}catch(e){}
-      var U=function(k){return String(k).toUpperCase().replace(/^ED_/,'')},cw={},uc={},bc={};if(X){X.cw.forEach(function(k){cw[U(k)]=1});X.uc.forEach(function(k){uc[k]=1});X.bc.forEach(function(k){bc[k]=1})}
+      var U=function(k){return String(k).toUpperCase().replace(/^(ED_|DW_)/,'')},cw={},uc={},bc={};if(X){X.cw.forEach(function(k){cw[U(k)]=1});X.uc.forEach(function(k){uc[k]=1});X.bc.forEach(function(k){bc[k]=1})}
       var u8=new Uint8Array(Math.ceil(K.length/8)),n=0;
       K.forEach(function(k,i){var v=false,p=k.indexOf(':'),t=p>0?k.slice(0,p):'',id=p>0?k.slice(p+1):k;
         if(!t)v=!!S[k];else if(t==='rg')v=!!getG()[id];else if(X){if(t==='cw')v=!!cw[U(id)];else if(t==='uc')v=!!uc[id];else if(t==='bc')v=!!bc[id];else if(t==='kc')v=!!X.kc[id]}
@@ -351,7 +351,7 @@
     take:function(code){code=String(code).trim();var m=code.match(/[#&]s=([A-Za-z0-9_-]+)/);if(m)code=m[1];
       return SYNC.keys().then(function(K){var hx=code.charAt(0)==='2',u8=SYNC.unb64(code.slice(1)),S={},RG={},X=hx?{cw:[],kc:{},uc:[],bc:[]}:null,nb=0;
         K.forEach(function(k,i){if(!(u8[i>>3]&(1<<(i&7))))return;var p=k.indexOf(':'),t=p>0?k.slice(0,p):'',id=p>0?k.slice(p+1):k;
-          if(!t){S[k]=1;nb++}else if(t==='rg')RG[id]=1;else if(X){if(t==='cw')X.cw.push(id.replace(/^ED_/,''));else if(t==='uc')X.uc.push(id);else if(t==='bc')X.bc.push(id);else if(t==='kc')X.kc[id]=-1}});
+          if(!t){S[k]=1;nb++}else if(t==='rg')RG[id]=1;else if(X){if(t==='cw')X.cw.push(id.replace(/^(ED_|DW_)/,''));else if(t==='uc')X.uc.push(id);else if(t==='bc')X.bc.push(id);else if(t==='kc')X.kc[id]=-1}});
         try{localStorage.setItem('ll_chk',JSON.stringify(S));if(Object.keys(RG).length)localStorage.setItem('ll_rgrp',JSON.stringify(RG));if(X)localStorage.setItem('ll_extra',JSON.stringify(X));localStorage.setItem('ll_sync',String(Date.now()))}catch(e){}
         try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return nb})}};
   var modal=function(html){var g=document.createElement('div');g.className='sguide';g.innerHTML='<div class="sgc"><button type="button" class="sgx" aria-label="닫기">✕</button>'+html+'</div>';document.body.appendChild(g);
