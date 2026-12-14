@@ -109,7 +109,7 @@
         var sub=un.map(function(g){return g.filter(function(y){return BS[y]})[0]});if(!sub.every(function(x){return RB[x].need.every(function(g){return g.some(has)||g.some(function(y){return BS[y]})})}))return;blk++;sub.forEach(walk)});
       var nk=Object.keys(need).sort(function(a,b){return RB[a].n-RB[b].n});
       if(blk&&nk.length)h+='<p class="r2n">🤫 비밀 '+nk.length+'개만 풀면 해금 '+blk+'개가 더 열립니다 · '+nk.map(function(k){return '<span class="spoil">#'+RB[k].n+' '+esc(RB[k].t)+'</span>'}).join(' → ')+'</p>'}
-    if(S['b-FindForbiddenScroll']&&BR.spells){var ns=BR.spells.filter(function(k){return !S[k]}).length;if(ns)h+='<p class="r2n">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secrets.html#base">비밀 페이지</a></p>'}
+    if(S['b-FindForbiddenScroll']&&BR.spells){var ns=BR.spells.filter(function(k){return !S[k]}).length;if(ns)h+='<p class="r2n">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secret/spells.html">주문 목록</a></p>'}
     return h}
 
   function mbx(c){var X=LS('ll_extra',null),CW={};(X&&X.cw||[]).forEach(function(k){CW[k]=1});

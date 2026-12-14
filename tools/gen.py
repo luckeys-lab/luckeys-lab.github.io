@@ -66,11 +66,11 @@ def _DRL(g):   # 12/9 제이: DLC 🤫 비밀 = 게임 수수께끼만 (주문 �
 _DRD=lambda g:len(_DRL(g))
 def _DSB(g):
     rd=_DRL(g)
-    if not rd:return ''
+    if not rd:return f'<!--SPLX:{g}-->'   # 12/14 제이: 비밀 페이지 → 해금 목록으로 합침 · 주문만 있는 DLC
     def row(r):
         rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
         return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
-    return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div>'+chr(10).join(row(r) for r in rd)+'</div>'
+    return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div><!--SPL:{g}-->'+chr(10).join(row(r) for r in rd)+'</div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
     f=R/'_src'/path
@@ -440,7 +440,7 @@ desc: 뱀파이어 서바이벌 무료 DLC 에메랄드 디오라마 공략 · �
 <a class="tile" href="/vs/unlocks.html#sec-ed"><b>🔓 해금</b><span>{len(U['unlocks'])}개 · 다음 판 추천</span></a>
 <a class="tile" href="/vs/map.html#ed"><b>🗺️ 지도</b><span>관 · 보스 · 패시브 위치</span></a>
 <a class="tile" href="/vs/chars.html#ed"><b>🧛 캐릭터</b><span>스킨별 시작 스킬</span></a>
-<a class="tile" href="/vs/secrets.html#sec-ed"><b>🤫 비밀</b><span>수수께끼 · 주문</span></a>
+
 <a class="tile" href="/vs/collection.html#ed"><b>📦 컬렉션</b><span>스킬 진화 단계별</span></a>
 <a class="tile" href="/vs/bestiary.html#ed"><b>📖 우화집</b><span>몹 그림 · 능력치 · 이야기</span></a>
 <a class="tile" href="/vs/evo.html#ed"><b>✨ 진화</b><span>진화 단계 · 요구 사항</span></a>
@@ -1094,13 +1094,13 @@ for _r in [r for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='
     _gal=''.join(f'<figure class="sshot"><img src="/assets/vs/s/{f}" alt="{esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f,c in SHOT.get(_sid,[]))
     (R/f'_src/vs/secret/{_sid.lower()}.html').write_text(f'''title: 비밀 · {_r['d'][:40]} ({' · '.join(_r['rw'])})
 desc: 뱀파이어 서바이벌 비밀 공략 · {_r['d']} · 보상 {' · '.join(_r['rw'])} · 준비물 · 순서 · 플레이 캡처.
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/secrets.html">비밀</a> › 공략</div>
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/unlocks.html">해금</a> › 비밀 공략</div>
 <div class="spage" id="ulist" data-group="secret">
 <h1>🧩 {esc(_r['d'])}</h1>
 <details class="ul" data-id="s-{esc(_sid)}" open><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">☑ 풀었으면 체크</span><span class="k">🧩 수수께끼</span></summary>
 <div class="bdy">{('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''}{('<p class="guide">'+STIP[_sid]+'</p>') if _sid in STIP else '<p class="guide">공략 준비 중 ❓</p>'}</div></details>
 {('<h2>📷 럭키 플레이 캡처</h2><div class="sgal">'+_gal+'</div>') if _gal else ''}
-<p class="sback"><a href="/vs/secrets.html#s-{esc(_sid)}">← 비밀 목록으로</a></p>
+<p class="sback"><a href="/vs/unlocks.html#s-{esc(_sid)}">← 해금 목록으로</a></p>
 </div>
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
@@ -1207,27 +1207,23 @@ for g,_dp in DLCP.items():
 _SPN={'base':'🧛 본편','ed':'💎 디오라마',**{g:DLCU[g]['name'] for g in DLCP}}
 (R/'_src/vs/secret/spells.html').write_text(f'''title: 비밀 주문 · 모드 목록 (스포일러)
 desc: 뱀파이어 서바이벌 비밀 주문 전체 · 주문 입력으로 열리는 캐릭터 · 스테이지 · 스킬 · 게임 효과(모드) · 게임 데이터 기준.
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/secrets.html">비밀</a> › 주문</div>
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/unlocks.html">해금</a> › 비밀 주문</div>
 <div class="spage" id="ulist" data-group="secret">
 <h1>🔑 비밀 주문 · 모드 <small>⚠ 스포일러</small></h1>
 <p class="sub">줄을 누르면 보상 · 설명 · 주문이 나옵니다 · 주문은 비밀 메뉴(메인 화면)에서 입력</p>
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
 <div class="fbar"><label class="only"><input type="checkbox" id="onlyLeft"> 못 푼 것만 보기</label></div>
 {chr(10).join(f'<section class="sec" id="sp-{k}"><h2>{_SPN.get(k,k)} · {len(v)}개</h2><input class="lfind" type="search" placeholder="🔍 이름·주문으로 찾기" autocomplete="off">'+chr(10).join(srow(r) for r in v)+'</section>' for k,v in _spsec.items() if v)}
-<p class="sback"><a href="/vs/secrets.html">← 비밀 목록으로</a></p>
+<p class="sback"><a href="/vs/unlocks.html">← 해금 목록으로</a></p>
 </div>
 <p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
-(R/'_src/vs/secrets.html').write_text(f'''title: 비밀 (본편 + DLC)
-desc: 뱀파이어 서바이벌 비밀 전체. 수수께끼 문구 · 보상 · 비밀 주문(접어 둠) · 본편과 DLC 칸으로 나눔 · 게임 데이터 기준.
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 비밀</div>
-{cpage('🤫','비밀',dict(secs),top='''<p class="sub">수수께끼는 게임 문구 그대로 · 누르면 공략 페이지 · 주문은 스포일러라 따로 모았습니다</p>
-<div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
-<div class="fbar"><label class="only"><input type="checkbox" id="onlyLeft"> 못 푼 것만 보기</label></div>''',wrap='id="ulist" data-group="secret"')}
-<p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
-<div class="ad" data-slot="end"></div>
-''',encoding='utf-8')
+(R/'_src/vs/secrets.html').write_text('''title: 비밀 → 해금 목록으로 옮김
+desc: 뱀파이어 서바이벌 비밀은 해금 목록에서 함께 봅니다.
+<p class="sub">비밀은 <a href="/vs/unlocks.html">🔓 해금 목록</a>으로 옮겼습니다.</p>
+<script>location.replace('/vs/unlocks.html'+location.hash)</script>
+''',encoding='utf-8')   # 12/14 제이: 비밀 페이지 없앰 · 해금 목록 하나로 (예전 주소 = 같은 탭 · 같은 줄로)
 _SK=[r['id'] for g in SEC for r in g['rows']]
 for _g in ['ms','fs','em','og','cv','ac','bm']:   # 12/14 제이: DLC 수수께끼(성 tp_ 등)도 세이브 → 체크 (빠져 있었음)
     try:_SK+=[r['id'] for r in _DRL(_g) if r['id'] not in _SK]
@@ -1242,12 +1238,16 @@ for _k,_v in json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8')).it
 # 12/5 럭키: 해금 페이지 탭 = 전체 · 본편 · 추가 · 비밀 → 본편 칸 맨 끝에 본편 비밀 (같은 체크 s-ID)
 _g0=next(g for g in SEC if g['key']=='base');_rd=[r for r in _g0['rows'] if r['kind']=='riddle'];_sp=[r for r in _g0['rows'] if r['kind']!='riddle']
 _sg=lambda h:h.replace('<details class="ul" ','<details class="ul" data-grp="secret" ',1)
-_blk=f'''<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(_rd)} · 눌러서 공략 보기</div>
+_blk=f'''<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(_rd)} · 눌러서 공략 보기</div><!--SPL:base-->
 {chr(10).join(_sg(srow(r)) for r in _rd)}</div>'''
 _up=R/'_src/vs/unlocks.html';_ut=_up.read_text(encoding='utf-8').replace('<!--SECROWS-->',_blk).replace('<!--SECN-->',str(len(_rd)))
 for _r in _DRL('cv'):   # 12/14 제이: 해금 목록 성 비밀도 보상 체크 목록 + 공략 한 줄
     _rw=' · '.join(link_names(x) for x in _r['rw'] if x!='게임 효과(모드)')
     _ut=_ut.replace(f"<!--CVB:{_r['id']}-->",(_swl(_r['id']) or (('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''))+_cvsg(_r))
+def _splp(g):n=len(_spsec.get(g) or []);return f'<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g}">🔑 주문 · 모드 {n}개 · 스포일러 페이지 →</a></p>' if n else ''
+for _g in list(_spsec)+list(DLCP)+['base','ed']:
+    _ut=_ut.replace(f'<!--SPL:{_g}-->',_splp(_g))
+    _ut=_ut.replace(f'<!--SPLX:{_g}-->',(f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀</div>{_splp(_g)}<p class="note">이 DLC 비밀은 주문으로만 열립니다</p></div>') if _splp(_g) else '')
 _up.write_text(_ut,encoding='utf-8')
 print('secrets',sum(len(g['rows']) for g in SEC))
 
