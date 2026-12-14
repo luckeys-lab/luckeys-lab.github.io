@@ -1112,12 +1112,11 @@ for g in SEC:
 {chr(10).join(srow(r) for r in rd)}''' if rd else '')))
 _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
  'tp_clocktower':([],'엔도 기어 + 페리 진자 + 마이오 리프트 + 에피 헤드 → 시계탑 합체 진화',0,[],[]),   # 12/14 제이: 그냥 진화
- 'tp_arsenal':([],'마스터 사서의 책을 전부 구매',1,[['s-tp_librarian']],[]),
+ 'tp_arsenal':([],'마스터 사서의 책을 전부 구매 (사서 · 책 전부 비밀이 같이 풀림)',0,[],[]),   # 12/14 제이: 하나만 하면 둘 다
  'tp_mariab':(['TP_MARIAA'],'쌍둥이자리 아르카나 → 하얀 비둘기 · 검은 비둘기 최대 → 파괴자 합체 진화',0,[],['SILF','SILF2']),   # 12/14 제이 · gamejay
  'tp_familiar':(['TP_JULIA'],'🎲 바닥 사역마 대장간 1개 + 주사위로 1개 → 한 판에 사역마 2마리 (사역마 · 이노선트 데빌 비밀이 같이 풀림)',0,[],['TP_FAMILIARFORGE']),   # 12/14 제이
  'tp_bluecornell':(['TP_CORNELL'],'덱스트로 쿠스토스 → 시니스트로 쿠스토스 → 센트럴리스 쿠스토스 진화 → 변신 상태로 적 10만 처치',0,[],['TP_CUSTOS1', 'TP_CUSTOS2', 'TP_CUSTOS3']),
  'tp_ferryman':([],'소닉 질주 + 날개 진화 → 성 입구 문 근처 물 위를 대시로 건너기',0,[],['TP_RAPIDUS1', 'MOVESPEED']),
- 'tp_librarian':([],'마스터 사서 상점 물건을 전부 한 번씩 구매',0,[],[]),
  'tp_hammer':([],'문장 무기 6개를 진화한 상태로 30분 생존',0,[],['TP_COATOFARMS']),
  'tp_wind':(['TP_ERIC'],'빈사 능력(버닝 알카드) 3번 발동',0,[],[]),
  'tp_stella':([],'레펙시오 + 클로버 진화 → 로레타 · 스텔라 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
@@ -1163,7 +1162,7 @@ def _cvloc(k):
     return _gi and (_cvloc_main(v,b)+_gi) or _cvloc_main(v,b)
 def _cvloc_main(v,b):
     return f' · <a class="sloc" href="/vs/map.html#cz{_CVZB.get(v,1)}">📍 {_CVZB.get(v,1)}구역</a> · <span class="pop" data-pop="{b["t"]}">'+(f'<img class="ic" src="{b["i"]}" alt="">' if b.get('i') else '💀 ')+f'#{v} {esc(b["n"])}</span>'
-_CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella'}   # 같은 문장 = 같은 조건 → 한 줄
+_CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella','tp_librarian':'tp_arsenal'}   # 같은 문장 = 같은 조건 → 한 줄
 def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
     k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
     if not v:return ''
