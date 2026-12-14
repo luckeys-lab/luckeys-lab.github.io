@@ -1162,9 +1162,14 @@ def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치
     if not v:return ''
     ch=' / '.join(link_names(items['DC_'+c]['n']) if 'DC_'+c in items else c for c in v[0])
     return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{esc(v[1])}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
+def _swl(sid):   # 12/14 제이: 보상 무기가 여러 개인 비밀 = 아이콘 + 체크 목록 (세이브 = 해금된 무기 · 모바일 = 직접 체크 · 키 sw:무기)
+    v=_CVSR.get(sid,{});ws=[w for w in (v.get('weaponListToUnlock') or []) if 'DW_'+w in items]
+    if len(ws)<2:return ''
+    li=''.join(f'<li><label><input type="checkbox" class="swk" data-k="sw:{w}"> <span class="pop" data-pop="DW_{w}">'+(f'<img class="ic" src="{items["DW_"+w]["i"]}" alt="">' if items['DW_'+w].get('i') else '')+f'{esc(items["DW_"+w]["n"])}</span></label></li>' for w in ws)
+    return f'<div class="swl" data-n="{len(ws)}"><p class="rw">🎁 보상 <b class="swc">0 / {len(ws)}</b></p><ul>{li}</ul></div>'
 def _dsrow(r,g):   # DLC 수수께끼: 공략 페이지 없이 한 줄 + 보상
     rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-    return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{_cvsg(r) if g=='cv' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나오는 수수께끼</p>' if r.get('pile') else ''}</div></details>'''
+    return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(_swl(r['id']) if g=='cv' else '') or (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{_cvsg(r) if g=='cv' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나오는 수수께끼</p>' if r.get('pile') else ''}</div></details>'''
 for g,_dp in DLCP.items():
     rd=[r for r in _dp['sec'] if r['kind']=='riddle'];spl=[r for r in _dp['sec'] if r['kind']!='riddle']
     if not rd and not spl:continue
@@ -1454,6 +1459,7 @@ SKL=json.loads(SKF.read_text(encoding='utf-8')) if SKF.exists() else []
 _have=set(SKL)
 _new=[k for k in list(json.loads((D/'ach_keys.json').read_text(encoding='utf-8')).values())+['ed-%d'%u['n'] for u in U['unlocks']]+['s-'+x for x in json.loads((D/'secret_keys.json').read_text(encoding='utf-8'))]
       +['cw:'+k for k in sorted(items) if not k.startswith(('CH_','EB_','EC_','TP_'))]
+      +['sw:'+w for _v in _CVSR.values() for w in (_v.get('weaponListToUnlock') or []) if len(_v.get('weaponListToUnlock') or [])>=2]
       +['uc:'+k[3:] for k in sorted(items) if k.startswith('CH_')]+['bc:'+k[3:] for k in sorted(items) if k.startswith('CH_')]
       +['kc:'+b['id'] for b in BE]+['rg:base','rg:extra','rg:ed']+['kc:'+b['id'] for b in BBE] if k not in _have]
 SKL+=list(dict.fromkeys(_new))
@@ -1694,7 +1700,7 @@ def _dsec(g,r):
     v=_CVSEC.get(r['id']) if g=='cv' else None
     if v:
         _sr=_CVSR.get(r['id'],{});x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_sr['characterToUnlock']] if _sr.get('characterToUnlock') else []
-        x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['gh']=esc(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
+        x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['swl']=_swl(r['id']);x['gh']=esc(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
     elif g=='cv':return None   # 12/12 제이: 공략 데이터 없는 비밀은 추천에서 뺌
     return x
 _SNM={'b-ReachLV99WithPoe':'아르카나 XXI 블러드 아스트로노미아','s-tp_librarian':'🟣 마스터 사서','s-tp_celia':'🟣 셀리아','s-tp_olrox':'🟣 올록스','s-tp_death':'🟣 데스','cv-TP_Relic_EbonyCrimsonStone':'흑단석 · 진홍석'}

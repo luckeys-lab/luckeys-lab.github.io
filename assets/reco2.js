@@ -85,7 +85,7 @@
       (x0.w||[]).forEach(function(w){if(wlock(w))why.push(nm(w))});
       if(x0.id==='s-tp_chaos'&&BR.dsecs[g].some(function(y){return y!==x0&&!(y.ids||[y.id]).every(has)}))why.push('나머지 비밀 전부');
       var rw=x0.rkw||[],rc=x0.rkc||[];if((rw.length||rc.length)&&rw.every(function(k){return !wlock(k)||CW2[k]})&&rc.every(function(k){return own[k]}))return;/* 12/13 제이: 보상을 이미 다 가짐 */
-      var x={si:BR.dsecs[g].indexOf(x0),id:x0.id,ids:ids,sec:1,dl:1,t:x0.t,rw:x0.rw,g:x0.g,gh:x0.gh,q:x0.q,who:wh.length?wh:null,tg:[]};
+      var x={si:BR.dsecs[g].indexOf(x0),id:x0.id,ids:ids,sec:1,dl:1,t:x0.t,rw:x0.rw,g:x0.g,gh:x0.gh,swl:x0.swl,q:x0.q,who:wh.length?wh:null,tg:[]};
       if(!why.length)pushIt(gcard(g),x)/* 12/12 제이: 못 하는 건 안 보임 */})});
     // 12/13 제이: 비밀은 나중에 · 하나씩 = 그 DLC 일반 해금이 남아 있으면 비밀 X · 다 끝나면 다음 비밀 하나만 (👤 고른 캐릭터로 할 수 있는 것 우선)
     var gs={};corder.forEach(function(k){var c=cards[k];(gs[c.g]=gs[c.g]||[]).push(c)});
@@ -127,7 +127,7 @@
     var gi=x.id.charAt(0)==='b'?'#':(GI[x.id.split('-')[0]]||'');
     var txt=x.sec?'🟣 '+esc(x.t):(gi+(rb.n||'')+' '+(rb.th||esc(rb.t)));
     var tags=(x.tg||[]).map(function(t){return '<em class="r2t">'+esc(t)+'</em>'}).join('')+(x.hint?'<em class="r2t">'+x.hint+'</em>':'');
-    var det=o?'<div class="r2det">'+(x.sec?(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':'')+(x.g?'<p>💡 '+(x.who&&x.who.length===1?(function(c){var it=IT&&IT[ckey(c)];return esc(ro(it?it.n:c))+' '})(x.who[0]):'')+(x.gh||esc(x.g)+(x.q?' · 🟡 확인 중':''))+'</p>':'')+'':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
+    var det=o?'<div class="r2det">'+(x.sec?(x.swl||(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':''))+(x.g?'<p>💡 '+(x.who&&x.who.length===1?(function(c){var it=IT&&IT[ckey(c)];return esc(ro(it?it.n:c))+' '})(x.who[0]):'')+(x.gh||esc(x.g)+(x.q?' · 🟡 확인 중':''))+'</p>':'')+'':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
     return '<li class="'+(foc?'foc':'')+(S[x.id]?' done':'')+'"><input type="checkbox" class="rq" data-q="'+(x.ids||[x.id]).join(',')+'"'+(S[x.id]?' checked':'')+' aria-label="해금 완료"><a class="r2l" data-l="'+x.id+'">'+txt+'</a> '+tags+det+'</li>'}   // 12/12 제이: 👤 ○○로 X (중복 · 통합 카드 · 추천 캐릭터에서 보임)
 
   var R=null;

@@ -228,6 +228,7 @@
         Object.keys(K).forEach(function(a){var k=K[a],ok=!!AL[a.toLowerCase()];if(/^b-/.test(k)){r.tb++;if(ok)r.nb++}else if(/^ed-/.test(k)){r.te++;if(ok)r.ne++}else{r.td++;if(ok)r.nd++}if(ok)S[k]=1;else delete S[k]});
         var RW=KK[2]||{},has=function(p){if(p[0]==='SKIN'){var c=p[1].split('/');return ((o.UnlockedSkinsV2||{})[c[0]]||[]).indexOf(c[1])>=0}return (o[p[0]]||[]).indexOf(p[1])>=0};   // 12/5 게임처럼: 보상이 이미 열려 있어도 찾은 비밀
         SK.forEach(function(id){var rw=RW[id]||[];if(SL[id.toLowerCase()]||(/^tp_/.test(id)?(rw.length&&rw.every(has)):rw.some(has)))/* 12/14 성 비밀 = 보상 전부 있어야 (게임 화면 기준) */{S['s-'+id]=1;r.ns++}else delete S['s-'+id]});
+        var UW={};(o.UnlockedWeapons||[]).forEach(function(w){UW[w]=1});Object.keys(RW).forEach(function(id){var ws=(RW[id]||[]).filter(function(p){return p[0]==='UnlockedWeapons'});if(!/^tp_/.test(id)||ws.length<2)return;ws.forEach(function(p){if(UW[p[1]])S['sw:'+p[1]]=1;else delete S['sw:'+p[1]]})});   /* 12/14 보상 체크 목록 */
         try{localStorage.setItem('ll_chk',JSON.stringify(S));localStorage.setItem('ll_saveinfo',JSON.stringify({t:Date.now(),name:r.name}))}catch(e){}
         var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[]};
         var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(/^EME_/.test(k))X.kc[k]=KC[k]});   // 지금은 디오라마 몹만 (본편은 우화집 만들 때)
@@ -506,4 +507,14 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(
     var pl=m.querySelector('#r-cv-'+n);bar.querySelector('.cvrl').textContent=n?('🌀 '+(pl&&pl.dataset.from||'')+' → #'+n+' '+nm):'🧭 길 안내 · ▶를 누르면 #1부터'}
   document.addEventListener('click',function(e){var b=e.target.closest('.cvrp,.cvrn');if(b){var m=b.closest('.cvm'),n=+m.querySelector('.cvr').dataset.n;show(m,n+(b.classList.contains('cvrn')?1:-1));return}
     var c=e.target.closest('.cvb li[data-rt] .cbn');if(c){var m2=c.closest('.cvm');show(m2,+c.closest('li').dataset.rt);m2.querySelector('.bmw').scrollIntoView({behavior:'smooth',block:'center'})}});
+})();
+
+/* 12/14 제이: 비밀 보상 체크 목록 (.swl · 키 sw:무기 · ll_chk) */
+(function(){
+  function L(){try{return JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(e){return {}}}
+  function sync(root){var S=L();(root||document).querySelectorAll('.swl').forEach(function(b){var n=0,t=0;b.querySelectorAll('input.swk').forEach(function(i){i.checked=!!S[i.dataset.k];t++;if(i.checked)n++});var c=b.querySelector('.swc');if(c)c.textContent=n+' / '+t;b.classList.toggle('swdone',n===t&&t>0)})}
+  document.addEventListener('change',function(e){var i=e.target;if(!i.classList||!i.classList.contains('swk'))return;var S=L();if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];try{localStorage.setItem('ll_chk',JSON.stringify(S))}catch(_){}sync()});
+  window.addEventListener('llchk',function(){sync()});
+  new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.querySelector&&n.querySelector('.swl')})}))sync()}).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState!=='loading')sync();else document.addEventListener('DOMContentLoaded',function(){sync()});
 })();
