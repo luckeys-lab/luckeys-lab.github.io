@@ -35,6 +35,15 @@ def gpath(a,b):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (벽에 �
         i=int(np.argmax(ds))
         return rdp(pts[:i+1],eps)[:-1]+rdp(pts[i:],eps) if ds[i]>eps else [pts[0],pts[-1]]
     return [[x/GW*100,y/GH*100] for y,x in rdp(L,2.5)]
+def landmarks(d,box,scale,skip=None):   # 12/15 제이: 주변 보스 소환진 = 이정표 (작은 빨간 동그라미 + 번호)
+    f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',18,index=1)
+    for b in M['bosses']:
+        if b['no']==skip:continue
+        x,y=px(b['pos']);x,y=(x-box[0])*scale,(y-box[1])*scale
+        if 8<x<(box[2]-box[0])*scale-8 and 8<y<(box[3]-box[1])*scale-8:
+            d.ellipse((x-9,y-9,x+9,y+9),outline=(0,0,0),width=5);d.ellipse((x-9,y-9,x+9,y+9),outline=(255,90,90),width=3)
+            import re as _re;nm=_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()
+            d.text((x+11,y-12),f"#{b['no']} {nm}",font=f,fill=(255,200,200),stroke_width=3,stroke_fill=(0,0,0))
 def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈'):
     seg=gpath(start_pos,next(x for x in M['bosses'] if x['no']==to)['pos'])
     b=next(x for x in M['bosses'] if x['no']==to);end=px(b['pos'])
@@ -52,6 +61,7 @@ def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈'):
     x,y=L[0];d.ellipse((x-11,y-11,x+11,y+11),fill=(60,140,255),outline=(255,255,255),width=3);d.text((x-20,y+14),start_n,font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     for dd in doors:   # 🚪 무늬 벽
         x,y=tr(dd['pos']);d.rectangle((x-14,y-14,x+14,y+14),fill=(150,60,200),outline=(255,255,255),width=3);d.text((x+18,y-34),'무늬 벽 통과',font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
+    landmarks(d,box,scale,skip=to)
     x,y=((end[0]-box[0])*scale,(end[1]-box[1])*scale)
     d.rectangle((x-30,y-30,x+30,y+30),outline=(20,30,60),width=9);d.rectangle((x-30,y-30,x+30,y+30),outline=(120,210,255),width=5);d.rectangle((x-24,y-24,x+24,y+24),outline=(255,255,255),width=2)
     import re as _re;lab=f'#{to} '+_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()   # 12/15 영어 이름 뗌
@@ -72,6 +82,7 @@ def guide2(g,pad=70,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 �
     for k in range(0,n,2):d.line([(a0[0]+(e[0]-a0[0])*k/n,a0[1]+(e[1]-a0[1])*k/n),(a0[0]+(e[0]-a0[0])*(k+1)/n,a0[1]+(e[1]-a0[1])*(k+1)/n)],fill=(240,120,30),width=7)
     import math;ang=math.atan2(e[1]-a0[1],e[0]-a0[0]);d.polygon([e,(e[0]-22*math.cos(ang-0.5),e[1]-22*math.sin(ang-0.5)),(e[0]-22*math.cos(ang+0.5),e[1]-22*math.sin(ang+0.5))],fill=(240,120,30))
     f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',24,index=1)
+    landmarks(d,box,scale)
     a,c=tr(g['dbox'][0]),tr(g['dbox'][1])
     d.rectangle((a[0],a[1],c[0],c[1]),outline=(20,30,60),width=9);d.rectangle((a[0],a[1],c[0],c[1]),outline=(120,210,255),width=5)
     d.text((a[0],a[1]-36),g['dest_n'],font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
