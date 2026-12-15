@@ -69,7 +69,16 @@ def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈'):
     d.text((lx,ly),lab,font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     if im.width>1200:im=im.resize((1200,int(im.height*1200/im.width)),Image.LANCZOS)
     im.save(R+out,quality=85);print(out,im.size)
-def guide2(g,pad=70,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 공략 (페리맨 = 도개교 아래 강) · 출발 → 길 → 하늘색 박스
+def guide2(g,pad=90,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 공략 (페리맨 = 도개교 아래 강) · 출발 → 길 → 하늘색 박스
+    if g['from']=='auto':   # 12/15 가장 가까운 포탈
+        import math;best=None
+        for p in M['pins']:
+            if p['k'] not in('gate','st'):continue
+            try:sg=gpath(p['pos'],g['dest'])
+            except Exception:continue
+            L=sum(math.hypot((b[0]-a[0])*W/100,(b[1]-a[1])*H/100) for a,b in zip(sg,sg[1:]))
+            if best is None or L<best[0]:best=(L,p)
+        g=dict(g,**{'from':best[1]['pos'],'from_n':'출발 · 포탈' if best[1]['k']=='gate' else '출발 · 시작 지점'})
     seg=gpath(g['from'],g['dest']);b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
     xs=[px(p)[0] for p in seg]+[b0[0],b1[0]];ys=[px(p)[1] for p in seg]+[b0[1],b1[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))

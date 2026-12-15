@@ -1120,7 +1120,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_hammer':([],'한 판에 문장 무기 8종 (곡선 단검 · 수리검 · 투창 · 아이언 볼 · 원반 · 은색 리볼버 · 손 수류탄 · 와인 잔) 중 6개 진화 → 슬롯 6칸 채운 채 30분 생존 · 무한 모드도 가능 · 광기의 그루브 아르카나가 있으면 무기 모으기 쉬움',0,[],[]),   # 12/14 제이: 문장 무기 풀어 씀 · 문장(선택 무기) 해금은 필요 없음
  'tp_wind':(['TP_ERIC'],'체력이 아주 낮아지면 특성 발동 (20초 무적 + 주변 적 피해) → 3번 발동하면 해금',0,[],[]),   # 12/15 제이
  'tp_stella':([],'레펙시오 + 클로버 진화 → 로레타 · 스텔라 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
- 'tp_brauner':([],'블러드 아스트로노미아 아르카나 → 대상 무기 (마늘 · 오망성 · 마나의 노래 · 시곗바늘 · 월계수 · 소닉 질주) + 매혹구 · 복제 반지 키우기 (아르카나 피해 구역 = 자석 범위 · 투사체 수 영향) → 한 판에 피 묻은 그림 2000마리 처치 · 출현 24~25분 · 26~29분',0,[['b-ReachLV99WithPoe']],[]),   # 12/15 제이 확인 · 아르카나 원문 대조   # 12/13 제이: 아르카나가 먼저
+ 'tp_brauner':([],'블러드 아스트로노미아 아르카나 → 대상 무기 (마늘 · 오망성 · 마나의 노래 · 시곗바늘 · 월계수 · 소닉 질주) + 매혹구 · 복제 반지 키우기 (아르카나 피해 구역 = 자석 범위 · 투사체 수 영향) → 한 판에 미술관(#26 서큐버스 방)에서 피 묻은 그림 2000마리 처치 · 출현 24~25분 · 26~29분',0,[['b-ReachLV99WithPoe']],[]),   # 12/15 제이 확인 · 아르카나 원문 대조   # 12/13 제이: 아르카나가 먼저
  'tp_soleil':([],'레펙시오 + 클로버 진화 → 솔레이유 보스 처치',0,[],['TP_HOLY1', 'LUCK']),
  'tp_dario':(['TP_CHARLOTTE','TP_CHARLOTTE_AND_JONATHAN'],'화염 계열 시작 무기 캐릭터 (아바타 인페르나스 등도 가능) → 랜덤 이벤트 끄기 (하이퍼 켜면 더 빠름) → 일 몰리제 입장 (15분 · 먼저 공격하는 적 없음) → 아무것도 안 하고 끝까지 방치',0,[],[]),   # 12/15 제이 확인
  'tp_dmitri':(['TP_CELIA'],'메나스(거대 좀비) 보스 처치',0,[['s-tp_celia']],[]),
@@ -1148,7 +1148,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
-_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':27,'tp_sniper':28,'tp_brauner':('z',2,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1)}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
+_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':27,'tp_sniper':28,'tp_brauner':('z',7,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1)}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
 _CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'to' in g}
 _CVGIMG.update({int(k):v for k,v in json.loads((D/'cv/gauto.json').read_text(encoding='utf-8')).items()})   # 12/15 제이: 보스 비밀 전부 확대 지도 (가장 가까운 포탈에서)
 _CVGSEC={g['sec']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'sec' in g}   # 12/14 자리로 가는 공략 그림 (페리맨)
@@ -1160,7 +1160,7 @@ def _cvloc(k):
         return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f'<img class="gshot" src="{_CVGSEC[k]}" alt="가는 길" loading="lazy">' if k in _CVGSEC else '')
     if isinstance(v,tuple):
         e=next((b for b in json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))['cv'] if b['id']==v[2]),None)
-        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f' · <a class="sen" href="/vs/bestiary.html#cv">👾 {esc(e["n"])} <small>❤️ {e["hp"]} · ⚔️ {e["pw"]} · 👟 {e["sp"]}</small></a>' if e else '')
+        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f' · <a class="sen" href="/vs/bestiary.html#cv">👾 {esc(e["n"])} <small>❤️ {e["hp"]} · ⚔️ {e["pw"]} · 👟 {e["sp"]}</small></a>' if e else '')+(f'<img class="gshot" src="{_CVGSEC[k]}" alt="가는 길" loading="lazy">' if k in _CVGSEC else '')   # 12/15 몹 사냥 자리도 확대 지도
     b=next(b for b in CVM['bosses'] if b['no']==v)
     _gi=f'<img class="gshot" src="{_CVGIMG[v]}" alt="{esc(b["n"])} 가는 길" loading="lazy">' if v in _CVGIMG else ''
     return _gi and (_cvloc_main(v,b)+_gi) or _cvloc_main(v,b)

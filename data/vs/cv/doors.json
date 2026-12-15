@@ -58,6 +58,27 @@
    ],
    "dest_n": "성문 앞 다리 아래 물길 · 대시",
    "doors": []
+  },
+  {
+   "out": "/assets/vs/cv/g/g_brauner.jpg",
+   "sec": "tp_brauner",
+   "from": "auto",
+   "dest": [
+    94.96,
+    79.9
+   ],
+   "dbox": [
+    [
+     92.4,
+     76.57
+    ],
+    [
+     98.06,
+     83.22
+    ]
+   ],
+   "dest_n": "미술관 · 피 묻은 그림",
+   "doors": []
   }
  ]
 }
