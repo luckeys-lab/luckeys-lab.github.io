@@ -10,11 +10,16 @@ import numpy as np,heapq
 from scipy import ndimage
 WALL=np.load('/tmp/otc/c2/walls.npy');GH,GW=WALL.shape
 DT=ndimage.distance_transform_edt(~WALL)
-def gpath(a,b):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (벽에 가까울수록 비쌈) · 무늬 벽은 지나감
+ZL=np.load('/tmp/otc/c2/z7lab.npy')   # 12/15 제이: 구역 사이는 게임에서 막혀 있음 (포탈로만 이동) → 길은 목적지 구역 안에서만
+def zone_of(p,r=6):
+    y,x=(min(GH-1,int(p[1]/100*GH)),min(GW-1,int(p[0]/100*GW)))
+    w=ZL[max(0,y-r):y+r+1,max(0,x-r):x+r+1];v=w[w>0]
+    return int(np.bincount(v).argmax()) if len(v) else 0
+def gpath(a,b,zz=None):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (벽에 가까울수록 비쌈) · 무늬 벽은 지나감
     cell=lambda p:(min(GH-1,int(p[1]/100*GH)),min(GW-1,int(p[0]/100*GW)))
     R0=30
     def near(c):
-        ys,xs=np.where(~WALL[max(0,c[0]-R0):c[0]+R0+1,max(0,c[1]-R0):c[1]+R0+1]);k=np.argmin((ys-min(R0,c[0]))**2+(xs-min(R0,c[1]))**2);return (max(0,c[0]-R0)+ys[k],max(0,c[1]-R0)+xs[k])
+        OK=(~WALL)&((ZL==zz) if zz else True);ys,xs=np.where(OK[max(0,c[0]-R0):c[0]+R0+1,max(0,c[1]-R0):c[1]+R0+1]);k=np.argmin((ys-min(R0,c[0]))**2+(xs-min(R0,c[1]))**2);return (max(0,c[0]-R0)+ys[k],max(0,c[1]-R0)+xs[k])
     s,t=near(cell(a)),near(cell(b));D={s:0};P={};q=[(0,s)]
     while q:
         d,u=heapq.heappop(q)
@@ -22,7 +27,7 @@ def gpath(a,b):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (벽에 �
         if d>D.get(u,1e18):continue
         for dy,dx in((1,0),(-1,0),(0,1),(0,-1)):
             v=(u[0]+dy,u[1]+dx)
-            if 0<=v[0]<GH and 0<=v[1]<GW and not WALL[v]:
+            if 0<=v[0]<GH and 0<=v[1]<GW and not WALL[v] and (not zz or ZL[v]==zz):
                 nd=d+1+6/(DT[v]+0.5)
                 if nd<D.get(v,1e18):D[v]=nd;P[v]=u;heapq.heappush(q,(nd,v))
     L=[t]
@@ -45,7 +50,7 @@ def landmarks(d,box,scale,skip=None):   # 12/15 제이: 주변 보스 소환진 
             import re as _re;nm=_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()
             d.text((x+11,y-12),f"#{b['no']} {nm}",font=f,fill=(255,200,200),stroke_width=3,stroke_fill=(0,0,0))
 def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈'):
-    seg=gpath(start_pos,next(x for x in M['bosses'] if x['no']==to)['pos'])
+    _bp=next(x for x in M['bosses'] if x['no']==to)['pos'];seg=gpath(start_pos,_bp,zone_of(_bp))
     b=next(x for x in M['bosses'] if x['no']==to);end=px(b['pos'])
     xs=[px(p)[0] for p in seg]+[end[0]];ys=[px(p)[1] for p in seg]+[end[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
@@ -74,12 +79,13 @@ def guide2(g,pad=90,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 �
         import math;best=None
         for p in M['pins']:
             if p['k'] not in('gate','st'):continue
-            try:sg=gpath(p['pos'],g['dest'])
+            if zone_of(p['pos'])!=zone_of(g['dest']):continue   # 12/15 같은 구역 포탈만
+            try:sg=gpath(p['pos'],g['dest'],zone_of(g['dest']))
             except Exception:continue
             L=sum(math.hypot((b[0]-a[0])*W/100,(b[1]-a[1])*H/100) for a,b in zip(sg,sg[1:]))
             if best is None or L<best[0]:best=(L,p)
         g=dict(g,**{'from':best[1]['pos'],'from_n':'출발 · 포탈' if best[1]['k']=='gate' else '출발 · 시작 지점'})
-    seg=gpath(g['from'],g['dest']);b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
+    seg=gpath(g['from'],g['dest'],zone_of(g['dest']));b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
     xs=[px(p)[0] for p in seg]+[b0[0],b1[0]];ys=[px(p)[1] for p in seg]+[b0[1],b1[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
     im=BG.crop(box).resize(((box[2]-box[0])*scale,(box[3]-box[1])*scale),Image.NEAREST)
@@ -111,7 +117,8 @@ AUTO={}
 for no in sorted(set(json.load(open('/tmp/cvloc_nos.json')))-done):
     bp=next(x for x in M['bosses'] if x['no']==no)['pos'];best=None
     for sp,sn in STARTS:
-        try:seg=gpath(sp,bp)
+        if zone_of(sp)!=zone_of(bp):continue   # 12/15 같은 구역 포탈만
+        try:seg=gpath(sp,bp,zone_of(bp))
         except Exception:continue
         L=plen(seg)
         if best is None or L<best[0]:best=(L,sp,sn)

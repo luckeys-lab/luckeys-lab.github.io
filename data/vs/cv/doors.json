@@ -79,6 +79,27 @@
    ],
    "dest_n": "미술관 · 피 묻은 그림",
    "doors": []
+  },
+  {
+   "out": "/assets/vs/cv/g/g_axearmor.jpg",
+   "sec": "tp_axearmor",
+   "from": "auto",
+   "dest": [
+    93.29,
+    46.68
+   ],
+   "dbox": [
+    [
+     87.9,
+     33.57
+    ],
+    [
+     98.76,
+     59.79
+    ]
+   ],
+   "dest_n": "강시 · 엘리고르 사이 · 액스 아머",
+   "doors": []
   }
  ]
 }
