@@ -57,12 +57,12 @@ def guide(out,to,start_pos,doors,pad=70,scale=2):
     d.text((x-40,y+34),f'#{to} {b["n"]}',font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     if im.width>1200:im=im.resize((1200,int(im.height*1200/im.width)),Image.LANCZOS)
     im.save(R+out,quality=85);print(out,im.size)
-def guide2(g,pad=60,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 공략 (페리맨 = 도개교 아래 강) · 출발 → 길 → 하늘색 박스
+def guide2(g,pad=70,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 공략 (페리맨 = 도개교 아래 강) · 출발 → 길 → 하늘색 박스
     seg=gpath(g['from'],g['dest']);b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
     xs=[px(p)[0] for p in seg]+[b0[0],b1[0]];ys=[px(p)[1] for p in seg]+[b0[1],b1[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
     im=BG.crop(box).resize(((box[2]-box[0])*scale,(box[3]-box[1])*scale),Image.NEAREST)
-    from PIL import ImageEnhance;im=ImageEnhance.Brightness(im).enhance(1.5);d=ImageDraw.Draw(im)
+    from PIL import ImageEnhance;im=ImageEnhance.Brightness(im).enhance(2.4);d=ImageDraw.Draw(im)
     tr=lambda p:((px(p)[0]-box[0])*scale,(px(p)[1]-box[1])*scale)
     L=[tr(p) for p in seg]
     d.line(L,fill=(0,0,0),width=11,joint='curve');d.line(L,fill=(255,214,90),width=6,joint='curve')
