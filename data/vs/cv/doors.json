@@ -109,6 +109,27 @@
    ],
    "dest_n": "액스 아머 방",
    "doors": []
+  },
+  {
+   "out": "/assets/vs/cv/g/g_frozenshade.jpg",
+   "sec": "tp_frozenshade",
+   "from": "auto",
+   "dest": [
+    61.66,
+    87.41
+   ],
+   "dbox": [
+    [
+     59.19,
+     85.31
+    ],
+    [
+     63.96,
+     95.8
+    ]
+   ],
+   "dest_n": "요아힘 방 · 프로즌 셰이드 (북쪽 입구)",
+   "doors": []
   }
  ],
  "blocks": [

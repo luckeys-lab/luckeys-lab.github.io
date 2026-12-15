@@ -1133,7 +1133,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_cavetroll':([],'동굴 트롤 대량 처치 (숫자 확인 중)',1,[],[]),
  'tp_fleaman':([],'벼룩맨 대량 처치 (숫자 확인 중)',1,[],[]),
  'tp_axearmor':([],'원반 + 파마산 보호구 → 스텔라 블레이드 진화 → 액스 아머만 나오는 방 입장 → 스텔라 블레이드를 벽 따라 굴려 한 판에 액스 아머 100마리 처치 (보스 아님)',0,[],['TP_DISCUS1', 'PARMA']),   # 12/15 제이: 올록스 보스로 잘못 안내했던 것 고침
- 'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 진화 → 얼음 동굴 프로즌 셰이드 대량 처치',0,[],['TP_GUN1', 'DOMINION']),
+ 'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 → 주얼 건 진화 · 록 라이엇 + 돌가면 → 젬마 토르포 진화 (둘 중 하나 · 확인 중) → 🌀 거대 뱀 게이트 포탈 → 동쪽으로 이동 → 해골 마크(#29 요아힘) 위쪽 입구에서 아래로 입장 → 그 방에서 프로즌 셰이드 대량 처치',0,[],[]),   # 12/15 제이
  'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
  'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'샬롯 & 조나단 (또는 조나단 & 샬롯)으로 케레멧 보스 처치',0,[],[]),
  'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
@@ -1148,7 +1148,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
-_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':('img',5),'tp_sniper':28,'tp_brauner':('z',7,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1)}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
+_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':('img',5),'tp_frozenshade':('img',6),'tp_sniper':28,'tp_brauner':('z',7,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1)}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
 _CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'to' in g}
 _CVGIMG.update({int(k):v for k,v in json.loads((D/'cv/gauto.json').read_text(encoding='utf-8')).items()})   # 12/15 제이: 보스 비밀 전부 확대 지도 (가장 가까운 포탈에서)
 _CVGSEC={g['sec']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'sec' in g}   # 12/14 자리로 가는 공략 그림 (페리맨)
