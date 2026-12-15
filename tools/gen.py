@@ -1150,6 +1150,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
 _CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':27,'tp_sniper':28,'tp_brauner':('z',2,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1)}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
 _CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'to' in g}
+_CVGIMG.update({int(k):v for k,v in json.loads((D/'cv/gauto.json').read_text(encoding='utf-8')).items()})   # 12/15 제이: 보스 비밀 전부 확대 지도 (가장 가까운 포탈에서)
 _CVGSEC={g['sec']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'sec' in g}   # 12/14 자리로 가는 공략 그림 (페리맨)
 _CVZB={n:z['z'] for z in json.loads((D/'cv/zones7.json').read_text(encoding='utf-8'))['zones'] for n in z['bosses']}
 def _cvloc(k):

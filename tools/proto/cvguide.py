@@ -35,13 +35,13 @@ def gpath(a,b):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (벽에 �
         i=int(np.argmax(ds))
         return rdp(pts[:i+1],eps)[:-1]+rdp(pts[i:],eps) if ds[i]>eps else [pts[0],pts[-1]]
     return [[x/GW*100,y/GH*100] for y,x in rdp(L,2.5)]
-def guide(out,to,start_pos,doors,pad=70,scale=2):
+def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈'):
     seg=gpath(start_pos,next(x for x in M['bosses'] if x['no']==to)['pos'])
     b=next(x for x in M['bosses'] if x['no']==to);end=px(b['pos'])
     xs=[px(p)[0] for p in seg]+[end[0]];ys=[px(p)[1] for p in seg]+[end[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
     im=BG.crop(box).resize(((box[2]-box[0])*scale,(box[3]-box[1])*scale),Image.NEAREST)
-    im=Image.blend(im,Image.new('RGB',im.size,(0,0,0)),0.2);d=ImageDraw.Draw(im)
+    from PIL import ImageEnhance;im=ImageEnhance.Brightness(im).enhance(2.2);d=ImageDraw.Draw(im)   # 12/15 제이: 밝게
     tr=lambda p:((px(p)[0]-box[0])*scale,(px(p)[1]-box[1])*scale)
     L=[tr(p) for p in seg]
     d.line(L,fill=(0,0,0),width=11,joint='curve');d.line(L,fill=(255,214,90),width=6,joint='curve')
@@ -49,12 +49,14 @@ def guide(out,to,start_pos,doors,pad=70,scale=2):
         n=max(1,int(((c[0]-a[0])**2+(c[1]-a[1])**2)**.5//14))
         for k in range(0,n,2):d.line([(a[0]+(c[0]-a[0])*k/n,a[1]+(c[1]-a[1])*k/n),(a[0]+(c[0]-a[0])*(k+1)/n,a[1]+(c[1]-a[1])*(k+1)/n)],fill=(240,120,30),width=3)
     f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',24,index=1) if __import__('os').path.exists('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc') else ImageFont.load_default()
-    x,y=L[0];d.ellipse((x-11,y-11,x+11,y+11),fill=(60,140,255),outline=(255,255,255),width=3);d.text((x-20,y+14),'출발 · 포탈',font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
+    x,y=L[0];d.ellipse((x-11,y-11,x+11,y+11),fill=(60,140,255),outline=(255,255,255),width=3);d.text((x-20,y+14),start_n,font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     for dd in doors:   # 🚪 무늬 벽
         x,y=tr(dd['pos']);d.rectangle((x-14,y-14,x+14,y+14),fill=(150,60,200),outline=(255,255,255),width=3);d.text((x+18,y-34),'무늬 벽 통과',font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     x,y=((end[0]-box[0])*scale,(end[1]-box[1])*scale)
     d.rectangle((x-30,y-30,x+30,y+30),outline=(20,30,60),width=9);d.rectangle((x-30,y-30,x+30,y+30),outline=(120,210,255),width=5);d.rectangle((x-24,y-24,x+24,y+24),outline=(255,255,255),width=2)
-    d.text((x-40,y+34),f'#{to} {b["n"]}',font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
+    import re as _re;lab=f'#{to} '+_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()   # 12/15 영어 이름 뗌
+    tw=d.textlength(lab,font=f);lx=min(max(4,x-tw/2),im.width-tw-6);ly=y+34 if y+70<im.height else y-70
+    d.text((lx,ly),lab,font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     if im.width>1200:im=im.resize((1200,int(im.height*1200/im.width)),Image.LANCZOS)
     im.save(R+out,quality=85);print(out,im.size)
 def guide2(g,pad=70,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 공략 (페리맨 = 도개교 아래 강) · 출발 → 길 → 하늘색 박스
@@ -79,3 +81,20 @@ def guide2(g,pad=70,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 �
 for g in DOOR['guides']:
     if 'dest' in g:guide2(g)
     else:guide(g['out'],g['to'],g['from'],[x for x in DOOR['doors'] if x['id'] in g['doors']])
+
+# 12/15 제이: 위치가 필요한 비밀 = 전부 확대 지도 · 보스 = 가장 가까운 포탈(또는 시작 지점)에서 출발
+import math
+def plen(seg):return sum(math.hypot((b[0]-a[0])*W/100,(b[1]-a[1])*H/100) for a,b in zip(seg,seg[1:]))
+STARTS=[(p['pos'],'출발 · 포탈') for p in M['pins'] if p['k']=='gate']+[(p['pos'],'출발 · 시작 지점') for p in M['pins'] if p['k']=='st']
+done={g['to'] for g in DOOR['guides'] if 'to' in g}
+AUTO={}
+for no in sorted(set(json.load(open('/tmp/cvloc_nos.json')))-done):
+    bp=next(x for x in M['bosses'] if x['no']==no)['pos'];best=None
+    for sp,sn in STARTS:
+        try:seg=gpath(sp,bp)
+        except Exception:continue
+        L=plen(seg)
+        if best is None or L<best[0]:best=(L,sp,sn)
+    if not best:print('길 없음',no);continue
+    out=f'/assets/vs/cv/g/g_b{no}.jpg';guide(out,no,best[1],[],start_n=best[2]);AUTO[no]=out
+json.dump(AUTO,open(R+'/data/vs/cv/gauto.json','w'),ensure_ascii=False)
