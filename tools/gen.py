@@ -929,13 +929,15 @@ def _mtab(ms,lb):
 # 🦇 캐슬바니아 지도 (11/30 · data/vs/cv/map.json ← tools/proto/cvmap.py · 위치 = 게임 맵 데이터(tp_castledraculanew) · 보스 번호 = 위키 지도 순서 · 단계 = 게임 데이터 requiresItem)
 CVM=json.loads((D/'cv/map.json').read_text(encoding='utf-8'))
 CVDOOR=json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))   # 12/14 제이: 무늬 벽(통과) · 공략 확대 지도 (tools/proto/cvguide.py)
+_GATENO=json.loads((D/'cv/gates.json').read_text(encoding='utf-8'))['gates']   # 12/15 제이: 🌀N = N번 타면 도착 · 0 = 시작 포탈
+def _gno(pos):return min(_GATENO,key=lambda q:(q['pos'][0]-pos[0])**2+(q['pos'][1]-pos[1])**2)['no']
 CVM['pins']+=[{'k':'door','n':d['n'],'pos':d['pos'],'ph':0,'ic':d.get('ic','🚪')} for d in CVDOOR['doors']]
 _PHN=['📖 본편','🌙 에필로그 · 블랙 디스크 후','🔷 에필로그 · 켜켜히 쌓인 비밀 후']
 def _cvpin(o):
     k=o['k'];ph=o.get('ph',0);t=o.get('t');pop=f' data-pop="{t}"' if t and t in items else ''
     if k=='st':return f'<span class="bpin bst" data-ph="0" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">⭐</span>'
     if k=='door':return f'<span class="bpin cdoor" data-ph="0" title="{esc(o.get("n","무늬 벽 (통과)"))}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>{o.get("ic","🚪")}</i></span>'
-    if k=='gate':return f'<span class="bpin cgate" data-ph="0" title="순간이동 포탈" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>🌀</i></span>'
+    if k=='gate':_n=_gno(o['pos']);return f'<span class="bpin cgate" data-ph="0" title="{"시작 포탈" if not _n else f"🌀{_n} 포탈 · {_n}번 타면 도착"}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%"><i>🌀</i>'+(f'<em class="cgn">{_n}</em>' if _n else '')+'</span>'
     ic=o.get('i') or items.get(t,{}).get('i')
     img=f'<img src="{ic}" alt="">' if ic else '<i>📍</i>'
     cls={'cof':' bcof','rel':' brel','yel':' byel'}.get(k,'')
@@ -982,7 +984,7 @@ def _czpin(p):
     return f'<span class="bpin"{pop} title="{esc(p["n"])}" style="left:{p["pos"][0]}%;top:{p["pos"][1]}%">'+(f'<img src="{ic}" alt="">' if ic else '<i>📍</i>')+'</span>'
 def _czview(z):
     zm=ZM[z['z']-1];bs=''.join(f'<span class="bpin cboss" data-pop="{_CB[b["no"]]["t"]}" title="#{b["no"]} {esc(_CB[b["no"]]["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">'+(f'<img src="{_CB[b["no"]]["i"]}" alt="">' if _CB[b["no"]]['i'] else '<i>💀</i>')+f'<b>{b["no"]}</b></span>' for b in zm['bosses'])
-    gs=''.join(f'<span class="bpin cgate" title="{esc(g["n"])}" style="left:{g["pos"][0]}%;top:{g["pos"][1]}%"><i>🌀</i>'+(f'<em class="cgl">출발</em>' if g['n']==zm['from'] else '')+'</span>' for g in zm['gates'])
+    gs=''.join(f'<span class="bpin cgate" title="{esc(g["n"])}" style="left:{g["pos"][0]}%;top:{g["pos"][1]}%"><i>🌀</i>'+(f'<em class="cgn">{zm["z"]-1}</em>' if zm["z"]>1 else '')+(f'<em class="cgl">출발</em>' if g['n']==zm['from'] else '')+'</span>' for g in zm['gates'])
     return f'<div class="czw"><img src="{zm["img"]}" alt="{z["z"]}구역 지도" loading="lazy" width="{zm["w"]}" height="{zm["h"]}">{gs}{"".join(_czpin(p) for p in zm["pins"])}{bs}</div>'
 def _fmin(wh):
     bi=[w for w in wh if w[0]!='모든 구역'];al=sorted(set(m for _,ms in wh for m in ms));cm=sorted(set.intersection(*[set(ms) for _,ms in bi])) if bi else []
@@ -1127,17 +1129,17 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_celia':([],'볼 루미나시오 + 볼 움브라 최대 → 대학 진화',0,[],['TP_LIGHT1', 'TP_DARK1']),
  'tp_graham':([],'성 초반 보스 14마리 한 번씩 처치 (여러 판 누적 · 시작 지점에서 가까운 순): ① 스톤 로즈 (#1) · ② 빅 배트 (#3) · ③ 베히모스 (#2) · ④ 자이언트 메두사 헤드 (#4) · ⑤ 슬로그라 & 가이본 (#5) · ⑥ 브라큐우라 (#13) · ⑦ 크리처 (#19) · ⑧ 게고스 (#8) · ⑨ 도플갱어 (#6) · ⑩ 파라노이아 (#9) · ⑪ 제피르 (#11) · ⑫ 블랙모어 (#10) · ⑬ 아바돈 (#12) · ⑭ 꼭두각시의 달인 (#7) → 📚 켜켜이 쌓인 비밀 유물을 얻은 뒤 그중 하나를 다시 처치 → 해금',0,[],[]),   # 12/15 제이 · gamejay (초반 보스 14) · 세이브엔 보스별 총 처치 수만 남음
  'tp_joachim':(['TP_SARA'],'요아힘 보스 처치',0,[],[]),
- 'tp_walter':(['TP_RINALDO'],'🌀 4구역 포탈 → 🚪 건물 왼쪽 무늬 벽 통과 → 다리 따라 이동 → 발터 보스 처치',0,[],[]),   # 12/15 제이: 비밀 길 안내
+ 'tp_walter':(['TP_RINALDO'],'🌀3 포탈 → 🚪 건물 왼쪽 무늬 벽 통과 → 다리 따라 이동 → 발터 보스 처치',0,[],[]),   # 12/15 제이: 비밀 길 안내
  'tp_carmilla':([],'헥스 + 미치광이의 두개골 → 악몽 진화 → 카밀라 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
  'tp_olrox':([],'마스터 사서에게 다크 리프트 구매 → 올록스 보스 처치',0,[],['TP_DARKRIFT']),
  'tp_cavetroll':([],'동굴 트롤 대량 처치 (숫자 확인 중)',1,[],[]),
  'tp_fleaman':([],'벼룩맨 대량 처치 (숫자 확인 중)',1,[],[]),
  'tp_axearmor':([],'원반 + 파마산 보호구 → 스텔라 블레이드 진화 → 액스 아머만 나오는 방 입장 → 스텔라 블레이드를 벽 따라 굴려 한 판에 액스 아머 100마리 처치 (보스 아님)',0,[],['TP_DISCUS1', 'PARMA']),   # 12/15 제이: 올록스 보스로 잘못 안내했던 것 고침
- 'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 → 주얼 건 진화 · 록 라이엇 + 돌가면 → 젬마 토르포 진화 (둘 중 하나 · 확인 중) → 🌀 거대 뱀 게이트 포탈 → 동쪽으로 이동 → 해골 마크(#29 요아힘) 위쪽 입구에서 아래로 입장 → 그 방에서 프로즌 셰이드 대량 처치',0,[],[]),   # 12/15 제이
+ 'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 → 주얼 건 진화 · 록 라이엇 + 돌가면 → 젬마 토르포 진화 (둘 중 하나 · 확인 중) → 🌀5 포탈 (거대 뱀 게이트) → 동쪽으로 이동 → 해골 마크(#29 요아힘) 위쪽 입구에서 아래로 입장 → 그 방에서 프로즌 셰이드 대량 처치',0,[],[]),   # 12/15 제이
  'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
  'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'샬롯 & 조나단 (또는 조나단 & 샬롯)으로 케레멧 보스 처치',0,[],[]),
  'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
- 'tp_blackmore':(['TP_BARLOWE'],'🌀 4구역 포탈 → 로드맵 따라 이동 → 🚪 무늬 벽 통과 → 블랙모어 처치',0,[],[]),
+ 'tp_blackmore':(['TP_BARLOWE'],'🌀3 포탈 → 로드맵 따라 이동 → 🚪 무늬 벽 통과 → 블랙모어 처치',0,[],[]),
  'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
  'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[],[]),
  'tp_galamoth':([],'도미누스의 분노 · 도미누스의 증오 · 도미누스의 고뇌 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),

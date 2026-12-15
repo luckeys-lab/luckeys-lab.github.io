@@ -42,6 +42,9 @@ def gpath(a,b,zz=None):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (
         i=int(np.argmax(ds))
         return rdp(pts[:i+1],eps)[:-1]+rdp(pts[i:],eps) if ds[i]>eps else [pts[0],pts[-1]]
     return [[x/GW*100,y/GH*100] for y,x in rdp(L,2.5)]
+GATES=json.load(open(R+'/data/vs/cv/gates.json'))['gates']   # 12/15 포탈 번호
+def gno(pos):return min(GATES,key=lambda q:(q['pos'][0]-pos[0])**2+(q['pos'][1]-pos[1])**2)['no']
+def gname(pos):n=gno(pos);return '시작 포탈' if n==0 else f'포탈 {n}'
 ITEMS=json.load(open(R+'/data/vs/items.json',encoding='utf-8'));ITEMS=ITEMS.get('items',ITEMS)
 _ICC={}
 def _icon(path,sz):
@@ -77,7 +80,7 @@ def landmarks(d,box,scale,skip=None,im=None,start=None):   # 12/15 제이: 이�
         if p['k']=='gate' and start and math.hypot(x-start[0],y-start[1])<30:continue   # 출발 포탈은 이미 표시
         if p['k']=='gate':
             d.ellipse((x-12,y-12,x+12,y+12),outline=(0,0,0),width=6);d.ellipse((x-12,y-12,x+12,y+12),outline=(120,200,255),width=4)
-            d.text((x+14,y-12),'포탈',font=f,fill=(190,230,255),stroke_width=3,stroke_fill=(0,0,0));continue
+            d.text((x+14,y-12),gname(p['pos']),font=f,fill=(190,230,255),stroke_width=3,stroke_fill=(0,0,0));continue
         if p['k'] in ('st',):continue
         if not paste(_pinicon(p),x,y,40):
             d.ellipse((x-7,y-7,x+7,y+7),fill=(255,210,80),outline=(0,0,0),width=2)
@@ -127,7 +130,7 @@ def guide2(g,pad=90,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 �
                 L=sum(math.hypot((b[0]-a[0])*W/100,(b[1]-a[1])*H/100) for a,b in zip(sg,sg[1:]))
                 if best is None or L<best[0]:best=(L,p,same)
             if best:break
-        g=dict(g,**{'_same':best[2],'from':best[1]['pos'],'from_n':'출발 · 포탈' if best[1]['k']=='gate' else '출발 · 시작 지점'})
+        g=dict(g,**{'_same':best[2],'from':best[1]['pos'],'from_n':'출발 · '+gname(best[1]['pos']) if best[1]['k']=='gate' else '출발 · 시작 지점'})
     seg=gpath(g['from'],g['dest'],zone_of(g['dest']) if g.get('_same',True) else None);b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
     xs=[px(p)[0] for p in seg]+[b0[0],b1[0]];ys=[px(p)[1] for p in seg]+[b0[1],b1[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
@@ -149,12 +152,12 @@ def guide2(g,pad=90,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 �
     im.save(R+g['out'],quality=85);print(g['out'],im.size)
 for g in DOOR['guides']:
     if 'dest' in g:guide2(g)
-    else:guide(g['out'],g['to'],g['from'],[x for x in DOOR['doors'] if x['id'] in g['doors']])
+    else:guide(g['out'],g['to'],g['from'],[x for x in DOOR['doors'] if x['id'] in g['doors']],start_n='출발 · '+gname(g['from']))
 
 # 12/15 제이: 위치가 필요한 비밀 = 전부 확대 지도 · 보스 = 가장 가까운 포탈(또는 시작 지점)에서 출발
 import math
 def plen(seg):return sum(math.hypot((b[0]-a[0])*W/100,(b[1]-a[1])*H/100) for a,b in zip(seg,seg[1:]))
-STARTS=[(p['pos'],'출발 · 포탈') for p in M['pins'] if p['k']=='gate']+[(p['pos'],'출발 · 시작 지점') for p in M['pins'] if p['k']=='st']
+STARTS=[(p['pos'],'출발 · '+gname(p['pos'])) for p in M['pins'] if p['k']=='gate']+[(p['pos'],'출발 · 시작 지점') for p in M['pins'] if p['k']=='st']
 done={g['to'] for g in DOOR['guides'] if 'to' in g}
 AUTO={}
 for no in sorted(set(json.load(open('/tmp/cvloc_nos.json')))-done):
