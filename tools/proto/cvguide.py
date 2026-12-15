@@ -1,6 +1,6 @@
 # 12/14 제이: 비밀 · 해금 공략 확대 지도 (성 원본에서 잘라 크게 · 로드맵 + 🚪 무늬 벽 + 도착 하늘색 박스)
 # basic §4 해금 공략 그림 = 출발 → 큰길 → 가지 → 목적지 그 길 하나 · 왕복 X
-import json
+import json,math
 from PIL import Image,ImageDraw,ImageFont
 R='/home/claude/luckeys-lab.github.io'
 M=json.load(open(R+'/data/vs/cv/map.json'));BG=Image.open(R+'/assets/vs/cv/castle.jpg').convert('RGB');W,H=BG.size
@@ -42,15 +42,54 @@ def gpath(a,b,zz=None):   # 12/14: 포탈 → 목적지 · 통로 가운데로 (
         i=int(np.argmax(ds))
         return rdp(pts[:i+1],eps)[:-1]+rdp(pts[i:],eps) if ds[i]>eps else [pts[0],pts[-1]]
     return [[x/GW*100,y/GH*100] for y,x in rdp(L,2.5)]
-def landmarks(d,box,scale,skip=None):   # 12/15 제이: 주변 보스 소환진 = 이정표 (작은 빨간 동그라미 + 번호)
+ITEMS=json.load(open(R+'/data/vs/items.json',encoding='utf-8'));ITEMS=ITEMS.get('items',ITEMS)
+_ICC={}
+def _icon(path,sz):
+    k=(path,sz)
+    if k not in _ICC:
+        try:
+            im=Image.open(R+path).convert('RGBA');im.thumbnail((sz,sz),Image.NEAREST if max(im.size)<sz else Image.LANCZOS)
+            if max(im.size)<sz:im=im.resize((im.width*sz//max(im.size),im.height*sz//max(im.size)),Image.NEAREST)
+            _ICC[k]=im
+        except Exception:_ICC[k]=None
+    return _ICC[k]
+def _pinicon(p):
+    if p.get('i'):return p['i']
+    t=p.get('t','')
+    for k in (t,'DW_'+t,'CH_'+t):
+        if k in ITEMS and ITEMS[k].get('i'):return ITEMS[k]['i']
+    return None
+def landmarks(d,box,scale,skip=None,im=None,start=None):   # 12/15 제이: 이정표 = 게임 일시정지 지도처럼 보스 · 스킬 · 관 · 반지 · 유물 · 포탈
     f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',18,index=1)
-    for b in M['bosses']:
+    Wd,Hd=(box[2]-box[0])*scale,(box[3]-box[1])*scale
+    def inb(pos):
+        x,y=px(pos);x,y=(x-box[0])*scale,(y-box[1])*scale
+        return (x,y) if 14<x<Wd-14 and 14<y<Hd-14 else None
+    def paste(path,x,y,sz):
+        ic=_icon(path,sz) if path else None
+        if ic is None or im is None:return False
+        bg=Image.new('RGBA',(ic.width+6,ic.height+6),(0,0,0,150));im.paste(bg,(int(x-ic.width/2-3),int(y-ic.height/2-3)),bg)
+        im.paste(ic,(int(x-ic.width/2),int(y-ic.height/2)),ic);return True
+    for p in M['pins']:   # 스킬 · 관 · 반지 · 유물 · 포탈
+        q=inb(p['pos'])
+        if not q:continue
+        x,y=q
+        if p['k']=='gate' and start and math.hypot(x-start[0],y-start[1])<30:continue   # 출발 포탈은 이미 표시
+        if p['k']=='gate':
+            d.ellipse((x-12,y-12,x+12,y+12),outline=(0,0,0),width=6);d.ellipse((x-12,y-12,x+12,y+12),outline=(120,200,255),width=4)
+            d.text((x+14,y-12),'포탈',font=f,fill=(190,230,255),stroke_width=3,stroke_fill=(0,0,0));continue
+        if p['k'] in ('st',):continue
+        if not paste(_pinicon(p),x,y,40):
+            d.ellipse((x-7,y-7,x+7,y+7),fill=(255,210,80),outline=(0,0,0),width=2)
+    import re as _re
+    for b in M['bosses']:   # 보스 소환진
         if b['no']==skip:continue
-        x,y=px(b['pos']);x,y=(x-box[0])*scale,(y-box[1])*scale
-        if 8<x<(box[2]-box[0])*scale-8 and 8<y<(box[3]-box[1])*scale-8:
+        q=inb(b['pos'])
+        if not q:continue
+        x,y=q;nm=_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()
+        if not paste(b.get('i'),x,y,46):
             d.ellipse((x-9,y-9,x+9,y+9),outline=(0,0,0),width=5);d.ellipse((x-9,y-9,x+9,y+9),outline=(255,90,90),width=3)
-            import re as _re;nm=_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()
-            d.text((x+11,y-12),f"#{b['no']} {nm}",font=f,fill=(255,200,200),stroke_width=3,stroke_fill=(0,0,0))
+        d.text((x+26,y-12),f"#{b['no']} {nm}",font=f,fill=(255,200,200),stroke_width=3,stroke_fill=(0,0,0))
 def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈',same=True):
     _bp=next(x for x in M['bosses'] if x['no']==to)['pos'];seg=gpath(start_pos,_bp,zone_of(_bp) if same else None)
     b=next(x for x in M['bosses'] if x['no']==to);end=px(b['pos'])
@@ -68,7 +107,7 @@ def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈',same
     x,y=L[0];d.ellipse((x-11,y-11,x+11,y+11),fill=(60,140,255),outline=(255,255,255),width=3);d.text((x-20,y+14),start_n,font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
     for dd in doors:   # 🚪 무늬 벽
         x,y=tr(dd['pos']);d.rectangle((x-14,y-14,x+14,y+14),fill=(150,60,200),outline=(255,255,255),width=3);d.text((x+18,y-34),'무늬 벽 통과',font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
-    landmarks(d,box,scale,skip=to)
+    landmarks(d,box,scale,skip=to,im=im,start=L[0]);d=ImageDraw.Draw(im)
     x,y=((end[0]-box[0])*scale,(end[1]-box[1])*scale)
     d.rectangle((x-30,y-30,x+30,y+30),outline=(20,30,60),width=9);d.rectangle((x-30,y-30,x+30,y+30),outline=(120,210,255),width=5);d.rectangle((x-24,y-24,x+24,y+24),outline=(255,255,255),width=2)
     import re as _re;lab=f'#{to} '+_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()   # 12/15 영어 이름 뗌
@@ -101,7 +140,7 @@ def guide2(g,pad=90,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 �
     for k in range(0,n,2):d.line([(a0[0]+(e[0]-a0[0])*k/n,a0[1]+(e[1]-a0[1])*k/n),(a0[0]+(e[0]-a0[0])*(k+1)/n,a0[1]+(e[1]-a0[1])*(k+1)/n)],fill=(240,120,30),width=7)
     import math;ang=math.atan2(e[1]-a0[1],e[0]-a0[0]);d.polygon([e,(e[0]-22*math.cos(ang-0.5),e[1]-22*math.sin(ang-0.5)),(e[0]-22*math.cos(ang+0.5),e[1]-22*math.sin(ang+0.5))],fill=(240,120,30))
     f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',24,index=1)
-    landmarks(d,box,scale)
+    landmarks(d,box,scale,im=im,start=L[0]);d=ImageDraw.Draw(im)
     a,c=tr(g['dbox'][0]),tr(g['dbox'][1])
     d.rectangle((a[0],a[1],c[0],c[1]),outline=(20,30,60),width=9);d.rectangle((a[0],a[1],c[0],c[1]),outline=(120,210,255),width=5)
     d.text((a[0],a[1]-36),g['dest_n'],font=f,fill=(255,255,255),stroke_width=3,stroke_fill=(0,0,0))
