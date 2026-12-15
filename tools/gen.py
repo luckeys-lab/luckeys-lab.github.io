@@ -69,7 +69,7 @@ def _DSB(g):
     if not rd:return f'<!--SPLX:{g}-->'   # 12/14 제이: 비밀 페이지 → 해금 목록으로 합침 · 주문만 있는 DLC
     def row(r):
         rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
+        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',r['id'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
     return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div><!--SPL:{g}-->'+chr(10).join(row(r) for r in rd)+'</div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
@@ -170,7 +170,7 @@ def _chipify0(h,g='b'):
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
-OYEOK_N={('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
+OYEOK_N={('sec','tp_keremet'):[('2분','2명')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
 def oyeok(g,n,L=None):
     L=L or OYEOK_N.get((g,n))
     if not L:return ''
@@ -238,7 +238,7 @@ def _bdtip(u):   # 12/9 제이: 해금 문구에 보스 드랍 무기 → 드랍
         it=items.get('DW_'+w) or items.get(w)
         if it and it['n'] in u['text']:
             z=_Z7[n];f=f'assets/vs/cv/u/z{z}_b{n:02d}.jpg'
-            out.append(f'🎁 <span class="pop" data-pop="{"DW_"+w if "DW_"+w in items else w}"><img class="ic" src="{it.get("i","")}" alt="">{esc(it["n"])}</span> 드랍 ← <b>{n}번 {esc(_CB7[n]["n"])}</b><br>📍 <a href="/vs/map.html#cz{z}"><b>{z}구역</b></a> · 🌀 <b>{esc(_ZM7[z-1]["from"])}</b>에서 출발 → <b>{n}번 {esc(_CB7[n]["n"])}</b>'
+            out.append(f'🎁 <span class="pop" data-pop="{"DW_"+w if "DW_"+w in items else w}"><img class="ic" src="{it.get("i","")}" alt="">{esc(it["n"])}</span> 드랍 ← <b>{n}번 {esc(_CB7[n]["n"])}</b><br>📍 <a href="/vs/map.html#cz{z}"><b>{z-1}구역</b></a> · 🌀 <b>{esc(_ZM7[z-1]["from"])}</b>에서 출발 → <b>{n}번 {esc(_CB7[n]["n"])}</b>'
                 +(f'<a class="ucrop wide" href="/vs/map.html#cz{z}"><img src="/{f}" alt="{esc(_CB7[n]["n"])} 위치" loading="lazy"></a>' if (R/f).exists() else ''))   # 12/9 로드맵 그림
     return out
 for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 대신 드랍템 · 해금
@@ -251,7 +251,7 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
 DTIP={}
 # 12/12 제이 스샷 공략 (해금 목록 줄 펼치면 · 추천 창엔 안 넣음 = 무거움) · assets/vs/cv/g
 DGAL={'cv-TP_Relic_BlackDisk':('📖 페이지 1 마지막 · 데스 결투',[
-  ('death_01','리히터로 5구역 왕좌의 방에 들어가면 드라큘라가 생존자 무리에 합류합니다.'),
+  ('death_01','리히터로 4구역 왕좌의 방에 들어가면 드라큘라가 생존자 무리에 합류합니다.'),
   ('death_02','데스가 나타납니다.'),
   ('death_03','1단계 · 거대한 데스가 화면 위를 차지합니다. 아래쪽에 나무가 있습니다.'),
   ('death_04','큰 낫에 한 번은 쓰러지지만 한 번 되살아납니다. 낫이 다시 올 때 아래 나무로 가면 나무와 낫이 부딪혀 함께 사라집니다.'),
@@ -275,7 +275,7 @@ for _n,_b in _BUL.items():
     _rt={'fromn':_ZM7[_z['z']-1]['from']}   # 12/9 제이 7구역
     _f=f'assets/vs/cv/u/z{_z["z"]}_b{_b:02d}.jpg'   # 12/8 럭키: 구역 지도 + 대상 하늘색 박스
     if not _u or not (R/_f).exists():continue
-    DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
+    DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]-1}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
         +f'<a class="ucrop wide" href="/vs/map.html#cz{_z["z"]}"><img src="/{_f}" alt="{esc(_bo["n"])} 위치" loading="lazy"></a>')
 # 📚 12/8 럭키: DLC 7개 진화 · 컬렉션 · 캐릭터 · 비밀 탭 (data/vs/dlc/pages.json ← tools/proto/dlcpages.py · 본편·디오라마와 같은 틀)
 DLCP=json.loads((D/'dlc/pages.json').read_text(encoding='utf-8'))
@@ -966,7 +966,7 @@ def _cvzone(z):
     ul=[CVROW[k] for k in z['ul'] if k in CVROW]
 
     zm=ZM[z['z']-1]
-    return f'''<section class="cvz" id="cz{z["z"]}" data-ph="{z["ph"]}" style="--zc:{zm["col"]}"><h3><b class="czn">{z["z"]}</b> 구역 <small>🌀 {esc(zm["from"])}에서 출발 · 보스 {len(z["bosses"])}</small> <a class="czback" href="#cvmap">◀ 전체</a></h3>
+    return f'''<section class="cvz" id="cz{z["z"]}" data-ph="{z["ph"]}" style="--zc:{zm["col"]}"><h3><b class="czn">{z["z"]-1}</b> 구역 <small>🌀 {esc(zm["from"])}에서 출발 · 보스 {len(z["bosses"])}</small> <a class="czback" href="#cvmap">◀ 전체</a></h3>
 {_czview(z)}
 <details class="czleg"><summary>📋 범례 · 이 구역 보스 {len(z["bosses"])}{(' · 템 '+str(len(z["cof"])+len(z["items"]))) if ex else ''}{(' · 해금 '+str(len(ul))) if ul else ''}</summary>
 <p class="czh">💀 보스</p><ol class="mlist cvb">{bs}</ol>{('<p class="czh">⚰️ 관 · 🗡️ 템</p><p class="cvx">'+ex+'</p>') if ex else ''}{('<p class="czh">🔓 이 구역 해금</p>'+chr(10).join(ul)) if ul else ''}</details></section>'''
@@ -985,13 +985,13 @@ def _czpin(p):
 def _czview(z):
     zm=ZM[z['z']-1];bs=''.join(f'<span class="bpin cboss" data-pop="{_CB[b["no"]]["t"]}" title="#{b["no"]} {esc(_CB[b["no"]]["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">'+(f'<img src="{_CB[b["no"]]["i"]}" alt="">' if _CB[b["no"]]['i'] else '<i>💀</i>')+f'<b>{b["no"]}</b></span>' for b in zm['bosses'])
     gs=''.join(f'<span class="bpin cgate" title="{esc(g["n"])}" style="left:{g["pos"][0]}%;top:{g["pos"][1]}%"><i>🌀</i>'+(f'<em class="cgn">{zm["z"]-1}</em>' if zm["z"]>1 else '')+(f'<em class="cgl">출발</em>' if g['n']==zm['from'] else '')+'</span>' for g in zm['gates'])
-    return f'<div class="czw"><img src="{zm["img"]}" alt="{z["z"]}구역 지도" loading="lazy" width="{zm["w"]}" height="{zm["h"]}">{gs}{"".join(_czpin(p) for p in zm["pins"])}{bs}</div>'
+    return f'<div class="czw"><img src="{zm["img"]}" alt="{z["z"]-1}구역 지도" loading="lazy" width="{zm["w"]}" height="{zm["h"]}">{gs}{"".join(_czpin(p) for p in zm["pins"])}{bs}</div>'
 def _fmin(wh):
     bi=[w for w in wh if w[0]!='모든 구역'];al=sorted(set(m for _,ms in wh for m in ms));cm=sorted(set.intersection(*[set(ms) for _,ms in bi])) if bi else []
     return ('어느 구역이든 '+'·'.join(map(str,cm))+'분' if cm else '')+((' · 구역 따라 '+'·'.join(map(str,[m for m in al if m not in cm]))+'분') if [m for m in al if m not in cm] else '')
 _cvf=''.join(f'<li><b>{esc(f["n"])}</b> · ⏱️ {_fmin(f["where"])}'+(' · 🔓 '+' · '.join(f'<a href="/vs/unlocks.html#{next(u["k"] for u in DLCU["cv"]["rows"] if u["n"]==n)}">🦇{n}</a>' for n in f['ul']) if f['ul'] else '')+'</li>' for f in CVZ['field'])
-_czrow=lambda z:f'<li style="--zc:{ZM[z["z"]-1]["col"]}"><a href="#cz{z["z"]}"><b class="czn">{z["z"]}</b> 🌀 {esc(ZM[z["z"]-1]["from"])} · '+' · '.join(esc(_CB[n]["n"]) for n in z["bosses"])+'</a></li>'
-CVOV=f'''<div class="cvov" id="cvmap"><img src="/assets/vs/cv/zones.jpg?v={hashlib.md5((R/'assets/vs/cv/zones.jpg').read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 구역 지도" width="2264" height="1144">{"".join(f'<a class="czb" href="#cz{z["z"]}" style="left:{z["c"][0]}%;top:{z["c"][1]}%;--zc:{z["col"]}">{z["z"]}</a>' for z in ZM)}</div>
+_czrow=lambda z:f'<li style="--zc:{ZM[z["z"]-1]["col"]}"><a href="#cz{z["z"]}"><b class="czn">{z["z"]-1}</b> 🌀 {esc(ZM[z["z"]-1]["from"])} · '+' · '.join(esc(_CB[n]["n"]) for n in z["bosses"])+'</a></li>'
+CVOV=f'''<div class="cvov" id="cvmap"><img src="/assets/vs/cv/zones.jpg?v={hashlib.md5((R/'assets/vs/cv/zones.jpg').read_bytes()).hexdigest()[:8]}" alt="드라큘라 성 구역 지도" width="2264" height="1144">{"".join(f'<a class="czb" href="#cz{z["z"]}" style="left:{z["c"][0]}%;top:{z["c"][1]}%;--zc:{z["col"]}">{z["z"]-1}</a>' for z in ZM)}</div>
 <p class="note">구역 번호를 누르면 그 구역 지도 · 길(금색 선)은 🌀 포탈에서 출발해 템·보스를 한 바퀴 도는 길 · 벽처럼 보여도 길이 지나가면 들어갈 수 있는 곳</p>
 <ol class="czlist">{"".join(_czrow(z) for z in CVZ["zones"])}</ol>'''
 CVZONES=f'''<h3>🗺️ 구역 · 로드맵 <small>구역마다 🌀 포탈 하나</small></h3>
@@ -1137,7 +1137,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_axearmor':([],'원반 + 파마산 보호구 → 스텔라 블레이드 진화 → 액스 아머만 나오는 방 입장 → 스텔라 블레이드를 벽 따라 굴려 한 판에 액스 아머 100마리 처치 (보스 아님)',0,[],['TP_DISCUS1', 'PARMA']),   # 12/15 제이: 올록스 보스로 잘못 안내했던 것 고침
  'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 → 주얼 건 진화 · 록 라이엇 + 돌가면 → 젬마 토르포 진화 (둘 중 하나 · 확인 중) → 🌀5 포탈 (거대 뱀 게이트) → 동쪽으로 이동 → 해골 마크(#29 요아힘) 위쪽 입구에서 아래로 입장 → 그 방에서 프로즌 셰이드 대량 처치',0,[],[]),   # 12/15 제이
  'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
- 'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'샬롯 & 조나단 (또는 조나단 & 샬롯)으로 케레멧 보스 처치',0,[],[]),
+ 'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'조나단 · 샬롯 둘이 함께 가마솥을 비움 → 케레멧 보스 처치 · 두 캐릭터가 없으면 스텔라 & 로레타 해금하면 같이 풀림',0,[],[]),   # 12/15 제이 · gamejay
  'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
  'tp_blackmore':(['TP_BARLOWE'],'🌀3 포탈 → 로드맵 따라 이동 → 🚪 무늬 벽 통과 → 블랙모어 처치',0,[],[]),
  'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
@@ -1159,15 +1159,15 @@ def _cvloc(k):
     v=_CVLOC.get(k)
     if v is None:return ''
     if isinstance(v,tuple) and v[0]=='img':   # 12/14 자리 공략 = 📍 구역 + 확대 그림
-        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f'<img class="gshot" src="{_CVGSEC[k]}" alt="가는 길" loading="lazy">' if k in _CVGSEC else '')
+        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]-1}구역</a>'+(f'<img class="gshot" src="{_CVGSEC[k]}" alt="가는 길" loading="lazy">' if k in _CVGSEC else '')
     if isinstance(v,tuple):
         e=next((b for b in json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))['cv'] if b['id']==v[2]),None)
-        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]}구역</a>'+(f' · <a class="sen" href="/vs/bestiary.html#cv">👾 {esc(e["n"])} <small>❤️ {e["hp"]} · ⚔️ {e["pw"]} · 👟 {e["sp"]}</small></a>' if e else '')+(f'<img class="gshot" src="{_CVGSEC[k]}" alt="가는 길" loading="lazy">' if k in _CVGSEC else '')   # 12/15 몹 사냥 자리도 확대 지도
+        return f' · <a class="sloc" href="/vs/map.html#cz{v[1]}">📍 {v[1]-1}구역</a>'+(f' · <a class="sen" href="/vs/bestiary.html#cv">👾 {esc(e["n"])} <small>❤️ {e["hp"]} · ⚔️ {e["pw"]} · 👟 {e["sp"]}</small></a>' if e else '')+(f'<img class="gshot" src="{_CVGSEC[k]}" alt="가는 길" loading="lazy">' if k in _CVGSEC else '')   # 12/15 몹 사냥 자리도 확대 지도
     b=next(b for b in CVM['bosses'] if b['no']==v)
     _gi=f'<img class="gshot" src="{_CVGIMG[v]}" alt="{esc(b["n"])} 가는 길" loading="lazy">' if v in _CVGIMG else ''
     return _gi and (_cvloc_main(v,b)+_gi) or _cvloc_main(v,b)
 def _cvloc_main(v,b):
-    return f' · <a class="sloc" href="/vs/map.html#cz{_CVZB.get(v,1)}">📍 {_CVZB.get(v,1)}구역</a> · <span class="pop" data-pop="{b["t"]}">'+(f'<img class="ic" src="{b["i"]}" alt="">' if b.get('i') else '💀 ')+f'#{v} {esc(b["n"])}</span>'
+    return f' · <a class="sloc" href="/vs/map.html#cz{_CVZB.get(v,1)}">📍 {_CVZB.get(v,1)-1}구역</a> · <span class="pop" data-pop="{b["t"]}">'+(f'<img class="ic" src="{b["i"]}" alt="">' if b.get('i') else '💀 ')+f'#{v} {esc(b["n"])}</span>'
 _CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella','tp_librarian':'tp_arsenal'}   # 같은 문장 = 같은 조건 → 한 줄
 def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
     k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
@@ -1694,7 +1694,7 @@ for _p in _CVM['pins']:
     if _p['t'] not in _CVF or len(_v)<len(_CVF[_p['t']]):_CVF[_p['t']]=_v   # 같은 템 여러 자리면 제일 쉬운 곳
 BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP_ACID1','TP_EVIL1','TP_HOLY1','BONE']}}
 BRC['drop']['cv']['bn']={w:[_RK[x] for x in _z7need(_Z7[n],_CB7[n]['ph'])] for w,n in CVBDROP.items()}   # 12/10 제이: 보스 드랍도 그 보스를 잡을 수 있어야 (구역 게이트 · ⚫/📜 단계) · 풀구르 = 19 크리처 = 블랙 디스크
-BRC['drop']['cv']['bb']={w:f"{n}번 {_CB7[n]['n']} ({_Z7[n]}구역)" for w,n in CVBDROP.items()}   # 12/9 제이: 드랍하는 보스 · 구역
+BRC['drop']['cv']['bb']={w:f"{n}번 {_CB7[n]['n']} ({_Z7[n]-1}구역)" for w,n in CVBDROP.items()}   # 12/9 제이: 드랍하는 보스 · 구역
 BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀']
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
@@ -1782,7 +1782,7 @@ for _g,_v in BRC['dx'].items():
             _z7=next((z['z'] for z in _CVZ7 if _wk and _wk in z['items']),None)   # 12/10 제이: 7구역 하나로 통일
             if _z7:
                 _p=next((p for p in _CVM2['pins'] if p.get('t')==_wk),{})
-                _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7}구역</a> · '+esc(_z7txt(_z7,_p.get('ph',0)))
+                _x['hint']=f'📍 <a href="/vs/map.html#cz{_z7}">{_z7-1}구역</a> · '+esc(_z7txt(_z7,_p.get('ph',0)))
                 _x['nd']=[_RK[k] for k in _z7need(_z7,_p.get('ph',0))]   # 12/10 제이: 그 자리에 갈 수 있어야 추천 (97 사역마 대장간 = 블랙 디스크)
         _cat=_u.get('cat');_x['k']='cum' if re.search(r'총|[0-9][0-9,]{2,}|[0-9]+개를|[0-9]+회',_u['text']) else ('spc' if _cat=='special' else '')   # 12/12 제이: 🔁 여러 판 · ⭐ 특수 표시만 (추천에 전부 같이)
         if _x['id']=='cv-TP_Maria_unlock':_x['hint']='💡 무한 모드 끄고 각각 30분 (사신까지)'   # 12/12 제이
