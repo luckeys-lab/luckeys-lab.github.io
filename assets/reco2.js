@@ -70,7 +70,7 @@
         if(x0.w){var sc=starters(x0.w);if(sc.length&&!x.who)x.who=sc;else if(wlock(x0.w))return}
         if(x0.k==='cum')x.tg.push('🔁 여러 판');else if(x0.k==='spc')x.tg.push('⭐ 특수');
         if(hint)x.hint=hint;pushIt(gcard(g),x)})});
-    if(G.cv&&BR.dx&&BR.dx.cv){var cc=gcard('cv');cc.clk=1}   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
+    if(G.cv&&BR.dx&&BR.dx.cv&&!has('s-tp_clocktower')&&!(LS('ll_extra',{})||{cw:[]}).cw.some(function(k){return k==='TP_CLOCKTOWER_WEAPON'})){var cc=gcard('cv');cc.clk=1}   /* 12/15 제이: 시계탑 = 4종 합체 진화 하나 · 비밀 체크 또는 세이브에 시계탑 있으면 안 뜸 */   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
     // 3) 본편 누적
     if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;var c=cards['any|base']||gcard('base');pushIt(c,{id:k,sc:3,tg:['🔁 여러 판']})});
     // 4) 🟣 비밀 (조건 되는 것만)
@@ -116,7 +116,7 @@
     var wok=function(w){var l=BR.lock[w];return !l||l.some(has)};
     var wic=function(w,cl){var k=IT&&IT['DW_'+w]?'DW_'+w:w,it=IT&&IT[k];return '<span class="pop r2w '+cl+'" data-pop="'+k+'" title="'+esc(it?it.n:w)+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':esc(it?it.n:w))+'</span>'};
     var CLK=['TP_GEARS_WEAPON','TP_PENDULUM_WEAPON','TP_ELEVATOR_WEAPON','TP_HEADS_WEAPON'],clk='';
-    if(c.clk){var cn=CLK.filter(function(w){return CW[w]}).length;clk='<div class="r2bx r2clk"><a href="/vs/unlocks.html#s-tp_clocktower">🕰️ 시계탑 4종 · 📍 거대 뱀 게이트 이후 필드</a><div class="r2wl">'+CLK.map(function(w){return wic(w,CW[w]?'ok':'')}).join('')+' <b>'+cn+'/4</b>'+(cn===4?' ✅':'')+'</div></div>'}
+    if(c.clk){var cn=CLK.filter(function(w){return CW[w]}).length;clk='<div class="r2bx r2clk"><a href="/vs/unlocks.html#s-tp_clocktower">🕰️ 시계탑 4종 모아 합체 진화 · 📍 거대 뱀 게이트 이후 필드</a><div class="r2wl">'+CLK.map(function(w){return wic(w,CW[w]?'ok':'')}).join('')+' <b>'+cn+'/4</b>'+(cn===4?' ✅':'')+'</div></div>'}
     var bx=c.box||[];
     var k='box|'+c.key,op=OPEN[k]!==0;
     return '<details class="r2box" data-o="'+esc(k)+'"'+(op?' open':'')+'><summary>⭐ 강추 · 📦 무기 모으기 '+(bx.length+(c.clk?1:0))+'개 · 판마다 하나씩 진화</summary>'+bx.map(function(x){var n=0,ic=x.ln.map(function(w){var ev=x.ev&&x.ev[w],d=ev?CW[ev]:CW[w];if(d)n++;return wic(w,d?'ok':(wok(w)?'':'lock'))}).join('');
