@@ -738,3 +738,5 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 /* 12/15 제이: 포탈 번호 (🌀N = N번 타면 도착) */
 .bpin.cgate{position:absolute}.cgn{position:absolute;top:-9px;right:-10px;font-size:11px;font-style:normal;font-weight:700;color:#0b1230;background:#7fd0ff;border-radius:8px;padding:0 4px;line-height:15px}
 @media(max-width:640px){.cgn{font-size:9px;line-height:12px;top:-7px;right:-8px}}
+/* 12/15 제이: 방문자 수 (hits.sh · 오늘 / 전체) */
+.foot .hits{margin-top:8px}.foot .hits img{vertical-align:middle;border-radius:3px}
