@@ -129,5 +129,10 @@ for no in sorted(set(json.load(open('/tmp/cvloc_nos.json')))-done):
             if best is None or L<best[0]:best=(L,sp,sn,same)
         if best:break
     if not best:print('길 없음',no);continue
-    out=f'/assets/vs/cv/g/g_b{no}.jpg';guide(out,no,best[1],[],start_n=best[2],same=best[3]);AUTO[no]=out
+    out=f'/assets/vs/cv/g/g_b{no}.jpg';_sg=gpath(best[1],bp,zone_of(bp) if best[3] else None)   # 12/15 길 옆 무늬 벽 = 그림에 🚪
+    def _sd(p,a,b):   # 점과 선분 거리 (원본 픽셀)
+        P,A,B=[(q[0]*W/100,q[1]*H/100) for q in (p,a,b)];dx,dy=B[0]-A[0],B[1]-A[1];L2=dx*dx+dy*dy or 1
+        t=max(0,min(1,((P[0]-A[0])*dx+(P[1]-A[1])*dy)/L2));return math.hypot(P[0]-A[0]-t*dx,P[1]-A[1]-t*dy)
+    _dr=[d for d in DOOR['doors'] if not d.get('ic') and any(_sd(d['pos'],a,b)<14 for a,b in zip(_sg,_sg[1:]))]
+    guide(out,no,best[1],_dr,start_n=best[2],same=best[3]);AUTO[no]=out
 json.dump(AUTO,open(R+'/data/vs/cv/gauto.json','w'),ensure_ascii=False)
