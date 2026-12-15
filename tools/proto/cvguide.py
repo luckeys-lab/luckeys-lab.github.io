@@ -9,6 +9,8 @@ def px(p):return (p[0]/100*W,p[1]/100*H)
 import numpy as np,heapq
 from scipy import ndimage
 WALL=np.load('/tmp/otc/c2/walls.npy');GH,GW=WALL.shape
+for _b in DOOR.get('blocks',[]):   # 12/15 제이: 데이터엔 뚫렸지만 게임에선 막힌 자리
+    _x0,_y0,_x1,_y1=_b['r'];WALL=WALL.copy();WALL[_y0:_y1,_x0:_x1]=True
 DT=ndimage.distance_transform_edt(~WALL)
 ZL=np.load('/tmp/otc/c2/z7lab.npy')   # 12/15 제이: 구역 사이는 게임에서 막혀 있음 (포탈로만 이동) → 길은 목적지 구역 안에서만
 def zone_of(p,r=6):
@@ -49,8 +51,8 @@ def landmarks(d,box,scale,skip=None):   # 12/15 제이: 주변 보스 소환진 
             d.ellipse((x-9,y-9,x+9,y+9),outline=(0,0,0),width=5);d.ellipse((x-9,y-9,x+9,y+9),outline=(255,90,90),width=3)
             import re as _re;nm=_re.sub(r'\s*[A-Za-z][A-Za-z .&\'-]*$','',b['n']).strip()
             d.text((x+11,y-12),f"#{b['no']} {nm}",font=f,fill=(255,200,200),stroke_width=3,stroke_fill=(0,0,0))
-def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈'):
-    _bp=next(x for x in M['bosses'] if x['no']==to)['pos'];seg=gpath(start_pos,_bp,zone_of(_bp))
+def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈',same=True):
+    _bp=next(x for x in M['bosses'] if x['no']==to)['pos'];seg=gpath(start_pos,_bp,zone_of(_bp) if same else None)
     b=next(x for x in M['bosses'] if x['no']==to);end=px(b['pos'])
     xs=[px(p)[0] for p in seg]+[end[0]];ys=[px(p)[1] for p in seg]+[end[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
@@ -77,15 +79,17 @@ def guide(out,to,start_pos,doors,pad=110,scale=2,start_n='출발 · 포탈'):
 def guide2(g,pad=90,scale=3):   # 12/14 제이: 보스 말고 자리로 가는 공략 (페리맨 = 도개교 아래 강) · 출발 → 길 → 하늘색 박스
     if g['from']=='auto':   # 12/15 가장 가까운 포탈
         import math;best=None
-        for p in M['pins']:
-            if p['k'] not in('gate','st'):continue
-            if zone_of(p['pos'])!=zone_of(g['dest']):continue   # 12/15 같은 구역 포탈만
-            try:sg=gpath(p['pos'],g['dest'],zone_of(g['dest']))
-            except Exception:continue
-            L=sum(math.hypot((b[0]-a[0])*W/100,(b[1]-a[1])*H/100) for a,b in zip(sg,sg[1:]))
-            if best is None or L<best[0]:best=(L,p)
-        g=dict(g,**{'from':best[1]['pos'],'from_n':'출발 · 포탈' if best[1]['k']=='gate' else '출발 · 시작 지점'})
-    seg=gpath(g['from'],g['dest'],zone_of(g['dest']));b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
+        for same in (True,False):   # 12/15 같은 구역 포탈 먼저 · 막혀서 없으면 구역 넘어서 (액스 아머 = 아래 7구역에서 들어감)
+            for p in M['pins']:
+                if p['k'] not in('gate','st'):continue
+                if same and zone_of(p['pos'])!=zone_of(g['dest']):continue
+                try:sg=gpath(p['pos'],g['dest'],zone_of(g['dest']) if same else None)
+                except Exception:continue
+                L=sum(math.hypot((b[0]-a[0])*W/100,(b[1]-a[1])*H/100) for a,b in zip(sg,sg[1:]))
+                if best is None or L<best[0]:best=(L,p,same)
+            if best:break
+        g=dict(g,**{'_same':best[2],'from':best[1]['pos'],'from_n':'출발 · 포탈' if best[1]['k']=='gate' else '출발 · 시작 지점'})
+    seg=gpath(g['from'],g['dest'],zone_of(g['dest']) if g.get('_same',True) else None);b0,b1=px(g['dbox'][0]),px(g['dbox'][1])
     xs=[px(p)[0] for p in seg]+[b0[0],b1[0]];ys=[px(p)[1] for p in seg]+[b0[1],b1[1]]
     box=(int(min(xs)-pad),int(min(ys)-pad),int(max(xs)+pad),int(max(ys)+pad))
     im=BG.crop(box).resize(((box[2]-box[0])*scale,(box[3]-box[1])*scale),Image.NEAREST)
@@ -116,12 +120,14 @@ done={g['to'] for g in DOOR['guides'] if 'to' in g}
 AUTO={}
 for no in sorted(set(json.load(open('/tmp/cvloc_nos.json')))-done):
     bp=next(x for x in M['bosses'] if x['no']==no)['pos'];best=None
-    for sp,sn in STARTS:
-        if zone_of(sp)!=zone_of(bp):continue   # 12/15 같은 구역 포탈만
-        try:seg=gpath(sp,bp,zone_of(bp))
-        except Exception:continue
-        L=plen(seg)
-        if best is None or L<best[0]:best=(L,sp,sn)
+    for same in (True,False):   # 같은 구역 먼저 · 없으면 구역 넘어서
+        for sp,sn in STARTS:
+            if same and zone_of(sp)!=zone_of(bp):continue
+            try:seg=gpath(sp,bp,zone_of(bp) if same else None)
+            except Exception:continue
+            L=plen(seg)
+            if best is None or L<best[0]:best=(L,sp,sn,same)
+        if best:break
     if not best:print('길 없음',no);continue
-    out=f'/assets/vs/cv/g/g_b{no}.jpg';guide(out,no,best[1],[],start_n=best[2]);AUTO[no]=out
+    out=f'/assets/vs/cv/g/g_b{no}.jpg';guide(out,no,best[1],[],start_n=best[2],same=best[3]);AUTO[no]=out
 json.dump(AUTO,open(R+'/data/vs/cv/gauto.json','w'),ensure_ascii=False)
