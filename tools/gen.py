@@ -249,6 +249,23 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
     items[_k]['cbx']={'dr':[x if x in items else 'DW_'+x for x in _dr if x in items or 'DW_'+x in items],
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
+# 12/16 제이: 캐슬 98~102 "라인 전부 진화" = 누적 · 라인별 재료 → 진화 + 체크 목록 (세이브 = CollectedWeapons · 키 ev:진화무기)
+_LNM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))['line']
+_LNB={'cv-TP_Selector_CoatOfArms':['WHIP','AXE','CROSS','KNIFE','HOLYWATER','HOLYBOOK','DIAMOND','LIGHTNING']}   # 16 = 본편 8 + 캐슬 8 (영문 "all 16 vampire killing tool lines")
+_LNK=('cv-TP_Selector_MorningStar','cv-TP_Selector_SpectralSword','cv-TP_Selector_Spellbook','cv-TP_Selector_Diabologue','cv-TP_Selector_CoatOfArms')
+def _ik(w):return 'DW_'+w if 'DW_'+w in items else w
+def _lnbox(k):
+    if k not in _LNK:return ''
+    ws=[_ik(w) for w in _LNB.get(k,[])+_LNM.get(k,[])];rows,seen=[],set()
+    for w in ws:
+        r=next(((p,t) for p,t in _EVREC if w in p and t in items),None)
+        if not r or r[1] in seen:continue
+        seen.add(r[1]);p,t=r
+        ic=lambda x:f'<span class="pop" data-pop="{x}">'+(f'<img class="ic" src="{items[x]["i"]}" alt="">' if items[x].get('i') else '')+f'{esc(items[x]["n"])}</span>'
+        raw=t[3:] if t.startswith('DW_') else t
+        rows.append(f'<li><label><input type="checkbox" class="swk" data-k="ev:{raw}"> '+' + '.join(ic(x) for x in p if x in items)+f' → <b>{ic(t)}</b></label></li>')
+    if not rows:return ''
+    return f'<div class="swl" data-n="{len(rows)}"><p class="rw">✨ 진화할 라인 <b class="swc">0 / {len(rows)}</b> · 여러 판 나눠서 해도 됩니다</p><ul>{"".join(rows)}</ul></div>'
 # 12/12 제이 스샷 공략 (해금 목록 줄 펼치면 · 추천 창엔 안 넣음 = 무거움) · assets/vs/cv/g
 DGAL={'cv-TP_Relic_BlackDisk':('📖 페이지 1 마지막 · 데스 결투',[
   ('death_01','리히터로 4구역 왕좌의 방에 들어가면 드라큘라가 생존자 무리에 합류합니다.'),
@@ -743,7 +760,7 @@ for _t,_d in DLCU.items():
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'],chipify(esc(u['text']),_t))}<span class="tt">{chipify(esc(u['text']),_t)}{oyeok(_t,u['n'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
-<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}{dgal(u['k'])}</div></details>''')
+<div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}{_lnbox(u['k'])}{dgal(u['k'])}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
     DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr),_DRD(_t))+chr(10).join(rr)+_DSB(_t)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름) · 12/9 🤫 비밀 = 게임 수수께끼
