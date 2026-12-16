@@ -288,8 +288,14 @@ _EVREC=json.loads((D/'evo_recipes.json').read_text(encoding='utf-8'))
 _EVSHOWN={(tuple(sorted(e['parts'])),e['to']) for _g in DLCP for e in DLCP[_g]['evo']}
 _EVBASE={e['to'] for e in json.loads((D/'evo_rows.json').read_text(encoding='utf-8'))}|{'TRIASSO3'}
 def _devo(g):   # 12/14 제이: 카드에만 있던 진화(본편 진화 무기 + DLC 무기 · 합체 등)도 진화 페이지에
-    ev=DLCP[g]['evo'];_r=lambda e:f'<div class="evr" data-evo="{e["to"]}" data-parts="{",".join(e["parts"])}">{"<i class=pl>+</i>".join(_dct(x) for x in e["parts"])}<i class="ar">→</i>{_dct(e["to"])}</div>'
-    xs=[{'parts':p,'to':t} for p,t in _EVREC if t in items and items[t].get('g')==g and (tuple(sorted(p)),t) not in _EVSHOWN and all(x in items for x in p)]
+    def _uq(L):   # 12/16 제이: 재료 순서만 다른 같은 진화는 한 장만
+        o,sn=[],set()
+        for e in L:
+            k=(tuple(sorted(e['parts'])),e['to'])
+            if k not in sn:sn.add(k);o.append(e)
+        return o
+    ev=_uq(DLCP[g]['evo']);_r=lambda e:f'<div class="evr" data-evo="{e["to"]}" data-parts="{",".join(e["parts"])}">{"<i class=pl>+</i>".join(_dct(x) for x in e["parts"])}<i class="ar">→</i>{_dct(e["to"])}</div>'
+    xs=[{'parts':p,'to':t} for p,t in _EVREC if t in items and items[t].get('g')==g and (tuple(sorted(p)),t) not in _EVSHOWN and all(x in items for x in p)];xs=_uq(xs)
     x2=[e for e in xs if any(x in _EVBASE for x in e['parts'])];xo=[e for e in xs if e not in x2]
     h=(f'<p class="sub">{DLCU[g]["name"]} 진화 {len(ev)} · 기본 스킬 최고 레벨 + 재료를 가진 채 보물상자</p><div class="evl">{"".join(_r(e) for e in ev)}</div>' if ev else (f'<p class="sub">{DLCU[g]["name"]}는 기본 진화 조합이 없습니다 (스킬마다 진화 방식이 달라 컬렉션 탭에서 확인)</p>' if not xs else ''))
     if x2:h+=f'<h3>2단계 진화 {len(x2)}</h3><p class="note">본편 진화 무기를 재료로 한 번 더 진화합니다</p><div class="evl">{"".join(_r(e) for e in x2)}</div>'
