@@ -740,3 +740,15 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 @media(max-width:640px){.cgn{font-size:9px;line-height:12px;top:-7px;right:-8px}}
 /* 12/15 제이: 방문자 수 (hits.sh · 오늘 / 전체) */
 .foot .hits{margin-top:8px}.foot .hits img{vertical-align:middle;border-radius:3px}
+
+/* 12/17 제이: 공지 띠 (은은하게 빛남 · 📢만 살짝 반짝) */
+.ntc{position:relative;z-index:50;background:linear-gradient(90deg,#1a1f3a,#2a2450,#1a1f3a);border-bottom:1px solid #c9a227;animation:ntcGlow 2.6s ease-in-out infinite;font-size:14px}
+.ntc-h{display:flex;align-items:center;gap:8px;width:100%;padding:8px 40px 8px 14px;background:none;border:0;color:#f3e7b3;font:inherit;text-align:left;cursor:pointer}
+.ntc-t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntc-m{color:#c9a227;transition:transform .2s}.ntc.open .ntc-m{transform:rotate(90deg)}
+.ntc-i{display:inline-block;animation:ntcPing 1.4s ease-in-out infinite}
+.ntc-x{position:absolute;top:4px;right:6px;background:none;border:0;color:#aab;font-size:16px;padding:4px 8px;cursor:pointer}.ntc-x:hover{color:#fff}
+.ntc-b{display:none;padding:2px 16px 12px 40px;color:#dde;line-height:1.7}.ntc.open .ntc-b{display:block}.ntc-b p{margin:2px 0}
+@keyframes ntcGlow{0%,100%{box-shadow:0 0 0 rgba(201,162,39,0)}50%{box-shadow:0 0 14px rgba(201,162,39,.45)}}
+@keyframes ntcPing{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.7}}
+@media(max-width:640px){.ntc{font-size:12.5px}.ntc-t{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.ntc,.ntc-i{animation:none}}
