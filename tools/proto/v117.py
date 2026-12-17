@@ -175,3 +175,7 @@ for k,v in EN.items():
       'res':{x[4:]:v[x] for x in ('res_Freeze','res_Rosary','res_Debuffs','res_Defang') if v.get(x)},'v117':1})
 BB.sort(key=lambda x:(x['idx'] if isinstance(x['idx'],(int,float)) else 999))
 S('base_bestiary.json',BB);print('bestiary',len(BB))
+for x in BB:
+    p=f'/assets/vs/e/{x["id"].lower()}.png'
+    if x.get('v117') and (R/p.lstrip('/')).exists():x['i']=p
+S('base_bestiary.json',BB)
