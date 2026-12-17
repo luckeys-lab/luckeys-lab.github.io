@@ -1822,3 +1822,89 @@ for u in BU:
 for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0])+oyeok(_u['k'].split('-')[0],_u['n']),'rw':' · '.join(_u['rw']),'rwh':' · '.join(dlc_rw(r,_u['k'].split('-')[0]) for r in _u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))
+
+
+# ── 📰 1.17 업데이트 /vs/update-1-17.html · 📊 진행 현황 /vs/progress.html (12/17 제이) ──
+def _ck(k):
+    it=items.get(k)
+    if not it:return esc(k)
+    return f'<span class="pop" data-pop="{k}">'+(f'<img class="ic" src="{it["i"]}" alt="">' if it.get('i') else '')+esc(it['n'])+'</span>'
+_UL=lambda a,t:f'<a href="/vs/unlocks.html#{a}">{t}</a>'
+_UP=f'''title: 뱀파이어 서바이벌 1.17 비거스 디스커스 업데이트 정리 · 해금 방법
+desc: 뱀파이어 서바이벌 1.17 비거스 디스커스 업데이트 · 새 스테이지 · 앰버본 · 칸노네 · 숨은 캐릭터 허스커 · 리얼 트리오 · 마트-헬로 진화 해머-다 · 가네톤 카나곤 하트 · 다크아나 · 박쥐 드래곤 조건 변경 · 패치 노트에 없는 변경까지 게임 데이터 기준 정리.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 1.17 업데이트</div>
+<h1>📰 1.17 비거스 디스커스 업데이트</h1>
+<p class="sub">2026년 12월 15일 무료 업데이트 · 게임 데이터(새 버전)와 공식 패치 노트 기준 · 이름을 누르면 설명 · 링크를 누르면 해금 줄로 이동합니다</p>
+<section class="tsec"><h2>✨ 한눈에 보기</h2>
+<p>새 스테이지 1 · 캐릭터 4 (숨은 캐릭터 2 포함) · 무기 3 + 진화 3 · 선물(아미믹) 5 · 유물 4 · 다크아나 3 · 비밀 3 · 주문 14 · 해금 12. PC는 스팀 창작마당 공식 모드(커스텀 캐릭터)도 열렸습니다.</p></section>
+<section class="tsec"><h2>🗺️ 새 스테이지 · 비거스 디스커스</h2>
+<p>▶ {_UL('b-FindManyGildedClovers','금박 클로버 40개 모으기')} → 스테이지 + 하이퍼 해금 · 시작 지점에서 {_ck('RELIC_MAP_BD')} · {_ck('RELIC_MPSHOUT')} 구매</p>
+<p>▶ 처음 깨기 전까지는 캐릭터가 통통 튑니다 (스테이지 설명)</p></section>
+<section class="tsec"><h2>🧛 캐릭터 4</h2><table class="ttb"><tr><th>캐릭터</th><th>해금</th></tr>
+<tr><td>{_ck('CH_AMBERBORNE')}</td><td>{_UL('b-Survive20minutesInScutum','비거스 디스커스 20분 생존')}</td></tr>
+<tr><td>{_ck('CH_CANNONE')}</td><td>{_UL('b-EvolveGarneton','가네톤 진화')}</td></tr>
+<tr><td>{_ck('CH_EX_BARONHUSKER')} 🤫</td><td>{_UL('s-FeedTheCrows','비밀 · 까마귀에게 옥수수 먹이기')}</td></tr>
+<tr><td>{_ck('CH_EX_SEFIROTTO')} 🤫</td><td>{_UL('s-TrioChallenge','비밀 · 트리스테베레 경 · 체스텔로 · 치코바 처치')} (베르가메나도 같이)</td></tr></table>
+<p class="note">캐릭터를 누르면 고유 능력 · 능력치 · 시작 스킬이 나옵니다</p></section>
+<section class="tsec"><h2>⚔️ 무기 · 진화</h2><table class="ttb"><tr><th>무기</th><th>해금</th><th>진화</th></tr>
+<tr><td>{_ck('EX_HAMMER1')}</td><td>{_UL('b-GetMartHelloToLevel7','새 스테이지에서 줍고 7레벨')}</td><td>+ {_ck('PARMA')} → {_ck('EX_HAMMER2')}</td></tr>
+<tr><td>{_ck('EX_CANNON1')}</td><td>{_UL('b-Defeat1000SelfDestructEnemies','자폭하는 적 1999마리 (누적)')}</td><td>+ {_ck('POWER')} → {_ck('EX_CANNON2')}</td></tr>
+<tr><td>{_ck('EX_VERGAMENA1')}</td><td>{_UL('s-TrioChallenge','비밀 (리얼 트리오와 같이)')}</td><td>+ {_ck('TETRAFORCE')} → {_ck('EX_VERGAMENA2')}</td></tr></table>
+<p>🎁 선물 {_ck('EX_AMIMIC1')} ({_UL('b-FindAmimic','새 스테이지에서 찾기')}) → 아폴로 · 오메가 · 발키리 · 헤파이스토스 중 하나로 바뀝니다</p></section>
+<section class="tsec"><h2>💍 유물 · 🃏 다크아나</h2><ul>
+<li>{_ck('RELIC_ANTIPYRETIC')} · {_UL('b-FindAntipyretic','탐욕의 벽에 큰 피해')} → 파워업 <b>피버</b> 구매 가능 (황금 피버 · 골드 핑거 시간 최대 +25%)</li>
+<li>{_ck('RELIC_JET')} · {_UL('s-KillBatDragonScutum','비밀 · 비거스 디스커스 박쥐 드래곤')} → 리얼 트리오 80레벨 변신</li>
+<li>{_ck('ARCANA_36')} · {_UL('b-Dark_14Amberborne','앰버본으로 30초 무적 유지')}</li>
+<li>{_ck('ARCANA_29')} · {_UL('b-Dark_07Cannone','칸노네 무적 폭발로 누적 100만 피해')}</li>
+<li>{_ck('ARCANA_37')} · {_UL('b-Dark_15Challenge','반전 문글로우 유령 보물고에서 100만 골드')}</li></ul>
+<p class="note">다크아나는 {_ck('RELIC_DARKASSO')}가 있어야 나옵니다</p></section>
+<section class="tsec"><h2>🔧 바뀐 것 (패치 노트)</h2><ul>
+<li>🦇 {_UL('b-DefeatBatDragons','박쥐 드래곤 해금')} = 아무 박쥐 드래곤 → <b>광기의 숲 박쥐 드래곤</b>만 인정 · ⚠ 한글 문구는 아직 옛날 그대로("박쥐 드래곤 1마리")</li>
+<li>📖 그리모어에 빠져 있던 주문 추가 · 레벨업 화면에 그리모어 버튼</li>
+<li>⚙️ 옵션 "Reduce huge projectiles"(거대 투사체 줄이기) 추가 · 아직 한글 번역 없음</li>
+<li>🐛 글라우쿠스 선물 구매 · 천국으로 가는 길 판매 · RISK 오르던 버그 · 캐슬바니아 그림 깨짐 등 수정</li></ul></section>
+<section class="tsec"><h2>🚢 패치 노트에 없는 변경 (게임 데이터 비교)</h2><ul>
+<li>🦇 {_UL('s-BatDragonsCount2','박쥐 드래곤 비밀')} = 아무 박쥐 드래곤 2마리 → <b>일 몰리제 박쥐 드래곤</b></li>
+<li>🥛 {_UL('b-Defeat3000Milk','우유의 정령 3000마리')} = 새 우유 몹도 같이 세어 조금 쉬워짐</li>
+<li>🤫 숨은 캐릭터 2명 ({_ck('CH_EX_BARONHUSKER')} · {_ck('CH_EX_SEFIROTTO')}) · 패치 노트의 "캐릭터 4"는 이 둘을 포함한 숫자</li>
+<li>🌙 문스펠 주문 5개 새로 들어감 ({_ck('DW_PEARLMAGATAMA')} · {_ck('DC_SPIRITOSO')} · {_ck('DC_SPIRITOSA')} · {_ck('DC_GEKKOJIN')} · {_ck('DC_MEGAMIANG')}) · <a href="/vs/unlocks.html#ms">해금 목록 문스펠 탭</a></li>
+<li>✍️ 한글 문구 엇갈림: "안티파이레틱" = {_ck('RELIC_ANTIPYRETIC')} · "캐노네 라도나" = {_ck('CH_CANNONE')}</li></ul></section>
+<section class="tsec"><h2>📋 추천 순서 (💬 럭키)</h2><ol>
+<li>{_UL('b-FindManyGildedClovers','금박 클로버 40개')} → 새 스테이지</li>
+<li>비거스 디스커스에서 마트-헬로 줍고 20분 → <b>마트-헬로 7레벨 + 앰버본</b>이 한 판에</li>
+<li>같은 판에 MP 샤우트 · 아미믹 · 탐욕의 벽까지 노리기</li>
+<li>가네톤(자폭 몹 누적) → 시금치로 진화 → 칸노네</li></ol></section>
+<section class="tsec"><h2>🔜 다음 업데이트 예고</h2><ul>
+<li>2027년 2월 · <b>파이널 업데이트</b> (테라리아 콜라보 · 유료 DLC) · 캐릭터 30+ · 무기·진화 80+</li>
+<li>2027년 · 1.19 Pyroclasm · 1.20 poncle 4번째 확장 · 1.21 Final Flight ("파이널"은 테라리아식 농담이라 그 뒤로도 이어집니다)</li></ul></section>
+<p class="note">📊 사이트 공략이 어디까지 됐는지는 <a href="/vs/progress.html">진행 현황</a>에서 볼 수 있습니다</p>
+<div class="ad" data-slot="end"></div>
+'''
+(R/'_src/vs/update-1-17.html').write_text(_UP,encoding='utf-8')
+# 진행 현황
+_PG=json.loads((D/'progress.json').read_text(encoding='utf-8'))
+_CVT={r['id']:(r.get('d') or '') for r in _DPJ['cv']['sec']}
+def _pgt(x):
+    k=x['k']
+    if k.startswith('s-tp_'):return esc(_CVT.get(k[2:]) or k)
+    return esc(x['t'])
+_PGL=[('2026-12-17','1.17 비거스 디스커스 반영 · 진화 3 · 해금 12 · 비밀·주문 · 캐릭터 4 · 우화집 9 · 박쥐 드래곤 조건 · 캐릭터 카드 능력치 · <a href="/vs/update-1-17.html">1.17 정리</a>'),
+      ('2026-12-16','진화 페이지 정리 · 캐슬바니아 "라인 전부 진화" 체크 목록 · 말파스 오역'),
+      ('2026-12-15','캐슬바니아 비밀 공략 12개 · 포탈 번호 · 안내 지도 이정표 · 방문자 수'),
+      ('2026-12-14','비밀을 해금 목록으로 합침 · 비밀 보상 체크 목록'),
+      ('2026-12-03','웨스트우드 구역 지도'),('2026-11-27','DLC 7개 해금 · 세이브 자동 체크')]
+_g=_PG['groups'];_ord=['base','cv','em','og','ac','ms','bm','fs','ed']
+def _bar(p):return f'<div class="pgb"><i style="width:{p}%"></i><b>{p}%</b></div>'
+_PGH=f'''title: 공략 진행 현황
+desc: LucKey's Lab 뱀파이어 서바이벌 공략 진행 현황 · 본편 · DLC별 완성도 · 검수 남은 해금 · 업데이트 기록.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 진행 현황</div>
+<h1>📊 공략 진행 현황</h1>
+<div class="pgpin">📌 <b>최신</b> · 12월 17일 · 1.17 비거스 디스커스 업데이트를 반영했습니다 · <a href="/vs/update-1-17.html">1.17 정리 보기 →</a></div>
+<section class="tsec"><h2>전체 완성도 {_PG["all"]["pct"]}%</h2>{_bar(_PG["all"]["pct"])}
+<p class="note">레벨 · 생존 · 진화처럼 방법만 알면 되는 해금은 기본 공략으로 완성 · 위치 · 특정 보스 · 캐릭터 지정 · 비밀은 직접 플레이로 검수한 뒤 완성으로 셉니다</p></section>
+<section class="tsec"><h2>구분별</h2><div class="pgl">'''+''.join(f'<details class="pgi"><summary><span class="pgn">{esc(_g[k]["name"])}</span>{_bar(_g[k]["pct"])}<small>검수 남음 {_g[k]["left"]}</small></summary><ul>'+''.join(f'<li><a href="/vs/unlocks.html#{x["k"]}">{x["w"]}</a> {_pgt(x)}</li>' for x in _g[k]['items'])+('<li>✅ 다 끝났습니다</li>' if not _g[k]['items'] else '')+'</ul></details>' for k in _ord if k in _g)+f'''</div></section>
+<section class="tsec"><h2>📝 업데이트 기록</h2><ul class="pglog">'''+''.join(f'<li><b>{d[5:].replace("-","/")}</b> · {t}</li>' for d,t in _PGL)+'''</ul></section>
+<div class="ad" data-slot="end"></div>
+'''
+(R/'_src/vs/progress.html').write_text(_PGH,encoding='utf-8')
+print('update+progress',_PG['all'])

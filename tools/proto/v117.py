@@ -165,3 +165,13 @@ for k,v in CD.items():
     sw=v[0].get('startingWeapon');wk='ED_'+str(sw)
     if wk in items:o['sw']=wk;o['s']=items[wk]['n'];o['si']=items[wk].get('i')
 S('items.json',items)
+# ── 12/17 제이: 우화집 1.17 새 몹 9 (그림은 나중에) ──
+EN=L('TextAsset/ENEMY_DATA.json');BB=J('base_bestiary.json');bid={x['id'] for x in BB}
+for k,v in EN.items():
+    v=v[0] if isinstance(v,list) else v
+    if not v.get('bInclude') or k in bid:continue
+    BB.append({'id':k,'i':None,'n':T('enemiesLang',k,'bName') or v.get('bName') or k,'en':T('enemiesLang',k,'bName',0),'d':T('enemiesLang',k,'bDesc').replace('\\n',' ').strip(),
+      'hp':v.get('maxHp'),'pw':v.get('power'),'sp':v.get('speed'),'xp':v.get('xp'),'boss':'BOSS' in k,'hpxlv':'HP_x_Level' in (v.get('skills') or []),'idx':v.get('bIndex',999),
+      'res':{x[4:]:v[x] for x in ('res_Freeze','res_Rosary','res_Debuffs','res_Defang') if v.get(x)},'v117':1})
+BB.sort(key=lambda x:(x['idx'] if isinstance(x['idx'],(int,float)) else 999))
+S('base_bestiary.json',BB);print('bestiary',len(BB))

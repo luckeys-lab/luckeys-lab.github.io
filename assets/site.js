@@ -371,13 +371,11 @@
   // 🔖 독 버튼 (뱀서 페이지 · PC·폰 모두) · 저장 뒤로 체크가 바뀌면 작은 숫자로 "다시 저장" 알림
   var bkb=null,bkBadge=function(){if(!bkb)return;var n=nChk(),bk=null;try{bk=JSON.parse(localStorage.getItem('ll_bk')||'null')}catch(e){}
     var d=bk?n-bk.n:(n>=10?n:0),i=bkb.querySelector('b');i.textContent=d?(d>0?'+'+d:d):'';bkb.title=d?'🔖 저장한 뒤로 체크가 바뀌었어요 · 다시 저장':'🔖 내 체크 저장 · 불러오기'};
-  // 📢 12/17 제이: 공략 진행 상황 공지 (뱀서 페이지 맨 위 · 누르면 펼침 · ✕ 닫으면 NID 바뀔 때까지 안 뜸)
-  (function(){var NID='n1217';if(!/^\/vs\//.test(location.pathname))return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
+  // 📢 12/17 제이: 공지 띠 (금색 · 누르면 📊 진행 현황 · ✕ 닫으면 NID 바뀔 때까지 안 뜸)
+  (function(){var NID='n1217b';if(!/^\/vs\//.test(location.pathname)||/\/vs\/progress\.html/.test(location.pathname))return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
     var b=document.createElement('div');b.className='ntc';
-    b.innerHTML='<button type="button" class="ntc-h"><span class="ntc-i">📢</span><span class="ntc-t">본편 1.17 패치 반영 중 · 캐슬바니아 비밀 검수 중 · 그 밖의 DLC 검수 예정</span><span class="ntc-m">▸</span></button><button type="button" class="ntc-x" aria-label="공지 닫기">✕</button>'+
-      '<div class="ntc-b"><b>📢 공략 진행 상황</b><p>✅ <b>본편</b> · 공략 완성 · 1.17 패치 반영 중</p><p>✅ <b>오드 투 캐슬바니아</b> · 공략 완성 · 비밀 일부 검수 중</p><p>🔍 <b>그 밖의 DLC</b> · 기본 공략 완성 · 플레이하며 검수 후 완성 예정</p></div>';
+    b.innerHTML='<a class="ntc-h" href="/vs/progress.html"><span class="ntc-i">📢</span><span class="ntc-t"><b>1.17 비거스 디스커스 반영</b> · 공략 진행 현황 보기</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="공지 닫기">✕</button>';
     document.body.insertBefore(b,document.body.firstChild);
-    b.querySelector('.ntc-h').addEventListener('click',function(){b.classList.toggle('open')});
     b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();try{localStorage.setItem('ll_notice',NID)}catch(e){}})})();
   var rs=document.getElementById('dkReco');
   if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';rs.parentNode.insertBefore(bkb,rs.nextSibling);

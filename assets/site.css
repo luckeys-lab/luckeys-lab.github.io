@@ -757,3 +757,17 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 .csl{display:flex;flex-wrap:wrap;gap:4px 6px;margin:6px 0}.cst{font-size:12px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.35);border-radius:6px;padding:1px 6px;white-space:nowrap}.cst b{color:#f3d36b}
 .cab{color:#f3d36b;font-size:12px;margin-right:4px}
 .cback{display:inline-block;margin:4px 0 10px;padding:5px 12px;border:1px solid #c9a227;border-radius:16px;color:#c9a227;font-size:13px;text-decoration:none}.cback:hover{background:rgba(201,162,39,.15)}
+
+/* 12/17 제이: 진행 현황 */
+.pgpin{background:#fff6d6;border:1px solid #c9a227;border-radius:10px;padding:10px 14px;margin:8px 0 14px;color:#3a2e00}.pgpin a{font-weight:700}
+.pgb{position:relative;height:18px;background:#e9e6f2;border-radius:9px;overflow:hidden;flex:1;min-width:120px}.pgb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c9a227,#f3d36b)}.pgb b{position:relative;font-size:12px;padding-left:8px;line-height:18px;color:#1a1f3a}
+.pgl{display:flex;flex-direction:column;gap:6px}.pgi summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 4px}.pgn{min-width:150px;font-weight:700}.pgi small{color:#888;white-space:nowrap}.pgi ul{margin:4px 0 10px 18px;font-size:14px;line-height:1.7}
+.pglog{line-height:1.8}
+@media(max-width:640px){.pgn{min-width:96px;font-size:13px}.pgi small{font-size:11px}}
+
+/* 12/17 제이: 공지 띠 금색 (밝게) */
+.ntc{background:linear-gradient(90deg,#f3d36b,#ffe89a,#f3d36b);border-bottom:2px solid #c9a227;animation:ntcGlow2 2.4s ease-in-out infinite}
+.ntc-h{color:#1a1f3a;text-decoration:none}.ntc-h b{color:#7a1f1f}.ntc-m{color:#7a1f1f;font-size:18px}.ntc-x{color:#5a4a10}.ntc-x:hover{color:#000}
+@keyframes ntcGlow2{0%,100%{box-shadow:0 0 0 rgba(243,211,107,0)}50%{box-shadow:0 0 16px rgba(243,211,107,.9)}}
+@media(prefers-reduced-motion:reduce){.ntc{animation:none}}
+.pgb b{position:absolute;left:8px;top:0;padding:0;line-height:18px}
