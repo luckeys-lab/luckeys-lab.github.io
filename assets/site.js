@@ -108,7 +108,9 @@
   function hide(){clearTimeout(tShow);box.style.display='none';cur=null}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   box.addEventListener('click',function(e){if(e.target.closest('.pbx')){e.stopPropagation();hide()}});
-  document.addEventListener('click',function(e){var el=e.target.closest('[data-pop]');
+  document.addEventListener('click',function(e){var pc=e.target.closest('[data-popc]');   // 12/17 제이: 캐릭터 타일 = 팝업 먼저 (자세히 → 페이지)
+    if(pc&&!e.target.closest('[data-pop]')&&!box.contains(e.target)){e.preventDefault();e.stopPropagation();if(cur===pc){hide();return}load().then(function(I){if(I[pc.dataset.popc])show(pc,pc.dataset.popc);else location.href=pc.href});return}
+    var el=e.target.closest('[data-pop]');
     if(el){e.preventDefault();e.stopPropagation();if(cur===el)hide();else show(el,el.dataset.pop);return}
     if(!box.contains(e.target))hide()});
   if(hover){

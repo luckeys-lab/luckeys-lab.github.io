@@ -513,10 +513,10 @@ for c in EC:
     sk=''.join(f'<div class="skin">{_sim(i)}<b>{esc(s["ko"])}</b><span>{_sic(s.get("start"))}{pop(s["start"]) if s.get("start") else "-"}</span></div>' for i,s in enumerate(c['skins']))
     hero=next((x for x in seq if x),None)
     howt=''.join(f'<li><a href="/vs/unlocks.html#ed-{u["n"]}">💎{u["n"]}번</a> · {esc(u["text"])}</li>' for u in how) or '<li>처음부터 또는 확인 중</li>'
-    tiles.append(f'<a class="tile ctile" data-ch="{c['id']}" href="/vs/ed/c/{sl}.html">{f'<img class="sp" src="{hero}" alt="" loading="lazy">' if hero else ''}<b>{esc(c["ko"])}</b><span>{_sic(c.get("start"))}{esc(c["start"] or "-")}</span></a>')
+    tiles.append(f'<a class="tile ctile" data-ch="{c['id']}" data-popc="CH_{c['id']}" href="/vs/ed/c/{sl}.html">{f'<img class="sp" src="{hero}" alt="" loading="lazy">' if hero else ''}<b>{esc(c["ko"])}</b><span>{_sic(c.get("start"))}{esc(c["start"] or "-")}</span></a>')
     (R/f'_src/vs/ed/c/{sl}.html').write_text(f'''title: {c["ko"]} · 에메랄드 디오라마
 desc: 뱀파이어 서바이벌 에메랄드 디오라마 캐릭터 {c["ko"]} · 시작 스킬 {c["start"]} · 스킨별 시작 스킬 · 해금 방법 · 이 캐릭터가 필요한 해금
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/ed/">에메랄드 디오라마</a> › <a href="/vs/chars.html">캐릭터</a></div>
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/ed/">에메랄드 디오라마</a> › <a href="/vs/chars.html">캐릭터</a></div><a class="cback" href="/vs/chars.html#ed" onclick="if(document.referrer.indexOf('/vs/chars.html')>=0){{history.back();return false}}">← 캐릭터 목록으로</a>
 <div class="chead">{f'<img class="sp big" src="{hero}" alt="{esc(c["ko"])}">' if hero else ''}<div><h1>{esc(c["ko"])}</h1>
 <p class="sub">{_sic(c.get("start"))}시작 스킬 {pop(c["start"]) if c.get("start") else "-"}</p></div></div>
 <div class="quote">{link_names(c["desc"] or "")}</div>
@@ -546,10 +546,10 @@ for c in BCH:
     prov=_chprov.get(it.get('n',''),[])
     howl=''.join(f'<li><a href="/vs/unlocks.html#b-{u["id"]}">#{u["gi"]}</a> · {esc(u["text_fix"])}</li>' for u in prov) or f'<li>{esc(c["un"])}</li>'
     tip=re.sub(r'\s*[^\s]+ ▶$','',c['tip'])
-    btiles[c['grp']].append(f'<a class="tile ctile" data-ch="{c["id"]}" href="/vs/base/c/{sl}.html">{f"<img class=sp src={c[chr(105)+chr(109)+chr(103)]} alt= loading=lazy>" if c["img"] else ""}<b>{esc(c["ko"])}{" 🤫" if c["secret"] else ""}</b><span>{sw}</span></a>')
+    btiles[c['grp']].append(f'<a class="tile ctile" data-ch="{c["id"]}" data-popc="CH_{c["id"]}" href="/vs/base/c/{sl}.html">{f"<img class=sp src={c[chr(105)+chr(109)+chr(103)]} alt= loading=lazy>" if c["img"] else ""}<b>{esc(c["ko"])}{" 🤫" if c["secret"] else ""}</b><span>{sw}</span></a>')
     (R/f'_src/vs/base/c/{sl}.html').write_text(f'''title: {c["ko"]} · 뱀파이어 서바이벌 캐릭터
 desc: 뱀파이어 서바이벌 캐릭터 {c["ko"]} · 시작 스킬 {w.get("n","")} · 능력치 · 해금 방법 ({esc(c["un"])})
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/chars.html#{c["grp"]}">캐릭터</a></div>
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/chars.html#{c["grp"]}">캐릭터</a></div><a class="cback" href="/vs/chars.html#{c["grp"]}" onclick="if(document.referrer.indexOf('/vs/chars.html')>=0){{history.back();return false}}">← 캐릭터 목록으로</a>
 <div class="chead">{f'<img class="sp big" src="{c["img"]}" alt="{esc(c["ko"])}">' if c["img"] else ''}<div><h1>{esc(c["ko"])}</h1>{('<p class="fn">'+esc(c["fn"])+'</p>') if c.get("fn") else ''}
 <p class="sub">{sw}{spd}{(' · 💰 '+format(c["price"],",")+'골드') if c.get("price") else ''}</p></div></div>
 <div class="quote">{link_names(c["desc"] or "")}</div>
@@ -561,7 +561,7 @@ desc: 뱀파이어 서바이벌 캐릭터 {c["ko"]} · 시작 스킬 {w.get("n",
     if ck in items:
         items[ck]['l']=f'/vs/base/c/{sl}.html'
         if c['img'] and not items[ck].get('i'):items[ck]['i']=c['img']
-BCHT={k:f'<p class="sub">{"1.0 · 비밀" if k=="base" else "추가"} 캐릭터 {len(v)}명 · 이름 아래는 시작 스킬 · 🤫 = 비밀로 여는 캐릭터 · 들어가면 능력치와 해금 방법</p><div class="tiles">{"".join(v)}</div>' for k,v in btiles.items()}
+BCHT={k:f'<p class="sub">{"1.0 · 비밀" if k=="base" else "추가"} 캐릭터 {len(v)}명 · 이름 아래는 시작 스킬 · 🤫 = 비밀로 여는 캐릭터 · 누르면 능력치 · 고유 능력 (자세히 → 해금 방법 · 스킨)</p><div class="tiles">{"".join(v)}</div>' for k,v in btiles.items()}
 (R/'_src/vs/chars.html').write_text(f'''title: 캐릭터 (본편 + DLC)
 desc: 뱀파이어 서바이벌 캐릭터 · DLC별 탭 · 에메랄드 디오라마 {len(EC)}명 시작 스킬 · 스킨 · PC 세이브로 해금 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 캐릭터</div>
