@@ -110,6 +110,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   box.addEventListener('click',function(e){if(e.target.closest('.pbx')){e.stopPropagation();hide()}});
   document.addEventListener('click',function(e){var pc=e.target.closest('[data-popc]');   // 12/17 제이: 캐릭터 타일 = 팝업 먼저 (자세히 → 페이지)
+    var _ia=e.target.closest('a');if(pc&&_ia&&_ia!==pc&&pc.contains(_ia))pc=null;   // 타일 안 해금 링크는 그대로 이동
     if(pc&&!e.target.closest('[data-pop]')&&!box.contains(e.target)){e.preventDefault();e.stopPropagation();if(cur===pc){hide();return}clearTimeout(tShow);clearTimeout(tHide);load().then(function(I){if(I[pc.dataset.popc]){show(pc,pc.dataset.popc);pin=true}else location.href=pc.href});return}
     var el=e.target.closest('[data-pop]');
     if(el){e.preventDefault();e.stopPropagation();if(cur===el&&pin)hide();else{clearTimeout(tShow);clearTimeout(tHide);show(el,el.dataset.pop);pin=true}return}

@@ -155,3 +155,13 @@ for k,v in items.items():
     if v.get('v117') and v.get('i') and not (R/v['i'].lstrip('/')).exists():v.pop('i')
     if v.get('v117') and v.get('si') and not (R/v['si'].lstrip('/')).exists():v.pop('si')
 S('items.json',items)
+# 12/17 제이: 디오라마 캐릭터 카드 = 시작 스킬 + 진화 (데이터에 있는데 비어 있었음) · 소개 글 \n 정리
+items=J('items.json')
+CD=json5.load(open(RIP+'BundledAssets/dlc/emeralds/persistent/data/json/characterData_Emeralds.json',encoding='utf-8-sig'))
+for k,v in CD.items():
+    o=items.get('CH_'+k)
+    if not o:continue
+    if o.get('d'):o['d']=o['d'].replace('\\n',' ').replace('\n',' ').strip()
+    sw=v[0].get('startingWeapon');wk='ED_'+str(sw)
+    if wk in items:o['sw']=wk;o['s']=items[wk]['n'];o['si']=items[wk].get('i')
+S('items.json',items)

@@ -344,8 +344,8 @@ def _dch(g):
     out=[]
     for x in DLCP[g]['chars']:
         it=items[x['k']];si=f'<img class="ic" src="{it["si"]}" alt="">' if it.get('si') else ''
-        out.append(f'<div class="tile ctile dtile" data-ch="{x["k"][3:]}"><span class="pop" data-pop="{x["k"]}">'+(f'<img class="sp" src="{it["i"]}" alt="" loading="lazy">' if it.get('i') else '')+f'<b>{esc(it["n"])}</b></span><span>{si}{esc(it.get("s") or "-")}</span><small>{_dul(x["ul"])}</small></div>')
-    return f'<p class="sub">{DLCU[g]["name"]} {len(out)}명 · 이름 아래는 시작 스킬 · 누르면 설명 · 🔓 = 여는 해금</p><div class="tiles">{"".join(out)}</div>'
+        out.append(f'<div class="tile ctile dtile" data-ch="{x["k"][3:]}" data-popc="{x["k"]}"><span>'+(f'<img class="sp" src="{it["i"]}" alt="" loading="lazy">' if it.get('i') else '')+f'<b>{esc(it["n"])}</b></span><span>{si}{esc(it.get("s") or "-")}</span><small>{_dul(x["ul"])}</small></div>')
+    return f'<p class="sub">{DLCU[g]["name"]} {len(out)}명 · 이름 아래는 시작 스킬 · 누르면 고유 능력 · 능력치 · 🔓 = 여는 해금</p><div class="tiles">{"".join(out)}</div>'
 DEVT={g:_devo(g) for g in DLCP};DCOLT={g:_dcol(g) for g in DLCP};DCHT={g:_dch(g) for g in DLCP}
 # 이름 강조: 보스(빨강) · 캐릭터(파랑) · 관(금색)
 BOSSN=['스피릿 비스트','어스 드래곤','최종 황제의 악마 형태','최종 황제','아이언 메이든','이와나가히메의 유령','살아있는 고뇌','숨은 오우거','모든 보스']
@@ -498,6 +498,9 @@ def stat_rows(st):
         out.append(f'<div class="stat"><span>{lab}</span><div class="pb"><i style="width:{w}%"></i></div><em>{txt}</em></div>')
     return ''.join(out)
 (R/'_src/vs/ed/c').mkdir(parents=True,exist_ok=True)
+def _edsw(c):   # 12/17 제이: 디오라마 타일 시작 스킬 (items CH_.sw)
+    w=items.get(items.get('CH_'+c['id'],{}).get('sw') or '',{})
+    return ((f'<img class="ic" src="{w["i"]}" alt="">' if w.get('i') else '')+esc(w['n'])) if w.get('n') else '🗡️ -'
 tiles=[]
 for c in EC:
     sl=slug(c['id']);short=SHORT.get(c['ko'],c['ko'])
@@ -513,7 +516,7 @@ for c in EC:
     sk=''.join(f'<div class="skin">{_sim(i)}<b>{esc(s["ko"])}</b><span>{_sic(s.get("start"))}{pop(s["start"]) if s.get("start") else "-"}</span></div>' for i,s in enumerate(c['skins']))
     hero=next((x for x in seq if x),None)
     howt=''.join(f'<li><a href="/vs/unlocks.html#ed-{u["n"]}">💎{u["n"]}번</a> · {esc(u["text"])}</li>' for u in how) or '<li>처음부터 또는 확인 중</li>'
-    tiles.append(f'<a class="tile ctile" data-ch="{c['id']}" data-popc="CH_{c['id']}" href="/vs/ed/c/{sl}.html">{f'<img class="sp" src="{hero}" alt="" loading="lazy">' if hero else ''}<b>{esc(c["ko"])}</b><span>{_sic(c.get("start"))}{esc(c["start"] or "-")}</span></a>')
+    tiles.append(f'<a class="tile ctile" data-ch="{c['id']}" data-popc="CH_{c['id']}" href="/vs/ed/c/{sl}.html">{f'<img class="sp" src="{hero}" alt="" loading="lazy">' if hero else ''}<b>{esc(c["ko"])}</b><span>{_edsw(c)}</span></a>')
     (R/f'_src/vs/ed/c/{sl}.html').write_text(f'''title: {c["ko"]} · 에메랄드 디오라마
 desc: 뱀파이어 서바이벌 에메랄드 디오라마 캐릭터 {c["ko"]} · 시작 스킬 {c["start"]} · 스킨별 시작 스킬 · 해금 방법 · 이 캐릭터가 필요한 해금
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/ed/">에메랄드 디오라마</a> › <a href="/vs/chars.html">캐릭터</a></div><a class="cback" href="/vs/chars.html#ed" onclick="if(document.referrer.indexOf('/vs/chars.html')>=0){{history.back();return false}}">← 캐릭터 목록으로</a>
@@ -541,7 +544,7 @@ btiles={'base':[],'extra':[]}
 SKKO={'DEFAULT':'기본','LEGACY':'레거시'}
 for c in BCH:
     sl=c['id'].lower();ck='CH_'+c['id'];it=items.get(ck,{});w=items.get(c['start'] or '',{})
-    sw=pop(w['n']) if w.get('n') else '🗡️ -'
+    sw=((f'<img class="ic" src="{w["i"]}" alt="">' if w.get('i') else '')+esc(w['n'])) if w.get('n') else '🗡️ -'   # 12/17 제이: 타일 스킬은 팝업 없이 (카드에 다 있음)
     ms=c['stats'].get('moveSpeed',1);spd=f' <em class="spd">👟 {round((ms-1)*100):+d}%</em>' if ms!=1 else ''
     prov=_chprov.get(it.get('n',''),[])
     howl=''.join(f'<li><a href="/vs/unlocks.html#b-{u["id"]}">#{u["gi"]}</a> · {esc(u["text_fix"])}</li>' for u in prov) or f'<li>{esc(c["un"])}</li>'
