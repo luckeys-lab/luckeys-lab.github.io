@@ -1,20 +1,15 @@
 {
 "all": {
 "total": 721,
-"left": 86,
+"left": 85,
 "pct": 88
 },
 "groups": {
 "base": {
 "name": "🧛 본편",
 "total": 403,
-"left": 9,
+"left": 8,
 "items": [
-{
-"k": "b-FindManyGildedClovers",
-"w": "📍 위치",
-"t": "금박 클로버 40개"
-},
 {
 "k": "b-FindMPShout",
 "w": "📍 위치",

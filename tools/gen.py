@@ -597,14 +597,14 @@ for _k in ('DefeatBatDragons','Dark_00Troubler'):BTIP.setdefault(_k,[]).insert(0
 # 12/17 제이: 1.17 비거스 디스커스 💡 (게임 데이터 + 공식 패치 노트 · 🟡 = 럭키 확인 전)
 _P=lambda k:f'<span class="pop" data-pop="{k}">'+(f'<img class="ic" src="{items[k]["i"]}" alt="" loading="lazy">' if items.get(k,{}).get('i') else '')+esc(items.get(k,{}).get('n',k))+'</span>'
 for _k,_v in {
- 'FindManyGildedClovers':['🍀 '+_P('GILDED')+'는 줍는 아이템 (줍는 순간 골드 1,000) · <b>여러 판 누적 40개</b> · 아주 드물게 나옵니다 🟡','🗺️ 40개 → 새 스테이지 <b>비거스 디스커스</b> + 하이퍼 · <a href="/vs/update-1-17.html">1.17 정리</a>'],
+ 'FindManyGildedClovers':['🍀 '+_P('GILDED')+'는 줍는 아이템 (줍는 순간 골드 1,000) · <b>여러 판 누적 40개</b>','💬 다른 해금 하다 보면 <b>자연스럽게 모입니다</b> (럭키 확인)','🗺️ 40개 → 새 스테이지 <b>비거스 디스커스</b> + 하이퍼 · <a href="/vs/update-1-17.html">1.17 정리</a>'],
  'FindMPShout':['🛒 비거스 디스커스 <b>시작 지점</b>에서 '+_P('RELIC_MPSHOUT')+' 구매 (공식 안내) · 다음 판부터 아나운서 목소리'],
  'GetMartHelloToLevel7':['🔨 비거스 디스커스에서 '+_P('EX_HAMMER1')+' 줍기 → 7레벨 · '+_P('LUCK')+' 올리면 좋음','💬 20분 버티면 '+_P('CH_AMBERBORNE')+'까지 한 판에'],
  'EvolveMartHello':['✨ '+_P('EX_HAMMER1')+' 최대 + '+_P('PARMA')+' 최대 → '+_P('EX_HAMMER2')],
  'Survive20minutesInScutum':['⏱️ 비거스 디스커스 20분 · 처음 깨기 전에는 캐릭터가 계속 <b>통통 튑니다</b> (스테이지 설명)'],
  'FindAmimic':['🎁 비거스 디스커스의 <b>특수 보스</b>를 잡으면 '+_P('EX_AMIMIC1')+' (공식 안내) · 어느 보스인지 🟡','🔀 아미믹은 판마다 아폴로 · 오메가 · 발키리 · 헤파이스토스 중 하나로 바뀌는 선물'],
  'FindAntipyretic':['💥 비거스 디스커스의 <b>탐욕의 벽</b>(체력 1,000만)에 <b>피해 100만 이상</b> (영어 원문) → '+_P('RELIC_ANTIPYRETIC'),'✏️ 게임 문구 "안티파이레틱" = 유물 이름은 <b>해열제</b>'],
- 'Defeat1000SelfDestructEnemies':['💣 자폭 몹 <b>누적 1,999마리</b> · 시뇨라 로시(빨강) · 시뇨라 지알로(노랑) · 폴터가이스트 · 폴로 로소(협동 농장 닭) 등 (게임 데이터)'],
+ 'Defeat1000SelfDestructEnemies':['💣 자폭 몹 <b>누적 1,999마리</b> · 시뇨라 로시(빨강) · 시뇨라 지알로(노랑) · 폴터가이스트 · 폴로 로소(협동 농장 닭) 등 (게임 데이터)','💬 따로 노리지 않아도 하다 보면 <b>자연스럽게 해금</b>됩니다 (럭키 확인)'],
  'EvolveGarneton':['✨ '+_P('EX_CANNON1')+' 최대 + '+_P('POWER')+' 최대 → '+_P('EX_CANNON2')+' → '+_P('CH_CANNONE')],
  'Dark_14Amberborne':['🛡️ '+_P('CH_AMBERBORNE')+'로 <b>30초 연속 무적</b> · 앰버본은 행운에 따라 무적 시간이 다시 발동 → '+_P('LUCK')+' 위주 🟡'],
  'Dark_07Cannone':['💥 '+_P('CH_CANNONE')+'는 무적일 때 폭발을 모았다가 <b>매분 정각</b>에 터뜨림 · 그 폭발 피해 <b>누적 100만</b>'],
