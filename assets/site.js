@@ -105,19 +105,20 @@
       if(pin){x=r.right+10;if(x+w>innerWidth-8)x=r.left-w-10;if(x<8){x=Math.max(8,Math.min(r.left,innerWidth-w-8));y=r.bottom+22}else y=r.top+r.height/2-h/2}
       else{x=Math.max(8,Math.min(r.left,innerWidth-w-8));y=r.bottom+6;if(y+h>innerHeight-8)y=r.top-h-6}
       y=Math.max(8,Math.min(y,innerHeight-h-8));box.style.left=x+'px';box.style.top=y+'px';cur=el})}
-  function hide(){clearTimeout(tShow);box.style.display='none';cur=null}
+  var pin=false;   // 12/17 제이: 눌러서 연 팝업은 마우스가 지나가도 안 바뀜 (✕ · 바깥 누르기 · Esc로 닫기)
+  function hide(){clearTimeout(tShow);box.style.display='none';cur=null;pin=false}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   box.addEventListener('click',function(e){if(e.target.closest('.pbx')){e.stopPropagation();hide()}});
   document.addEventListener('click',function(e){var pc=e.target.closest('[data-popc]');   // 12/17 제이: 캐릭터 타일 = 팝업 먼저 (자세히 → 페이지)
-    if(pc&&!e.target.closest('[data-pop]')&&!box.contains(e.target)){e.preventDefault();e.stopPropagation();if(cur===pc){hide();return}load().then(function(I){if(I[pc.dataset.popc])show(pc,pc.dataset.popc);else location.href=pc.href});return}
+    if(pc&&!e.target.closest('[data-pop]')&&!box.contains(e.target)){e.preventDefault();e.stopPropagation();if(cur===pc){hide();return}clearTimeout(tShow);clearTimeout(tHide);load().then(function(I){if(I[pc.dataset.popc]){show(pc,pc.dataset.popc);pin=true}else location.href=pc.href});return}
     var el=e.target.closest('[data-pop]');
-    if(el){e.preventDefault();e.stopPropagation();if(cur===el)hide();else show(el,el.dataset.pop);return}
+    if(el){e.preventDefault();e.stopPropagation();if(cur===el&&pin)hide();else{clearTimeout(tShow);clearTimeout(tHide);show(el,el.dataset.pop);pin=true}return}
     if(!box.contains(e.target))hide()});
   if(hover){
     document.addEventListener('mouseover',function(e){var el=e.target.closest('[data-pop]');
       if(box.contains(e.target)){clearTimeout(tHide);return}
-      if(!el)return;clearTimeout(tHide);if(el===cur)return;clearTimeout(tShow);tShow=setTimeout(function(){show(el,el.dataset.pop)},150)});
-    document.addEventListener('mouseout',function(e){var to=e.relatedTarget;
+      if(pin||!el)return;clearTimeout(tHide);if(el===cur)return;clearTimeout(tShow);tShow=setTimeout(function(){show(el,el.dataset.pop)},150)});
+    document.addEventListener('mouseout',function(e){var to=e.relatedTarget;if(pin)return;
       if(to&&(box.contains(to)||(cur&&cur.contains(to))))return;
       var el=e.target.closest('[data-pop]');if(el&&!cur){clearTimeout(tShow);return}
       if(el||box.contains(e.target)){clearTimeout(tHide);tHide=setTimeout(function(){if(!box.matches(':hover')&&!(cur&&cur.matches(':hover')))hide()},220)}});}
