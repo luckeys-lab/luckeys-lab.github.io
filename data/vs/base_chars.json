@@ -2517,7 +2517,7 @@
 "skins": [
 "Default"
 ],
-"img": null,
+"img": "/assets/vs/c/amberborne.png",
 "un": "비거스 디스커스에서 20분 동안 생존하세요.",
 "tip": "",
 "secret": false,
@@ -2555,7 +2555,7 @@
 "skins": [
 "Default"
 ],
-"img": null,
+"img": "/assets/vs/c/cannone.png",
 "un": "가네톤을 진화시키세요.",
 "tip": "",
 "secret": false,
@@ -2595,7 +2595,7 @@
 "Ebony",
 "Pako"
 ],
-"img": null,
+"img": "/assets/vs/c/ex_baronhusker.png",
 "un": "🔒 까마귀에게 옥수수를 먹이세요.",
 "tip": "",
 "secret": true,
@@ -2636,7 +2636,7 @@
 "Cicova",
 "Sefi Rotto"
 ],
-"img": null,
+"img": "/assets/vs/c/ex_sefirotto.png",
 "un": "🔒 비거스 디스커스 게임에서 트리스테베레 경, 체스트엘로, 시코바를 처치하세요.",
 "tip": "",
 "secret": true,

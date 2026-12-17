@@ -179,3 +179,14 @@ for x in BB:
     p=f'/assets/vs/e/{x["id"].lower()}.png'
     if x.get('v117') and (R/p.lstrip('/')).exists():x['i']=p
 S('base_bestiary.json',BB)
+# 캐릭터 그림 (게임 원본 · vs_local_assets_character_*.bundle)
+items=J('items.json');BCH=J('base_chars.json')
+for k,sl in CH.items():
+    p=f'/assets/vs/c/{sl}.png'
+    if (R/p.lstrip('/')).exists():
+        items['CH_'+k]['i']=p
+        for c in BCH:
+            if c['id']==k:c['img']=p
+    sw=items['CH_'+k].get('sw')
+    if sw and items.get(sw,{}).get('i'):items['CH_'+k]['si']=items[sw]['i']
+S('items.json',items);S('base_chars.json',BCH)
