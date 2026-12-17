@@ -3284,7 +3284,7 @@
  {
   "id": "DefeatBatDragons",
   "text": "박쥐 드래곤 1마리를 처치하세요.",
-  "text_fix": "박쥐 드래곤 1마리를 처치하세요.",
+  "text_fix": "광기의 숲에서 박쥐 드래곤을 처치하세요.",
   "reward": [
    "스킬 저세상 번개"
   ],
@@ -3299,7 +3299,8 @@
   ],
   "cat": "special",
   "gi": 182,
-  "ord": 230
+  "ord": 230,
+  "v117c": "광기의 숲 박쥐 드래곤만 인정 (1.17)"
  },
  {
   "id": "Banish10Items",
@@ -3987,5 +3988,263 @@
   "cat": "special",
   "gi": 213,
   "ord": 330
+ },
+ {
+  "id": "FindManyGildedClovers",
+  "text": "금박 클로버 40개를 찾으세요.",
+  "text_fix": "금박 클로버 40개를 찾으세요.",
+  "reward": [
+   "스테이지 비거스 디스커스"
+  ],
+  "type": "발견",
+  "mode": "누적",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-FindMilkyWayMap"
+   ]
+  ],
+  "cat": "find",
+  "gi": 214,
+  "ord": 10,
+  "v117": 1
+ },
+ {
+  "id": "FindMPShout",
+  "text": "비거스 디스커스에서 MP 샤우트를 찾으세요.",
+  "text_fix": "비거스 디스커스에서 MP 샤우트를 찾으세요.",
+  "reward": [
+   "유물 MP 샤우트"
+  ],
+  "type": "발견",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-FindManyGildedClovers"
+   ]
+  ],
+  "cat": "find",
+  "gi": 215,
+  "ord": 110,
+  "v117": 1
+ },
+ {
+  "id": "GetMartHelloToLevel7",
+  "text": "마트-헬로를 레벨 7까지 올리세요.",
+  "text_fix": "마트-헬로를 레벨 7까지 올리세요.",
+  "reward": [
+   "스킬 마트-헬로"
+  ],
+  "type": "성장",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-FindManyGildedClovers"
+   ]
+  ],
+  "cat": "skill",
+  "gi": 216,
+  "ord": 30,
+  "v117": 1
+ },
+ {
+  "id": "EvolveMartHello",
+  "text": "마트-헬로를 진화시키세요.",
+  "text_fix": "마트-헬로를 진화시키세요.",
+  "reward": [
+   "골드 500"
+  ],
+  "type": "진화",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-GetMartHelloToLevel7"
+   ]
+  ],
+  "cat": "skill",
+  "gi": 217,
+  "ord": 30,
+  "v117": 1
+ },
+ {
+  "id": "Survive20minutesInScutum",
+  "text": "비거스 디스커스에서 20분 동안 생존하세요.",
+  "text_fix": "비거스 디스커스에서 20분 동안 생존하세요.",
+  "reward": [
+   "캐릭터 앰버본"
+  ],
+  "type": "생존",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-FindManyGildedClovers"
+   ]
+  ],
+  "cat": "survive",
+  "gi": 218,
+  "ord": 120,
+  "v117": 1
+ },
+ {
+  "id": "FindAmimic",
+  "text": "비거스 디스커스에서 아미믹을 찾으세요.",
+  "text_fix": "비거스 디스커스에서 아미믹을 찾으세요.",
+  "reward": [
+   "스킬 아미믹"
+  ],
+  "type": "발견",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-FindManyGildedClovers"
+   ]
+  ],
+  "cat": "find",
+  "gi": 219,
+  "ord": 110,
+  "v117": 1
+ },
+ {
+  "id": "FindAntipyretic",
+  "text": "탐욕의 벽에 큰 피해를 입혀 안티파이레틱을 찾으세요.",
+  "text_fix": "탐욕의 벽에 큰 피해를 입혀 안티파이레틱을 찾으세요.",
+  "reward": [
+   "유물 해열제"
+  ],
+  "type": "특수",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-FindManyGildedClovers"
+   ]
+  ],
+  "cat": "special",
+  "gi": 220,
+  "ord": 230,
+  "v117": 1
+ },
+ {
+  "id": "Defeat1000SelfDestructEnemies",
+  "text": "자폭하는 적 1999마리를 처치하세요.",
+  "text_fix": "자폭하는 적 1999마리를 처치하세요.",
+  "reward": [
+   "스킬 가네톤"
+  ],
+  "type": "처치 수",
+  "mode": "누적",
+  "char": [],
+  "group": "추가",
+  "need": [],
+  "cat": "kill",
+  "gi": 221,
+  "ord": 10,
+  "v117": 1
+ },
+ {
+  "id": "EvolveGarneton",
+  "text": "가네톤을 진화시키세요.",
+  "text_fix": "가네톤을 진화시키세요.",
+  "reward": [
+   "캐릭터 칸노네 라돈나"
+  ],
+  "type": "진화",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-Defeat1000SelfDestructEnemies"
+   ]
+  ],
+  "cat": "skill",
+  "gi": 222,
+  "ord": 30,
+  "v117": 1
+ },
+ {
+  "id": "Dark_14Amberborne",
+  "text": "앰버본으로 30초 동안 무적 상태를 유지하세요.",
+  "text_fix": "앰버본으로 30초 동안 무적 상태를 유지하세요.",
+  "reward": [
+   "아르카나 XIV - 황금 하늘의 주둥이"
+  ],
+  "type": "특수",
+  "mode": "한판",
+  "char": [
+   "앰버본"
+  ],
+  "group": "추가",
+  "need": [
+   [
+    "b-Survive20minutesInScutum"
+   ],
+   [
+    "b-ObtainDarkasso"
+   ]
+  ],
+  "cat": "special",
+  "gi": 223,
+  "ord": 430,
+  "v117": 1
+ },
+ {
+  "id": "Dark_07Cannone",
+  "text": "캐노네 라도나의 시간차 폭발로 누적 1000000 피해를 입히세요.",
+  "text_fix": "캐노네 라도나의 시간차 폭발로 누적 1000000 피해를 입히세요.",
+  "reward": [
+   "아르카나 VII - 다채로운 벽"
+  ],
+  "type": "특수",
+  "mode": "누적",
+  "char": [
+   "칸노네 라돈나"
+  ],
+  "group": "추가",
+  "need": [
+   [
+    "b-EvolveGarneton"
+   ],
+   [
+    "b-ObtainDarkasso"
+   ]
+  ],
+  "cat": "special",
+  "gi": 224,
+  "ord": 430,
+  "v117": 1
+ },
+ {
+  "id": "Dark_15Challenge",
+  "text": "문고라이트에서 유령의 보물고를 찾아 1000000코인을 털어내세요.",
+  "text_fix": "문고라이트에서 유령의 보물고를 찾아 1000000코인을 털어내세요.",
+  "reward": [
+   "아르카나 XV - 모든 것을 잃다"
+  ],
+  "type": "특수",
+  "mode": "한판",
+  "char": [],
+  "group": "추가",
+  "need": [
+   [
+    "b-ObtainDarkasso"
+   ]
+  ],
+  "cat": "special",
+  "gi": 225,
+  "ord": 430,
+  "v117": 1
  }
 ]

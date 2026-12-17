@@ -752,3 +752,7 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 @keyframes ntcPing{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.7}}
 @media(max-width:640px){.ntc{font-size:12.5px}.ntc-t{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.ntc,.ntc-i{animation:none}}
+
+/* 12/17 제이: 캐릭터 카드 능력치 */
+.csl{display:flex;flex-wrap:wrap;gap:4px 6px;margin:6px 0}.cst{font-size:12px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.35);border-radius:6px;padding:1px 6px;white-space:nowrap}.cst b{color:#f3d36b}
+.cab{color:#f3d36b;font-size:12px;margin-right:4px}
