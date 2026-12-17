@@ -1926,3 +1926,16 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 진행 현황 · 본편 · D
 '''
 (R/'_src/vs/progress.html').write_text(_PGH,encoding='utf-8')
 print('update+progress',_PG['all'])
+
+# ── ⚡ 한 번에 체크 (12/17 제이 · 폰 유저: 다 깬 묶음 전부 체크 → 안 깬 것만 해제) · data/vs/quick.json ──
+_NEWS=set(json.loads((D/'new.json').read_text(encoding='utf-8'))['keys'])
+_Q={'groups':{},'sec':{},'new':sorted(k for k in _NEWS if k.startswith(('b-','s-')))}
+_Q['groups']['base']=['b-'+u['id'] for u in BU]
+for _g,_v in DLCU.items():_Q['groups'][_g]=[r['k'] for r in _v['rows']]
+_Q['groups']['ed']=['ed-%d'%u['n'] for u in U['unlocks']]
+_Q['sec']['base']=['s-'+r['id'] for r in SEC[0]['rows'] if r['kind']=='riddle']
+for _g in DLCU:_Q['sec'][_g]=['s-'+r['id'] for r in _DRL(_g)]
+_Q['sec']['ed']=['s-'+r['id'] for r in SEC[1]['rows'] if r['kind']=='riddle' and not r['id'].startswith('_cheat')]
+_Q['names']={'base':'🧛 본편 (+ 추가)',**{g:v['name'] for g,v in DLCU.items()},'ed':'💎 에메랄드 디오라마'}
+(D/'quick.json').write_text(json.dumps(_Q,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+print('quick',{g:len(v) for g,v in _Q['groups'].items()},{g:len(v) for g,v in _Q['sec'].items()})

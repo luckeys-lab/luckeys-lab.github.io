@@ -779,3 +779,8 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 body.shownew .ul:not(.isnew),body.shownew .ctile:not(.isnew),body.shownew .evr:not(.isnew),body.shownew [data-col]:not(.isnew),body.shownew .bcard:not(.isnew){display:none!important}
 body.shownew .cfam:not(:has(.isnew)),body.shownew .dcrow:not(:has(.isnew)),body.shownew .bgrid>*:not(.isnew){display:none!important}
 body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)){display:none!important}
+
+/* 12/17 제이: ⚡ 한 번에 체크 */
+.qchk{display:inline-block;margin:4px 6px 10px 0;padding:6px 14px;border:2px solid #1a1f3a;border-radius:18px;background:#1a1f3a;color:#f3d36b;font-weight:700;cursor:pointer}.qchk.qund{background:#fff;color:#1a1f3a}
+.qbox h3{margin:0 0 6px}.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin:10px 0}.qgrid label,.qopt label{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;cursor:pointer}.qgrid small{color:#888;margin-left:auto}
+.qopt{display:flex;flex-direction:column;gap:6px;margin:8px 0}.qgo{width:100%;padding:10px;border:0;border-radius:10px;background:#c9a227;color:#1a1f3a;font-weight:700;font-size:15px;cursor:pointer}
