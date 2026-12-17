@@ -146,7 +146,8 @@ for d,s in DLCF.items():
     try:CD=json5.load(open(RIP+f'BundledAssets/dlc/{d}/persistent/data/json/characterData_{s}.json',encoding='utf-8-sig'))
     except Exception as e:print('skip',d,e);continue
     for k,v in CD.items():
-        if 'DC_'+k in items:items['DC_'+k]['cs']=cs(v[0] if isinstance(v,list) else v);n+=1
+        for _p in ('DC_','CH_'):
+            if _p+k in items and 'cs' not in items[_p+k]:items[_p+k]['cs']=cs(v[0] if isinstance(v,list) else v);n+=1
 S('items.json',items);print('char stats',n)
 # 그림 파일이 아직 없으면 i 빼기 (깨진 그림 대신 이름만)
 items=J('items.json')
