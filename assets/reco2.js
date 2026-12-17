@@ -127,7 +127,7 @@
     var gi=x.id.charAt(0)==='b'?'#':(GI[x.id.split('-')[0]]||'');
     var txt=x.sec?'🟣 '+esc(x.t):(gi+(rb.n||'')+' '+(rb.th||esc(rb.t)));
     var tags=(x.tg||[]).map(function(t){return '<em class="r2t">'+esc(t)+'</em>'}).join('')+(x.hint?'<em class="r2t">'+x.hint+'</em>':'');
-    var det=o?'<div class="r2det">'+(x.sec?(x.swl||(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':''))+(x.g?'<p>💡 '+(x.who&&x.who.length===1?(function(c){var it=IT&&IT[ckey(c)];return esc(ro(it?it.n:c))+' '})(x.who[0]):'')+(x.gh||esc(x.g)+(x.q?' · 🟡 확인 중':''))+'</p>':'')+'':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
+    var det=o?'<div class="r2det">'+(x.sec?(x.swl||(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':''))+(x.g?'<p>💡 '+(x.who&&x.who.length===1?(function(c){var k=ckey(c),it=IT&&IT[k];return it?'<span class="pop" data-pop="'+k+'">'+(it.i?'<img class="ic" src="'+it.i+'" alt="">':'')+esc(ro(it.n))+'</span> · ':esc(ro(c))+' '})(x.who[0]):'')+(x.gh||esc(x.g)+(x.q?' · 🟡 확인 중':''))+'</p>':'')+'':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
     return '<li class="'+(foc?'foc':'')+(S[x.id]?' done':'')+'"><input type="checkbox" class="rq" data-q="'+(x.ids||[x.id]).join(',')+'"'+(S[x.id]?' checked':'')+' aria-label="해금 완료"><a class="r2l" data-l="'+x.id+'">'+txt+'</a> '+tags+det+'</li>'}   // 12/12 제이: 👤 ○○로 X (중복 · 통합 카드 · 추천 캐릭터에서 보임)
 
   var R=null;
