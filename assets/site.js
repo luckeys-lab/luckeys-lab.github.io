@@ -241,7 +241,7 @@
         var UW={};(o.UnlockedWeapons||[]).forEach(function(w){UW[w]=1});Object.keys(RW).forEach(function(id){var ws=(RW[id]||[]).filter(function(p){return p[0]==='UnlockedWeapons'});if(!/^tp_/.test(id)||ws.length<2)return;ws.forEach(function(p){if(UW[p[1]])S['sw:'+p[1]]=1;else delete S['sw:'+p[1]]})});Object.keys(S).forEach(function(k){if(k.indexOf('ev:')===0)delete S[k]});(o.CollectedWeapons||[]).concat(o.UnlockedWeapons||[]).forEach(function(w){S['ev:'+w]=1});   /* 12/16 라인 진화 체크 */   /* 12/14 보상 체크 목록 */
         try{localStorage.setItem('ll_chk',JSON.stringify(S));localStorage.setItem('ll_saveinfo',JSON.stringify({t:Date.now(),name:r.name}))}catch(e){}
         var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:o.UnlockedCharacters||[],bc:o.BoughtCharacters||[],uw:o.UnlockedWeapons||[]};   /* 12/14 진화: 해금(UnlockedWeapons)도 봄 */
-        var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(/^EME_/.test(k))X.kc[k]=KC[k]});   // 지금은 디오라마 몹만 (본편은 우화집 만들 때)
+        var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(KC[k]>0)X.kc[k]=KC[k]});   // 12/17 제이: 우화집 전부 (본편 · DLC · 디오라마)
         try{localStorage.setItem('ll_extra',JSON.stringify(X))}catch(e){}
         try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return r})},
     db:function(){return new Promise(function(ok,no){if(!window.indexedDB)return no();var q=indexedDB.open('ll',1);q.onupgradeneeded=function(){q.result.createObjectStore('h')};q.onsuccess=function(){ok(q.result)};q.onerror=no})},
@@ -377,6 +377,13 @@
     b.innerHTML='<a class="ntc-h" href="/vs/progress.html"><span class="ntc-i">📢</span><span class="ntc-t"><b>1.17 비거스 디스커스 반영</b> · 공략 진행 현황 보기</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="공지 닫기">✕</button>';
     document.body.insertBefore(b,document.body.firstChild);
     b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();try{localStorage.setItem('ll_notice',NID)}catch(e){}})})();
+  // 🆕 12/17 제이: 새 업데이트 표시 (data/vs/new.json) · 페이지 위 "새것만 보기"
+  (function(){if(!/^\/vs\//.test(location.pathname))return;fetch('/data/vs/new.json?v='+VER).then(function(r){return r.json()}).then(function(N){
+    var K={};N.keys.forEach(function(k){K[k]=1});var n=0;
+    [].forEach.call(document.querySelectorAll('[data-id],[data-ch],[data-evo],[data-col],[data-kill]'),function(el){var k=el.dataset.id||el.dataset.ch||el.dataset.evo||el.dataset.col||el.dataset.kill;if(!K[k]||el.classList.contains('isnew'))return;
+      el.classList.add('isnew');n++;var b=document.createElement('span');b.className='nbadge';b.textContent='🆕 '+N.ver;var t=el.querySelector('summary .tt,b,.n')||el;t.appendChild(b)});
+    if(!n)return;var h=document.querySelector('main h1');if(!h)return;var bt=document.createElement('button');bt.type='button';bt.className='onlynew';bt.innerHTML='🆕 '+N.ver+' 새것만 보기 <b>'+n+'</b>';
+    bt.addEventListener('click',function(){var on=document.body.classList.toggle('shownew');bt.classList.toggle('on',on);bt.firstChild.nodeValue=on?'✕ 전부 보기 ':'🆕 '+N.ver+' 새것만 보기 '});h.parentNode.insertBefore(bt,h.nextSibling)}).catch(function(){})})();
   var rs=document.getElementById('dkReco');
   if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';rs.parentNode.insertBefore(bkb,rs.nextSibling);
     bkb.addEventListener('click',function(){bookmark()});setTimeout(bkBadge,0);document.addEventListener('llchk',function(){setTimeout(bkBadge,0)})}

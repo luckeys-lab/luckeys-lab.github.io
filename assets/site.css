@@ -771,3 +771,11 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 @keyframes ntcGlow2{0%,100%{box-shadow:0 0 0 rgba(243,211,107,0)}50%{box-shadow:0 0 16px rgba(243,211,107,.9)}}
 @media(prefers-reduced-motion:reduce){.ntc{animation:none}}
 .pgb b{position:absolute;left:8px;top:0;padding:0;line-height:18px}
+
+/* 12/17 제이: 🆕 새 업데이트 배지 · 새것만 보기 */
+.nbadge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#f3d36b;color:#7a1f1f;font-size:11px;font-weight:700;line-height:17px;vertical-align:middle;white-space:nowrap}
+.isnew{box-shadow:0 0 0 2px #f3d36b inset}
+.onlynew{display:inline-block;margin:4px 0 10px;padding:6px 14px;border:2px solid #c9a227;border-radius:18px;background:#fff6d6;color:#7a1f1f;font-weight:700;cursor:pointer}.onlynew b{background:#c9a227;color:#fff;border-radius:9px;padding:0 6px;margin-left:4px}.onlynew.on{background:#c9a227;color:#fff}
+body.shownew .ul:not(.isnew),body.shownew .ctile:not(.isnew),body.shownew .evr:not(.isnew),body.shownew [data-col]:not(.isnew),body.shownew .bcard:not(.isnew){display:none!important}
+body.shownew .cfam:not(:has(.isnew)),body.shownew .dcrow:not(:has(.isnew)),body.shownew .bgrid>*:not(.isnew){display:none!important}
+body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)){display:none!important}

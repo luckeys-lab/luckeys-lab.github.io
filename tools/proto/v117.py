@@ -190,3 +190,15 @@ for k,sl in CH.items():
     sw=items['CH_'+k].get('sw')
     if sw and items.get(sw,{}).get('i'):items['CH_'+k]['si']=items[sw]['i']
 S('items.json',items);S('base_chars.json',BCH)
+# 컬렉션 (추가 칸)
+BC=J('base_col.json');ex=BC['extra']
+for g,ks in {'sk':['EX_HAMMER1','EX_HAMMER2','EX_CANNON1','EX_CANNON2','EX_VERGAMENA1','EX_VERGAMENA2'],'pa':['EX_AMIMIC1','EX_AMIMIC2','EX_AMIMIC3','EX_AMIMIC4','EX_AMIMIC5'],'ar':['ARCANA_29','ARCANA_36','ARCANA_37'],'re':['RELIC_ANTIPYRETIC','RELIC_JET','RELIC_MAP_BD','RELIC_MPSHOUT']}.items():
+    for k in ks:
+        if k not in ex[g]:ex[g].append(k)
+S('base_col.json',BC)
+# 🆕 새것 표시 목록 (다음 업데이트 때 VER 바꾸고 새로)
+NEWK=['b-'+u['id'] for u in J('base_unlocks.json') if u.get('v117')]+['s-'+r['id'] for r in J('secrets.json')[0]['rows'] if r.get('v117')]+['s-'+r['id'] for r in J('dlc/pages.json')['ms']['sec'] if r.get('v117')]
+NEWK+=[c['id'] for c in J('base_chars.json') if c.get('v117')]+['CH_'+c['id'] for c in J('base_chars.json') if c.get('v117')]
+NEWK+=[k for k,v in J('items.json').items() if v.get('v117')]+[x['id'] for x in J('base_bestiary.json') if x.get('v117')]
+(D/'new.json').write_text(json.dumps({'ver':'1.17','link':'/vs/update-1-17.html','keys':sorted(set(NEWK))},ensure_ascii=False),encoding='utf-8')
+print('new',len(set(NEWK)))
