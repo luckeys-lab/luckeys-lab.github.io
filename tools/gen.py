@@ -1671,7 +1671,7 @@ for u in BU:
     for r in u['reward']:
         p,_,nm=r.partition(' ')
         if p=='스테이지' and nm in _sn2id:_stneed.setdefault(_sn2id[nm],[]).append('b-'+u['id'])
-MAINST=['FOREST','LIBRARY','WAREHOUSE','TOWER','CHAPEL','GREENACRES','MOLISE','BONEZONE','SINKING','RASH','MACHINE','BATCOUNTRY','ASTRALSTAIR','TOWERBRIDGE','EX_MAZERELLA','WHITEOUT','EX_LYCAEUM','LABORRATORY','COOP','EX_WESTWOODS','SPAZIE','CARLOCART','DEVILROOM','EX_WESTWOODS']
+MAINST=['FOREST','LIBRARY','WAREHOUSE','TOWER','CHAPEL','GREENACRES','MOLISE','BONEZONE','SINKING','RASH','MACHINE','BATCOUNTRY','ASTRALSTAIR','TOWERBRIDGE','EX_MAZERELLA','WHITEOUT','EX_LYCAEUM','LABORRATORY','COOP','EX_WESTWOODS','SPAZIE','CARLOCART','DEVILROOM','EX_WESTWOODS','EX_SCUTUM']
 DEFCH=['ANTONIO','IMELDA','PASQUALINA','GENNARO']   # 처음부터 있는 4명 (나머지는 해금 보상)
 def _bsc(c):
     s=0;sec=c.get('sec',0);s+=0 if sec<=60 else 1 if sec<=600 else 2 if sec<=900 else 3 if sec<=1200 else 4
@@ -1715,6 +1715,7 @@ BSPC={'Dark_00Troubler':{'ch':['EX_BIGTROUBLER'],'st':['FOREST'],'sec':1080,'it'
  'Dark_13Chula':{'ch':['EX_CHULAREH']},'Dark_21Robert':{'ch':['TUPU']},
  'Dark_18Challenge':{'st':['GREENACRES'],'inv':True,'sec':1800,'solo':1},
  'Dark_19Challenge':{'st':['RASH'],'inv':True,'sec':900,'it':['RELIC_TRISECTION','RELIC_BRAVESTORY']},
+ 'Dark_14Amberborne':{'ch':['AMBERBORNE']},'Dark_07Cannone':{'ch':['CANNONE']},'Dark_15Challenge':{'st':['SINKING'],'inv':True,'sec':900},   # 12/17 1.17
  'Banish10Items':{'add':1},'Banish20Items':{'add':1},'Banish40Items':{'add':1},'Banish80Items':{'add':1}}
 for u in BU:
     o=BSPC.get(u['id'])

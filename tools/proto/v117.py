@@ -202,3 +202,16 @@ NEWK+=[c['id'] for c in J('base_chars.json') if c.get('v117')]+['CH_'+c['id'] fo
 NEWK+=[k for k,v in J('items.json').items() if v.get('v117')]+[x['id'] for x in J('base_bestiary.json') if x.get('v117')]
 (D/'new.json').write_text(json.dumps({'ver':'1.17','link':'/vs/update-1-17.html','keys':sorted(set(NEWK))},ensure_ascii=False),encoding='utf-8')
 print('new',len(set(NEWK)))
+# 🧭 추천 엔진 조건 (base_cond.json · 12/17 제이: 추천 해금에 1.17이 안 나옴)
+BCd=J('base_cond.json');C0=BCd['cond'];BCd['stn']['EX_SCUTUM']='비거스 디스커스'
+C0.update({'FindManyGildedClovers':{'items':['GILDED'],'kind':'누적'},
+ 'FindMPShout':{'stage':['EX_SCUTUM'],'items':['RELIC_MPSHOUT'],'kind':'한판'},
+ 'GetMartHelloToLevel7':{'stage':['EX_SCUTUM'],'weap':[['EX_HAMMER1',7]],'kind':'한판'},
+ 'EvolveMartHello':{'stage':['EX_SCUTUM'],'evo':['EX_HAMMER2'],'items':['EX_HAMMER2','PARMA'],'kind':'한판'},
+ 'Survive20minutesInScutum':{'stage':['EX_SCUTUM'],'sec':1200,'kind':'한판'},
+ 'FindAmimic':{'stage':['EX_SCUTUM'],'items':['EX_AMIMIC1'],'kind':'한판'},
+ 'FindAntipyretic':{'stage':['EX_SCUTUM'],'items':['RELIC_ANTIPYRETIC'],'kind':'한판'},
+ 'Defeat1000SelfDestructEnemies':{'kill':1999,'kind':'누적'},
+ 'EvolveGarneton':{'evo':['EX_CANNON2'],'weap':[['EX_CANNON1',8]],'items':['EX_CANNON2','POWER'],'kind':'한판'},
+ 'Dark_14Amberborne':{'kind':'특수'},'Dark_07Cannone':{'kind':'특수'},'Dark_15Challenge':{'kind':'특수'}})
+S('base_cond.json',BCd)
