@@ -1,14 +1,14 @@
 {
 "all": {
 "total": 721,
-"left": 82,
+"left": 80,
 "pct": 89
 },
 "groups": {
 "base": {
 "name": "🧛 본편",
 "total": 403,
-"left": 5,
+"left": 3,
 "items": [
 {
 "k": "b-FindAntipyretic",
@@ -24,16 +24,6 @@
 "k": "s-BatDragonsCount2",
 "w": "⚔ 특정 대상",
 "t": "일 몰리제 박쥐 드래곤"
-},
-{
-"k": "s-TrioChallenge",
-"w": "🔐 비밀",
-"t": "트리스테베레 경 · 체스텔로 · 치코바 (리얼 트리오)"
-},
-{
-"k": "s-KillBatDragonScutum",
-"w": "🔐 비밀",
-"t": "비거스 디스커스 박쥐 드래곤 (카오스 제트)"
 }
 ],
 "pct": 99
