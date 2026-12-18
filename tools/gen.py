@@ -1529,6 +1529,17 @@ for _k,_v in items.items():
         if _w:
             _v['sw']=_w;_sc=items[_w].setdefault('scs',[])
             if _k not in _sc:_sc.append(_k)
+# 12/18 제이: 아르카나 적용 스킬 아이콘 줄 (tools/proto/arcw.py → arcana_w.json · 게임 순서 그대로)
+try:
+    _AW=json.loads((D/'arcana_w.json').read_text(encoding='utf-8'))
+    for _k,_v in _AW.items():
+        if _k not in items:continue
+        _o=[]
+        for _w in _v['w']+_v['it']:
+            _m=next((c for c in (_w,'DW_'+_w,'ED_'+_w) if c in items and items[c].get('t')!='아르카나'),None)
+            if _m and _m not in _o:_o.append(_m)
+        if _o:items[_k]['aw']=_o
+except FileNotFoundError:pass
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('collection unlock lines',sum(1 for k in _colk if _UL.get(k)),'/',len(_colk))
 print('lockmap',len(LMAP),sum(1 for k in LMAP if k.startswith('CH_')),'chars')

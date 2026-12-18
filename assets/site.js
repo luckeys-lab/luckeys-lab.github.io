@@ -83,6 +83,7 @@
     if(it.e)h+='<div class="ev">✨ 진화: '+lk(it.e,self)+'</div>';
     if(it.f)h+='<div class="ev">⬅ 재료: '+it.f.map(function(x){return lk(x,self)}).join(' / ')+'</div>';
     var uu=(it.u||[]).filter(function(x){return !(it.e&&it.e.indexOf(x)>=0)});if(uu.length)h+='<div class="ev">🔗 이걸로 진화: '+uu.map(function(x){return lk(x,self)}).join(' · ')+'</div>';
+    if(it.aw&&it.aw.length)h+='<div class="aw"><span class="awl">적용 스킬 '+it.aw.length+'</span>'+it.aw.map(function(k){var x=ITEMS[k];return x?'<span class="pop" data-pop="'+k+'" title="'+esc(x.n)+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="'+esc(x.n)+'">':esc(x.n))+'</span>':''}).join('')+'</div>';   // 12/18 제이: 아르카나 적용 스킬 (게임처럼 아이콘 줄)
     if(it.sk&&it.sk.length)h+='<div class="ev">👕 스킨: '+it.sk.map(esc).join(' · ')+'</div>';
     if(it.skw&&it.skw.length)h+='<div class="ev">👕 스킨별 시작 스킬: '+it.skw.map(function(x){return (x[1]?'<img class="ic" src="'+x[1]+'" alt="">':'')+esc(x[0])}).join(' · ')+'</div>';
     if(it.x)it.x.forEach(function(t){h+='<div class="ev">'+esc(t)+'</div>'});

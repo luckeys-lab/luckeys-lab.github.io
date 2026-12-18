@@ -51,7 +51,7 @@ for k in ['RELIC_ANTIPYRETIC','RELIC_JET','RELIC_MAP_BD','RELIC_MPSHOUT']:
 # ── 다크아나 3 ──
 for a in (29,36,37):
     k=f'ARCANA_{a}';o=items.get(k,{})
-    o.update({'n':T('arcanaLang',str(a),'name'),'t':'아르카나','d':T('arcanaLang',str(a),'description'),'v117':1});items[k]=o
+    o.update({'n':T('arcanaLang',str(a),'name'),'t':'아르카나','d':T('arcanaLang',str(a),'description'),'v117':1,'i':f'/assets/vs/i/arc_{a:02d}.png'});items[k]=o
 # ── 캐릭터 4 ──
 CH={'AMBERBORNE':'amberborne','CANNONE':'cannone','EX_BARONHUSKER':'ex_baronhusker','EX_SEFIROTTO':'ex_sefirotto'}
 ST=('maxHp','armor','regen','moveSpeed','power','area','speed','duration','amount','cooldown','luck','growth','greed','curse','magnet','revivals','rerolls','skips','banish')
