@@ -1,7 +1,7 @@
 {
 "all": {
 "total": 721,
-"left": 80,
+"left": 79,
 "pct": 89
 },
 "groups": {
@@ -203,7 +203,7 @@
 "cv": {
 "name": "🦇 캐슬바니아",
 "total": 142,
-"left": 14,
+"left": 13,
 "items": [
 {
 "k": "s-tp_soleil",
@@ -234,11 +234,6 @@
 "k": "s-tp_olrox",
 "w": "🔐 비밀",
 "t": "tp_olrox"
-},
-{
-"k": "s-tp_cavetroll",
-"w": "🔐 비밀",
-"t": "tp_cavetroll"
 },
 {
 "k": "s-tp_fleaman",
@@ -276,7 +271,7 @@
 "t": "tp_galamoth"
 }
 ],
-"pct": 90
+"pct": 91
 },
 "ac": {
 "name": "🏛️ 안테 챔버",

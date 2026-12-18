@@ -1175,7 +1175,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_walter':(['TP_RINALDO'],'🌀3 포탈 → 🚪 건물 왼쪽 무늬 벽 통과 → 다리 따라 이동 → 발터 보스 처치',0,[],[]),   # 12/15 제이: 비밀 길 안내
  'tp_carmilla':([],'헥스 + 미치광이의 두개골 → 악몽 진화 → 카밀라 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
  'tp_olrox':([],'마스터 사서에게 다크 리프트 구매 → 올록스 보스 처치',0,[],['TP_DARKRIFT']),
- 'tp_cavetroll':([],'동굴 트롤 대량 처치 (숫자 확인 중)',1,[],[]),
+ 'tp_cavetroll':([],'동굴 트롤 누적 6,000마리 처치 (럭키 확인)',0,[],[]),
  'tp_fleaman':([],'벼룩맨 대량 처치 (숫자 확인 중)',1,[],[]),
  'tp_axearmor':([],'원반 + 파마산 보호구 → 스텔라 블레이드 진화 → 액스 아머만 나오는 방 입장 → 스텔라 블레이드를 벽 따라 굴려 한 판에 액스 아머 100마리 처치 (보스 아님)',0,[],['TP_DISCUS1', 'PARMA']),   # 12/15 제이: 올록스 보스로 잘못 안내했던 것 고침
  'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 → 주얼 건 진화 + 록 라이엇 + 돌가면 → 젬마 토르포 진화 (둘 다 들기) → 🌀5 포탈 (거대 뱀 게이트) → 동쪽으로 이동 → 해골 마크(#29 요아힘) 위쪽 입구에서 아래로 입장 → 그 방에서 프로즌 셰이드 처치',0,[],[]),   # 12/15 제이
@@ -1216,7 +1216,10 @@ def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치
     k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
     if not v:return ''
     ch=' / '.join((f'<span class="pop" data-pop="DC_{c}"><img class="ic" src="{items["DC_"+c]["i"]}" alt="">{esc(items["DC_"+c]["n"])}</span>' if items['DC_'+c].get('i') else link_names(items['DC_'+c]['n'])) if 'DC_'+c in items else c for c in v[0])   # 12/14 캐릭터도 아이콘
-    return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{_cvic(v[1])}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
+    tx=_cvic(v[1])
+    if k=='tp_graham':   # 12/19 제이: 보스 14마리 번호 → 지도 구역 링크
+        tx=re.sub(r'\(#(\d+)\)',lambda m:f'(<a class="sloc" href="/vs/map.html#cz{_CVZB.get(int(m.group(1)),1)}">#{m.group(1)} · 📍 {_CVZB.get(int(m.group(1)),1)-1}구역</a>)',tx)+' · <a class="sloc" href="/vs/map.html#cvmap">🗺️ 캐슬 지도에서 보기</a>'
+    return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{tx}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
 _CVICM=None
 def _cvic(t):   # 12/14 제이: 성 비밀 공략 한 줄 = 캐릭터 · 아르카나 · 스킬 이름 앞 아이콘 (글만 있으면 심심)
     global _CVICM
