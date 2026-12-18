@@ -1218,7 +1218,8 @@ def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치
     ch=' / '.join((f'<span class="pop" data-pop="DC_{c}"><img class="ic" src="{items["DC_"+c]["i"]}" alt="">{esc(items["DC_"+c]["n"])}</span>' if items['DC_'+c].get('i') else link_names(items['DC_'+c]['n'])) if 'DC_'+c in items else c for c in v[0])   # 12/14 캐릭터도 아이콘
     tx=_cvic(v[1])
     if k=='tp_graham':   # 12/19 제이: 보스 14마리 번호 → 지도 구역 링크
-        tx=re.sub(r'\(#(\d+)\)',lambda m:f'(<a class="sloc" href="/vs/map.html#cz{_CVZB.get(int(m.group(1)),1)}">#{m.group(1)} · 📍 {_CVZB.get(int(m.group(1)),1)-1}구역</a>)',tx)+' · <a class="sloc" href="/vs/map.html#cvmap">🗺️ 캐슬 지도에서 보기</a>'
+        _bt={b['no']:b['t'] for b in CVM['bosses']}   # 12/19 제이: 지도 페이지로 넘기지 말고 누르면 팝업(보스 카드 + 가는 길 그림)
+        tx=re.sub(r'\(#(\d+)\)',lambda m:f'(<span class="pop" data-pop="{_bt.get(int(m.group(1)),"")}">#{m.group(1)} · 📍 {_CVZB.get(int(m.group(1)),1)-1}구역</span>)',tx)
     return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{tx}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
 _CVICM=None
 def _cvic(t):   # 12/14 제이: 성 비밀 공략 한 줄 = 캐릭터 · 아르카나 · 스킬 이름 앞 아이콘 (글만 있으면 심심)
@@ -1532,6 +1533,9 @@ for _k,_v in items.items():
         if _w:
             _v['sw']=_w;_sc=items[_w].setdefault('scs',[])
             if _k not in _sc:_sc.append(_k)
+# 12/19 제이: 캐슬 보스 팝업에 가는 길 확대 지도 (그라함 존스 14마리 등)
+for _b in CVM['bosses']:
+    if _b['t'] in items and _b['no'] in _CVGIMG:items[_b['t']]['mi']=_CVGIMG[_b['no']];items[_b['t']]['mz']=_CVZB.get(_b['no'],1)-1
 # 12/18 제이: 아르카나 적용 스킬 아이콘 줄 (tools/proto/arcw.py → arcana_w.json · 게임 순서 그대로)
 try:
     _AW=json.loads((D/'arcana_w.json').read_text(encoding='utf-8'))
