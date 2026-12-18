@@ -1,14 +1,14 @@
 {
 "all": {
 "total": 721,
-"left": 83,
-"pct": 88
+"left": 82,
+"pct": 89
 },
 "groups": {
 "base": {
 "name": "🧛 본편",
 "total": 403,
-"left": 6,
+"left": 5,
 "items": [
 {
 "k": "b-FindAntipyretic",
@@ -24,11 +24,6 @@
 "k": "s-BatDragonsCount2",
 "w": "⚔ 특정 대상",
 "t": "일 몰리제 박쥐 드래곤"
-},
-{
-"k": "s-FeedTheCrows",
-"w": "🔐 비밀",
-"t": "까마귀에게 옥수수 (허스커)"
 },
 {
 "k": "s-TrioChallenge",

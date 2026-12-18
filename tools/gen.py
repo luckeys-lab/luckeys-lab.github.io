@@ -170,7 +170,7 @@ def _chipify0(h,g='b'):
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
-OYEOK_N={('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
+OYEOK_N={('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
 def oyeok(g,n,L=None):
     L=L or OYEOK_N.get((g,n))
     if not L:return ''
@@ -1105,7 +1105,7 @@ def srow(r):   # 12/6 럭키: 수수께끼 = 한 줄 → 공략 페이지 · 주
     if r['kind']=='riddle':
         rw=' · '.join(r['rw'])
         return f'''<details class="ul slink" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통">
-<summary><input type="checkbox" aria-label="비밀 체크"><a class="tt" href="/vs/secret/{r['id'].lower()}.html">{esc(r['d'])}{('<small class="srw">🎁 '+esc(rw)+'</small>') if rw else ''}</a><span class="k">📖 공략 →</span></summary></details>'''
+<summary><input type="checkbox" aria-label="비밀 체크"><a class="tt" href="/vs/secret/{r['id'].lower()}.html">{esc(r['d'])}{oyeok('sec',r['id'])}{('<small class="srw">🎁 '+esc(rw)+'</small>') if rw else ''}</a><span class="k">📖 공략 →</span></summary></details>'''
     t={'spell':'주문','mod':'모드'}[r['kind']]
     rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
     ds=r['d'].replace(' (게임 데이터엔 설명 없음 · 위키 참고)','') if r['d'] else ''
@@ -1141,7 +1141,7 @@ for _r in [r for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='
 desc: 뱀파이어 서바이벌 비밀 공략 · {_r['d']} · 보상 {' · '.join(_r['rw'])} · 준비물 · 순서 · 플레이 캡처.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/unlocks.html">해금</a> › 비밀 공략</div>
 <div class="spage" id="ulist" data-group="secret">
-<h1>🧩 {esc(_r['d'])}</h1>
+<h1>🧩 {esc(_r['d'])}</h1>{oyeok('sec',_sid)}
 <details class="ul" data-id="s-{esc(_sid)}" open><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">☑ 풀었으면 체크</span><span class="k">🧩 수수께끼</span></summary>
 <div class="bdy">{('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''}{('<p class="guide">'+STIP[_sid]+'</p>') if _sid in STIP else '<p class="guide">공략 준비 중 ❓</p>'}</div></details>
 {('<h2>📷 럭키 플레이 캡처</h2><div class="sgal">'+_gal+'</div>') if _gal else ''}
@@ -1883,6 +1883,7 @@ desc: 뱀파이어 서바이벌 1.17 비거스 디스커스 업데이트 · 새 
 <section class="tsec"><h2>💍 유물 · 🃏 다크아나</h2><ul>
 <li>{_ck('RELIC_ANTIPYRETIC')} · {_UL('b-FindAntipyretic','탐욕의 벽에 큰 피해')} → 파워업 <b>피버</b> 구매 가능 (황금 피버 · 골드 핑거 시간 최대 +25%)</li>
 <li>{_ck('RELIC_JET')} · {_UL('s-KillBatDragonScutum','비밀 · 비거스 디스커스 박쥐 드래곤')} → 리얼 트리오 80레벨 변신</li>
+<li>{_ck('CORN')} · 숨겨진 템 · 협동 농장 왼쪽 끝 6개 → {_UL('s-FeedTheCrows','검은 비둘기가 먹게 하기')} → 허스커</li>
 <li>{_ck('ARCANA_36')} · {_UL('b-Dark_14Amberborne','앰버본으로 30초 무적 유지')}</li>
 <li>{_ck('ARCANA_29')} · {_UL('b-Dark_07Cannone','칸노네 무적 폭발로 누적 100만 피해')}</li>
 <li>{_ck('ARCANA_37')} · {_UL('b-Dark_15Challenge','달빛 시작 오른쪽 분홍 마법진 → 유령 들린 보물창고에서 100만 골드')}</li></ul>
