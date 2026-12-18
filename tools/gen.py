@@ -170,7 +170,7 @@ def _chipify0(h,g='b'):
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
-OYEOK_N={('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
+OYEOK_N={('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
 def oyeok(g,n,L=None):
     L=L or OYEOK_N.get((g,n))
     if not L:return ''
@@ -606,9 +606,9 @@ for _k,_v in {
  'FindAntipyretic':['💥 비거스 디스커스의 <b>탐욕의 벽</b>(체력 1,000만)에 <b>피해 100만 이상</b> (영어 원문) → '+_P('RELIC_ANTIPYRETIC'),'✏️ 게임 문구 "안티파이레틱" = 유물 이름은 <b>해열제</b>'],
  'Defeat1000SelfDestructEnemies':['💣 <b>화려한 도서관 · 갈로의 탑</b>에서 하다 보면 무난하게 완료 (럭키 확인) · 도서관은 <b>시뇨라 로시</b>(빨간 그림자) 무리가 자주 몰려오고, 탑은 촛대처럼 날아드는 <b>폴터가이스트</b>도 자폭 몹으로 셈 · 비거스 디스커스(시뇨라 지알로)도 많음 · 누적 1,999'],
  'EvolveGarneton':['✨ '+_P('EX_CANNON1')+' 최대 + '+_P('POWER')+' 최대 → '+_P('EX_CANNON2')+' → '+_P('CH_CANNONE')],
- 'Dark_14Amberborne':['🛡️ '+_P('CH_AMBERBORNE')+'로 <b>30초 연속 무적</b> · 앰버본은 행운에 따라 무적 시간이 다시 발동 → '+_P('LUCK')+' 위주 🟡'],
- 'Dark_07Cannone':['💥 '+_P('CH_CANNONE')+'는 무적일 때 폭발을 모았다가 <b>매분 정각</b>에 터뜨림 · 그 폭발 피해 <b>누적 100만</b>'],
- 'Dark_15Challenge':['🏚️ <b>반전 문글로우</b>의 유령 보물고(Treasury)에서 <b>한 번에 골드 100만</b> (영어 원문 기준) 🟡'],
+ 'Dark_14Amberborne':['🛡️ '+_P('CH_AMBERBORNE')+'로 <b>30초 연속 무적</b> · 앰버본은 맞아서 생긴 무적이 끝날 때 행운에 따라 다시 발동 → '+_P('LUCK')+' 높이고 일부러 맞기 (럭키 확인)'],
+ 'Dark_07Cannone':['💥 '+_P('CH_CANNONE')+'는 무적일 때 폭발을 모았다가 <b>매분 정각</b>에 터뜨림 · 그 폭발 피해 <b>누적 100만</b>','🐍 비거스 디스커스 <b>탐욕의 벽</b>(26분쯤 · 체력 1,000만)을 때리면 한 판에 완료 (럭키 확인)'],
+ 'Dark_15Challenge':['📍 <b>달빛</b> 시작 지점 <b>오른쪽(목걸이 자리)</b> 분홍 마법진 위에서 버티면 <b>유령 들린 보물창고</b>로 이동 · 시간 상관없음 · 반전 필요 없음','🏚️ 보물창고: 제한 5분 · 골드 12배 · 이동 속도 고정 · 💀 사신은 닿으면 즉시 종료 (부활·넉백·시간 정지 안 먹힘) · 뒤에서 쫓아옴','🌀 멈추지 말고 방 바깥쪽을 따라 계속 빙글빙글 돌기 → 2분 만에 182만 (럭키 확인)'],
  'DefeatBatDragons':['🦇 1.17부터 <b>광기의 숲</b> 박쥐 드래곤만 인정 · '+_P('RELIC_GREENEYES')+' 필요 · 일 몰리제 박쥐 드래곤은 비밀 쪽'],
 }.items():BTIP.setdefault(_k,[]).extend(_v)
 BTIP.setdefault('Dark_01SpaceDude',[]).extend(['🌙 <a href="/vs/map.html#m-sinking"><b>달빛</b></a>에서 하면 빠름 · 시작 주변에 패시브가 깔려 있어서 바로 주워서 쿨타임 올리기<a class="ucrop wide" href="/assets/vs/u/spacedude_cd.jpg"><img src="/assets/vs/u/spacedude_cd.jpg" alt="달빛 시작 주변 패시브 · 쿨타임 -90%" loading="lazy"></a>','⏱️ 아르카나 <span class="pop" data-pop="ARCANA_20">XX - 고요한 옛 성역</span> = 빈 무기 슬롯마다 쿨타임 -8% → <b>무기는 한 칸만</b> 쓰고 <span class="pop" data-pop="COOLDOWN">빈 책</span> + <span class="pop" data-pop="SV_DRAFT1">서바로트</span>'])   # 12/7
@@ -1726,7 +1726,7 @@ BSPC={'Dark_00Troubler':{'ch':['EX_BIGTROUBLER'],'st':['FOREST'],'sec':1080,'it'
  'Dark_13Chula':{'ch':['EX_CHULAREH']},'Dark_21Robert':{'ch':['TUPU']},
  'Dark_18Challenge':{'st':['GREENACRES'],'inv':True,'sec':1800,'solo':1},
  'Dark_19Challenge':{'st':['RASH'],'inv':True,'sec':900,'it':['RELIC_TRISECTION','RELIC_BRAVESTORY']},
- 'Dark_14Amberborne':{'ch':['AMBERBORNE']},'Dark_07Cannone':{'ch':['CANNONE']},'Dark_15Challenge':{'st':['SINKING'],'inv':True,'sec':900},   # 12/17 1.17
+ 'Dark_14Amberborne':{'ch':['AMBERBORNE']},'Dark_07Cannone':{'ch':['CANNONE']},'Dark_15Challenge':{'st':['SINKING']},   # 12/17 1.17
  'Banish10Items':{'add':1},'Banish20Items':{'add':1},'Banish40Items':{'add':1},'Banish80Items':{'add':1}}
 for u in BU:
     o=BSPC.get(u['id'])
@@ -1885,7 +1885,7 @@ desc: 뱀파이어 서바이벌 1.17 비거스 디스커스 업데이트 · 새 
 <li>{_ck('RELIC_JET')} · {_UL('s-KillBatDragonScutum','비밀 · 비거스 디스커스 박쥐 드래곤')} → 리얼 트리오 80레벨 변신</li>
 <li>{_ck('ARCANA_36')} · {_UL('b-Dark_14Amberborne','앰버본으로 30초 무적 유지')}</li>
 <li>{_ck('ARCANA_29')} · {_UL('b-Dark_07Cannone','칸노네 무적 폭발로 누적 100만 피해')}</li>
-<li>{_ck('ARCANA_37')} · {_UL('b-Dark_15Challenge','반전 문글로우 유령 보물고에서 100만 골드')}</li></ul>
+<li>{_ck('ARCANA_37')} · {_UL('b-Dark_15Challenge','달빛 시작 오른쪽 분홍 마법진 → 유령 들린 보물창고에서 100만 골드')}</li></ul>
 <p class="note">다크아나는 {_ck('RELIC_DARKASSO')}가 있어야 나옵니다</p></section>
 <section class="tsec"><h2>🔧 바뀐 것 (패치 노트)</h2><ul>
 <li>🦇 {_UL('b-DefeatBatDragons','박쥐 드래곤 해금')} = 아무 박쥐 드래곤 → <b>광기의 숲 박쥐 드래곤</b>만 인정 · ⚠ 한글 문구는 아직 옛날 그대로("박쥐 드래곤 1마리")</li>

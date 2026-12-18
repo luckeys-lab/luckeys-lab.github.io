@@ -1,25 +1,15 @@
 {
 "all": {
 "total": 721,
-"left": 85,
+"left": 83,
 "pct": 88
 },
 "groups": {
 "base": {
 "name": "🧛 본편",
 "total": 403,
-"left": 8,
+"left": 6,
 "items": [
-{
-"k": "b-FindMPShout",
-"w": "📍 위치",
-"t": "MP 샤우트"
-},
-{
-"k": "b-FindAmimic",
-"w": "📍 위치",
-"t": "아미믹 (특수 보스)"
-},
 {
 "k": "b-FindAntipyretic",
 "w": "⚔ 특정 조건",
@@ -51,7 +41,7 @@
 "t": "비거스 디스커스 박쥐 드래곤 (카오스 제트)"
 }
 ],
-"pct": 98
+"pct": 99
 },
 "ms": {
 "name": "🌙 문스펠",
