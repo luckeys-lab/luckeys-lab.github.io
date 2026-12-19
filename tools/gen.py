@@ -1396,7 +1396,7 @@ DBET={g:f'<p class="sub">{DLCU[g]["name"]} {len(v)}마리 · 게임 우화집 �
 (R/'_src/vs/bestiary.html').write_text(f'''title: 우화집 (본편 + DLC)
 desc: 뱀파이어 서바이벌 우화집 · DLC별 탭 · 본편 {len(BBE)}마리 · 에메랄드 디오라마 {len(BE)}마리 몹 그림 · 능력치 · 저항 · 이야기 · PC 세이브로 처치 수 표시.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 우화집</div>
-{cpage('📖','우화집',{**DBET,'base':f'<p class="sub">본편 {len(BBE)}마리 · 게임 우화집 순서 · 그림 = 게임 원본</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BBE,1))}</div>','ed':f'<p class="sub">디오라마 {len(BE)}마리 · 게임 우화집 순서</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BE,1))}</div>'},top='<p class="sub">PC는 💾 세이브를 넣으면 처치 수가 붙고, 아직 못 잡은 몹은 회색으로 보여요</p>')}
+{cpage('📖','우화집',{**DBET,'base':f'<p class="sub">본편 {len(BBE)}마리 · 게임 우화집 순서 · 그림 = 게임 원본</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BBE,1))}</div>','ed':f'<p class="sub">디오라마 {len(BE)}마리 · 게임 우화집 순서</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(BE,1))}</div>'},hide=tuple(t[0] for t in TABS if t[0] not in {*DBET,'base','ed'}),top='<p class="sub">PC는 💾 세이브를 넣으면 처치 수가 붙고, 아직 못 잡은 몹은 회색으로 보여요</p>')}
 ''',encoding='utf-8')
 redir('vs/ed/bestiary.html','/vs/bestiary.html','#ed')
 print('ed collection',len(cw),'bestiary',len(BE))
