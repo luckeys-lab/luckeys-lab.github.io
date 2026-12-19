@@ -109,8 +109,9 @@
         var sub=un.map(function(g){return g.filter(function(y){return BS[y]})[0]});if(!sub.every(function(x){return RB[x].need.every(function(g){return g.some(has)||g.some(function(y){return BS[y]})})}))return;blk++;sub.forEach(walk)});
       var nk=Object.keys(need).sort(function(a,b){return RB[a].n-RB[b].n});
       if(blk&&nk.length)h+='<p class="r2n">🤫 비밀 '+nk.length+'개만 풀면 해금 '+blk+'개가 더 열립니다 · '+nk.map(function(k){return '<span class="spoil">#'+RB[k].n+' '+esc(RB[k].t)+'</span>'}).join(' → ')+'</p>'}
-    if(S['b-FindForbiddenScroll']&&BR.spells){var ns=BR.spells.filter(function(k){return !S[k]}).length;if(ns)h+='<p class="r2n">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secret/spells.html">주문 목록</a></p>'}
     return h}
+  // 🔑 12/19 제이: 주문 줄은 맨 뒤로 (해금·비밀 먼저)
+  function spellLine(){if(!(G.base||G.extra)||!S['b-FindForbiddenScroll']||!BR.spells)return '';var ns=BR.spells.filter(function(k){return !S[k]}).length;return ns?'<p class="r2n">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secret/spells.html">주문 목록</a></p>':''}
 
   function mbx(c){var X=LS('ll_extra',null),CW={};(X&&X.cw||[]).forEach(function(k){CW[k]=1});
     var wok=function(w){var l=BR.lock[w];return !l||l.some(has)};
@@ -144,6 +145,7 @@
       if(main.length>cut)h+='<button type="button" class="r2more" data-o="'+esc(mk)+'">'+(mo?'➖ 접기':'➕ '+(main.length-cut)+'개 더보기')+'</button>'+(mo?'<ul>'+main.slice(cut).map(line).join('')+'</ul>':'');
       if(adds.length)h+='<p class="r2addh">➕ 어느 판에서나 같이 할 수 있는 것</p><ul>'+adds.map(line).join('')+'</ul>';
       h+='</section>'});
+    h+=spellLine();
     h+='<p class="r2foot">☐ 를 누르면 해금 목록에 바로 체크됩니다 · 🔄 를 누르면 체크를 반영해 다시 추천합니다</p>';
     root.innerHTML=h}
 
