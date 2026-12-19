@@ -611,6 +611,8 @@ for _k,_v in {
  'Dark_15Challenge':['📍 <b>달빛</b> 시작 지점에서 <b>오른쪽으로 2화면</b> · '+_P('DOMINION')+' 자리 바로 아래 분홍 마법진 (<a href="/vs/map.html#m-sinking">달빛 지도</a>) 위에서 버티면 <b>유령 들린 보물창고</b>로 이동 · 시간 상관없음 · 반전 필요 없음','🏚️ 보물창고: 제한 5분 · 골드 12배 · 이동 속도 고정 · 💀 사신은 닿으면 즉시 종료 (부활·넉백·시간 정지 안 먹힘) · 뒤에서 쫓아옴','🌀 멈추지 말고 방 바깥쪽을 따라 계속 빙글빙글 돌기 → 2분 만에 182만 (럭키 확인)'],
  'DefeatBatDragons':['🦇 1.17부터 <b>광기의 숲</b> 박쥐 드래곤만 인정 · '+_P('RELIC_GREENEYES')+' 필요 · 일 몰리제 박쥐 드래곤은 비밀 쪽'],
 }.items():BTIP.setdefault(_k,[]).extend(_v)
+for _k,_st in (('FindAmimic','EX_SCUTUM'),('FindAntipyretic','EX_SCUTUM'),('Dark_15Challenge','SINKING')):   # 🗺️ 12/19 제이: 1.17 해금 확대 그림 (crops117.py)
+    if BTIP.get(_k):BTIP[_k][0]+=_crop(_k,_st)
 BTIP.setdefault('Dark_01SpaceDude',[]).extend(['🌙 <a href="/vs/map.html#m-sinking"><b>달빛</b></a>에서 하면 빠름 · 시작 주변에 패시브가 깔려 있어서 바로 주워서 쿨타임 올리기<a class="ucrop wide" href="/assets/vs/u/spacedude_cd.jpg"><img src="/assets/vs/u/spacedude_cd.jpg" alt="달빛 시작 주변 패시브 · 쿨타임 -90%" loading="lazy"></a>','⏱️ 아르카나 <span class="pop" data-pop="ARCANA_20">XX - 고요한 옛 성역</span> = 빈 무기 슬롯마다 쿨타임 -8% → <b>무기는 한 칸만</b> 쓰고 <span class="pop" data-pop="COOLDOWN">빈 책</span> + <span class="pop" data-pop="SV_DRAFT1">서바로트</span>'])   # 12/7
 BTIP.setdefault('Dark_05Appunta',[]).append('💬 <span class="pop" data-pop="TREASURE"><img class="ic" src="/assets/vs/i/BoxGold.png" alt="" loading="lazy"><b>노란색</b> 보물상자</span>만 10개로 셉니다.');BTIP.setdefault('Dark_05Appunta',[]).append('✏️ 게임 문구엔 "지아순타"로 나오지만 조건 캐릭터는 <b>지아푼타</b> (게임 데이터 기준 · 지아순타와 다른 캐릭터)')   # 12/7 럭키
 BTIP.setdefault('Dark_03Gazebo',[]).append('🍗 <b>협동 농장</b>에서 하면 <span class="pop" data-pop="ROAST"><img class="ic" src="/assets/vs/i/Roast.png" alt="" loading="lazy">치킨</span>이 잘 떨어집니다.')   # 12/8 럭키
@@ -1088,6 +1090,10 @@ for _sid,_g in _SG.items():
     STIP[_sid]=(_hd+'<br>' if _hd else '')+'<br>'.join(popchips(link_names(x)) for x in _g['g'])   # 12/4 럭키: 공략 줄에도 아이콘·설명 팝업
 # 🟣 12/1 비밀 자리 확대 (맵 물체 이름표: 17번째 조각상 · 박쥐 드래곤 · 갈로의 탑 하단 · 예배당 티라미수 위 발코니 · 럭키 확인)
 for _sid,_mk,_cap in [('BreakMazerellaWall','EX_MAZERELLA','17번째 거대 조각상이 묻힌 자리 (맵 위쪽)'),('BatDragonsCount2','FOREST','광기의 숲 1마리째 자리'),('BringMeBackThere','TOWER','탑 맨 아래 (레다)'),('PureHeart','CHAPEL','티라미수 자리 · 여기서 발코니로')]:
+    _c=_CROP.get(_sid)
+    if _c and _sid in STIP:STIP[_sid]+=f'<br>🟣 {esc(_cap)}<a class="ucrop" href="/vs/map.html#m-{_mk.lower()}"><img src="{_c["img"]}" alt="{esc(_cap)}" loading="lazy"></a>'
+# 🗺️ 12/19 제이: 1.17 비밀 확대 그림 (tools/proto/map/crops117.py)
+for _sid,_mk,_cap in [('TrioChallenge','EX_SCUTUM','① 트리스테베레 경 · ② 체스텔로 자리 · 왼쪽 장애물 코스 출발·도착 깃발 (오른쪽 끝도 같은 모양)'),('KillBatDragonScutum','EX_SCUTUM','배틀 아레나 가운데 (리얼 트리오 뒤에 등장)')]:
     _c=_CROP.get(_sid)
     if _c and _sid in STIP:STIP[_sid]+=f'<br>🟣 {esc(_cap)}<a class="ucrop" href="/vs/map.html#m-{_mk.lower()}"><img src="{_c["img"]}" alt="{esc(_cap)}" loading="lazy"></a>'
 # 🔒 12/1 럭키: 노란색 신호 = 전제조건 → 맨 위로 (공략 글 + 다른 블로그에서 같은 말 나오는 것만 · 나머지는 확인 중)
