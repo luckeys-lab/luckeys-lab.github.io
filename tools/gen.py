@@ -598,7 +598,7 @@ for _k in ('DefeatBatDragons','Dark_00Troubler'):BTIP.setdefault(_k,[]).insert(0
 _P=lambda k:f'<span class="pop" data-pop="{k}">'+(f'<img class="ic" src="{items[k]["i"]}" alt="" loading="lazy">' if items.get(k,{}).get('i') else '')+esc(items.get(k,{}).get('n',k))+'</span>'
 for _k,_v in {
  'FindManyGildedClovers':['🍀 <b>황금 피버 40번</b> 하면 완료 · 피버는 '+_P('GILDED')+'를 주우면 시작 (그 판 <b>레벨 30 이후</b> 촛대·화로 같은 광원을 부수면 드물게 나옴 · '+_P('LUCK')+' 올리면 잘 나옴) · 여러 판 누적 (럭키 확인)','🗺️ 40개 → 새 스테이지 <b>비거스 디스커스</b> + 하이퍼 · <a href="/vs/update-1-17.html">1.17 정리</a>'],
- 'FindMPShout':['🛒 비거스 디스커스 <b>시작 지점</b>에서 '+_P('RELIC_MPSHOUT')+' 구매 (공식 안내) · 다음 판부터 아나운서 목소리'],
+ 'FindMPShout':['🛒 비거스 디스커스 <b>시작 지점</b> 근처 천막 상점에서 '+_P('RELIC_MPSHOUT')+' 구매 (1000골드) · ⚠️ 천막 아래 <b>발판 위에 1초쯤 서 있어야</b> 구매됨 (지나가기만 하면 안 됨) · 다음 판부터 옵션에 아나운서 생김 (럭키 확인)'],
  'GetMartHelloToLevel7':['🔨 비거스 디스커스에서 '+_P('EX_HAMMER1')+' 줍기 → 7레벨 · '+_P('LUCK')+' 올리면 좋음','💬 20분 버티면 '+_P('CH_AMBERBORNE')+'까지 한 판에'],
  'EvolveMartHello':['✨ '+_P('EX_HAMMER1')+' 최대 + '+_P('PARMA')+' 최대 → '+_P('EX_HAMMER2')],
  'Survive20minutesInScutum':['⏱️ 비거스 디스커스 20분 · 처음 깨기 전에는 캐릭터가 계속 <b>통통 튑니다</b> (스테이지 설명)'],
