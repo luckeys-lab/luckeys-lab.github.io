@@ -1,7 +1,7 @@
 {
 "all": {
 "total": 737,
-"left": 94,
+"left": 93,
 "pct": 87
 },
 "groups": {
@@ -198,7 +198,7 @@
 "cv": {
 "name": "🦇 캐슬바니아",
 "total": 158,
-"left": 29,
+"left": 28,
 "items": [
 {
 "k": "s-tp_soleil",
@@ -269,11 +269,6 @@
 "k": "s-bloodisthicker",
 "w": "🔐 비밀",
 "t": "bloodisthicker"
-},
-{
-"k": "s-enviousblade",
-"w": "🔐 비밀",
-"t": "enviousblade"
 },
 {
 "k": "s-vaccuumproserpina",
