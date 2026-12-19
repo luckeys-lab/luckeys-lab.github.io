@@ -1,7 +1,7 @@
 {
 "all": {
 "total": 737,
-"left": 90,
+"left": 89,
 "pct": 88
 },
 "groups": {
@@ -198,7 +198,7 @@
 "cv": {
 "name": "🦇 캐슬바니아",
 "total": 158,
-"left": 25,
+"left": 24,
 "items": [
 {
 "k": "s-tp_soleil",
@@ -291,11 +291,6 @@
 "t": "odakira"
 },
 {
-"k": "s-inadvertentresurrector",
-"w": "🔐 비밀",
-"t": "inadvertentresurrector"
-},
-{
 "k": "s-dampmage",
 "w": "🔐 비밀",
 "t": "dampmage"
@@ -326,7 +321,7 @@
 "t": "platonicpartners"
 }
 ],
-"pct": 84
+"pct": 85
 },
 "ac": {
 "name": "🏛️ 안테 챔버",
