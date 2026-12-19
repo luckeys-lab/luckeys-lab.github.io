@@ -1377,12 +1377,19 @@ desc: 뱀파이어 서바이벌 컬렉션 · DLC별 탭 · 에메랄드 디오�
 redir('vs/ed/collection.html','/vs/collection.html','#ed')
 BE=json.loads((D/'ed/bestiary.json').read_text(encoding='utf-8'))
 BBE=json.loads((D/'base_bestiary.json').read_text(encoding='utf-8'))
+BLOC={   # 12/19 제이: 우화집에 1.17 보스 나오는 곳 (럭키 플레이 확인)
+ 'EX_BOSS_MIDASMEDUSAS':'비거스 디스커스 경기장 구역 위 가운데(WALL OF GREED) · 벽 앞 발판을 밟으면 등장 · 체력바 한 줄 1,000만, 색이 바뀔 때마다 다시 1,000만 · 치명타 안 터짐',
+ 'EX_BOSS_TRISTEVERE':'비거스 디스커스 탐욕의 벽 왼쪽 데인저 존 (성문 앞 발판으로 열기) · 리얼 트리오 비밀',
+ 'EX_BOSS_CHESTELLO':'비거스 디스커스 탐욕의 벽 오른쪽 데인저 존 (성문 앞 발판으로 열기) · 리얼 트리오 비밀',
+ 'EX_BOSS_CICOVA':'비거스 디스커스 장애물 코스 경주 상대 (빨간 깃발 출발 → 같은 쪽 아래 깃발) · 비밀 문구엔 "시코바"',
+ 'EX_SHADEYELLOW':'비거스 디스커스에 많이 나옴 · 자폭 몹',
+}
 def bcard(i,b):
     st=f"❤️ {b['hp']}{'×Lv' if b['hpxlv'] else ''} · ⚔️ {b['pw']} · 👟 {b['sp']} · ✨ XP {b['xp']}"
     res=''.join(f'<span class="rz">{ {"Freeze":"❄️ 빙결","Rosary":"📿 묵주","Debuffs":"🌀 약화","Defang":"🦷 무력화"}.get(k,k)} 저항</span>' for k in b['res'])
     return f'''<article class="bcard{' boss' if b['boss'] else ''}" data-kill="{b['id']}">
 <div class="bimg"><span class="bno">No.{i:02d}</span>{'<span class="bboss">👑 보스</span>' if b['boss'] else ''}{(f'<img src="'+b['i']+'" alt="'+esc(b['n'])+'" loading="lazy">') if b.get('i') else '<i class="bnoimg">👾</i>'}<span class="bkill"></span></div>
-<div class="binfo"><h3>{esc(b['n'])}<small>{esc(b['en'])}</small></h3><p class="bst">{st}</p>{('<p class="brs">'+res+'</p>') if res else ''}
+<div class="binfo"><h3>{esc(b['n'])}<small>{esc(b['en'])}</small></h3><p class="bst">{st}</p>{('<p class="brs">'+res+'</p>') if res else ''}{('<p class="bloc">📍 '+esc(BLOC[b['id']])+'</p>') if b['id'] in BLOC else ''}
 {('<details class="blore"><summary>📖 이야기</summary><p>'+esc(b['d'])+'</p></details>') if b['d'] else ''}</div></article>'''
 DBE=json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))   # 12/8 럭키: DLC 우화집 (tools/proto/dlcbest.py · 그림은 캐슬바니아만 · 나머지는 뽑는 중)
 DBET={g:f'<p class="sub">{DLCU[g]["name"]} {len(v)}마리 · 게임 우화집 순서 · '+'그림 = 게임 원본'+f'</p><div class="bgrid">{"".join(bcard(i,b) for i,b in enumerate(v,1))}</div>' for g,v in DBE.items()}
