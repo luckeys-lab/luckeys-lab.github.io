@@ -7,7 +7,7 @@ R=Path('/home/claude/luckeys-lab.github.io');D=R/'data/vs'
 J=lambda p:json.loads((D/p).read_text(encoding='utf-8'))
 u=J('dlc/unlocks.json');ed=J('ed/unlocks.json')['unlocks'];sec=J('secrets.json');cvs=list(J('cv/secret_raw.json'));base=J('base_unlocks.json')
 # ✅ 제이 검수 끝 (늘어나면 여기에 추가)
-VERIFIED={'base':{'b-FindAntipyretic','b-FindManyGildedClovers','b-Defeat1000SelfDestructEnemies','b-FindMPShout','b-GetMartHelloToLevel7','b-EvolveMartHello','b-Survive20minutesInScutum','b-FindAmimic','b-EvolveGarneton','b-Dark_14Amberborne','b-Dark_07Cannone','b-Dark_15Challenge','s-FeedTheCrows','s-TrioChallenge','s-KillBatDragonScutum'},'cv':{'tp_draculamega','tp_clocktower','tp_arsenal','tp_librarian','tp_familiar','tp_innocent','tp_hammer','tp_wind','tp_brauner','tp_dario','tp_graham','tp_ferryman','tp_axearmor','tp_frozenshade','tp_keremet','tp_stella','tp_loretta','tp_cavetroll','tp_deathmega'}}
+VERIFIED={'base':{'b-FindAntipyretic','b-FindManyGildedClovers','b-Defeat1000SelfDestructEnemies','b-FindMPShout','b-GetMartHelloToLevel7','b-EvolveMartHello','b-Survive20minutesInScutum','b-FindAmimic','b-EvolveGarneton','b-Dark_14Amberborne','b-Dark_07Cannone','b-Dark_15Challenge','s-FeedTheCrows','s-TrioChallenge','s-KillBatDragonScutum'},'cv':{'tp_draculamega','tp_clocktower','tp_arsenal','tp_librarian','tp_familiar','tp_innocent','tp_hammer','tp_wind','tp_brauner','tp_dario','tp_graham','tp_ferryman','tp_axearmor','tp_frozenshade','tp_keremet','tp_stella','tp_loretta','tp_cavetroll','tp_deathmega','enviousblade'}}
 CV_BASIC={'tp_mariab','tp_bluecornell','tp_celia','tp_elizabethmega','tp_olroxmega','tp_deathmega','tp_draculamega','tp_chaos'}   # 진화 · 아무 적 10만 · 전부 해금 = 기본
 BASIC_SPECIAL={'bm-13'}
 def target(g,r):
