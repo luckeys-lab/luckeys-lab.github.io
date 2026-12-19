@@ -1197,6 +1197,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_olroxmega':([],'올록스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_olrox']],[]),
  'tp_deathmega':([],'⚠️ 스테이지는 꼭 캐슬 (해금 문구에 "성에서" · 15분·20분 맵은 시간이 끝나면 데스가 죽어서 10만을 못 채움) · 데스로 한 판에 적 10만 처치 (영혼을 훔치는 돌을 들고) · 핵심: 저주(적 수)와 광역 스킬(화력)을 같이 올리기 · 광기의 그루브로 금 반지·우 메탈리오를 초반에 끌어오고 + 미치광이의 두개골 · 카로마의 마나 · 하이퍼·반전은 적 체력이 커져서 오히려 느려짐 (럭키: 22분 9만 → 10만)',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']],[]),
  'tp_draculamega':(['TP_DRACULA'],'영혼을 훔치는 돌을 들고 드라큘라로 한 판에 적 10만 처치 · 시간 제한 없음 (럭키: 30분 12초에 100,615)',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
+ 'bloodisthicker':(['TP_NATHAN'],'그랜드 크로스 + 천상의 검(십자가 진화) 둘 다 들고 보물상자 → 아치 앵글 합체 진화 → 해금 (디시 글 · 보상 모리스 볼드윈은 시작 무기 2개)',1,[],['TP_GRANDCROSS','HEAVENSWORD']),   # 12/19 제이: 디시 뱀서 갤 39166 · 럭키 확인 전
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
