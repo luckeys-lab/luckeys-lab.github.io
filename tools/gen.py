@@ -608,7 +608,7 @@ for _k,_v in {
  'EvolveGarneton':['✨ '+_P('EX_CANNON1')+' 최대 + '+_P('POWER')+' 최대 → '+_P('EX_CANNON2')+' → '+_P('CH_CANNONE')],
  'Dark_14Amberborne':['🛡️ '+_P('CH_AMBERBORNE')+'로 <b>30초 연속 무적</b> · 앰버본은 맞아서 생긴 무적이 끝날 때 행운에 따라 다시 발동 → '+_P('LUCK')+' 높이고 일부러 맞기 (럭키 확인)'],
  'Dark_07Cannone':['💥 '+_P('CH_CANNONE')+'는 무적일 때 폭발을 모았다가 <b>매분 정각</b>에 터뜨림 · 그 폭발 피해 <b>누적 100만</b>','🐍 비거스 디스커스 <b>탐욕의 벽</b>(벽 앞 발판으로 등장 · 치명타 안 터짐)을 때리면 한 판에 완료 (럭키 확인)'],
- 'Dark_15Challenge':['📍 <b>달빛</b> 시작 지점 <b>오른쪽(목걸이 자리)</b> 분홍 마법진 위에서 버티면 <b>유령 들린 보물창고</b>로 이동 · 시간 상관없음 · 반전 필요 없음','🏚️ 보물창고: 제한 5분 · 골드 12배 · 이동 속도 고정 · 💀 사신은 닿으면 즉시 종료 (부활·넉백·시간 정지 안 먹힘) · 뒤에서 쫓아옴','🌀 멈추지 말고 방 바깥쪽을 따라 계속 빙글빙글 돌기 → 2분 만에 182만 (럭키 확인)'],
+ 'Dark_15Challenge':['📍 <b>달빛</b> 시작 지점에서 <b>오른쪽으로 2화면</b> · '+_P('DOMINION')+' 자리 바로 아래 분홍 마법진 (<a href="/vs/map.html#m-sinking">달빛 지도</a>) 위에서 버티면 <b>유령 들린 보물창고</b>로 이동 · 시간 상관없음 · 반전 필요 없음','🏚️ 보물창고: 제한 5분 · 골드 12배 · 이동 속도 고정 · 💀 사신은 닿으면 즉시 종료 (부활·넉백·시간 정지 안 먹힘) · 뒤에서 쫓아옴','🌀 멈추지 말고 방 바깥쪽을 따라 계속 빙글빙글 돌기 → 2분 만에 182만 (럭키 확인)'],
  'DefeatBatDragons':['🦇 1.17부터 <b>광기의 숲</b> 박쥐 드래곤만 인정 · '+_P('RELIC_GREENEYES')+' 필요 · 일 몰리제 박쥐 드래곤은 비밀 쪽'],
 }.items():BTIP.setdefault(_k,[]).extend(_v)
 BTIP.setdefault('Dark_01SpaceDude',[]).extend(['🌙 <a href="/vs/map.html#m-sinking"><b>달빛</b></a>에서 하면 빠름 · 시작 주변에 패시브가 깔려 있어서 바로 주워서 쿨타임 올리기<a class="ucrop wide" href="/assets/vs/u/spacedude_cd.jpg"><img src="/assets/vs/u/spacedude_cd.jpg" alt="달빛 시작 주변 패시브 · 쿨타임 -90%" loading="lazy"></a>','⏱️ 아르카나 <span class="pop" data-pop="ARCANA_20">XX - 고요한 옛 성역</span> = 빈 무기 슬롯마다 쿨타임 -8% → <b>무기는 한 칸만</b> 쓰고 <span class="pop" data-pop="COOLDOWN">빈 책</span> + <span class="pop" data-pop="SV_DRAFT1">서바로트</span>'])   # 12/7
