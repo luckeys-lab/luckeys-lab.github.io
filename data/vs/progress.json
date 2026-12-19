@@ -1,20 +1,15 @@
 {
 "all": {
-"total": 721,
-"left": 79,
-"pct": 89
+"total": 737,
+"left": 94,
+"pct": 87
 },
 "groups": {
 "base": {
 "name": "🧛 본편",
 "total": 403,
-"left": 3,
+"left": 2,
 "items": [
-{
-"k": "b-FindAntipyretic",
-"w": "⚔ 특정 조건",
-"t": "탐욕의 벽 큰 피해 → 해열제"
-},
 {
 "k": "b-DefeatBatDragons",
 "w": "⚔ 특정 대상",
@@ -26,7 +21,7 @@
 "t": "일 몰리제 박쥐 드래곤"
 }
 ],
-"pct": 99
+"pct": 100
 },
 "ms": {
 "name": "🌙 문스펠",
@@ -202,8 +197,8 @@
 },
 "cv": {
 "name": "🦇 캐슬바니아",
-"total": 142,
-"left": 13,
+"total": 158,
+"left": 29,
 "items": [
 {
 "k": "s-tp_soleil",
@@ -269,9 +264,89 @@
 "k": "s-tp_galamoth",
 "w": "🔐 비밀",
 "t": "tp_galamoth"
+},
+{
+"k": "s-bloodisthicker",
+"w": "🔐 비밀",
+"t": "bloodisthicker"
+},
+{
+"k": "s-enviousblade",
+"w": "🔐 비밀",
+"t": "enviousblade"
+},
+{
+"k": "s-vaccuumproserpina",
+"w": "🔐 비밀",
+"t": "vaccuumproserpina"
+},
+{
+"k": "s-nomancandefy",
+"w": "🔐 비밀",
+"t": "nomancandefy"
+},
+{
+"k": "s-skelenun",
+"w": "🔐 비밀",
+"t": "skelenun"
+},
+{
+"k": "s-aljibarian",
+"w": "🔐 비밀",
+"t": "aljibarian"
+},
+{
+"k": "s-odakira",
+"w": "🔐 비밀",
+"t": "odakira"
+},
+{
+"k": "s-hophophophophophophophophophophophophop",
+"w": "🔐 비밀",
+"t": "hophophophophophophophophophophophophop"
+},
+{
+"k": "s-rulersword",
+"w": "🔐 비밀",
+"t": "rulersword"
+},
+{
+"k": "s-inadvertentresurrector",
+"w": "🔐 비밀",
+"t": "inadvertentresurrector"
+},
+{
+"k": "s-dampmage",
+"w": "🔐 비밀",
+"t": "dampmage"
+},
+{
+"k": "s-gemstonelegacy",
+"w": "🔐 비밀",
+"t": "gemstonelegacy"
+},
+{
+"k": "s-abouttimeyoushowedup",
+"w": "🔐 비밀",
+"t": "abouttimeyoushowedup"
+},
+{
+"k": "s-ismycontrollerbroken",
+"w": "🔐 비밀",
+"t": "ismycontrollerbroken"
+},
+{
+"k": "s-theysmelldifferent",
+"w": "🔐 비밀",
+"t": "theysmelldifferent"
+},
+{
+"k": "s-platonicpartners",
+"w": "🔐 비밀",
+"t": "platonicpartners"
 }
 ],
-"pct": 91
+"pct": 82
 },
 "ac": {
 "name": "🏛️ 안테 챔버",

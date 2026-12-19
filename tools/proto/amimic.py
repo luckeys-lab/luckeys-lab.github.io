@@ -9,6 +9,6 @@ for i in range(1,6):
     x=[]
     if l2==d1 and l3==d1:x.append('Lv2 · Lv3: 1레벨과 같은 효과 (방패 선택기가 다시 나옴)')
     else:x+=['Lv2: '+l2,'Lv3: '+l3]
-    x.append('얻는 곳: 비거스 디스커스 선 존·문 존의 특수 보스(가디언) 처치' if i==1 else '얻는 곳: 아미믹 3레벨 이후 레벨업 선택지 (아미믹으로만 획득)')
+    x.append('얻는 곳: 비거스 디스커스 탐욕의 벽 오른쪽 데인저 존 문지기 체스텔로 처치 (럭키 확인)' if i==1 else '얻는 곳: 아미믹 3레벨 이후 레벨업 선택지 (아미믹으로만 획득)')
     it[k]['x']=x
 P.write_text(json.dumps(it,ensure_ascii=False,separators=(',',':')),encoding='utf-8');print('ok')

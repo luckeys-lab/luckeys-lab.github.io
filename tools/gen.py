@@ -170,7 +170,7 @@ def _chipify0(h,g='b'):
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
-OYEOK_N={('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','TrioChallenge'):[('시코바를 처치','시코바는 장애물 코스 경주로 이기기 (영어 원문: Beat Cicova at the obstacle course)')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
+OYEOK_N={('sec','tp_draculamega'):[('전능을 증명하세요','드라큘라로 한 판에 적 10만 처치 (한글 문구가 올록스 메가 비밀과 똑같이 들어가 있음)')],('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','TrioChallenge'):[('시코바를 처치','시코바는 장애물 코스 경주로 이기기 (영어 원문: Beat Cicova at the obstacle course)')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')]}
 def oyeok(g,n,L=None):
     L=L or OYEOK_N.get((g,n))
     if not L:return ''
@@ -602,7 +602,7 @@ for _k,_v in {
  'GetMartHelloToLevel7':['🔨 비거스 디스커스에서 '+_P('EX_HAMMER1')+' 줍기 → 7레벨 · '+_P('LUCK')+' 올리면 좋음','💬 20분 버티면 '+_P('CH_AMBERBORNE')+'까지 한 판에'],
  'EvolveMartHello':['✨ '+_P('EX_HAMMER1')+' 최대 + '+_P('PARMA')+' 최대 → '+_P('EX_HAMMER2')],
  'Survive20minutesInScutum':['⏱️ 비거스 디스커스 20분 · 처음 깨기 전에는 캐릭터가 계속 <b>통통 튑니다</b> (스테이지 설명)'],
- 'FindAmimic':['🎁 비거스 디스커스의 <b>특수 보스</b>를 잡으면 '+_P('EX_AMIMIC1')+' (공식 안내) · 어느 보스인지 🟡','🔀 아미믹은 판마다 아폴로 · 오메가 · 발키리 · 헤파이스토스 중 하나로 바뀌는 선물'],
+ 'FindAmimic':['🎁 비거스 디스커스 탐욕의 벽 <b>오른쪽 데인저 존</b>(성문 앞 발판으로 열기)의 문지기 <b>체스텔로</b>를 처치하면 '+_P('EX_AMIMIC1')+' (럭키 확인)','🔀 아미믹 3레벨 이후 레벨업 선택지에 아폴로 · 오메가 · 발키리 · 헤파이스토스 아미믹이 나옴 (방패 4종)'],
  'FindAntipyretic':['💥 비거스 디스커스의 <b>탐욕의 벽</b>(벽 앞 발판을 밟으면 등장 · 체력바 한 줄 1,000만, 색이 바뀔 때마다 다시 1,000만 · 치명타 안 터짐)에 <b>피해 100만 이상</b> (영어 원문) → '+_P('RELIC_ANTIPYRETIC'),'✏️ 게임 문구 "안티파이레틱" = 유물 이름은 <b>해열제</b>'],
  'Defeat1000SelfDestructEnemies':['💣 <b>화려한 도서관 · 갈로의 탑</b>에서 하다 보면 무난하게 완료 (럭키 확인) · 도서관은 <b>시뇨라 로시</b>(빨간 그림자) 무리가 자주 몰려오고, 탑은 촛대처럼 날아드는 <b>폴터가이스트</b>도 자폭 몹으로 셈 · 비거스 디스커스(시뇨라 지알로)도 많음 · 누적 1,999'],
  'EvolveGarneton':['✨ '+_P('EX_CANNON1')+' 최대 + '+_P('POWER')+' 최대 → '+_P('EX_CANNON2')+' → '+_P('CH_CANNONE')],
@@ -1189,7 +1189,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_elizabethmega':(['TP_ELIZABETH'],'변신 상태로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
  'tp_olroxmega':([],'올록스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_olrox']],[]),
  'tp_deathmega':([],'⚠️ 스테이지는 꼭 캐슬 (해금 문구에 "성에서" · 15분·20분 맵은 시간이 끝나면 데스가 죽어서 10만을 못 채움) · 데스로 한 판에 적 10만 처치 (영혼을 훔치는 돌을 들고) · 핵심: 저주(적 수)와 광역 스킬(화력)을 같이 올리기 · 광기의 그루브로 금 반지·우 메탈리오를 초반에 끌어오고 + 미치광이의 두개골 · 카로마의 마나 · 하이퍼·반전은 적 체력이 커져서 오히려 느려짐 (럭키: 22분 9만 → 10만)',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']],[]),
- 'tp_draculamega':(['TP_DRACULA'],'적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
+ 'tp_draculamega':(['TP_DRACULA'],'영혼을 훔치는 돌을 들고 드라큘라로 한 판에 적 10만 처치 · 시간 제한 없음 (럭키: 30분 12초에 100,615)',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
@@ -1380,7 +1380,7 @@ BBE=json.loads((D/'base_bestiary.json').read_text(encoding='utf-8'))
 BLOC={   # 12/19 제이: 우화집에 1.17 보스 나오는 곳 (럭키 플레이 확인)
  'EX_BOSS_MIDASMEDUSAS':'비거스 디스커스 경기장 구역 위 가운데(WALL OF GREED) · 벽 앞 발판을 밟으면 등장 · 체력바 한 줄 1,000만, 색이 바뀔 때마다 다시 1,000만 · 치명타 안 터짐',
  'EX_BOSS_TRISTEVERE':'비거스 디스커스 탐욕의 벽 왼쪽 데인저 존 (성문 앞 발판으로 열기) · 리얼 트리오 비밀',
- 'EX_BOSS_CHESTELLO':'비거스 디스커스 탐욕의 벽 오른쪽 데인저 존 (성문 앞 발판으로 열기) · 리얼 트리오 비밀',
+ 'EX_BOSS_CHESTELLO':'비거스 디스커스 탐욕의 벽 오른쪽 데인저 존 (성문 앞 발판으로 열기) · 리얼 트리오 비밀 · 처치하면 아미믹',
  'EX_BOSS_CICOVA':'비거스 디스커스 장애물 코스 경주 상대 (빨간 깃발 출발 → 같은 쪽 아래 깃발) · 비밀 문구엔 "시코바"',
  'EX_SHADEYELLOW':'비거스 디스커스에 많이 나옴 · 자폭 몹',
 }
@@ -1898,7 +1898,7 @@ desc: 뱀파이어 서바이벌 1.17 비거스 디스커스 업데이트 · 새 
 <tr><td>{_ck('EX_HAMMER1')}</td><td>{_UL('b-GetMartHelloToLevel7','새 스테이지에서 줍고 7레벨')}</td><td>+ {_ck('PARMA')} → {_ck('EX_HAMMER2')}</td></tr>
 <tr><td>{_ck('EX_CANNON1')}</td><td>{_UL('b-Defeat1000SelfDestructEnemies','자폭하는 적 1999마리 (누적)')}</td><td>+ {_ck('POWER')} → {_ck('EX_CANNON2')}</td></tr>
 <tr><td>{_ck('EX_VERGAMENA1')}</td><td>{_UL('s-TrioChallenge','비밀 (리얼 트리오와 같이)')}</td><td>+ {_ck('TETRAFORCE')} → {_ck('EX_VERGAMENA2')}</td></tr></table>
-<p>🎁 선물 {_ck('EX_AMIMIC1')} ({_UL('b-FindAmimic','새 스테이지에서 찾기')}) → 아폴로 · 오메가 · 발키리 · 헤파이스토스 중 하나로 바뀝니다</p></section>
+<p>🎁 선물 {_ck('EX_AMIMIC1')} ({_UL('b-FindAmimic','새 스테이지에서 찾기')}) → 3레벨 이후 레벨업 선택지에 아폴로 · 오메가 · 발키리 · 헤파이스토스 아미믹이 나옵니다 · 📍 오른쪽 데인저 존 체스텔로 처치</p></section>
 <section class="tsec"><h2>💍 유물 · 🃏 다크아나</h2><ul>
 <li>{_ck('RELIC_ANTIPYRETIC')} · {_UL('b-FindAntipyretic','탐욕의 벽에 큰 피해')} → 파워업 <b>피버</b> 구매 가능 (황금 피버 · 골드 핑거 시간 최대 +25%)</li>
 <li>{_ck('RELIC_JET')} · {_UL('s-KillBatDragonScutum','비밀 · 비거스 디스커스 박쥐 드래곤')} → 리얼 트리오 80레벨 변신</li>
