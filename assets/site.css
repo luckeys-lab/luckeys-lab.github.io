@@ -739,7 +739,7 @@ html.rlock,html.rlock body{overflow:hidden;overscroll-behavior:none}
 .bpin.cgate{position:absolute}.cgn{position:absolute;top:-9px;right:-10px;font-size:11px;font-style:normal;font-weight:700;color:#0b1230;background:#7fd0ff;border-radius:8px;padding:0 4px;line-height:15px}
 @media(max-width:640px){.cgn{font-size:9px;line-height:12px;top:-7px;right:-8px}}
 /* 12/15 제이: 방문자 수 (hits.sh · 오늘 / 전체) */
-.foot .hits{margin-top:8px}.foot .hits img{vertical-align:middle;border-radius:3px}
+.foot .hits{margin-top:8px}.foot .gcv{display:inline-block;font-size:12px;color:#c9a227;background:#1a1f3a;border:1px solid #3a4170;border-radius:4px;padding:2px 8px}.foot .gcv b{color:#fff}.foot .hits img{vertical-align:middle;border-radius:3px}
 
 /* 12/17 제이: 공지 띠 (은은하게 빛남 · 📢만 살짝 반짝) */
 .ntc{position:relative;z-index:50;background:linear-gradient(90deg,#1a1f3a,#2a2450,#1a1f3a);border-bottom:1px solid #c9a227;animation:ntcGlow 2.6s ease-in-out infinite;font-size:14px}
