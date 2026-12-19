@@ -1,8 +1,8 @@
 {
 "all": {
 "total": 737,
-"left": 93,
-"pct": 87
+"left": 90,
+"pct": 88
 },
 "groups": {
 "base": {
@@ -198,7 +198,7 @@
 "cv": {
 "name": "🦇 캐슬바니아",
 "total": 158,
-"left": 28,
+"left": 25,
 "items": [
 {
 "k": "s-tp_soleil",
@@ -276,11 +276,6 @@
 "t": "vaccuumproserpina"
 },
 {
-"k": "s-nomancandefy",
-"w": "🔐 비밀",
-"t": "nomancandefy"
-},
-{
 "k": "s-skelenun",
 "w": "🔐 비밀",
 "t": "skelenun"
@@ -294,16 +289,6 @@
 "k": "s-odakira",
 "w": "🔐 비밀",
 "t": "odakira"
-},
-{
-"k": "s-hophophophophophophophophophophophophop",
-"w": "🔐 비밀",
-"t": "hophophophophophophophophophophophophop"
-},
-{
-"k": "s-rulersword",
-"w": "🔐 비밀",
-"t": "rulersword"
 },
 {
 "k": "s-inadvertentresurrector",
@@ -341,7 +326,7 @@
 "t": "platonicpartners"
 }
 ],
-"pct": 82
+"pct": 84
 },
 "ac": {
 "name": "🏛️ 안테 챔버",
