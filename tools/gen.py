@@ -1188,7 +1188,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_galamoth':([],'도미누스의 분노 · 도미누스의 증오 · 도미누스의 고뇌 최대 진화 → 갈라모스 보스 처치',0,[],['TP_DOMINUS1', 'TP_DOMINUS2', 'TP_DOMINUS3']),
  'tp_elizabethmega':(['TP_ELIZABETH'],'변신 상태로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
  'tp_olroxmega':([],'올록스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_olrox']],[]),
- 'tp_deathmega':([],'데스로 적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']],[]),
+ 'tp_deathmega':([],'데스로 캐슬에서 한 판에 적 10만 처치 (영혼을 훔치는 돌을 들고) · 데스는 스테이지 시간이 끝나면 죽음 · 핵심: 저주(적 수)와 광역 스킬(화력)을 같이 올리기 · 광기의 그루브로 금 반지·우 메탈리오를 초반에 끌어오고 + 미치광이의 두개골 · 카로마의 마나 · 하이퍼·반전은 적 체력이 커져서 오히려 느려짐 (럭키: 22분 9만 → 10만)',0,[['cv-TP_Relic_EbonyCrimsonStone'],['s-tp_death']],[]),
  'tp_draculamega':(['TP_DRACULA'],'적 10만 처치',0,[['cv-TP_Relic_EbonyCrimsonStone']],[]),
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
