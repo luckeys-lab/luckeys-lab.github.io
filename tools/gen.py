@@ -1808,7 +1808,12 @@ def _dsec(g,r):
     if v:
         _sr=_CVSR.get(r['id'],{});x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_sr['characterToUnlock']] if _sr.get('characterToUnlock') else []
         x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['swl']=_swl(r['id']);x['gh']=_cvic(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
-    elif g=='cv':return None   # 12/12 제이: 공략 데이터 없는 비밀은 추천에서 뺌
+    elif g=='cv':   # 12/19 제이: 공략 없는 성 비밀도 추천에 (남았는데 "추천할 게 없습니다" X) · 보상 캐릭터 + 🟡 공략 준비 중
+        if r['id'] in _CVDUP:return None
+        _sr=_CVSR.get(r['id'],{});_c=_sr.get('characterToUnlock')
+        x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_c] if _c else []
+        x['q']=1;x['g']='🟡 공략 준비 중';x['gh']='🟡 공략 준비 중'
+        if _c and 'DC_'+_c in items:x['rw']=x['rw'] or ('캐릭터 '+items['DC_'+_c]['n'])
     return x
 _SNM={'b-ReachLV99WithPoe':'아르카나 XXI 블러드 아스트로노미아','s-tp_librarian':'🟣 마스터 사서','s-tp_celia':'🟣 셀리아','s-tp_olrox':'🟣 올록스','s-tp_death':'🟣 데스','cv-TP_Relic_EbonyCrimsonStone':'흑단석 · 진홍석'}
 BRC['dsecs']={};BRC['pile']=_PILE
