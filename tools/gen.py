@@ -1212,12 +1212,12 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'gemstonelegacy':(['TP_CARRIE'],'반전 화려한 도서관에서 노파 보스 처치',1,[],[]),
  'abouttimeyoushowedup':(['TP_SOMA'],'캐슬에서 30:00 넘긴 뒤 나오는 제피르(크로노맨서) 처치',1,[],[]),
  'ismycontrollerbroken':(['TP_SHANOA'],'반전 뼈의 대지에서 덩어리 스켈레톤 처치',1,[],[]),
- 'theysmelldifferent':([],'마스터 사서가 파는 무기를 전부 최종 진화 · ⚠ 스팀 가이드·댓글: 버그로 안 열린다는 말이 많음 → 막히면 주문 theysmelldifferent',1,[],[]),
+ 'theysmelldifferent':([],'마스터 사서가 파는 무기 5개를 전부 연합(합체) 진화 · 스바로크 동상 + 발키리 터너(검은 드릴 진화) → 어둠 환상 / 트롤 폭탄 + 절멸(룬 트레이서 진화) → 카니지 하트 / 하이드로 스톰 + 정화자(성수 진화) → 하이드로 펌프 클라이맥스 / 그랜드 크로스 + 천상의 검(십자가 진화) → 아치 앵글 / 다크 리프트 + 죽음의 나선(도끼 진화) → 죽음의 유산: 소울 리버 · ⚠ 버그로 안 열린다는 말이 많음 → 막히면 주문 theysmelldifferent',1,[],[]),   # 12/20 제이: 진화법 보여 주기 (연합 재료 = 게임 데이터)
  'platonicpartners':(['TP_FLEAMAN'],'캐슬에서 슬로그라 & 가이본 처치',1,[],[]),
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
-_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':('img',5),'tp_frozenshade':('img',6),'tp_sniper':28,'tp_brauner':('z',7,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1)}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
+_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':('img',5),'tp_frozenshade':('img',6),'tp_sniper':28,'tp_brauner':('z',7,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1),'abouttimeyoushowedup':11,'platonicpartners':5}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
 _CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'to' in g}
 _CVGIMG.update({int(k):v for k,v in json.loads((D/'cv/gauto.json').read_text(encoding='utf-8')).items()})   # 12/15 제이: 보스 비밀 전부 확대 지도 (가장 가까운 포탈에서)
 _CVGSEC={g['sec']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'sec' in g}   # 12/14 자리로 가는 공략 그림 (페리맨)
