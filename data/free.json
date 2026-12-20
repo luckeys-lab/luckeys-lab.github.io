@@ -1,7 +1,18 @@
 {
  "_about": "🎁 이번주 무료게임 카드 · 시간은 UTC(Z) · 페이지 JS가 지금 시각으로 '지금 무료 / 곧 무료 / 지난 무료' 자동 분류 · 매주 금요일 아침 예약 작업이 갱신 · 출처 = 각 스토어 공식(에픽 freeGamesPromotions API)",
- "updated": "2026-12-18T22:55:55Z",
+ "updated": "2026-12-20T22:47:07Z",
  "games": [
+  {
+   "store": "epic",
+   "title": "Graveyard Keeper",
+   "start": "2026-12-20T16:00:00Z",
+   "end": "2026-12-21T16:00:00Z",
+   "img": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
+   "url": "https://store.epicgames.com/ko/p/graveyard-keeper-fa5116",
+   "genre": "묘지 경영 · 생활 시뮬레이션 · 제작",
+   "desc": "중세 마을의 묘지기가 되어 묘지를 가꾸고 재료를 모아 물건을 만들며 사업을 키우는 게임입니다. 블랙 유머가 섞인 퀘스트와 제작 트리가 길게 이어집니다.",
+   "fit": "스타듀 밸리 같은 생활 게임을 좀 더 어둡고 엉뚱한 분위기로 즐기고 싶은 사람"
+  },
   {
    "store": "epic",
    "title": "PlateUp!",
