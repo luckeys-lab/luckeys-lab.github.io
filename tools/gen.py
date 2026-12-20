@@ -1650,6 +1650,56 @@ try:
             if _m and _m not in _o:_o.append(_m)
         if _o:items[_k]['aw']=_o
 except FileNotFoundError:pass
+# 💎 12/21 제이: 디오라마 스킬 카드 = 캐슬 카드 표 (진화 · 시작 캐릭터 · 얻는 법 · 해금 방법) · 진화형도 같은 표
+def _edcard():
+    import re as _re
+    nm2k={}
+    for _k,_v in items.items():
+        if _k.startswith(('DW_','DC_','CH_','EB_','EC_')) or not _v.get('n'):continue
+        nm2k.setdefault(_v['n'],_k)
+    def chip(k,txt=None):
+        v=items.get(k,{});return f'<span class="pop in" data-pop="{k}">'+(f'<img class="ic" src="{v["i"]}" alt="">' if v.get('i') else '')+esc(txt or v.get('n',k))+'</span>'
+    def req(p):
+        p=(p or '').strip().rstrip('.')
+        m=_re.match(r'(.+?)[을를] 학습해야 합니다',p)
+        if m:return [f'✨"{esc(m.group(1))}" 기술']
+        p=_re.sub(r'^(요구\s*사항|최대치 필요)\s*:\s*','',p)
+        out=[]
+        for t in _re.split(r',\s*',p):
+            t=t.strip().strip('.')
+            if not t:continue
+            q=_re.match(r'["“](.+?)["”]\s*기술',t)
+            if q:out.append(f'✨"{esc(q.group(1))}" 기술');continue
+            out.append(chip(nm2k[t]) if t in nm2k else esc(t))
+        return out
+    fam={}
+    for _k in items:
+        m=_re.match(r'ED_EME_([A-Z]+?)(\d?)$',_k)
+        if m and _k not in('ED_EME_RING_METAL','ED_EME_RING_WOOD','ED_EME_SELECTOR'):fam.setdefault(m.group(1),[]).append(_k)
+    CH=json.loads((D/'ed/chars.json').read_text(encoding='utf-8'))
+    drop={v:k for k,v in EDROP.items()}
+    bz={p['id']:p['zone'] for p in MP['pins'] if p['kind']=='boss'}
+    for f,ks in fam.items():
+        ks=sorted(ks,key=lambda k:(len(k),k));base=ks[0];bn=items[base]['n']
+        evx=[chip(a)+' + '+' + '.join(req(items[b].get('p')))+' = '+chip(b) for a,b in zip(ks,ks[1:])]
+        sc=[]
+        for c in CH:
+            for s in [{'ko':'기본','start':c['start']}]+c.get('skins',[]):
+                if s['start']!=bn or '솔로' in s['ko']:continue
+                t=c['ko']+('' if s['ko'] in('기본','Default') else f' ({s["ko"].lstrip(": ")})')
+                h=chip('CH_'+c['id'],t) if 'CH_'+c['id'] in items else esc(t)
+                if h not in sc:sc.append(h)
+        dro=[]
+        if bn in drop:
+            b=drop[bn];z=bz.get(b);dro.append(chip('EB_'+b)+' 드랍'+(f' · 📍 {esc(ZNAME[z])}' if z else '')+' → 아무 캐릭터로 잡고 줍기')
+        _al={'MAGIC':'스피릿 링','WAVE':'에메랄드 황홀감'}.get(f,'\0')   # 해금 문구가 다른 이름으로 부름
+        ul=[[f'💎{u["n"]} {u["text"]}',f'/vs/unlocks.html#ed-{u["n"]}'] for u in U['unlocks'] if bn in u['text'] or _al in u['text'] or any(items[k]['n'] in u['text'] for k in ks)]
+        for k in ks:
+            it=items[k];it['evx']=evx;it['ul']=ul
+            if sc:it['scx']=' '.join(sc)
+            if dro:it['dro']=dro
+            it.pop('e',None);it.pop('f',None)
+_edcard()
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('collection unlock lines',sum(1 for k in _colk if _UL.get(k)),'/',len(_colk))
 print('lockmap',len(LMAP),sum(1 for k in LMAP if k.startswith('CH_')),'chars')
