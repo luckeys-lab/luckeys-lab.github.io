@@ -2078,14 +2078,28 @@ def _pgt(x):
     k=x['k']
     if k.startswith('s-tp_'):return esc(_CVT.get(k[2:]) or k)
     return esc(x['t'])
-_PGL=[('2026-12-20','🦇 캐슬바니아 지도 정리 · 엘리고르·올록스·강시 = 6구역 (비스트 게이트 쪽) · 보스 표시 = 빨간 해골 하나로 · 지도에서도 아이템 카드 하나로 · 💎 디오라마 추천에 👤 추천 캐릭터 · 관은 하나씩 · 스킬은 시작 캐릭터가 있을 때만'),
-      ('2026-12-20','🦇 성 비밀 공략 검수 (휴 볼드윈 · 강시 · 통치자의 검 · 아스타르트 · 드롤타 · 페이크 트리오) · 페이크 트리오 연합 진화 체크 목록 · <a href="/review/free.html">🎮 게임 소식</a> 스팀 겨울 세일 90% · 세이브 코드 짧게 · 관으로 연 캐릭터(로즈 드 인퍼나스) 세이브 해금 반영'),
-      ('2026-12-17','1.17 비거스 디스커스 반영 · 진화 3 · 해금 12 · 비밀·주문 · 캐릭터 4 · 우화집 9 · 박쥐 드래곤 조건 · 캐릭터 카드 능력치 · <a href="/vs/update-1-17.html">1.17 정리</a>'),
-      ('2026-12-17','🆕 새것만 보기 · ⚡ 한 번에 체크(모바일) · 📱 폰 코드에 DLC 캐릭터·우화집·주문 · 🃏 캐릭터 카드 팝업 · <a href="/vs/map.html#m-ex_scutum">비거스 디스커스 지도</a>'),
-      ('2026-12-16','진화 페이지 정리 · 캐슬바니아 "라인 전부 진화" 체크 목록 · 말파스 오역'),
-      ('2026-12-15','캐슬바니아 비밀 공략 12개 · 포탈 번호 · 안내 지도 이정표 · 방문자 수'),
-      ('2026-12-14','비밀을 해금 목록으로 합침 · 비밀 보상 체크 목록'),
-      ('2026-12-03','웨스트우드 구역 지도'),('2026-11-27','DLC 7개 해금 · 세이브 자동 체크')]
+# 12/20 제이: 업데이트 기록 = 날짜 카드 · 줄마다 (아이콘, 꼬리표 new/fix/chk, 한 줄, 링크) · 최신 날짜만 펼침
+_PGL=[('2026-12-20',[('🦇','fix','캐슬 지도 · 엘리고르 · 올록스 · 강시 = 6구역','/vs/map.html#cv'),
+        ('🦇','new','보스 표시 = 빨간 해골 하나로','/vs/map.html#cv'),
+        ('🦇','fix','지도에서도 아이템 카드 하나로',''),
+        ('💎','new','추천 해금에 👤 추천 캐릭터',''),
+        ('💎','fix','추천: 관은 하나씩 · 스킬은 시작 캐릭터가 있을 때만',''),
+        ('🦇','chk','성 비밀 공략 검수 16개','/vs/unlocks.html#cv'),
+        ('🦇','new','페이크 트리오 연합 진화 체크 목록','/vs/unlocks.html#cv'),
+        ('🎮','new','스팀 겨울 세일 90%','/review/free.html'),
+        ('💾','fix','세이브 코드 짧게 · 관으로 연 캐릭터 해금 반영','')]),
+      ('2026-12-17',[('🧛','new','1.17 비거스 디스커스 반영 · 진화 3 · 해금 12 · 캐릭터 4 · 우화집 9','/vs/update-1-17.html'),
+        ('🆕','new','새것만 보기 · ⚡ 한 번에 체크','/vs/unlocks.html'),
+        ('🃏','new','캐릭터 카드 팝업 · 폰 코드에 DLC','/vs/chars.html'),
+        ('🗺️','new','비거스 디스커스 지도','/vs/map.html#m-ex_scutum')]),
+      ('2026-12-16',[('🗡️','fix','진화 페이지 정리','/vs/evo.html'),('🦇','new','"라인 전부 진화" 체크 목록',''),('🦇','fix','말파스 오역','')]),
+      ('2026-12-15',[('🦇','new','캐슬바니아 비밀 공략 12개',''),('🗺️','new','포탈 번호 · 안내 지도 이정표','/vs/map.html#cv'),('👀','new','방문자 수','')]),
+      ('2026-12-14',[('🔓','fix','비밀을 해금 목록으로 합침',''),('🔓','new','비밀 보상 체크 목록','')]),
+      ('2026-12-03',[('🗺️','new','웨스트우드 구역 지도','')]),('2026-11-27',[('🔓','new','DLC 7개 해금 · 세이브 자동 체크','')])]
+_PGT={'new':'🆕 새 기능','fix':'🔧 고침','chk':'✅ 검수'}
+def _pgday(i,d,L):
+    li=''.join(f'<li><span class="pgt {t}">{_PGT[t]}</span> {ic} '+(f'<a href="{u}">{x}</a>' if u else x)+'</li>' for ic,t,x,u in L)
+    return f'<details class="pgday"{" open" if i==0 else ""}><summary><b class="pgd">📅 {d[5:].replace("-","/")}</b> <small>{len(L)}개</small></summary><ul>{li}</ul></details>'
 _g=_PG['groups'];_ord=['base','cv','em','og','ac','ms','bm','fs','ed']
 def _bar(p):return f'<div class="pgb"><i style="width:{p}%"></i><b>{p}%</b></div>'
 _PGH=f'''title: 공략 진행 현황
@@ -2096,7 +2110,7 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 진행 현황 · 본편 · D
 <section class="tsec"><h2>전체 완성도 {_PG["all"]["pct"]}%</h2>{_bar(_PG["all"]["pct"])}
 <p class="note">레벨 · 생존 · 진화처럼 방법만 알면 되는 해금은 기본 공략으로 완성 · 위치 · 특정 보스 · 캐릭터 지정 · 비밀은 직접 플레이로 검수한 뒤 완성으로 셉니다</p></section>
 <section class="tsec"><h2>구분별</h2><div class="pgl">'''+''.join(f'<details class="pgi"><summary><span class="pgn">{esc(_g[k]["name"])}</span>{_bar(_g[k]["pct"])}<small>검수 남음 {_g[k]["left"]}</small></summary><ul>'+''.join(f'<li><a href="/vs/unlocks.html#{x["k"]}">{x["w"]}</a> {_pgt(x)}</li>' for x in _g[k]['items'])+('<li>✅ 다 끝났습니다</li>' if not _g[k]['items'] else '')+'</ul></details>' for k in _ord if k in _g)+f'''</div></section>
-<section class="tsec"><h2>📝 업데이트 기록</h2><ul class="pglog">'''+''.join(f'<li><b>{d[5:].replace("-","/")}</b> · {t}</li>' for d,t in _PGL)+'''</ul></section>
+<section class="tsec"><h2>📝 업데이트 기록</h2><div class="pglog">'''+''.join(_pgday(i,d,L) for i,(d,L) in enumerate(_PGL))+'''</div></section>
 <div class="ad" data-slot="end"></div>
 '''
 (R/'_src/vs/progress.html').write_text(_PGH,encoding='utf-8')

@@ -825,3 +825,12 @@ body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)
 @media(max-width:640px){.ep img{width:18px;height:18px}.epc img{height:26px}.etl{font-size:9px;padding:0 4px}.epa em,.epk em{font-size:9px}}
 .ep .epl{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000}
 .ehub{max-width:420px}.zone.inv .ehub .etl{top:51%!important}
+/* 12/20 업데이트 기록 = 날짜 카드 */
+.pgday{border:1px solid rgba(255,255,255,.12);border-radius:12px;margin:8px 0;background:rgba(255,255,255,.03);overflow:hidden}
+.pgday[open]{border-color:var(--gold,#e6b84f)}
+.pgday summary{cursor:pointer;padding:8px 12px;list-style:none;display:flex;align-items:center;gap:8px}.pgday summary::-webkit-details-marker{display:none}
+.pgd{display:inline-block;background:var(--gold,#e6b84f);color:#111;border-radius:999px;padding:2px 12px;font-size:15px}
+.pgday summary small{opacity:.7}
+.pgday ul{list-style:none;margin:0;padding:4px 12px 10px}.pgday li{padding:5px 0;border-top:1px dashed rgba(255,255,255,.08);line-height:1.5}
+.pgt{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.pgt.new{background:#2e7d4f;color:#fff}.pgt.fix{background:#3a6fb8;color:#fff}.pgt.chk{background:#8a6d1f;color:#fff}
