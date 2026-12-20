@@ -375,9 +375,9 @@
   var bkb=null,bkBadge=function(){if(!bkb)return;var n=nChk(),bk=null;try{bk=JSON.parse(localStorage.getItem('ll_bk')||'null')}catch(e){}
     var d=bk?n-bk.n:(n>=10?n:0),i=bkb.querySelector('b');i.textContent=d?(d>0?'+'+d:d):'';bkb.title=d?'🔖 저장한 뒤로 체크가 바뀌었어요 · 다시 저장':'🔖 내 체크 저장 · 불러오기'};
   // 📢 12/17 제이: 공지 띠 (금색 · 누르면 📊 진행 현황 · ✕ 닫으면 NID 바뀔 때까지 안 뜸)
-  (function(){var NID='n1217b';if(!/^\/vs\//.test(location.pathname)||/\/vs\/progress\.html/.test(location.pathname))return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
+  (function(){var NID='n1220';if(!/^\/vs\//.test(location.pathname)||/\/vs\/progress\.html/.test(location.pathname))return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
     var b=document.createElement('div');b.className='ntc';
-    b.innerHTML='<a class="ntc-h" href="/vs/progress.html"><span class="ntc-i">📢</span><span class="ntc-t"><b>1.17 비거스 디스커스 반영</b> · 공략 진행 현황 보기</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="공지 닫기">✕</button>';
+    b.innerHTML='<a class="ntc-h" href="/vs/progress.html"><span class="ntc-i">📢</span><span class="ntc-t"><b>12/20 캐슬 지도 정리 · 디오라마 추천 캐릭터</b> · 공략 진행 현황 보기</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="공지 닫기">✕</button>';
     document.body.insertBefore(b,document.body.firstChild);
     b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();try{localStorage.setItem('ll_notice',NID)}catch(e){}})})();
   // 🆕 12/17 제이: 새 업데이트 표시 (data/vs/new.json) · 페이지 위 "새것만 보기"
