@@ -55,6 +55,6 @@
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),G='https://luckeys.goatcounter.com';try{m=localStorage.getItem('ll_me')}catch(e){}
 if(m){b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기)</small>'}else{var t=document.createElement('script');t.async=1;t.src='//gc.zgo.at/count.js';t.setAttribute('data-goatcounter',G+'/count');document.head.appendChild(t)}
 function c(q){return fetch(G+'/counter/TOTAL.json'+q).then(function(r){return r.ok?r.json():{count:'0'}}).then(function(d){return d.count}).catch(function(){return '-'})}
-Promise.all([c('?start=week'),c('')]).then(function(v){b.innerHTML+='<span class="gcv">👀 방문자 최근 7일 <b>'+v[0]+'</b> · 전체 <b>'+v[1]+'</b></span>'})})()</script></footer>
+Promise.all([c('?start='+new Date().toISOString().slice(0,10)),c('')]).then(function(v){b.innerHTML+='<span class="gcv" title="하루 = 매일 오전 9시부터 (고트카운터는 UTC 기준)">👀 방문자 하루 <b>'+v[0]+'</b> · 전체 <b>'+v[1]+'</b></span>'})/* 12/21 제이: 하루 · 전체 */})()</script></footer>
 <script src="/assets/site.js?v=419f6593" defer></script>
 </body></html>
