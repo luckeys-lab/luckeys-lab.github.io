@@ -1686,6 +1686,7 @@ def _edcard():
         for c in CH:
             for s in [{'ko':'기본','start':c['start']}]+c.get('skins',[]):
                 if s['start']!=bn or '솔로' in s['ko']:continue
+                if s.get('ko')!='기본' and s['start']==c['start']:continue   # 기본과 같은 무기 스킨은 한 번만
                 t=c['ko']+('' if s['ko'] in('기본','Default') else f' ({s["ko"].lstrip(": ")})')
                 h=chip('CH_'+c['id'],t) if 'CH_'+c['id'] in items else esc(t)
                 if h not in sc:sc.append(h)
