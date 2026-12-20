@@ -299,6 +299,7 @@ for _n,_b in _BUL.items():
     _u=next((u for u in DLCU['cv']['rows'] if u['n']==_n),None);_bo=next(x for x in _CVM2['bosses'] if x['no']==_b);_rt=next(x for x in _CVM2['routes'] if x['to']==_b)
     _z=next(z for z in _CVZ7 if _b in z['bosses']);_cd=_z7txt(_z['z'],_bo['ph'])   # 12/10 제이: 7구역 하나로 통일
     _rt={'fromn':_ZM7[_z['z']-1]['from']}   # 12/9 제이 7구역
+    if _b==16:_rt={'fromn':'거대 뱀 게이트 포탈'}   # 12/20 제이: 엘리고르 = 비스트 게이트 주는 보스 → 🌀5 에서 초록 미로로 걸어서
     _f=f'assets/vs/cv/u/z{_z["z"]}_b{_b:02d}.jpg'   # 12/8 럭키: 구역 지도 + 대상 하늘색 박스
     if not _u or not (R/_f).exists():continue
     DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]-1}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
