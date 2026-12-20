@@ -1040,7 +1040,7 @@ def _czpin(p):
     t=p.get('t');ic=p.get('i') or items.get(t,{}).get('i');pop=f' data-pop="{t}"' if t in items else ''
     return f'<span class="bpin"{pop} title="{esc(p["n"])}" style="left:{p["pos"][0]}%;top:{p["pos"][1]}%">'+(f'<img src="{ic}" alt="">' if ic else '<i>📍</i>')+'</span>'
 def _czview(z):
-    zm=ZM[z['z']-1];bs=''.join(f'<span class="bpin cboss" data-pop="{_CB[b["no"]]["t"]}" title="#{b["no"]} {esc(_CB[b["no"]]["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">'+(f'<img src="{_CB[b["no"]]["i"]}" alt="">' if _CB[b["no"]]['i'] else '<i>💀</i>')+f'<b>{b["no"]}</b></span>' for b in zm['bosses'])
+    zm=ZM[z['z']-1];bs=''.join(f'<span class="bpin cboss" data-pop="{_CB[b["no"]]["t"]}" title="#{b["no"]} {esc(_CB[b["no"]]["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">'+'<img src="/assets/vs/cv/boss_skull.png" alt="">'+f'<b>{b["no"]}</b></span>' for b in zm['bosses'])
     gs=''.join(f'<span class="bpin cgate" title="{esc(g["n"])}" style="left:{g["pos"][0]}%;top:{g["pos"][1]}%"><i>🌀</i>'+(f'<em class="cgn">{zm["z"]-1}</em>' if zm["z"]>1 else '')+(f'<em class="cgl">출발</em>' if g['n']==zm['from'] else '')+'</span>' for g in zm['gates'])
     return f'<div class="czw"><img src="{zm["img"]}" alt="{z["z"]-1}구역 지도" loading="lazy" width="{zm["w"]}" height="{zm["h"]}">{gs}{"".join(_czpin(p) for p in zm["pins"])}{bs}</div>'
 def _fmin(wh):
