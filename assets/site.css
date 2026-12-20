@@ -789,7 +789,7 @@ body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)
 .aw{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin:6px 0 2px}.aw .awl{width:100%;font-size:12px;opacity:.75}.aw .pop img.ic{width:26px;height:26px;margin:0}
 
 /* 12/19 보스 팝업 가는 길 그림 */
-.mi{margin-top:6px;font-size:12px;opacity:.9}.mi img{display:block;width:100%;max-width:360px;border-radius:6px;margin-top:4px}
+#popbox .mi{margin-top:6px;font-size:12px;opacity:.9}#popbox .mi img{display:block;width:100%;max-width:360px;border-radius:6px;margin-top:4px}   /* 12/20 제이: 지도 .mi 와 겹쳐서 팝업 안에서만 */
 
 /* 12/19 우화집 나오는 곳 */
 .bloc{font-size:12px;color:var(--gold2);margin:2px 0 0;line-height:1.5}

@@ -139,7 +139,7 @@
     h+=infoLines();
     if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
     R.L.forEach(function(c){var L=c.L.slice();if(FOC){L=L.filter(function(x){return !x.who||x.who.indexOf(FOC)>=0});/* 12/13 제이: 다른 캐릭터 줄 숨김 */L.sort(function(a,b){var fa=a.who&&a.who.indexOf(FOC)>=0?0:1,fb=b.who&&b.who.indexOf(FOC)>=0?0:1;return fa-fb})}
-      var nch=FOC?L.filter(function(x){return (x.who&&x.who.indexOf(FOC)>=0)||cls(x)===0}).length:c.nch,cut=Math.max(SHOWN,nch),mk='more|'+c.key,mo=OPEN[mk]===1;
+      var nch=FOC?L.filter(function(x){return (x.who&&x.who.indexOf(FOC)>=0)||cls(x)===0}).length:c.nch,cut=c.g==='ed'?SHOWN:Math.max(SHOWN,nch)/* 12/20 제이: 디오라마는 6줄까지 */,mk='more|'+c.key,mo=OPEN[mk]===1;
       var adds=L.filter(function(x){return x.add}),main=L.filter(function(x){return !x.add});
       h+='<section class="r2card"><h3>'+(GI[c.g]||'')+' '+esc(c.title)+'</h3>'+((c.box||c.clk)?mbx(c):'')+'<ul>'+main.slice(0,cut).map(line).join('')+'</ul>';
       if(main.length>cut)h+='<button type="button" class="r2more" data-o="'+esc(mk)+'">'+(mo?'➖ 접기':'➕ '+(main.length-cut)+'개 더보기')+'</button>'+(mo?'<ul>'+main.slice(cut).map(line).join('')+'</ul>':'');

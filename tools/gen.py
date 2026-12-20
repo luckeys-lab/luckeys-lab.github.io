@@ -777,7 +777,7 @@ for u in U['unlocks']:
     for a,b in FIXT.items():t=t.replace(a,b)
     _th=_hlre2.sub(lambda m:f'<span class="{"hz" if m.group(0) in ZONEN else "hbx"}">{m.group(0)}</span>',esc(t))   # 추천 창: 구역 노랑 · 보스 빨강 · 링크 없음 (11/26 럭키)
     if INVM(u):_th='<span class="binv">🔄 인버스</span> '+_th
-    _rb['ed-%d'%u['n']]={'n':u['n'],'t':t,'th':chipify(_th),'rw':u['reward'],'rwh':link_names(u['reward']),'need':u.get('need',[]),'g':guide(u)}
+    _rb['ed-%d'%u['n']]={'n':u['n'],'t':t,'th':skillify(_chipify0(_th),'ED'),'rw':u['reward'],'rwh':link_names(u['reward']),'need':u.get('need',[]),'g':guide(u)}
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 # ── 통합 해금 페이지 /vs/unlocks.html (게임처럼 칸: 1.0 버전 · 추가 · DLC) ──
 ALLT={}
@@ -1908,7 +1908,16 @@ for _g,_v in BRC['dx'].items():
         if _x['id']=='cv-TP_Maria_unlock':_x['hint']='💡 무한 모드 끄고 각각 30분 (사신까지)'   # 12/12 제이
         if _x['id']=='cv-TP_Selector_FamiliarForge':_x['alt']={'ch':'TP_HECTOR','t':'👤 헥터로 레벨 10 · 고유 능력 사역마'}   # 12/12 제이: 블랙 디스크 전에도 헥터 고유 능력으로 해금
         if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
-BRC['dx']['ed']=[dict({'id':'ed-%d'%u['n'],'n':u['n'],'t':esc(u['text']),'rw':esc(u.get('reward') or '')},**({'k':'cum'} if u.get('mode')=='누적' else {})) for u in _EDU]
+# 12/20 제이: 줄에 나오는 캐릭터가 아직 없으면 X (그 캐릭터 주는 해금 먼저) · 인버스 줄은 두 번째 관(시그나스) 찾은 뒤
+_EDCH={'츠나노리':'ed-2','보니':'ed-6','포미나':'ed-10','디바':'ed-14','아메야':'ed-18','시그나스':'ed-25','시우그나스':'ed-25'}
+def _ednd(u):
+    t=u['text'];nd=[]
+    for nm,k in _EDCH.items():
+        if nm in t and k not in nd and k!='ed-%d'%u['n']:nd.append(k)
+    if '보니 또는 포미나' in t:nd=[k for k in nd if k!='ed-10']
+    if INVM(u) or '인버스' in t:nd.append('ed-25')
+    return sorted(set(nd))
+BRC['dx']['ed']=[dict({'id':'ed-%d'%u['n'],'n':u['n'],'t':esc(u['text']),'rw':esc(u.get('reward') or '')},**({'k':'cum'} if u.get('mode')=='누적' else {}),**({'nd':_ednd(u)} if _ednd(u) else {})) for u in _EDU]
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
