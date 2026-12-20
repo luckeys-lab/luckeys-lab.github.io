@@ -1481,6 +1481,14 @@ def fcard(g):
 <a class="fgimg" href="{g['url']}" target="_blank" rel="noopener"><img src="{g['img']}" alt="{esc(g['title'])}" loading="lazy" referrerpolicy="no-referrer"><span class="fgst" style="background:{sc}">{sn}</span><span class="fgt"></span></a>
 <div class="fgb"><h3>{esc(g['title'])}</h3><p class="fgg">{esc(g.get('genre',''))}</p><p>{esc(g['desc'])}</p>{('<p class="fgfit">👍 <b>이런 사람에게</b> · '+esc(g['fit'])+'</p>') if g.get('fit') else ''}
 <p class="fgd"></p><a class="fgbtn" href="{g['url']}" target="_blank" rel="noopener">스토어에서 받기 ›</a></div></article>'''
+SALE=json.loads((R/'data/sale.json').read_text(encoding='utf-8'))   # 12/20 제이: 무료게임 아래 = 유명 게임 90% 이상 할인 (한국 스팀 가격)
+def scard(s):
+    u=f"https://store.steampowered.com/app/{s['id']}/"
+    return f'''<a class="sg" href="{u}" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/{s['id']}/header.jpg" alt="{esc(s['n'])}" loading="lazy" referrerpolicy="no-referrer"><span class="sgd">-{s['d']}%</span><div class="sgb"><b>{esc(s['n'])}</b><small>{esc(s['g'])}</small><p>{esc(s['desc'])}</p><p class="sgp"><s>₩{s['p0']}</s> <b>₩{s['p1']}</b></p></div></a>'''
+SALEH=f'''<section id="salebox" data-end="{SALE['end']}"><h2 class="fh">🔥 {esc(SALE['name'])} · 90% 이상 할인</h2>
+<p class="sub">유명 게임만 골랐어요 · 가격은 <b>한국 스팀 상점</b> 기준 · 세일 끝 <b>2027년 1월 5일 새벽 3시</b> (한국 시간) · 사기 전에 상점에서 한 번 더 확인해 주세요</p>
+<div class="sgl">{"".join(scard(s) for s in SALE['games'])}</div>
+<script>(function(){{var b=document.getElementById('salebox');if(b&&Date.now()>Date.parse(b.dataset.end))b.style.display='none'}})()</script></section>''' if SALE.get('games') else ''
 (R/'_src/review').mkdir(parents=True,exist_ok=True)
 (R/'_src/review/free.html').write_text(f'''title: 이번주 무료게임 (에픽 · GOG · 스토브)
 desc: 이번주 에픽게임즈 무료게임 · 언제까지 무료인지 남은 시간 · 다음 주 무료게임 미리보기 · 매주 금요일 갱신 · 받으면 계속 내 것.
@@ -1493,6 +1501,7 @@ desc: 이번주 에픽게임즈 무료게임 · 언제까지 무료인지 남은
 <details class="fpast"><summary>📜 지난 무료게임</summary><div class="fgl" data-k="past"></div></details>
 <div class="fgl" data-k="all">{''.join(fcard(g) for g in sorted(FR['games'],key=lambda g:g['start'],reverse=True))}</div>
 </div>
+{SALEH}
 <p class="note">GOG · 스토브 같은 다른 스토어는 무료 배포가 있을 때만 올라와요 · 무료 여부는 각 스토어 공식 정보 기준이고, 받기 전에 스토어에서 한 번 더 확인해 주세요 · 마지막 확인 <span class="fupd" data-t="{FR['updated']}"></span></p>
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
