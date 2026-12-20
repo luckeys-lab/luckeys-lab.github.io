@@ -342,7 +342,7 @@ def _dcol(g):
     _nm=lambda x:items[x['k']]['n'];_seen=[_nm(x) for x in c if x['k'][3:] not in HIDW]
     hid=[x for x in c if x['k'][3:] in HIDW and _nm(x)!=x['k'][3:] and _nm(x) not in _seen]   # 이름 없는 내부 무기 · 같은 이름 중복은 뺌
     c=[x for x in c if x['k'][3:] not in HIDW]
-    grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬']),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬']),('🤫 히든',hid)]   # 12/8 순서 = 게임 컬렉션 그대로 (진화는 원래 스킬 바로 뒤)
+    grp=[('🗡️ 스킬',[x for x in c if x['t']=='스킬']),('🏺 아이템 · 유물',[x for x in c if x['t']!='스킬']),]   # 12/20 제이: 🤫 히든 칸 숨김   # 12/8 순서 = 게임 컬렉션 그대로 (진화는 원래 스킬 바로 뒤)
     li=lambda x:f'<div class="dcrow">{_dct(x["k"])}<small>{_dul(x["ul"]) or ("✨ 진화" if x["k"] in EVP else "🎁 기본")}</small></div>'
     cm={x['k']:x for x in c}
     box=lambda t,v:''.join(f'<div class="dfam" style="grid-column:span {len(f)};grid-template-columns:repeat({len(f)},1fr)">{"".join(li(cm[k]) for k in f)}</div>' for f in _fams([x['k'] for x in v])) if t.endswith('스킬') else ''.join(li(x) for x in v)
@@ -1388,7 +1388,7 @@ _BCN=[('sk','🗡️ 스킬'),('pa','💍 패시브'),('ar','🃏 아르카나')
 _H80={'BONE2':'CH_MORTACCIO','CHERRY2':'CH_CAVALLO','CART2EVO':'CH_MARIA','FLOWER2':'CH_TATANKA'}   # 캐릭터 80레벨 진화 (제이)
 for _g in _bc:
     _bc[_g]['hi']=[k for k in _bc[_g]['sk'] if k in HIDW];_bc[_g]['sk']=[k for k in _bc[_g]['sk'] if k not in HIDW]
-_BCN.append(('hi','🤫 히든'))
+#_BCN.append(('hi','🤫 히든'))   # 12/20 제이: 히든은 숨김 (판도라 X)
 EVR=json.loads((D/'evo_recipes.json').read_text(encoding='utf-8'))   # 12/8 럭키: 설명 창 진화 한 줄 (tools/proto/evorec.py) · 다음 진화 우선, 없으면 만드는 줄
 for _k in items:
     _nx=[[([_k]+[x for x in a if x!=_k]) if '스킬' in items[_k].get('t','') else a,b] for a,b in EVR if _k in a]
