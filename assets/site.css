@@ -799,10 +799,10 @@ body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)
 
 /* 12/20 메인 뱀서 사선 배너 (PC: 뱀서 50% + DLC 8칸 · 폰: 뱀서 하나) */
 .vsban{display:flex;height:150px;overflow:hidden;background:#0d0f1f;text-decoration:none}
-.vsban .vbm{flex:0 0 50%;position:relative;z-index:1}.vsban .vbm img{width:100%;height:100%;object-fit:cover;display:block}
+.vsban .vbm{flex:0 0 50%;position:relative;z-index:1}.vsban .vbm img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
 .vsban .vbd{flex:1;display:flex;margin:0 -40px 0 -22px;position:relative;z-index:2}
 .vsban .vbd span{flex:1;position:relative;overflow:hidden;transform:skewX(-14deg);border-left:3px solid var(--gold);background:#111}
-.vsban .vbd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:skewX(14deg) scale(1.35)}
+.vsban .vbd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 30%;transform:skewX(14deg) scale(1.6)}
 .vsban .vbd span::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:.55}
 .vsban .vbd span::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0008);z-index:1}
 .vsban b,.vsban em{z-index:3}.vsban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009 0%,transparent 40%);z-index:2;pointer-events:none}
