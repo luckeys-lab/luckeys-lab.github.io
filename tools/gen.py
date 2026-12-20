@@ -947,12 +947,15 @@ def _ezone(z):
     leg=f'<details class="czleg"><summary>📋 범례 · 보스 {len(bs)} · 템 {len(ps)-len(bs)}'+(f' · 해금 {len(ur)}' if ur else '')+f'</summary><ol class="mlist">{lst}</ol>'+(('<p class="czh">🔓 이 구역 해금</p>'+chr(10).join(ur)) if ur else '')+'</details>'
     return f'<section class="cvz ezn zone" id="ez{z}" style="--zc:{EZC[z]}">{head}\n{mp}\n{leg}</section>'
 def _ehubpin(p):
-    z=int(re.search(r'biome(\d)',p['id']).group(1));st=f'--x:{p["x"]/256*100:.2f}%;--y:{p["y"]/280*100:.2f}%'
+    z=int(re.search(r'biome(\d)',p['id']).group(1));st=f'--x:{p["x"]/256*100:.2f}%;--y:{p["y"]/560*100:.2f}%'
     return f'<a class="pin czb" style="{st};--zc:{EZC[z]}" href="#ez{z}" title="{esc(ZNAME[z])}">{z}</a>'
 def _ezrow(z):
     nm=lambda q:('💀 ' if q['kind']=='boss' else '⚰️ ' if q['kind']=='coffin' else '')+esc(q['label'] if q['kind']!='item' else items.get(q['id'],{}).get('n',q['id']))
     return f'<li style="--zc:{EZC[z]}"><a href="#ez{z}"><b class="czn">{z}</b> {esc(ZNAME[z])} · '+' · '.join(nm(q) for q in EST[str(z)]['pins'] if q['kind'] in('boss','item','coffin'))+'</a></li>'
-_ehub='<div class="map ehub"><div class="mi"><img src="/assets/vs/ed/map/z7.png" alt="정션 지도" loading="lazy">'+''.join(_ehubpin(p) for p in hubp)+'<span class="pin ep epb" style="--x:54.69%;--y:96%" data-pop="EB_EME_BOSS_OGRE" title="숨은 오우거"><img src="/assets/vs/cv/boss_skull.png" alt=""></span></div><button type="button" class="bminv">🔄 반전</button></div>'
+# 12/20 제이: 정션은 위아래로 반복 · 남쪽으로 날아가면 같은 정션이 또 나오고 그 남쪽 게이트 자리 = 보스 소환존 (숨은 오우거)
+_ehub=('<div class="map ehub"><div class="mi"><img src="/assets/vs/ed/strip/hub.png" alt="정션 지도 · 아래로 한 장 더" loading="lazy" width="768" height="1680">'+''.join(_ehubpin(p) for p in hubp)
+  +'<i class="etl" style="--x:50%;top:51%">'+dual('⬇ 남쪽으로 날아가기 · 같은 정션이 또 나옴','⬆ 북쪽으로 날아가기 · 같은 정션이 또 나옴')+'</i>'
+  +'<span class="pin ep epb" style="--x:54.69%;--y:87.86%" data-pop="EB_EME_BOSS_OGRE" title="숨은 오우거"><img src="/assets/vs/cv/boss_skull.png" alt=""><em class="epl">숨은 오우거 · 보스 소환존</em></span></div><button type="button" class="bminv">🔄 반전</button></div>')
 EDMAP2=('<section class="cvz ezn zone ezhub" id="ez7" style="--zc:#ffd84d"><h3>🌀 정션 <small>구역 번호를 누르면 그 구역 지도</small></h3>\n'+_ehub
   +'\n<ol class="czlist">'+''.join(_ezrow(z) for z in range(1,7))+'</ol>\n'
   +f'<details class="czleg"><summary>📋 모든 구역 해금 {len(allr)} · 숨은 오우거 {len(ogr)}</summary>'+chr(10).join(allr)+chr(10).join(ogr)+'</details></section>\n'

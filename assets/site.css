@@ -823,3 +823,5 @@ body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)
 .ehub{max-width:520px;margin:0 auto}.ehub .czb{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:3}
 .zone.inv .ehub .czb{left:calc(100% - var(--x));top:calc(100% - var(--y))}
 @media(max-width:640px){.ep img{width:18px;height:18px}.epc img{height:26px}.etl{font-size:9px;padding:0 4px}.epa em,.epk em{font-size:9px}}
+.ep .epl{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000}
+.ehub{max-width:420px}.zone.inv .ehub .etl{top:51%!important}
