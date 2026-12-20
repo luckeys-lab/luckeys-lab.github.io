@@ -1693,8 +1693,8 @@ def _edcard():
         dro=[]
         if bn in drop:
             b=drop[bn];z=bz.get(b);dro.append(chip('EB_'+b)+' 드랍'+(f' · 📍 {esc(ZNAME[z])}' if z else '')+' → 아무 캐릭터로 잡고 줍기')
-        _al={'MAGIC':'스피릿 링','WAVE':'에메랄드 황홀감'}.get(f,'\0')   # 해금 문구가 다른 이름으로 부름
-        ul=[[f'💎{u["n"]} {u["text"]}',f'/vs/unlocks.html#ed-{u["n"]}'] for u in U['unlocks'] if bn in u['text'] or _al in u['text'] or any(items[k]['n'] in u['text'] for k in ks)]
+        _al={'MAGIC':'정령 반지','WAVE':'에메랄드 휴거'}.get(f,bn)   # 12/21 제이: 해금 방법 = 보상이 그 스킬인 줄만
+        ul=[[f'💎{u["n"]} {u["text"]}',f'/vs/unlocks.html#ed-{u["n"]}'] for u in U['unlocks'] if any(r in('무기 '+bn,'무기 '+_al) for r in [x.strip() for x in str(u.get('reward') or '').split('·')])]
         for k in ks:
             it=items[k];it['evx']=evx;it['ul']=ul
             if sc:it['scx']=' '.join(sc)
