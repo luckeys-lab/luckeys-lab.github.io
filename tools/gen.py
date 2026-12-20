@@ -2052,6 +2052,7 @@ _EDWHO={'츠나노리':'EME_RAPIERDUAL','시우그나스':'EME_SWORDBITE','시�
 for _x in BRC['dx']['ed']:
     if _x['n'] in _EDWROW:_x['w']=_EDW[_EDWROW[_x['n']]]
     else:
+        if '보니 또는 포미나' in _x['t']:_x['chx']=['EME_PUNCHKICK','EME_CANNONGUN'];continue   # 12/21 제이: 둘 중 하나
         _h=[v for k,v in _EDWHO.items() if k in _x['t']]
         if _h:_x['ch']=[_h[0]]
 

@@ -68,6 +68,7 @@
         if(x0.nd&&!x0.nd.every(has)){if(x0.alt&&own[x0.alt.ch]){who=[x0.alt.ch];hint=x0.alt.t}else return}
         if(who.some(function(c){return !own[c]}))return;
         var x={id:x0.id,sc:1,tg:[],who:who.length===1?who:null};
+        if(x0.chx){var cx=x0.chx.filter(function(c){return own[c]});if(!cx.length)return;x.who=cx}   /* 12/21 제이: '보니 또는 포미나' = 둘 중 가진 캐릭터 */
         if(x0.w){var sc=starters(x0.w);if(sc.length&&!x.who)x.who=sc;else if(wlock(x0.w))return}
         if(x0.k==='cum')x.tg.push('🔁 여러 판');else if(x0.k==='spc')x.tg.push('⭐ 특수');
         if(hint)x.hint=hint;pushIt(gcard(g),x)})});
