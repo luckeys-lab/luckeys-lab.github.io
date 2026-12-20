@@ -7,7 +7,7 @@
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var LS=function(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
   var SV=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  var SHOWN=6,GI={base:'🧛',extra:'🧛',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'},GN={base:'본편',extra:'본편 추가',ms:'문스펠',fs:'포스카리',em:'긴급회의',og:'작전 총기',cv:'캐슬바니아',ac:'안테 챔버',bm:'블러드문'};
+  var SHOWN=6,GI={base:'🧛',extra:'🧛',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕',ed:'💎'},GN={base:'본편',extra:'본편 추가',ms:'문스펠',fs:'포스카리',em:'긴급회의',og:'작전 총기',cv:'캐슬바니아',ac:'안테 챔버',bm:'블러드문',ed:'에메랄드 디오라마'};
   var BR,RB,ORD,IT,S,G,FOC=null,OPEN=LS('ll_r2open',{});
   var has=function(k){return !!S[k]},ok=function(nd){return !nd||!nd.length||nd.some(has)},needOK=function(k){return RB[k]&&RB[k].need.every(function(g){return g.some(has)})};
   var ro=function(n){var c=n.charCodeAt(n.length-1)-0xAC00;return n+((c>=0&&c<11172&&c%28&&c%28!==8)?'으로':'로')};

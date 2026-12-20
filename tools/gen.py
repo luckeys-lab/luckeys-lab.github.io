@@ -1874,6 +1874,7 @@ _CVB=json.loads((D/'dlc/dlc_breco.json').read_text(encoding='utf-8'))   # 🧭 1
 BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB['stages']
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
+_EDU=json.loads((D/'ed/unlocks.json').read_text(encoding='utf-8'))['unlocks']   # 12/20 제이: 새 추천 창에 💎 디오라마 일반 해금도 (없으면 비밀만 혼자 뜸)
 BRC['dx']={g:v for g,v in BRC['dx'].items() if v}
 _XCND=json.loads((D/'dlc/extra_cond.json').read_text(encoding='utf-8'))
 _DXM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))   # 12/9 제이: ➕ 칸 정리 (tools/proto/dlcdx.py)
@@ -1907,6 +1908,7 @@ for _g,_v in BRC['dx'].items():
         if _x['id']=='cv-TP_Maria_unlock':_x['hint']='💡 무한 모드 끄고 각각 30분 (사신까지)'   # 12/12 제이
         if _x['id']=='cv-TP_Selector_FamiliarForge':_x['alt']={'ch':'TP_HECTOR','t':'👤 헥터로 레벨 10 · 고유 능력 사역마'}   # 12/12 제이: 블랙 디스크 전에도 헥터 고유 능력으로 해금
         if _x['id'] in _DXM['line']:_x['ln']=_DXM['line'][_x['id']];_x['ev']={w:_EVR.get(w) for w in _x['ln'] if _EVR.get(w)}
+BRC['dx']['ed']=[dict({'id':'ed-%d'%u['n'],'n':u['n'],'t':esc(u['text']),'rw':esc(u.get('reward') or '')},**({'k':'cum'} if u.get('mode')=='누적' else {})) for u in _EDU]
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
