@@ -1490,10 +1490,10 @@ SALEH=f'''<section id="salebox" data-end="{SALE['end']}"><h2 class="fh">🔥 {es
 <div class="sgl">{"".join(scard(s) for s in SALE['games'])}</div>
 <script>(function(){{var b=document.getElementById('salebox');if(b&&Date.now()>Date.parse(b.dataset.end))b.style.display='none'}})()</script></section>''' if SALE.get('games') else ''
 (R/'_src/review').mkdir(parents=True,exist_ok=True)
-(R/'_src/review/free.html').write_text(f'''title: 이번주 무료게임 (에픽 · GOG · 스토브)
-desc: 이번주 에픽게임즈 무료게임 · 언제까지 무료인지 남은 시간 · 다음 주 무료게임 미리보기 · 매주 금요일 갱신 · 받으면 계속 내 것.
-<div class="crumb"><a href="/">홈</a> › <a href="/review/">리뷰</a> › 이번주 무료게임</div>
-<h1>🎁 이번주 무료게임</h1>
+(R/'_src/review/free.html').write_text(f'''title: 게임 소식 · 이번주 무료게임 · 세일 할인
+desc: 이번주 에픽게임즈 무료게임 · 남은 시간 · 다음 주 무료게임 미리보기 · 스팀 세일 90% 할인 유명 게임 · 매주 금요일 갱신.
+<div class="crumb"><a href="/">홈</a> › <a href="/review/">리뷰</a> › 게임 소식</div>
+<h1>🎮 게임 소식</h1>
 <p class="sub">기간 안에 받으면 <b>계속 내 것</b> · 시간은 한국 시간 · 에픽은 매주 <b>금요일 새벽 1시</b>에 바뀌어요 · 매주 금요일 아침 갱신</p>
 <div id="freebox">
 <h2 class="fh" data-k="now">🟢 지금 무료</h2><div class="fgl" data-k="now"></div>
@@ -1506,10 +1506,10 @@ desc: 이번주 에픽게임즈 무료게임 · 언제까지 무료인지 남은
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
 (R/'_src/review/index.html').write_text('''title: 리뷰
-desc: LucKey's Lab 게임 리뷰 · 이번주 무료게임.
+desc: LucKey's Lab 게임 리뷰 · 게임 소식.
 <div class="crumb"><a href="/">홈</a> › 리뷰</div>
 <h1>🎬 리뷰</h1>
-<div class="tiles"><a class="tile on" href="/review/free.html"><b>🎁 이번주 무료게임</b><span>에픽 · 남은 시간 · 매주 금요일 갱신</span></a><div class="tile off"><b>게임 리뷰</b><span>준비 중</span></div></div>
+<div class="tiles"><a class="tile on" href="/review/free.html"><b>🎮 게임 소식</b><span>이번주 무료게임 · 세일 할인 · 매주 금요일 갱신</span></a><div class="tile off"><b>게임 리뷰</b><span>준비 중</span></div></div>
 ''',encoding='utf-8')
 print('free',len(FR['games']))
 

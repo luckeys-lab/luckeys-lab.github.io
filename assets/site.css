@@ -796,3 +796,16 @@ body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)
 
 /* 12/20 할인 게임 칸 */
 #salebox{margin-top:26px}.sgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.sg{position:relative;display:block;background:#1a1f3a;border:1px solid #3a4170;border-radius:8px;overflow:hidden;color:inherit;text-decoration:none}.sg img{width:100%;display:block;aspect-ratio:460/215;object-fit:cover}.sgd{position:absolute;top:8px;right:8px;background:#4c6b22;color:#beee11;font-weight:800;padding:2px 8px;border-radius:4px}.sgb{padding:8px 10px}.sgb b{display:block}.sgb small{color:#c9a227}.sgb p{margin:6px 0 0;font-size:13px}.sgp s{opacity:.6}.sgp b{display:inline;color:#beee11;font-size:16px}
+
+/* 12/20 메인 뱀서 사선 배너 (PC: 뱀서 50% + DLC 8칸 · 폰: 뱀서 하나) */
+.vsban{display:flex;height:150px;overflow:hidden;background:#0d0f1f;text-decoration:none}
+.vsban .vbm{flex:0 0 50%;position:relative;z-index:1}.vsban .vbm img{width:100%;height:100%;object-fit:cover;display:block}
+.vsban .vbd{flex:1;display:flex;margin:0 -40px 0 -22px;position:relative;z-index:2}
+.vsban .vbd span{flex:1;position:relative;overflow:hidden;transform:skewX(-14deg);border-left:3px solid var(--gold);background:#111}
+.vsban .vbd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:skewX(14deg) scale(1.35)}
+.vsban .vbd span::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:.55}
+.vsban .vbd span::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0008);z-index:1}
+.vsban b,.vsban em{z-index:3}.vsban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009 0%,transparent 40%);z-index:2;pointer-events:none}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}.vchips a{font-size:12.5px;padding:4px 9px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;background:var(--soft)}
+.vchips a:hover{border-color:var(--gold)}
+@media (max-width:640px){.vsban{height:130px}.vsban .vbm{flex:1 1 100%}.vsban .vbd{display:none}}

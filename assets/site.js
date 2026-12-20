@@ -358,13 +358,15 @@
       K.forEach(function(k,i){var v=false,p=k.indexOf(':'),t=p>0?k.slice(0,p):'',id=p>0?k.slice(p+1):k;
         if(!t)v=!!S[k];else if(t==='rg')v=!!getG()[id];else if(X){if(t==='cw')v=!!cw[U(id)];else if(t==='uc')v=!!uc[id];else if(t==='bc')v=!!bc[id];else if(t==='kc')v=!!X.kc[id]}
         if(v){u8[i>>3]|=1<<(i&7);n++}});
-      var end=u8.length;while(end>0&&!u8[end-1])end--;return {code:(X?'2':'1')+SYNC.b64(u8.slice(0,end)),n:n}})},
+      var end=u8.length;while(end>0&&!u8[end-1])end--;var raw=u8.slice(0,end),old={code:(X?'2':'1')+SYNC.b64(raw),n:n};   /* 12/20 제이: 코드 줄이기 = 압축(deflate) · 3/4 = 압축본 · 1/2 = 예전 코드 (계속 읽힘) */
+      return SYNC.z(raw,'compress').then(function(z){var c=(X?'4':'3')+SYNC.b64(z);return c.length<old.code.length?{code:c,n:n,old:old.code.length}:old}).catch(function(){return old})})},
+    z:function(u8,mode){if(typeof CompressionStream==='undefined')return Promise.reject('nz');var st=new Blob([u8]).stream().pipeThrough(mode==='compress'?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw'));return new Response(st).arrayBuffer().then(function(b){return new Uint8Array(b)})},
     take:function(code){code=String(code).trim();var m=code.match(/[#&]s=([A-Za-z0-9_-]+)/);if(m)code=m[1];
-      return SYNC.keys().then(function(K){var hx=code.charAt(0)==='2',u8=SYNC.unb64(code.slice(1)),S={},RG={},X=hx?{cw:[],kc:{},uc:[],bc:[]}:null,nb=0;
+      var c0=code.charAt(0),zz=c0==='3'||c0==='4';return SYNC.keys().then(function(K){return (zz?SYNC.z(SYNC.unb64(code.slice(1)),'decompress'):Promise.resolve(SYNC.unb64(code.slice(1)))).then(function(u8){var hx=c0==='2'||c0==='4',S={},RG={},X=hx?{cw:[],kc:{},uc:[],bc:[]}:null,nb=0;
         K.forEach(function(k,i){if(!(u8[i>>3]&(1<<(i&7))))return;var p=k.indexOf(':'),t=p>0?k.slice(0,p):'',id=p>0?k.slice(p+1):k;
           if(!t){S[k]=1;nb++}else if(t==='rg')RG[id]=1;else if(X){if(t==='cw')X.cw.push(id.replace(/^(ED_|DW_)/,''));else if(t==='uc')X.uc.push(id);else if(t==='bc')X.bc.push(id);else if(t==='kc')X.kc[id]=-1}});
         try{localStorage.setItem('ll_chk',JSON.stringify(S));if(Object.keys(RG).length)localStorage.setItem('ll_rgrp',JSON.stringify(RG));if(X)localStorage.setItem('ll_extra',JSON.stringify(X));localStorage.setItem('ll_sync',String(Date.now()))}catch(e){}
-        try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return nb})}};
+        try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return nb})})}};
   var modal=function(html){var g=document.createElement('div');g.className='sguide';g.innerHTML='<div class="sgc"><button type="button" class="sgx" aria-label="닫기">✕</button>'+html+'</div>';document.body.appendChild(g);
     g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.sgx'))g.remove()});return g};
   var toast=function(t){var d=document.createElement('div');d.className='lltoast';d.innerHTML=t;document.body.appendChild(d);setTimeout(function(){d.classList.add('out')},3800);setTimeout(function(){d.remove()},4400)};
