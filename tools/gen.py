@@ -1981,6 +1981,29 @@ def _edx(u):
     if u['n'] in _EDANY:d['any']=_EDANY[u['n']]
     return d
 BRC['dx']['ed']=[_edx(u) for u in _EDU]
+# 12/20 제이: 디오라마도 캐슬처럼 👤 추천 캐릭터 (캐릭터 · 스킨마다 시작 무기)
+_EDCU={'EME_RAPIERDUAL':'ed-2','EME_PUNCHKICK':'ed-6','EME_CANNONGUN':'ed-10','EME_MECHKATANA':'ed-14','EME_MAGICALL':'ed-18','EME_SWORDBITE':'ed-25','EME_PUPALL':'ed-30','EME_EXSPEAR':'ed-31','EME_EXGREATSWORD':'ed-32','EME_EXKNIFE':'ed-33','EME_EXAXE':'ed-34','EME_MRS':'ed-35'}
+_EDSK={'Dual Swords':'ed-4','KickKick':'ed-8','Vector Ray':'ed-12','Blood':'ed-27'}
+_EDW={v.get('n'):k for k,v in items.items() if k.startswith('ED_EME')}
+for _c in json.loads((D/'ed/chars.json').read_text(encoding='utf-8')):
+    if _c['id'] not in _EDCU:continue
+    _ws=[]
+    for _s in ([{'ko':'기본','start':_c['start']}]+_c['skins']):
+        if '솔로' in _s['ko'] or _s['start'] in [w for w,_ in _ws]:continue
+        _ws.append((_s['start'],_s['ko']))
+    for _w,_sk in _ws:
+        _base=_w==_c['start'];_k=_c['id'] if _base else _c['id']+'~'+_sk
+        _nd=[_EDCU[_c['id']]]+([_EDSK[_sk]] if _sk in _EDSK else [])
+        _it=items.get('CH_'+_c['id'],{})
+        BRC['chars'].append({'c':_k,'ms':1,'cn':_c['ko']+('' if _base else f' ({_sk})'),'ci':_it.get('i'),'w':[_EDW.get(_w,_w)],'wn':_w,'wi':items.get(_EDW.get(_w,''),{}).get('i'),'need':_nd})
+_EDWROW={3:'플뢰레',4:'플뢰레',5:'스플래셔',6:'스플래셔',7:'펀치',8:'펀치',9:'킥',10:'킥',11:'세이버 기관총',12:'세이버 기관총',13:'이글 건',14:'이글 건',15:'슈퍼 미사일',16:'슈퍼 미사일',17:'트윈 드래곤',18:'트윈 드래곤',19:'정령 반지',20:'정령 반지',26:'타운 소드',27:'타운 소드',28:'블러드 스타',29:'블러드 스타'}
+_EDWHO={'츠나노리':'EME_RAPIERDUAL','시우그나스':'EME_SWORDBITE','시그나스':'EME_SWORDBITE','아메야':'EME_MAGICALL','디바':'EME_MECHKATANA'}
+for _x in BRC['dx']['ed']:
+    if _x['n'] in _EDWROW:_x['w']=_EDW[_EDWROW[_x['n']]]
+    else:
+        _h=[v for k,v in _EDWHO.items() if k in _x['t']]
+        if _h:_x['ch']=[_h[0]]
+
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
