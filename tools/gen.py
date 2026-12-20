@@ -349,9 +349,11 @@ def _dcol(g):
     hl=lambda x:f'<div class="dcrow">{_dct(x["k"]).replace(" data-col="," data-hcol=")}</div>'
     box2=lambda t,v:''.join(hl(x) for x in v) if t=='🤫 히든' else box(t,v)
     return f'<p class="sub">{DLCU[g]["name"]} {len(c)}개 · 게임 데이터 순서 · 한 박스 = 한 스킬의 진화 줄기 · 🔓 = 여는 해금 (누르면 해금 줄)</p>'+''.join(f'<h2>{t}{"" if t=="🤫 히든" else " "+str(len(v))}</h2><div class="dcol">{box2(t,v)}</div>' for t,v in grp if v)
+_CHHIDE=re.compile(r'^DC_TP_(FOLLOWER_|FW_|FISHMAN$)')   # 12/20 제이: 게임에서 못 고르는 사역마·페이크 셋·피시맨은 숨김 (숨겨 둔 건 숨겨 두기)
 def _dch(g):
     out=[]
     for x in DLCP[g]['chars']:
+        if _CHHIDE.match(x['k']):continue
         it=items[x['k']];si=f'<img class="ic" src="{it["si"]}" alt="">' if it.get('si') else ''
         out.append(f'<div class="tile ctile dtile" data-ch="{x["k"][3:]}" data-popc="{x["k"]}"><span>'+(f'<img class="sp" src="{it["i"]}" alt="" loading="lazy">' if it.get('i') else '')+f'<b>{esc(it["n"])}</b></span><span>{si}{esc(it.get("s") or "-")}</span><small>{_dul(x["ul"])}</small></div>')
     return f'<p class="sub">{DLCU[g]["name"]} {len(out)}명 · 이름 아래는 시작 스킬 · 누르면 고유 능력 · 능력치 · 🔓 = 여는 해금</p><div class="tiles">{"".join(out)}</div>'
