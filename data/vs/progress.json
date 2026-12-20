@@ -1,7 +1,7 @@
 {
 "all": {
 "total": 737,
-"left": 89,
+"left": 88,
 "pct": 88
 },
 "groups": {
@@ -198,7 +198,7 @@
 "cv": {
 "name": "🦇 캐슬바니아",
 "total": 158,
-"left": 24,
+"left": 23,
 "items": [
 {
 "k": "s-tp_soleil",
@@ -309,11 +309,6 @@
 "k": "s-ismycontrollerbroken",
 "w": "🔐 비밀",
 "t": "ismycontrollerbroken"
-},
-{
-"k": "s-theysmelldifferent",
-"w": "🔐 비밀",
-"t": "theysmelldifferent"
 },
 {
 "k": "s-platonicpartners",

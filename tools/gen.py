@@ -266,6 +266,15 @@ def _lnbox(k):
         rows.append(f'<li><label><input type="checkbox" class="swk" data-k="ev:{raw}"> '+' + '.join(ic(x) for x in p if x in items)+f' → <b>{ic(t)}</b></label></li>')
     if not rows:return ''
     return f'<div class="swl" data-n="{len(rows)}"><p class="rw">✨ 진화할 라인 <b class="swc">0 / {len(rows)}</b> · 여러 판 나눠서 해도 됩니다</p><ul>{"".join(rows)}</ul></div>'
+_FTW=['DW_TP_SAVROG_WEAPON2','DW_TP_NEUTRON_WEAPON2','DW_TP_HYDROSTORM2','DW_TP_GRANDCROSS2','DW_TP_DARKRIFT2']   # 12/20 제이: 페이크 트리오 = 사서 무기 연합 진화 체크 목록 (세이브 ev: 자동 체크)
+def _ftbox():
+    rows=[]
+    ic=lambda x:f'<span class="pop" data-pop="{x}">'+(f'<img class="ic" src="{items[x]["i"]}" alt="">' if items[x].get('i') else '')+f'{esc(items[x]["n"])}</span>'
+    for t in _FTW:
+        r=next((p for p,tt in _EVREC if tt==t),None)
+        if not r:continue
+        rows.append(f'<li><label><input type="checkbox" class="swk" data-k="ev:{t[3:]}"> '+' + '.join(ic(x) for x in r if x in items)+f' → <b>{ic(t)}</b></label></li>')
+    return f'<div class="swl" data-n="{len(rows)}"><p class="rw">✨ 연합 진화 <b class="swc">0 / {len(rows)}</b> · 여러 판 나눠서 해도 됩니다</p><ul>{"".join(rows)}</ul></div>'
 # 12/12 제이 스샷 공략 (해금 목록 줄 펼치면 · 추천 창엔 안 넣음 = 무거움) · assets/vs/cv/g
 DGAL={'cv-TP_Relic_BlackDisk':('📖 페이지 1 마지막 · 데스 결투',[
   ('death_01','리히터로 4구역 왕좌의 방에 들어가면 드라큘라가 생존자 무리에 합류합니다.'),
@@ -1212,7 +1221,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'gemstonelegacy':(['TP_CARRIE'],'반전 화려한 도서관에서 노파 보스 처치',1,[],[]),
  'abouttimeyoushowedup':(['TP_SOMA'],'캐슬에서 30:00 넘긴 뒤 나오는 제피르(크로노맨서) 처치',1,[],[]),
  'ismycontrollerbroken':(['TP_SHANOA'],'반전 뼈의 대지에서 덩어리 스켈레톤 처치',1,[],[]),
- 'theysmelldifferent':([],'마스터 사서가 파는 무기 5개를 전부 연합(합체) 진화 · 스바로크 동상 + 발키리 터너(검은 드릴 진화) → 어둠 환상 / 트롤 폭탄 + 절멸(룬 트레이서 진화) → 카니지 하트 / 하이드로 스톰 + 정화자(성수 진화) → 하이드로 펌프 클라이맥스 / 그랜드 크로스 + 천상의 검(십자가 진화) → 아치 앵글 / 다크 리프트 + 죽음의 나선(도끼 진화) → 죽음의 유산: 소울 리버 · ⚠ 버그로 안 열린다는 말이 많음 → 막히면 주문 theysmelldifferent',1,[],[]),   # 12/20 제이: 진화법 보여 주기 (연합 재료 = 게임 데이터)
+ 'theysmelldifferent':([],'마스터 사서가 파는 무기 5개를 전부 연합(합체) 진화 · 둘 다 최고 레벨로 보물상자 (럭키 확인)',0,[],[]),   # 12/20 제이: 버그 없이 잘 열림 · 아래 체크 목록
  'platonicpartners':(['TP_FLEAMAN'],'캐슬에서 슬로그라 & 가이본 처치',1,[],[]),
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
@@ -1244,7 +1253,7 @@ def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치
     if k=='tp_graham':   # 12/19 제이: 보스 14마리 번호 → 지도 구역 링크
         _bt={b['no']:b['t'] for b in CVM['bosses']}   # 12/19 제이: 지도 페이지로 넘기지 말고 누르면 팝업(보스 카드 + 가는 길 그림)
         tx=re.sub(r'\(#(\d+)\)',lambda m:f'(<span class="pop" data-pop="{_bt.get(int(m.group(1)),"")}">#{m.group(1)} · 📍 {_CVZB.get(int(m.group(1)),1)-1}구역</span>)',tx)
-    return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{tx}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'
+    return f'<p class="tip">💡 {(ch+" · ") if ch else ""}{tx}{_cvloc(k)}{" · 🟡 확인 중" if v[2] else ""}</p>'+(_ftbox() if k=='theysmelldifferent' else '')
 _CVICM=None
 def _cvic(t):   # 12/14 제이: 성 비밀 공략 한 줄 = 캐릭터 · 아르카나 · 스킬 이름 앞 아이콘 (글만 있으면 심심)
     global _CVICM
