@@ -809,3 +809,17 @@ body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)
 .vchips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}.vchips a{font-size:12.5px;padding:4px 9px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;background:var(--soft)}
 .vchips a:hover{border-color:var(--gold)}
 @media (max-width:640px){.vsban{height:130px}.vsban .vbm{flex:1 1 100%}.vsban .vbd{display:none}}
+/* 12/20 💎 디오라마 지도 시안 (캐슬 틀) */
+.ezn{display:block}.ezn .czn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--zc);color:#111;font-weight:900;margin-right:4px}
+.estrip,.ehub{max-width:none}.estrip .mi{overflow:hidden;border-radius:10px}
+.ep{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:3;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zone.inv .ep{left:calc(100% - var(--x));top:calc(100% - var(--y))}
+.ep img{width:30px;height:30px;image-rendering:pixelated;filter:drop-shadow(0 0 2px #000)}
+.epb img{width:32px;height:32px}.epc img{width:auto;height:44px}.epc{outline:2px solid #aa78ff;border-radius:6px;background:rgba(40,20,80,.35)}
+.epa i,.epk i{display:block;width:14px;height:14px;border-radius:50%;background:#3c8cff;border:3px solid #fff;box-shadow:0 0 4px #000}.epk i{background:#a05aff}
+.epa em,.epk em{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000}
+.etl{position:absolute;left:var(--x);top:3%;transform:translateX(-50%);z-index:2;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.zone.inv .etl{left:calc(100% - var(--x))}
+.ehub{max-width:520px;margin:0 auto}.ehub .czb{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:3}
+.zone.inv .ehub .czb{left:calc(100% - var(--x));top:calc(100% - var(--y))}
+@media(max-width:640px){.ep img{width:18px;height:18px}.epc img{height:26px}.etl{font-size:9px;padding:0 4px}.epa em,.epk em{font-size:9px}}

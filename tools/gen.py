@@ -914,6 +914,54 @@ MAPED=f'''<div class="coffins"><h2>⚰️ 관 위치</h2><ul>{cofbox}</ul></div>
 </section>
 </div>
 '''
+# 💎 12/20 제이: 디오라마 지도 = 캐슬 틀 (시안 페이지 /vs/edmap2.html · tools/proto/edstrip.py → assets/vs/ed/strip/zN.png + data/vs/ed/strip.json)
+#  구역 = 도착 화면부터 옆으로 이어 붙인 띠 · 노란 길 · 보스 = 빨간 해골 · 템 = 아이콘 · 관 = 캐릭터 · 반전 = 그림 180° (글자는 바로)
+EST=json.loads((D/'ed/strip.json').read_text(encoding='utf-8'))
+EZC={1:'#e0a040',2:'#6fd0e0',3:'#7ad25a',4:'#b0b0b0',5:'#b07cff',6:'#3aa0ff'}
+def _epin(q):
+    st=f'--x:{q["x"]}%;--y:{q["y"]}%'
+    if q['kind']=='boss':return f'<span class="pin ep epb" style="{st}" data-pop="EB_{q["id"]}" title="{esc(q["label"])}"><img src="/assets/vs/cv/boss_skull.png" alt=""></span>'
+    if q['kind']=='item':
+        it=items.get(q['id'],{});return f'<span class="pin ep" style="{st}" data-pop="{q["id"]}" title="{esc(it.get("n",q["id"]))}"><img src="{it.get("i","")}" alt=""></span>'
+    if q['kind']=='coffin':
+        ci=items.get('CH_'+q['id'],{}).get('i');return f'<span class="pin ep epc" style="{st}" data-pop="EC_{q["id"]}" title="관 · {esc(q["label"])}">'+(f'<img src="{ci}" alt="">' if ci else '⚰️')+'</span>'
+    if q['kind']=='arrive':return f'<span class="pin ep epa" style="{st}" title="도착"><i></i><em>도착</em></span>'
+    if q['kind']=='back':return f'<span class="pin ep epk" style="{st}" title="정션으로 돌아가는 포탈"><i></i><em>정션으로</em></span>'
+    return ''
+def _etl(t):
+    k=t['k'];a='도착 화면' if k==0 else (f'→ {k}칸' if k>0 else f'← {-k}칸');b='도착 화면' if k==0 else (f'← {k}칸' if k>0 else f'→ {-k}칸')
+    return f'<i class="etl" style="--x:{t["x"]}%">{dual(a,b)}</i>'
+def _echip(q):
+    if q['kind']=='boss':return f'<img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><span class="pop" data-pop="EB_{q["id"]}">{esc(q["label"])}</span>'+(f' · 🎁 {esc(EDROP[q["id"]])}' if q['id'] in EDROP else '')
+    if q['kind']=='item':
+        it=items.get(q['id'],{});return f'<span class="pop" data-pop="{q["id"]}"><img class="ic" src="{it.get("i","")}" alt="">{esc(it.get("n",q["id"]))}</span>'
+    return f'⚰️ 관 · <span class="pop" data-pop="EC_{q["id"]}">{esc(q["label"])}</span>'
+def _ezone(z):
+    S=EST[str(z)];ps=[q for q in S['pins'] if q['kind'] in('boss','item','coffin')]
+    bs=[q for q in ps if q['kind']=='boss'];ur=[rowby[f'ed-{u["n"]}'] for u in U['unlocks'] if u.get('zone')==z]
+    xm=lambda q:next(p['xm'] for p in MP['pins'] if p['zone']==z and p.get('id')==q['id'])
+    lst=''.join(f'<li>{_echip(q)} · {side(xm(q))}</li>' for q in ps)
+    tl=''.join(_etl(t) for t in S['tiles']);pn=''.join(_epin(q) for q in S['pins'])
+    head=f'<h3><b class="czn">{z}</b> {esc(ZNAME[z])} <small>🌀 정션 포탈 {z}에서 · 보스 {len(bs)}</small> <a class="czback" href="#ez7">◀ 전체</a></h3>'
+    mp=f'<div class="map estrip"><div class="mi"><img src="/assets/vs/ed/strip/z{z}.png" alt="{esc(ZNAME[z])} 지도" loading="lazy" width="{S["w"]}" height="{S["h"]}">{tl}{pn}</div><button type="button" class="bminv">🔄 반전</button></div>'
+    leg=f'<details class="czleg"><summary>📋 범례 · 보스 {len(bs)} · 템 {len(ps)-len(bs)}'+(f' · 해금 {len(ur)}' if ur else '')+f'</summary><ol class="mlist">{lst}</ol>'+(('<p class="czh">🔓 이 구역 해금</p>'+chr(10).join(ur)) if ur else '')+'</details>'
+    return f'<section class="cvz ezn zone" id="ez{z}" style="--zc:{EZC[z]}">{head}\n{mp}\n{leg}</section>'
+def _ehubpin(p):
+    z=int(re.search(r'biome(\d)',p['id']).group(1));st=f'--x:{p["x"]/256*100:.2f}%;--y:{p["y"]/280*100:.2f}%'
+    return f'<a class="pin czb" style="{st};--zc:{EZC[z]}" href="#ez{z}" title="{esc(ZNAME[z])}">{z}</a>'
+def _ezrow(z):
+    nm=lambda q:('💀 ' if q['kind']=='boss' else '⚰️ ' if q['kind']=='coffin' else '')+esc(q['label'] if q['kind']!='item' else items.get(q['id'],{}).get('n',q['id']))
+    return f'<li style="--zc:{EZC[z]}"><a href="#ez{z}"><b class="czn">{z}</b> {esc(ZNAME[z])} · '+' · '.join(nm(q) for q in EST[str(z)]['pins'] if q['kind'] in('boss','item','coffin'))+'</a></li>'
+_ehub='<div class="map ehub"><div class="mi"><img src="/assets/vs/ed/map/z7.png" alt="정션 지도" loading="lazy">'+''.join(_ehubpin(p) for p in hubp)+'<span class="pin ep epb" style="--x:54.69%;--y:96%" data-pop="EB_EME_BOSS_OGRE" title="숨은 오우거"><img src="/assets/vs/cv/boss_skull.png" alt=""></span></div><button type="button" class="bminv">🔄 반전</button></div>'
+EDMAP2=('<section class="cvz ezn zone ezhub" id="ez7" style="--zc:#ffd84d"><h3>🌀 정션 <small>구역 번호를 누르면 그 구역 지도</small></h3>\n'+_ehub
+  +'\n<ol class="czlist">'+''.join(_ezrow(z) for z in range(1,7))+'</ol>\n'
+  +f'<details class="czleg"><summary>📋 모든 구역 해금 {len(allr)} · 숨은 오우거 {len(ogr)}</summary>'+chr(10).join(allr)+chr(10).join(ogr)+'</details></section>\n'
+  +'\n'.join(_ezone(z) for z in range(1,7)))
+(R/'_src/vs/edmap2.html').write_text('title: 디오라마 지도 (시안)\ndesc: 에메랄드 디오라마 지도 시안 · 캐슬 틀\n'
+  +'<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/map.html">지도</a> › 디오라마 (시안)</div>\n'
+  +'<h1>💎 디오라마 지도 <small>시안 · 비교용</small></h1>\n'
+  +'<p class="note">캐슬 지도 틀로 새로 만든 시안입니다 · 구역 지도 = 포탈로 도착한 화면부터 옆으로 이어 붙인 띠 · 🔄 반전 = 인버스 (그림 180° 회전)</p>\n'
+  +'<div id="ulist" data-group="ed">'+EDMAP2+'</div>\n',encoding='utf-8')
 # 본편 🗺️ (11/27 · data/vs/base_map.json ← tools/proto/map/ · 위치 = 게임 맵 데이터 · ↑↓는 Tiled y 뒤집음)
 BMAP=json.loads((D/'base_map.json').read_text(encoding='utf-8'))
 _MSKIP=('PIZZA','Pizza','ASTRALSTAIR_PIZZA','StartLeft','StartRight','Coffin')   # Coffin = 시작 자리 오브젝트 · 진짜 관 아님 (11/29 럭키: 시작 위치엔 관 절대 없음)
