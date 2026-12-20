@@ -1969,7 +1969,18 @@ def _ednd(u):
     if '보니 또는 포미나' in t:nd=[k for k in nd if k!='ed-10']
     if INVM(u) or '인버스' in t:nd.append('ed-25')
     return sorted(set(nd))
-BRC['dx']['ed']=[dict({'id':'ed-%d'%u['n'],'n':u['n'],'t':esc(u['text']),'rw':esc(u.get('reward') or '')},**({'k':'cum'} if u.get('mode')=='누적' else {}),**({'nd':_ednd(u)} if _ednd(u) else {})) for u in _EDU]
+# 12/20 제이: 스킬 줄은 손에 넣을 방법이 있을 때만 (캐슬 기준) · any = 하나라도 있으면 · 레벨 6 줄 = 그 스킬로 시작하는 캐릭터(스킨) · 진화 줄 = 시작 캐릭터 또는 레벨 6(스킬 해금)
+_EDSTART={3:['ed-2'],5:['ed-4'],7:['ed-6'],9:['ed-8'],11:['ed-10'],13:['ed-12'],15:['ed-14'],17:['ed-14','ed-30'],19:['ed-18'],26:['ed-25'],28:['ed-27']}
+_EDANY=dict(_EDSTART);_EDANY.update({n+1:v+['ed-%d'%n] for n,v in _EDSTART.items() if n not in(26,)});_EDANY[27]=['ed-25','ed-26'];_EDANY[20]=['ed-18','ed-19']
+_EDND2={25:['ed-2']}   # 12/20 제이: 관(캐릭터)은 하나씩 · 두 번째 관은 첫 번째 관 다음
+def _edx(u):
+    d={'id':'ed-%d'%u['n'],'n':u['n'],'t':esc(u['text']),'rw':esc(u.get('reward') or '')}
+    if u.get('mode')=='누적':d['k']='cum'
+    nd=sorted(set(_ednd(u)+_EDND2.get(u['n'],[])))
+    if nd:d['nd']=nd
+    if u['n'] in _EDANY:d['any']=_EDANY[u['n']]
+    return d
+BRC['dx']['ed']=[_edx(u) for u in _EDU]
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:

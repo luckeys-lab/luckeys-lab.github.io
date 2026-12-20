@@ -64,6 +64,7 @@
         if(x0.ln){var c=gcard(g);(c.box=c.box||[]).push(x0);return}
         if(!needOK(x0.id))return;if(x0.ri&&wlock(x0.ri))return;
         var who=(x0.ch||[]).slice(),hint=x0.hint||'';
+        if(x0.any&&!x0.any.some(has))return;   /* 12/20 제이: 스킬을 손에 넣을 방법이 하나도 없으면 X */
         if(x0.nd&&!x0.nd.every(has)){if(x0.alt&&own[x0.alt.ch]){who=[x0.alt.ch];hint=x0.alt.t}else return}
         if(who.some(function(c){return !own[c]}))return;
         var x={id:x0.id,sc:1,tg:[],who:who.length===1?who:null};
