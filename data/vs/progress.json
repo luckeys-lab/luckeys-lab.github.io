@@ -1,8 +1,8 @@
 {
 "all": {
 "total": 737,
-"left": 88,
-"pct": 88
+"left": 78,
+"pct": 89
 },
 "groups": {
 "base": {
@@ -198,7 +198,7 @@
 "cv": {
 "name": "🦇 캐슬바니아",
 "total": 158,
-"left": 23,
+"left": 13,
 "items": [
 {
 "k": "s-tp_soleil",
@@ -264,59 +264,9 @@
 "k": "s-tp_galamoth",
 "w": "🔐 비밀",
 "t": "tp_galamoth"
-},
-{
-"k": "s-bloodisthicker",
-"w": "🔐 비밀",
-"t": "bloodisthicker"
-},
-{
-"k": "s-vaccuumproserpina",
-"w": "🔐 비밀",
-"t": "vaccuumproserpina"
-},
-{
-"k": "s-skelenun",
-"w": "🔐 비밀",
-"t": "skelenun"
-},
-{
-"k": "s-aljibarian",
-"w": "🔐 비밀",
-"t": "aljibarian"
-},
-{
-"k": "s-odakira",
-"w": "🔐 비밀",
-"t": "odakira"
-},
-{
-"k": "s-dampmage",
-"w": "🔐 비밀",
-"t": "dampmage"
-},
-{
-"k": "s-gemstonelegacy",
-"w": "🔐 비밀",
-"t": "gemstonelegacy"
-},
-{
-"k": "s-abouttimeyoushowedup",
-"w": "🔐 비밀",
-"t": "abouttimeyoushowedup"
-},
-{
-"k": "s-ismycontrollerbroken",
-"w": "🔐 비밀",
-"t": "ismycontrollerbroken"
-},
-{
-"k": "s-platonicpartners",
-"w": "🔐 비밀",
-"t": "platonicpartners"
 }
 ],
-"pct": 85
+"pct": 92
 },
 "ac": {
 "name": "🏛️ 안테 챔버",
