@@ -62,7 +62,7 @@
       var cb=it.cbx,t='',dl=(cb.dr||[]).filter(function(k){return ITEMS[k]});
       t+='<tr><th>드랍</th><td>'+(dl.length?dl.map(function(k){var d=ITEMS[k];return '<span class="pop in" data-pop="'+k+'">'+(d.i?'<img class="ic" src="'+d.i+'" alt="">':'')+esc(d.n)+'</span>'}).join('<br>'):'없음')+'</td></tr>';
       t+='<tr><th>해금</th><td>'+(cb.ul.length?cb.ul.map(function(u){return '<a href="'+u[1]+'">'+esc(u[0])+'</a>'}).join('<br>'):'없음')+'</td></tr>';
-      return h.replace(/<div class="dsc">[\s\S]*?<\/div>/,'')+'<table class="evt">'+t+'</table>'+(it.mi?'<div class="mi">📍 '+(it.mz!=null?it.mz+'구역 · ':'')+'가는 길 (가까운 포탈에서)<img src="'+it.mi+'" alt="가는 길" onload="var b=document.getElementById(\'popbox\'),r=b&&b.getBoundingClientRect();if(r&&r.bottom>innerHeight-8)b.style.top=Math.max(8,innerHeight-8-r.height)+\'px\'"></div>':'')}   // 12/19 제이: 보스 팝업에 가는 길 그림
+      return h.replace(/<div class="dsc">[\s\S]*?<\/div>/,'')+'<table class="evt">'+t+'</table>'+(it.mi&&!/\/map\.html/.test(location.pathname)/* 12/20 제이: 지도 페이지에선 가는 길 X (중복) */?'<div class="mi">📍 '+(it.mz!=null?it.mz+'구역 · ':'')+'가는 길 (가까운 포탈에서)<img src="'+it.mi+'" alt="가는 길" onload="var b=document.getElementById(\'popbox\'),r=b&&b.getBoundingClientRect();if(r&&r.bottom>innerHeight-8)b.style.top=Math.max(8,innerHeight-8-r.height)+\'px\'"></div>':'')}   // 12/19 제이: 보스 팝업에 가는 길 그림
     if(it.evx){h+='<table class="evt"><tr><th>진화</th><td>'+it.evx.map(function(x){return '<div class="er">'+x+'</div>'}).join('')+'</td></tr>'+scsRow(it)+unl(it)+'</table>';return h}   // 12/9 손으로 적은 진화 (알루카드 쉴드)
     if(it.hx&&!it.ev){h+='<table class="evt">'+scsRow(it)+unl(it)+'</table>';return h}
     if(it.ev){   // 12/8 럭키: 진화 템 = 설명 + 아래 표(진화 · 해금 방법)만
@@ -96,7 +96,7 @@
   var hover=matchMedia('(hover:hover)').matches,tShow=null,tHide=null;
   function side(it){return it.bd?'<div class="side"><span class="ty">📖 우화집</span><b>'+esc(it.bn||it.n)+'</b>'+esc(it.bd)+'</div>':''}
   function show(el,keys){var inBox=box.contains(el),keep=inBox?{l:box.style.left,t:box.style.top}:null;load().then(function(I){var ks=keys.split(','),main='',sd='';
-      ks.forEach(function(k,i){var it=I[k];if(!it)return;main+=(main?'<hr>':'')+card(it,k);sd+=side(it)});
+      ks.forEach(function(k,i){if(I['DW_'+k])k='DW_'+k;/* 12/20 제이: 아이템 하나에 카드 하나 (옛 간단 카드 X) */var it=I[k];if(!it)return;main+=(main?'<hr>':'')+card(it,k);sd+=side(it)});
       if(!main)return;var wide=hover&&innerWidth>=640&&sd;main='<button type="button" class="pbx" aria-label="닫기">✕</button>'+main;
       box.className=wide?'two':'';
       box.innerHTML=wide?'<div class="col">'+main+'</div><div class="col sidecol">'+sd+'</div>':main+(sd?'<details class="bdx"><summary>📖 우화집 보기</summary>'+sd+'</details>':'');

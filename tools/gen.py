@@ -1000,7 +1000,7 @@ def _cvpin(o):
     lb=f'<em class="cbl">{esc({"CVC_TP_DRACULA":"드라큘라"}.get(t,o["n"].split(" ")[0]))}</em>' if k=='cof' else ''
     return f'<span class="bpin{cls}"{pop} data-ph="{ph}" title="{esc(o["n"])}" style="left:{o["pos"][0]}%;top:{o["pos"][1]}%">{img}{lb}</span>'
 def _cvboss(b):
-    img=f'<img src="{b["i"]}" alt="">' if b['i'] else '<i>💀</i>'
+    img='<img src="/assets/vs/cv/boss_skull.png" alt="">'   # 12/20 제이: 보스 핀 = 게임 보스 표시 해골 하나로 (원본은 나중에 rip에서 · 지금은 캡처)
     return f'<span class="bpin cboss ph{b["ph"]}" data-pop="{b["t"]}" data-ph="{b["ph"]}" title="#{b["no"]} {esc(b["n"])}" style="left:{b["pos"][0]}%;top:{b["pos"][1]}%">{img}<b>{b["no"]}</b><em class="cbl">{esc(b["n"])}</em></span>'
 def _cvrow(b):
     img=f'<img class="ic" src="{b["i"]}" alt="">' if b['i'] else '💀 '
