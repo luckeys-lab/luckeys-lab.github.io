@@ -361,10 +361,10 @@ def _dch(g):
     return f'<p class="sub">{DLCU[g]["name"]} {len(out)}명 · 이름 아래는 시작 스킬 · 누르면 고유 능력 · 능력치 · 🔓 = 여는 해금</p><div class="tiles">{"".join(out)}</div>'
 DEVT={g:_devo(g) for g in DLCP};DCOLT={g:_dcol(g) for g in DLCP};DCHT={g:_dch(g) for g in DLCP}
 # 이름 강조: 보스(빨강) · 캐릭터(파랑) · 관(금색)
-BOSSN=['스피릿 비스트','어스 드래곤','최종 황제의 악마 형태','최종 황제','아이언 메이든','이와나가히메의 유령','살아있는 고뇌','숨은 오우거','모든 보스']
+BOSSN=['신성한 나무의 정령','사악한 문의 정령','이와나가 히메의 유령','스피릿 비스트','어스 드래곤','최종 황제의 악마 형태','최종 황제','아이언 메이든','이와나가히메의 유령','살아있는 고뇌','숨은 오우거','모든 보스']
 CHARN=sorted(['츠나노리 미도','보니 블레어','포미나 프랭클린','디바 5번','아메야 아이슬링','시그나스','츠나노리','보니','포미나','아메야','디바'],key=len,reverse=True)
 _hlre=re.compile('('+'|'.join(map(re.escape,BOSSN+CHARN))+r'|(?<=번째 )관)')
-HLPOP={'스피릿 비스트':'EB_EME_GATEBOSS_SPIRITBEAST','어스 드래곤':'EB_EME_GATEBOSS_DRAGON','최종 황제의 악마 형태':'EB_EME_GATEBOSS_FINALEMPEROR','최종 황제':'EB_EME_GATEBOSS_FINALEMPEROR','아이언 메이든':'EB_EME_GATEBOSS_IRONMAIDEN','이와나가히메의 유령':'EB_EME_GATEBOSS_SPECTER','살아있는 고뇌':'EB_EME_GATEBOSS_LIVINGANGUISH','숨은 오우거':'EB_EME_BOSS_OGRE'}
+HLPOP={'신성한 나무의 정령':'EB_EME_GATEBOSS_SPIRITBEAST','사악한 문의 정령':'EB_EME_GATEBOSS_FINALEMPEROR','이와나가 히메의 유령':'EB_EME_GATEBOSS_SPECTER','스피릿 비스트':'EB_EME_GATEBOSS_SPIRITBEAST','어스 드래곤':'EB_EME_GATEBOSS_DRAGON','최종 황제의 악마 형태':'EB_EME_GATEBOSS_FINALEMPEROR','최종 황제':'EB_EME_GATEBOSS_FINALEMPEROR','아이언 메이든':'EB_EME_GATEBOSS_IRONMAIDEN','이와나가히메의 유령':'EB_EME_GATEBOSS_SPECTER','살아있는 고뇌':'EB_EME_GATEBOSS_LIVINGANGUISH','숨은 오우거':'EB_EME_BOSS_OGRE'}
 for _k,_v in items.items():
     if _k.startswith('CH_EME_'):HLPOP[_v['n']]=_k
 for _s,_f in {'츠나노리':'츠나노리 미도','보니':'보니 블레어','포미나':'포미나 프랭클린','아메야':'아메야 아이슬링','디바':'디바 5번'}.items():
@@ -380,6 +380,8 @@ def hl(t):
 # 💡 디오라마 해금 자동 공략 (데이터로): 시작 스킬 캐릭/스킨 · 진화 단계 · 위치 · 보스
 RC=json.loads((D/'ed/reco.json').read_text(encoding='utf-8'))
 _MP=json.loads((D/'ed/map.json').read_text(encoding='utf-8'));_BS=json.loads((D/'ed/bosses.json').read_text(encoding='utf-8'))
+for _p in _MP['pins']:   # 12/21 제이: 보스 이름 = 도감 공식 이름 (사악한 문의 정령 · 이와나가 히메의 유령 · 신성한 나무의 정령)
+    if _p['kind']=='boss' and (_BS.get(_p['id']) or {}).get('ko'):_p['label']=_BS[_p['id']]['ko']
 _ZN={int(k):v for k,v in _MP['zones'].items()}
 _EW={k[3:]:v for k,v in items.items() if k.startswith('ED_')}
 EDROP={'EME_GATEBOSS_SPECTER':'불로바','EME_GATEBOSS_SPIRITBEAST':'붉은 심장','EME_GATEBOSS_DRAGON':'글레이브','EME_GATEBOSS_IRONMAIDEN':'쿠쿠리','EME_GATEBOSS_LIVINGANGUISH':'미치광이의 두개골','EME_GATEBOSS_FINALEMPEROR':'플랑베르주','EME_BOSS_OGRE':'에메랄드 휴거'}   # 11/26 럭키 플레이 표 (ed_playnotes)
@@ -399,10 +401,10 @@ def guide(u):
         def bs(b,n,z):return f'{_SKI}<span class="pop in" data-pop="EB_EME_GATEBOSS_{b}">{n}</span> <span class="k">🌀{z}</span> '
         o=[f"👤 디바 5번 ({'레트로 포드' if u['n']==36 else '버지니아'}) → ✨ 기술 {7 if u['n']==36 else 11}가지에 섬광 · 시작 무기 + {_SKI}보스 {2 if u['n']==36 else 4}마리 드랍 무기",
            '🚀 시작 '+ln(['EME_MECH1','EME_MECH2','EME_MECH3'],3),
-           bs('FINALEMPEROR','최종 황제',3)+ln(['EME_GREATSWORD1','EME_GREATSWORD2','EME_GREATSWORD3'],3),
+           bs('FINALEMPEROR','사악한 문의 정령',3)+ln(['EME_GREATSWORD1','EME_GREATSWORD2','EME_GREATSWORD3'],3),
            bs('DRAGON','어스 드래곤',2)+ln(['EME_SPEAR1','EME_SPEAR2','EME_SPEAR3'],2),
            bs('IRONMAIDEN','아이언 메이든',4)+ln(['EME_KNIFE1','EME_KNIFE2'],2),
-           bs('SPECTER','이와나가히메의 유령',5)+ln(['EME_AXE1','EME_AXE2'],2),
+           bs('SPECTER','이와나가 히메의 유령',5)+ln(['EME_AXE1','EME_AXE2'],2),
            '🔼 진화 = 앞 단계 기술 배우기 (쿠쿠리 · 불로바는 패시브도 필요 · 아이콘 카드 참고) · 🟡 기술 수는 진화 단계별로 쌓인다고 보고 계산']
         return ''.join(f'<p class="guide">{x}</p>' for x in o)
     if not r:return ''
@@ -1294,7 +1296,7 @@ _SK='<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">'
 _EDSEC={'EME_CATS':(['EME_MAGICALL'],'👤 아메야 아이슬링 → 고양이 30마리 이상 소환 (여러 판 누적 · 투사체 수 ↑) → 마녀의 고양이 진화',0,['GATTI']),
  'EME_KINA':([],'에메랄드 디오라마를 한 번 클리어 → 다시 시작하자마자 바로 나가기',0,[]),
  'EME_IMAKOO':(['EME_MECHKATANA'],'👤 디바 5번 · 마나의 노래 진화 (마력의 결정체) → 🌀 포탈 6 프로비던스 → '+_SK+'살아있는 고뇌 처치',0,['SONG']),
- 'EME_DEMON':([],'🌀 포탈 3 그렐론 → '+_SK+'최종 황제를 <b>얼린 상태</b>로 처치 · ❄️ 시곗바늘 · 천상의 장창 · 플뢰레 · 드레스 검 · 에스파타 로페라 · 회중시계 · 소르베토 · 문구의 "가장 괴물 같은 모습" = 인버스(악마 형태)일 수 있음',1,['LANCET','ICELANCE2','ED_EME_RAPIER1','ED_EME_RAPIER2','ED_EME_RAPIER3','CONEOFCOLD'])}
+ 'EME_DEMON':(['EME_EXGREATSWORD'],'👤 마지막 황제 → 🌀 포탈 3 그렐론 → '+_SK+'사악한 문의 정령을 <b>얼린 상태</b>로 처치 · ❄️ 시곗바늘 · 천상의 장창 · 플뢰레 · 드레스 검 · 에스파타 로페라 · 회중시계 · 소르베토',1,['LANCET','ICELANCE2','ED_EME_RAPIER1','ED_EME_RAPIER2','ED_EME_RAPIER3','CONEOFCOLD'])}
 def _edjm(z):   # 12/21 제이: 비밀 보스 줄도 보스 사냥 줄처럼 정션 지도 + 게이트
     g=[x for x in _MP['pins'] if x['zone']==7 and x['kind']=='portal' and re.search(r'biome(\d)',x['id']) and int(re.search(r'biome(\d)',x['id']).group(1))==z]
     gs=''.join(f'<span class="mp hit gt" style="left:{x["x"]/256*100:.1f}%;top:{x["y"]/280*100:.1f}%">🌀<b>{z}</b></span>' for x in g)
