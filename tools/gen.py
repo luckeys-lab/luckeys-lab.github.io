@@ -393,8 +393,18 @@ _SKI='<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">'
 def guide(u):
     # 12/21 제이: 간단하게 · 스킬 줄 = 글 X (아이콘 누르면 스킬 카드에 시작 캐릭터·진화·해금 다 있음) · 보스 줄 = 정션 지도(인버스면 반전) + 게이트 + 한 줄 · 관 = 구역 지도
     r=RC['rows'].get('ed-%d'%u['n']);out=[];iv=INVM(u)
-    if u['n'] in (36,37):     # 12/21 제이: 섬광 = 시작 무기 + 보스 드랍 무기 진화 (레시피는 X)
-        return '<p class="guide">'+f"👤 디바 5번 ({'레트로 포드' if u['n']==36 else '버지니아'}) → 시작 무기 + {_SKI}보스 {2 if u['n']==36 else 4}마리 드랍 무기 들고 진화 → ✨ 기술 {7 if u['n']==36 else 11}가지에 섬광"+'</p>'
+    if u['n'] in (36,37):     # 12/21 제이: 섬광 = 시작 무기 + 보스 드랍 무기 진화 · 드랍 보스 + 진화 단계까지
+        def ck(k):v=items['ED_'+k];return f'<span class="pop" data-pop="ED_{k}"><img class="ic" src="{v["i"]}" alt="">{esc(v["n"])}</span>'
+        def ln(ks,nt):return ' → '.join(ck(k) for k in ks)+f' <span class="k">✨{nt}</span>'
+        def bs(b,n,z):return f'{_SKI}<span class="pop in" data-pop="EB_EME_GATEBOSS_{b}">{n}</span> <span class="k">🌀{z}</span> '
+        o=[f"👤 디바 5번 ({'레트로 포드' if u['n']==36 else '버지니아'}) → ✨ 기술 {7 if u['n']==36 else 11}가지에 섬광 · 시작 무기 + {_SKI}보스 {2 if u['n']==36 else 4}마리 드랍 무기",
+           '🚀 시작 '+ln(['EME_MECH1','EME_MECH2','EME_MECH3'],3),
+           bs('FINALEMPEROR','최종 황제',3)+ln(['EME_GREATSWORD1','EME_GREATSWORD2','EME_GREATSWORD3'],3),
+           bs('DRAGON','어스 드래곤',2)+ln(['EME_SPEAR1','EME_SPEAR2','EME_SPEAR3'],2),
+           bs('IRONMAIDEN','아이언 메이든',4)+ln(['EME_KNIFE1','EME_KNIFE2'],2),
+           bs('SPECTER','이와나가히메의 유령',5)+ln(['EME_AXE1','EME_AXE2'],2),
+           '🔼 진화 = 앞 단계 기술 배우기 (쿠쿠리 · 불로바는 패시브도 필요 · 아이콘 카드 참고) · 🟡 기술 수는 진화 단계별로 쌓인다고 보고 계산']
+        return ''.join(f'<p class="guide">{x}</p>' for x in o)
     if not r:return ''
     if r['k']=='coffin':
         pc=[x for x in _MP['pins'] if x['kind']=='coffin' and x['zone']==r['z']]
