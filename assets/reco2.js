@@ -11,6 +11,7 @@
   var BR,RB,ORD,IT,S,G,FOC=null,OPEN=LS('ll_r2open',{});
   var has=function(k){return !!S[k]},ok=function(nd){return !nd||!nd.length||nd.some(has)},needOK=function(k){return RB[k]&&RB[k].need.every(function(g){return g.some(has)})};
   var ro=function(n){var c=n.charCodeAt(n.length-1)-0xAC00;return n+((c>=0&&c<11172&&c%28&&c%28!==8)?'으로':'로')};
+  var cb=function(k){return String(k).split('~')[0]},fm=function(x){return !!(FOC&&x.who&&x.who.some(function(w){return cb(w)===FOC}))};   /* 12/21 유화: 스킨별 칩 → 캐릭터 하나로 합침 (스킨은 카드 위 🎭 줄) */
   var ckey=function(c){return IT&&IT['DC_'+c]?'DC_'+c:'CH_'+c};
   // 보상 종류 → 순서 (🎁 캐릭터 → 유물 → 스킬 → 나머지)
   var cls=function(x){if(x.sec)return 4;var w=x.rw!=null?x.rw:(RB[x.id]&&RB[x.id].rw)||'';w=Array.isArray(w)?w.join(' '):String(w);return /캐릭터/.test(w)?0:/유물/.test(w)?1:/스킬/.test(w)?2:3};
@@ -18,7 +19,7 @@
 
   function calc(){
     S=LS('ll_chk',{});G=LS('ll_rgrp',{base:1});
-    var CH=BR.chars.filter(function(c){return ok(c.need)}),own={};CH.forEach(function(c){own[c.c]=c});
+    var CH=BR.chars.filter(function(c){return c.c.indexOf('~')>0?c.need.every(has):ok(c.need)})/* 12/21 유화: 스킨 = 캐릭터 + 스킨 해금 둘 다 */,own={};CH.forEach(function(c){own[c.c]=c});
     var ST=BR.stages.filter(function(x){return ok(x.need)}),stn={};ST.forEach(function(x){stn[x.s]=x.sn});
     var inv=has(BR.invk),cards={},corder=[];
     var card=function(key,title,g){if(!cards[key]){cards[key]={key:key,title:title,g:g,L:[],box:null};corder.push(key)}return cards[key]};
@@ -69,7 +70,8 @@
         if(who.some(function(c){return !own[c]}))return;
         var x={id:x0.id,sc:1,tg:[],who:who.length===1?who:null};
         if(x0.chx){var cx=x0.chx.filter(function(c){return own[c]});if(!cx.length)return;x.who=cx}   /* 12/21 제이: '보니 또는 포미나' = 둘 중 가진 캐릭터 */
-        if(x0.w){var sc=starters(x0.w);if(sc.length&&!x.who)x.who=sc;else if(wlock(x0.w))return}
+        if(x0.w){var sc=starters(x0.w);if(sc.length&&!x.who)x.who=sc;else if(wlock(x0.w))return;x.w=x0.w;
+          if(x.who&&x.who.some(function(c){return own[c]&&(own[c].tw||[]).indexOf(x0.w)>=0})&&!x.who.some(function(c){return own[c]&&own[c].w[0]===x0.w}))x.tg.push('👥 팀 · 솔로 스킨 ✕')}   /* 12/21 유화: 짝꿍 무기 줄 (보니 → 포미나 세이버 기관총) */
         if(x0.k==='cum')x.tg.push('🔁 여러 판');else if(x0.k==='spc')x.tg.push('⭐ 특수');
         if(hint)x.hint=hint;pushIt(gcard(g),x)})});
     if(G.cv&&BR.dx&&BR.dx.cv&&!has('s-tp_clocktower')&&!(LS('ll_extra',{})||{cw:[]}).cw.some(function(k){return k==='TP_CLOCKTOWER_WEAPON'})){var cc=gcard('cv');cc.clk=1}   /* 12/15 제이: 시계탑 = 4종 합체 진화 하나 · 비밀 체크 또는 세이브에 시계탑 있으면 안 뜸 */   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
@@ -93,14 +95,14 @@
     var gs={};corder.forEach(function(k){var c=cards[k];(gs[c.g]=gs[c.g]||[]).push(c)});
     Object.keys(gs).forEach(function(g){var cs=gs[g],rest=cs.some(function(c){return c.L.some(function(x){return !x.sec})}),sec=[];
       cs.forEach(function(c){c.L.forEach(function(x){if(x.sec)sec.push(x)})});if(!sec.length)return;
-      var keep=null;if(!rest){sec.sort(function(a,b){return a.si-b.si});keep=(FOC&&sec.filter(function(x){return x.who&&x.who.indexOf(FOC)>=0})[0])||sec.filter(function(x){return !x.who||!FOC})[0]||sec[0]}
+      var keep=null;if(!rest){sec.sort(function(a,b){return a.si-b.si});keep=(FOC&&sec.filter(function(x){return fm(x)})[0])||sec.filter(function(x){return !x.who||!FOC})[0]||sec[0]}
       cs.forEach(function(c){c.L=c.L.filter(function(x){return !x.sec||x===keep})})});
     // 정렬 · 판 순서
     var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box||c.clk});
     L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
     L.sort(function(a,b){return ((b.box||b.clk?1:0)-(a.box||a.clk?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
     // 👤 추천 캐릭터
-    var cnt={};L.forEach(function(c){c.L.forEach(function(x){(x.who||[]).forEach(function(w){cnt[w]=(cnt[w]||0)+1})})});
+    var cnt={};L.forEach(function(c){c.L.forEach(function(x){var sn={};(x.who||[]).forEach(function(w){w=cb(w);if(sn[w])return;sn[w]=1;cnt[w]=(cnt[w]||0)+1})})});
     var chs=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(c){return {c:c,n:cnt[c],cn:(own[c]||{}).cn||c}});
     return {L:L,chs:chs,own:own}}
 
@@ -126,22 +128,33 @@
       return '<div class="r2bx"><label><input type="checkbox" class="rq" data-q="'+x.id+'"'+(S[x.id]?' checked':'')+'> <a href="/vs/unlocks.html#'+x.id+'">'+x.n+'. '+x.t+'</a></label><div class="r2wl">'+ic+' <b>'+n+'/'+x.ln.length+'</b></div></div>'}).join('')+clk+
       '<p class="r2h">✅ = 세이브에 진화형 기록 · 흐림 = 아직 잠긴 무기 (누르면 해금 방법)</p></details>'}
 
-  function line(x){var rb=RB[x.id]||{},o=OPEN['ln|'+x.id]===1,foc=FOC&&x.who&&x.who.indexOf(FOC)>=0;
+  function line(x){var rb=RB[x.id]||{},o=OPEN['ln|'+x.id]===1,foc=FOC&&fm(x);
     var gi=x.id.charAt(0)==='b'?'#':(GI[x.id.split('-')[0]]||'');
     var txt=x.sec?'🟣 '+esc(x.t):(gi+(rb.n||'')+' '+(rb.th||esc(rb.t)));
     var tags=(x.tg||[]).map(function(t){return '<em class="r2t">'+esc(t)+'</em>'}).join('')+(x.hint?'<em class="r2t">'+x.hint+'</em>':'');
     var det=o?'<div class="r2det">'+(x.sec?(x.swl||(x.rw?'<p>🎁 보상 → '+esc(x.rw)+'</p>':''))+(x.g?'<p>💡 '+(x.who&&x.who.length===1?(function(c){var k=ckey(c),it=IT&&IT[k];return it?'<span class="pop" data-pop="'+k+'">'+(it.i?'<img class="ic" src="'+it.i+'" alt="">':'')+esc(ro(it.n))+'</span> · ':esc(ro(c))+' '})(x.who[0]):'')+(x.gh||esc(x.g)+(x.q?' · 🟡 확인 중':''))+'</p>':'')+'':'<p>🎁 보상 → '+(rb.rwh||esc(rb.rw))+'</p>'+(rb.g||'')+'<a href="/vs/unlocks.html#'+x.id+'">목록에서 보기 →</a>')+'</div>':'';
     return '<li class="'+(foc?'foc':'')+(S[x.id]?' done':'')+'"><input type="checkbox" class="rq" data-q="'+(x.ids||[x.id]).join(',')+'"'+(S[x.id]?' checked':'')+' aria-label="해금 완료"><a class="r2l" data-l="'+x.id+'">'+txt+'</a> '+tags+det+'</li>'}   // 12/12 제이: 👤 ○○로 X (중복 · 통합 카드 · 추천 캐릭터에서 보임)
 
+  // 🎭 12/21 유화: 고른 캐릭터의 스킨별 시작 무기 → 어떤 줄을 할 수 있는지 · 팀 캐릭터는 솔로 스킨 ✕
+  function skinLine(){var vs=Object.keys(R.own).filter(function(k){return cb(k)===FOC});if(!vs.length)return '';
+    var rows={};vs.forEach(function(v){rows[v]=[]});R.L.forEach(function(c){c.L.forEach(function(x){var ws=x.who||[];if(!x.w&&ws.indexOf(FOC)>=0)ws=vs;/* 무기 조건 없는 줄(32 등) = 아무 스킨 */ws.forEach(function(w){if(rows[w]&&rows[w].indexOf(x)<0)rows[w].push(x)})})});
+    vs.forEach(function(v){rows[v].sort(function(a,b){return ((RB[a.id]||{}).n||0)-((RB[b.id]||{}).n||0)})});
+    var use=vs.filter(function(v){return rows[v].length}),tm=vs.map(function(v){return R.own[v].tm}).filter(Boolean)[0];
+    if(use.length<2&&!tm)return '';
+    var num=function(x){var rb=RB[x.id]||{};return (GI[x.id.split('-')[0]]||'#')+(rb.n||'')};
+    var nm=function(v){var o=R.own[v],sk=v.indexOf('~')>0?v.split('~')[1]:'기본';return '<b>'+esc(sk)+'</b>'+(o.wn?' ('+esc(o.wn)+' 시작)':'')};
+    return '<p class="r2n r2sk">🎭 '+(use.length>1?use.map(function(v){return nm(v)+' → '+rows[v].map(num).join('·')}).join(' / '):nm(use[0]||vs[0])+' 스킨으로')+(tm?' · 솔로 스킨 ✕ — 👥 '+esc(tm)+'가 같이 나와야 합니다':'')+'</p>'}
+
   var R=null;
   function draw(re){if(re||!R)R=calc();var h='';
     h+='<div class="r2top"><span class="r2tt">🧭 추천 해금</span><button type="button" class="r2re" title="체크 반영해서 다시 계산">🔄</button><a class="r2help" href="/vs/howto.html" title="사용법">❓</a>'+(OPT.close?'<button type="button" class="r2x" title="닫기">✕</button>':'')+'</div>';
     if(FOC&&!R.chs.some(function(c){return c.c===FOC}))FOC=null;
     if(R.chs.length)h+='<div class="r2ch">👤 추천 캐릭터 '+R.chs.map(function(c){var k=ckey(c.c),it=IT&&IT[k];return '<button type="button" class="r2c'+(FOC===c.c?' on':'')+'" data-c="'+c.c+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':'')+esc(it?it.n:c.cn)+' <b>'+c.n+'</b></button>'}).join('')+'</div>';
+    if(FOC)h+=skinLine();
     h+=infoLines();
     if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
-    R.L.forEach(function(c){var L=c.L.slice();if(FOC){L=L.filter(function(x){return !x.who||x.who.indexOf(FOC)>=0});/* 12/13 제이: 다른 캐릭터 줄 숨김 */L.sort(function(a,b){var fa=a.who&&a.who.indexOf(FOC)>=0?0:1,fb=b.who&&b.who.indexOf(FOC)>=0?0:1;return fa-fb})}
-      var nch=FOC?L.filter(function(x){return (x.who&&x.who.indexOf(FOC)>=0)||cls(x)===0}).length:c.nch,cut=c.g==='ed'?SHOWN:Math.max(SHOWN,nch)/* 12/20 제이: 디오라마는 6줄까지 */,mk='more|'+c.key,mo=OPEN[mk]===1;
+    R.L.forEach(function(c){var L=c.L.slice();if(FOC){L=L.filter(function(x){return !x.who||fm(x)});/* 12/13 제이: 다른 캐릭터 줄 숨김 */L.sort(function(a,b){var fa=fm(a)?0:1,fb=fm(b)?0:1;return fa-fb})}
+      var nch=FOC?L.filter(function(x){return (fm(x))||cls(x)===0}).length:c.nch,cut=c.g==='ed'?SHOWN:Math.max(SHOWN,nch)/* 12/20 제이: 디오라마는 6줄까지 */,mk='more|'+c.key,mo=OPEN[mk]===1;
       var adds=L.filter(function(x){return x.add}),main=L.filter(function(x){return !x.add});
       h+='<section class="r2card"><h3>'+(GI[c.g]||'')+' '+esc(c.title)+'</h3>'+((c.box||c.clk)?mbx(c):'')+'<ul>'+main.slice(0,cut).map(line).join('')+'</ul>';
       if(main.length>cut)h+='<button type="button" class="r2more" data-o="'+esc(mk)+'">'+(mo?'➖ 접기':'➕ '+(main.length-cut)+'개 더보기')+'</button>'+(mo?'<ul>'+main.slice(cut).map(line).join('')+'</ul>':'');
