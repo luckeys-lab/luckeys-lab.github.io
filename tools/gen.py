@@ -2063,6 +2063,12 @@ _BUY={c['id']:c['price'] for c in json.loads((D/'base_chars.json').read_text(enc
 for _g,_d in json.loads((D/'char_price.json').read_text(encoding='utf-8')).items():
     for _k,_v in _d.items():
         if _v['p'] and not _v['b']:_BUY[_k]=_v['p']
+# 12/21 제이 세이브: 관(+ 비밀)로 얻는 캐릭터는 처음부터 산 상태 (BoughtCharacters 에 없고 OpenedCoffins 에 있음) → 살 필요 X · 무작위(ARENGIJUS) X
+_RBT=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
+for _c in BRC['chars']:
+    _id=_c['c'].split('~')[0]
+    if _id in _BUY and any('Coffin' in r or r.startswith('s-') or '관을' in (_RBT.get(r,{}).get('t') or '') or '관을' in (_RBT.get(r,{}).get('t') or '') for r in _c.get('need',[])):_BUY.pop(_id,None)
+for _id in ('ARENGIJUS','ROSE','AVATAR','GYORUNTIN','SCOREJ','EX_SEFIROTTO'):_BUY.pop(_id,None)
 BRC['buy']=_BUY;(D/'buy.json').write_text(json.dumps(_BUY,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))

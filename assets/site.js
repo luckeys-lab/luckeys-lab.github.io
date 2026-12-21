@@ -243,7 +243,7 @@
         SK.forEach(function(id){var rw=RW[id]||[];if(SL[id.toLowerCase()]||(/^tp_/.test(id)?(rw.length&&rw.every(has)):rw.some(has)))/* 12/14 성 비밀 = 보상 전부 있어야 (게임 화면 기준) */{S['s-'+id]=1;r.ns++}else delete S['s-'+id]});
         var UW={};(o.UnlockedWeapons||[]).forEach(function(w){UW[w]=1});Object.keys(RW).forEach(function(id){var ws=(RW[id]||[]).filter(function(p){return p[0]==='UnlockedWeapons'});if(!/^tp_/.test(id)||ws.length<2)return;ws.forEach(function(p){if(UW[p[1]])S['sw:'+p[1]]=1;else delete S['sw:'+p[1]]})});Object.keys(S).forEach(function(k){if(k.indexOf('ev:')===0)delete S[k]});(o.CollectedWeapons||[]).concat(o.UnlockedWeapons||[]).forEach(function(w){S['ev:'+w]=1});   /* 12/16 라인 진화 체크 */   /* 12/14 보상 체크 목록 */
         try{localStorage.setItem('ll_chk',JSON.stringify(S));localStorage.setItem('ll_saveinfo',JSON.stringify({t:Date.now(),name:r.name}))}catch(e){}
-        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:(o.UnlockedCharacters||[]).concat(o.OpenedCoffins||[])/* 12/20 제이: 관으로 연 캐릭터(로즈 등)는 OpenedCoffins 에만 있음 */,bc:o.BoughtCharacters||[],uw:o.UnlockedWeapons||[]};   /* 12/14 진화: 해금(UnlockedWeapons)도 봄 */
+        var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:(o.UnlockedCharacters||[]).concat(o.OpenedCoffins||[]),oc:o.OpenedCoffins||[]/* 12/20 제이: 관으로 연 캐릭터(로즈 등)는 OpenedCoffins 에만 있음 */,bc:o.BoughtCharacters||[],uw:o.UnlockedWeapons||[]};   /* 12/14 진화: 해금(UnlockedWeapons)도 봄 */
         var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(KC[k]>0)X.kc[k]=KC[k]});   // 12/17 제이: 우화집 전부 (본편 · DLC · 디오라마)
         try{localStorage.setItem('ll_extra',JSON.stringify(X))}catch(e){}
         try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return r})},
@@ -378,7 +378,7 @@
     var d=bk?n-bk.n:(n>=10?n:0),i=bkb.querySelector('b');i.textContent=d?(d>0?'+'+d:d):'';bkb.title=d?'🔖 저장한 뒤로 체크가 바뀌었어요 · 다시 저장':'🔖 내 체크 저장 · 불러오기'};
   // 💰 12/21 제이: 캐릭터 구입 체크 (사야 하는 캐릭터만 · ll_buy · 세이브 BoughtCharacters 도 산 걸로)
   (function(){var K='ll_buy';function get(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
-    function has(id){if(get()[id])return true;try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&X.bc&&X.bc.indexOf(id)>=0)}catch(e){return false}}
+    function has(id){if(get()[id])return true;try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&((X.bc&&X.bc.indexOf(id)>=0)||(X.oc&&X.oc.indexOf(id)>=0)))}catch(e){return false}}
     function set(id,v){var b=get();if(v)b[id]=1;else delete b[id];try{localStorage.setItem(K,JSON.stringify(b))}catch(e){}[].forEach.call(document.querySelectorAll('[data-buy="'+id+'"]'),function(x){if(x.type==='checkbox')x.checked=v;x.classList&&x.classList.toggle('on',v)})}
     window.LLBUY={has:has,set:set};
     var rows=document.querySelectorAll('details.ul'),tiles=document.querySelectorAll('[data-ch]');if(!rows.length&&!tiles.length)return;
