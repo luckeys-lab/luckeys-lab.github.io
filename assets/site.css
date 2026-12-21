@@ -834,3 +834,8 @@ body.shownew details.ugrp:not(:has(.isnew)),body.shownew .gmate:not(:has(.isnew)
 .pgday ul{list-style:none;margin:0;padding:4px 12px 10px}.pgday li{padding:5px 0;border-top:1px dashed rgba(255,255,255,.08);line-height:1.5}
 .pgt{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
 .pgt.new{background:#2e7d4f;color:#fff}.pgt.fix{background:#3a6fb8;color:#fff}.pgt.chk{background:#8a6d1f;color:#fff}
+/* 💰 12/21 캐릭터 구입 체크 */
+.buyck{display:none;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#ffd84d;border:1px solid rgba(255,216,77,.45);border-radius:8px;padding:1px 6px;margin-left:6px;white-space:nowrap;cursor:pointer}
+details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{margin:0;width:13px;height:13px}
+.buyt{position:absolute;right:3px;bottom:3px;z-index:2;border:1px solid rgba(255,216,77,.5);background:rgba(0,0,0,.55);border-radius:8px;font-size:12px;line-height:1;padding:2px 4px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.buyt.on{filter:none;opacity:1;border-color:#ffd84d}.tile.locked .buyt{display:none}.tile{position:relative}

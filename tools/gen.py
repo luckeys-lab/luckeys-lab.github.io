@@ -2058,6 +2058,12 @@ for _x in BRC['dx']['ed']:
         _h=[v for k,v in _EDWHO.items() if k in _x['t']]
         if _h:_x['ch']=[_h[0]]
 
+# 💰 12/21 제이: 사야 하는 캐릭터 (가격 > 0 · 처음부터 산 상태 X) · 본편 = base_chars price · DLC = char_price.json (게임 소스 characterData)
+_BUY={c['id']:c['price'] for c in json.loads((D/'base_chars.json').read_text(encoding='utf-8')) if c.get('price')}
+for _g,_d in json.loads((D/'char_price.json').read_text(encoding='utf-8')).items():
+    for _k,_v in _d.items():
+        if _v['p'] and not _v['b']:_BUY[_k]=_v['p']
+BRC['buy']=_BUY;(D/'buy.json').write_text(json.dumps(_BUY,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:

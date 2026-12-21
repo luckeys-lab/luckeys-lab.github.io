@@ -376,6 +376,18 @@
   // 🔖 독 버튼 (뱀서 페이지 · PC·폰 모두) · 저장 뒤로 체크가 바뀌면 작은 숫자로 "다시 저장" 알림
   var bkb=null,bkBadge=function(){if(!bkb)return;var n=nChk(),bk=null;try{bk=JSON.parse(localStorage.getItem('ll_bk')||'null')}catch(e){}
     var d=bk?n-bk.n:(n>=10?n:0),i=bkb.querySelector('b');i.textContent=d?(d>0?'+'+d:d):'';bkb.title=d?'🔖 저장한 뒤로 체크가 바뀌었어요 · 다시 저장':'🔖 내 체크 저장 · 불러오기'};
+  // 💰 12/21 제이: 캐릭터 구입 체크 (사야 하는 캐릭터만 · ll_buy · 세이브 BoughtCharacters 도 산 걸로)
+  (function(){var K='ll_buy';function get(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
+    function has(id){if(get()[id])return true;try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&X.bc&&X.bc.indexOf(id)>=0)}catch(e){return false}}
+    function set(id,v){var b=get();if(v)b[id]=1;else delete b[id];try{localStorage.setItem(K,JSON.stringify(b))}catch(e){}[].forEach.call(document.querySelectorAll('[data-buy="'+id+'"]'),function(x){if(x.type==='checkbox')x.checked=v;x.classList&&x.classList.toggle('on',v)})}
+    window.LLBUY={has:has,set:set};
+    var rows=document.querySelectorAll('details.ul'),tiles=document.querySelectorAll('[data-ch]');if(!rows.length&&!tiles.length)return;
+    fetch('/data/vs/buy.json').then(function(r){return r.json()}).then(function(NB){
+      [].forEach.call(rows,function(r){var rw=r.querySelector('.rw');if(!rw||rw.textContent.indexOf('캐릭터')<0)return;var p=rw.querySelector('.pop[data-pop^="CH_"],.pop[data-pop^="DC_"]');if(!p)return;var id=p.dataset.pop.slice(3);if(!NB[id])return;
+        var s=r.querySelector('summary');if(!s||s.querySelector('.buyck'))return;var l=document.createElement('label');l.className='buyck';l.title='게임에서 샀으면 체크 · '+NB[id]+' 골드';
+        l.innerHTML='<input type="checkbox" data-buy="'+id+'">💰 구입';var c=l.firstChild;c.checked=has(id);l.addEventListener('click',function(e){e.stopPropagation()});c.addEventListener('change',function(){set(id,c.checked)});s.insertBefore(l,s.querySelector('.k')||null)});
+      [].forEach.call(tiles,function(t){var id=t.dataset.ch;if(!NB[id]||t.querySelector('.buyt'))return;var b=document.createElement('button');b.type='button';b.className='buyt'+(has(id)?' on':'');b.dataset.buy=id;b.title='구입 체크 · '+NB[id]+' 골드';b.textContent='💰';
+        b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(id,!has(id))});t.appendChild(b)})}).catch(function(){})})();
   // 📢 12/17 제이: 공지 띠 (금색 · 누르면 📊 진행 현황 · ✕ 닫으면 NID 바뀔 때까지 안 뜸)
   (function(){var NID='n1220';if(!/^\/vs\//.test(location.pathname)||/\/vs\/progress\.html/.test(location.pathname))return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
     var b=document.createElement('div');b.className='ntc';

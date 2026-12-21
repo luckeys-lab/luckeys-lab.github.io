@@ -19,7 +19,9 @@
 
   function calc(){
     S=LS('ll_chk',{});G=LS('ll_rgrp',{base:1});
-    var CH=BR.chars.filter(function(c){return c.c.indexOf('~')>0?c.need.every(has):ok(c.need)})/* 12/21 유화: 스킨 = 캐릭터 + 스킨 해금 둘 다 */,own={};CH.forEach(function(c){own[c.c]=c});
+    var BUY=BR.buy||{},bought=function(id){try{if(JSON.parse(localStorage.getItem('ll_buy')||'{}')[id])return true;var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&X.bc&&X.bc.indexOf(id)>=0)}catch(e){return false}};
+    var NOBUY=[];BR.chars.forEach(function(c){var id=c.c.split('~')[0];if(c.c.indexOf('~')<0&&BUY[id]&&ok(c.need)&&!bought(id))NOBUY.push(c)});   /* 💰 12/21 제이: 해금됐지만 안 산 캐릭터는 추천 X */
+    var CH=BR.chars.filter(function(c){return c.c.indexOf('~')>0?c.need.every(has):ok(c.need)}).filter(function(c){var id=c.c.split('~')[0];return !BUY[id]||bought(id)})/* 12/21 유화: 스킨 = 캐릭터 + 스킨 해금 둘 다 */,own={};CH.forEach(function(c){own[c.c]=c});
     var ST=BR.stages.filter(function(x){return ok(x.need)}),stn={};ST.forEach(function(x){stn[x.s]=x.sn});
     var inv=has(BR.invk),cards={},corder=[];
     var card=function(key,title,g){if(!cards[key]){cards[key]={key:key,title:title,g:g,L:[],box:null};corder.push(key)}return cards[key]};
@@ -104,9 +106,9 @@
     // 👤 추천 캐릭터
     var cnt={};L.forEach(function(c){c.L.forEach(function(x){var sn={};(x.who||[]).forEach(function(w){w=cb(w);if(sn[w])return;sn[w]=1;cnt[w]=(cnt[w]||0)+1})})});
     var chs=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(c){return {c:c,n:cnt[c],cn:(own[c]||{}).cn||c}});
-    return {L:L,chs:chs,own:own}}
+    return {L:L,chs:chs,own:own,nobuy:NOBUY}}
 
-  function infoLines(){var h='';if(!(G.base||G.extra))return h;
+  function infoLines(){var h='';if(R&&R.nobuy&&R.nobuy.length)h+='<p class="r2n">💰 해금됐지만 아직 안 산 캐릭터 '+R.nobuy.length+'명 · '+R.nobuy.map(function(c){return esc(c.cn)}).join(' · ')+' → 사고 💰 구입 체크하면 추천에 들어갑니다</p>';if(!(G.base||G.extra))return h;
     if(BR.bsec){var BS={},blk=0,need={};BR.bsec.forEach(function(k){BS[k]=1});
       var walk=function(k){if(need[k]||S[k]||!RB[k])return;need[k]=1;RB[k].need.forEach(function(g){if(!g.some(has)){var x=g.filter(function(y){return BS[y]})[0];if(x)walk(x)}})};
       Object.keys(BR.rows).forEach(function(k){if(BS[k]||!G[BR.rows[k].g]||S[k]||!RB[k])return;var un=RB[k].need.filter(function(g){return !g.some(has)});if(!un.length||!un.every(function(g){return g.some(function(y){return BS[y]})}))return;
