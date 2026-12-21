@@ -65,7 +65,7 @@
       return h.replace(/<div class="dsc">[\s\S]*?<\/div>/,'')+'<table class="evt">'+t+'</table>'+(it.mi&&!/\/map\.html/.test(location.pathname)/* 12/20 제이: 지도 페이지에선 가는 길 X (중복) */?'<div class="mi">📍 '+(it.mz!=null?it.mz+'구역 · ':'')+'가는 길 (가까운 포탈에서)<img src="'+it.mi+'" alt="가는 길" onload="var b=document.getElementById(\'popbox\'),r=b&&b.getBoundingClientRect();if(r&&r.bottom>innerHeight-8)b.style.top=Math.max(8,innerHeight-8-r.height)+\'px\'"></div>':'')}   // 12/19 제이: 보스 팝업에 가는 길 그림
     if(it.evx){   /* 12/21 제이: 디오라마 스킬도 캐슬 표 (진화 · 시작 캐릭터 · 얻는 법 · 해금 방법) */
       if(it.p&&it.g==='ED'&&!/요구|학습|최대치/.test(it.p))h+='<div class="tip">'+lk(it.p,self)+'</div>';
-      h+='<table class="evt">'+(it.evx.length?'<tr><th>진화</th><td>'+it.evx.map(function(x){return '<div class="er">'+x+'</div>'}).join('')+'</td></tr>':'')+scsRow(it)+(it.scx?'<tr><th>시작 캐릭터</th><td>'+it.scx+'</td></tr>':'')+(it.dro?'<tr><th>얻는 법</th><td>'+it.dro.join('<br>')+'</td></tr>':'')+unl(it)+'</table>';return h}   // 12/9 손으로 적은 진화 (알루카드 쉴드)
+      h+='<table class="evt">'+(it.evx.length?'<tr><th>진화</th><td>'+it.evx.map(function(x){return '<div class="er">'+x+'</div>'}).join('')+'</td></tr>':'')+(it.scx?'<tr><th>시작 캐릭터</th><td>'+it.scx+'</td></tr>':scsRow(it))/* 12/21 제이: 시작 캐릭터 칸 하나만 */+(it.dro?'<tr><th>얻는 법</th><td>'+it.dro.join('<br>')+'</td></tr>':'')+unl(it)+'</table>';return h}   // 12/9 손으로 적은 진화 (알루카드 쉴드)
     if(it.hx&&!it.ev){h+='<table class="evt">'+scsRow(it)+unl(it)+'</table>';return h}
     if(it.ev){   // 12/8 럭키: 진화 템 = 설명 + 아래 표(진화 · 해금 방법)만
       var ic=function(k){var x=ITEMS&&ITEMS[k];if(!x)return esc(k);return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'};
