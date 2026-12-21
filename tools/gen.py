@@ -2023,6 +2023,7 @@ def _ednd(u):
 # 12/20 제이: 스킬 줄은 손에 넣을 방법이 있을 때만 (캐슬 기준) · any = 하나라도 있으면 · 레벨 6 줄 = 그 스킬로 시작하는 캐릭터(스킨) · 진화 줄 = 시작 캐릭터 또는 레벨 6(스킬 해금)
 _EDSTART={3:['ed-2'],5:['ed-4'],7:['ed-6'],9:['ed-8'],11:['ed-10'],13:['ed-12'],15:['ed-14'],17:['ed-14','ed-30'],19:['ed-18'],26:['ed-25'],28:['ed-27']}
 _EDANY=dict(_EDSTART);_EDANY.update({n+1:v+['ed-%d'%n] for n,v in _EDSTART.items() if n not in(26,)});_EDANY[27]=['ed-25','ed-26'];_EDANY[20]=['ed-18','ed-19']
+_EDANY[11]=['ed-10','ed-6'];_EDANY[12]=['ed-10','ed-11','ed-6']   # 12/21 유화: 보니 한 판에 포미나가 팀으로 나와서 세이버 기관총(11·12)도 같이 됨
 _EDND2={25:['ed-2']}   # 12/20 제이: 관(캐릭터)은 하나씩 · 두 번째 관은 첫 번째 관 다음
 def _edx(u):
     d={'id':'ed-%d'%u['n'],'n':u['n'],'t':esc(u['text']),'rw':esc(u.get('reward') or '')}
@@ -2046,7 +2047,8 @@ for _c in json.loads((D/'ed/chars.json').read_text(encoding='utf-8')):
         _base=_w==_c['start'];_k=_c['id'] if _base else _c['id']+'~'+_sk
         _nd=[_EDCU[_c['id']]]+([_EDSK[_sk]] if _sk in _EDSK else [])
         _it=items.get('CH_'+_c['id'],{})
-        BRC['chars'].append({'c':_k,'ms':1,'cn':_c['ko']+('' if _base else f" ({_sk.strip('()').lstrip(': ')})"),'ci':_it.get('i'),'w':[_EDW.get(_w,_w)],'wn':_w,'wi':items.get(_EDW.get(_w,''),{}).get('i'),'need':_nd})
+        _wl=[_EDW.get(_w,_w)]+(['ED_EME_CANNON1'] if _c['id']=='EME_PUNCHKICK' else [])   # 12/21 유화: 보니 = 포미나 팀 → 세이버 기관총 줄도 보니에게
+        BRC['chars'].append({'c':_k,'ms':1,'cn':_c['ko']+('' if _base else f" ({_sk.strip('()').lstrip(': ')})"),'ci':_it.get('i'),'w':_wl,'wn':_w,'wi':items.get(_EDW.get(_w,''),{}).get('i'),'need':_nd})
 _EDWROW={3:'플뢰레',4:'플뢰레',5:'스플래셔',6:'스플래셔',7:'펀치',8:'펀치',9:'킥',10:'킥',11:'세이버 기관총',12:'세이버 기관총',13:'이글 건',14:'이글 건',15:'슈퍼 미사일',16:'슈퍼 미사일',17:'트윈 드래곤',18:'트윈 드래곤',19:'정령 반지',20:'정령 반지',26:'타운 소드',27:'타운 소드',28:'블러드 스타',29:'블러드 스타'}
 _EDWHO={'츠나노리':'EME_RAPIERDUAL','시우그나스':'EME_SWORDBITE','시그나스':'EME_SWORDBITE','아메야':'EME_MAGICALL','디바':'EME_MECHKATANA'}
 for _x in BRC['dx']['ed']:
