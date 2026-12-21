@@ -69,7 +69,7 @@ def _DSB(g):
     if not rd:return f'<!--SPLX:{g}-->'   # 12/14 제이: 비밀 페이지 → 해금 목록으로 합침 · 주문만 있는 DLC
     def row(r):
         rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',r['id'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
+        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',r['id'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{(f"<!--EDB:{r['id']}-->") if g=='ed' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
     return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div><!--SPL:{g}-->'+chr(10).join(row(r) for r in rd)+'</div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
@@ -1276,6 +1276,16 @@ def _cvloc(k):
 def _cvloc_main(v,b):
     return f' · <a class="sloc" href="/vs/map.html#cz{_CVZB.get(v,1)}">📍 {_CVZB.get(v,1)-1}구역</a> · <span class="pop" data-pop="{b["t"]}">'+(f'<img class="ic" src="{b["i"]}" alt="">' if b.get('i') else '💀 ')+f'#{v} {esc(b["n"])}</span>'
 _CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella','tp_librarian':'tp_arsenal'}   # 같은 문장 = 같은 조건 → 한 줄
+# 💎 12/21 제이: 디오라마 비밀 4 공략 (프리마게임즈 · 디스트럭토이드 정리 · 전부 🟡 럭키 확인 전) · (캐릭터, 한 줄, 확인중, 무기)
+_SK='<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">'
+_EDSEC={'EME_CATS':(['EME_MAGICALL'],'👤 아메야 아이슬링 → 고양이를 최대한 많이 모으기 (싸우려는 고양이까지) → 마녀의 고양이 진화 (흉포한 굶주림 · 돌가면)',1,['GATTI']),
+ 'EME_KINA':([],'에메랄드 디오라마를 한 번 클리어 → 다시 시작하자마자 바로 나가기',1,[]),
+ 'EME_IMAKOO':(['EME_MECHKATANA'],'👤 디바 5번 · 마나의 노래 진화 (마력의 결정체) → 🌀 포탈 6 프로비던스 → '+_SK+'살아있는 고뇌 처치',1,['SONG']),
+ 'EME_DEMON':([],'🌀 포탈 3 그렐론 → '+_SK+'최종 황제를 <b>얼린 상태</b>로 처치 (시곗바늘 · 회중시계로 얼리기) · 문구의 "가장 괴물 같은 모습" = 인버스(악마 형태)일 수 있음',1,['LANCET'])}
+def _edsg(r):
+    v=_EDSEC.get(r['id'])
+    if not v:return ''
+    return '<p class="guide">'+skillify(_chipify0(v[1]),'b')+(' · 🟡 확인 중' if v[2] else '')+'</p>'
 def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
     k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
     if not v:return ''
@@ -1314,7 +1324,7 @@ def _swl(sid):   # 12/14 제이: 보상 무기가 여러 개인 비밀 = 아이�
     return f'<div class="swl" data-n="{len(ws)}"><p class="rw">🎁 보상 <b class="swc">0 / {len(ws)}</b></p><ul>{li}</ul></div>'
 def _dsrow(r,g):   # DLC 수수께끼: 공략 페이지 없이 한 줄 + 보상
     rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-    return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(_swl(r['id']) if g=='cv' else '') or (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{_cvsg(r) if g=='cv' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나오는 수수께끼</p>' if r.get('pile') else ''}</div></details>'''
+    return f'''<details class="ul" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}</span><span class="k">🧩{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(_swl(r['id']) if g=='cv' else '') or (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{_cvsg(r) if g=='cv' else _edsg(r) if g=='ed' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나오는 수수께끼</p>' if r.get('pile') else ''}</div></details>'''
 for g,_dp in DLCP.items():
     rd=[r for r in _dp['sec'] if r['kind']=='riddle'];spl=[r for r in _dp['sec'] if r['kind']!='riddle']
     if not rd and not spl:continue
@@ -1360,6 +1370,7 @@ _up=R/'_src/vs/unlocks.html';_ut=_up.read_text(encoding='utf-8').replace('<!--SE
 for _r in _DRL('cv'):   # 12/14 제이: 해금 목록 성 비밀도 보상 체크 목록 + 공략 한 줄
     _rw=' · '.join(link_names(x) for x in _r['rw'] if x!='게임 효과(모드)')
     _ut=_ut.replace(f"<!--CVB:{_r['id']}-->",(_swl(_r['id']) or (('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''))+_cvsg(_r))
+for _r in _DRL('ed'):_ut=_ut.replace(f"<!--EDB:{_r['id']}-->",_edsg(_r))   # 12/21 디오라마 비밀 공략 한 줄
 def _splp(g):n=len(_spsec.get(g) or []);return f'<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g}">🔑 주문 · 모드 {n}개 · 스포일러 페이지 →</a></p>' if n else ''
 for _g in list(_spsec)+list(DLCP)+['base','ed']:
     _ut=_ut.replace(f'<!--SPL:{_g}-->',_splp(_g))
@@ -1952,6 +1963,8 @@ def _dsec(g,r):
     if v:
         _sr=_CVSR.get(r['id'],{});x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_sr['characterToUnlock']] if _sr.get('characterToUnlock') else []
         x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['swl']=_swl(r['id']);x['gh']=_cvic(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
+    elif g=='ed' and r['id'] in _EDSEC:   # 12/21 디오라마 비밀 공략
+        v=_EDSEC[r['id']];x['ch'],x['q'],x['w']=v[0],v[2],v[3];x['g']=v[1];x['gh']=skillify(_chipify0(v[1]),'b')+(' · 🟡 확인 중' if v[2] else '')
     elif g=='cv':   # 12/19 제이: 공략 없는 성 비밀도 추천에 (남았는데 "추천할 게 없습니다" X) · 보상 캐릭터 + 🟡 공략 준비 중
         if r['id'] in _CVDUP:return None
         _sr=_CVSR.get(r['id'],{});_c=_sr.get('characterToUnlock')
