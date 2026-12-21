@@ -79,15 +79,19 @@
       var cs=Object.keys(CSN).filter(function(f){return f in it.cs}).map(function(f){return '<span class="cst">'+CSN[f][0]+' '+CSN[f][1]+' <b>'+fm(f,it.cs[f])+'</b></span>'});
       if(it.d)h=h.replace('<div class="dsc">','<div class="dsc"><b class="cab">⭐ 고유 능력</b> ');if(cs.length)h+='<div class="csl">'+cs.join('')+'</div>'}
     if(it.p)h+='<div class="tip">'+lk(it.p,self)+'</div>';
-    if(it.sw&&ITEMS[it.sw]){var er=evRows(it.sw);h+='<table class="evt"><tr><th>시작 스킬</th><td>'+chip(it.sw)+'</td></tr>'+(er?'<tr><th>진화</th><td>'+er+'</td></tr>':'')+'</table>'}
+    if(it.skx){   /* 12/21 제이: 시작 스킬 = 스킨 그림 → 스킬 아이콘 · 👥 같이 다님 · 🧍 솔로 가능 */
+      var tr='<tr><th>시작 스킬</th><td>'+it.skx.map(function(x){return '<div class="skx"><img class="skimg" src="'+x[0]+'" alt="'+esc(x[1])+'" title="'+esc(x[1])+'"><span class="skn">'+esc(x[1])+'</span> → '+chip(x[2])+'</div>'}).join('')+'</td></tr>';
+      if(it.tmx&&ITEMS[it.tmx[0]])tr+='<tr><th>👥 같이 다님</th><td><div class="skx">'+chip(it.tmx[0])+(it.tmx[1]?' → '+chip(it.tmx[1]):'')+'</div></td></tr>';
+      h+='<table class="evt">'+tr+'</table>'+(it.solo?'<div class="solo">🧍 솔로 가능</div>':'')}
+    else     if(it.sw&&ITEMS[it.sw]){var er=evRows(it.sw);h+='<table class="evt"><tr><th>시작 스킬</th><td>'+chip(it.sw)+'</td></tr>'+(er?'<tr><th>진화</th><td>'+er+'</td></tr>':'')+'</table>'}
     else if(it.s)h+='<div class="ev">'+(it.si?'<img class="ic" src="'+it.si+'" alt="">':'🗡️ ')+'시작 스킬: '+lk(it.s,self)+'</div>';
     if(!it.sw&&it.scs&&it.scs.length)h+='<table class="evt">'+scsRow(it)+'</table>';
     if(it.e)h+='<div class="ev">✨ 진화: '+lk(it.e,self)+'</div>';
     if(it.f)h+='<div class="ev">⬅ 재료: '+it.f.map(function(x){return lk(x,self)}).join(' / ')+'</div>';
     var uu=(it.u||[]).filter(function(x){return !(it.e&&it.e.indexOf(x)>=0)});if(uu.length)h+='<div class="ev">🔗 이걸로 진화: '+uu.map(function(x){return lk(x,self)}).join(' · ')+'</div>';
     if(it.aw&&it.aw.length)h+='<div class="aw"><span class="awl">적용 스킬 '+it.aw.length+'</span>'+it.aw.map(function(k){var x=ITEMS[k];return x?'<span class="pop" data-pop="'+k+'" title="'+esc(x.n)+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="'+esc(x.n)+'">':esc(x.n))+'</span>':''}).join('')+'</div>';   // 12/18 제이: 아르카나 적용 스킬 (게임처럼 아이콘 줄)
-    if(it.sk&&it.sk.length)h+='<div class="ev">👕 스킨: '+it.sk.map(esc).join(' · ')+'</div>';
-    if(it.skw&&it.skw.length)h+='<div class="ev">👕 스킨별 시작 스킬: '+it.skw.map(function(x){return (x[1]?'<img class="ic" src="'+x[1]+'" alt="">':'')+esc(x[0])}).join(' · ')+'</div>';
+    if(it.sk&&it.sk.length&&!it.skx)h+='<div class="ev">👕 스킨: '+it.sk.map(esc).join(' · ')+'</div>';
+    if(it.skw&&it.skw.length&&!it.skx)h+='<div class="ev">👕 스킨별 시작 스킬: '+it.skw.map(function(x){return (x[1]?'<img class="ic" src="'+x[1]+'" alt="">':'')+esc(x[0])}).join(' · ')+'</div>';
     if(it.x)it.x.forEach(function(t){h+='<div class="ev">'+esc(t)+'</div>'});
     if(it.ux)h+='<div class="uls">'+(it.ux[1]?'<a href="'+it.ux[1]+'">'+esc(it.ux[0])+'</a>':'<span>'+esc(it.ux[0])+'</span>')+'</div>';
     if(it.u0)h+='<div class="uls"><span>🔓 기본 해금</span></div>';

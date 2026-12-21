@@ -142,6 +142,7 @@ def skillify(h,g='b'):   # 12/8 럭키: 해금 문구 안 스킬 이름 앞 아�
             if not kg and k.startswith('DW_'):continue
             if kg:m[v['n']]=k
             else:m.setdefault(v['n'],k)
+        if g=='ED':m.update({'스피릿 링':'ED_EME_MAGIC1','에메랄드 황홀감':'ED_EME_WAVE'})   # 12/21 제이: 해금 문구가 다른 이름으로 부름
         ns=sorted((n for n in m if len(n)>=2),key=len,reverse=True)
         _SKRX[g]=(m,re.compile(r'(<span class="pop[^>]*>.*?</span>|<[^>]+>)|('+'|'.join(map(re.escape,ns))+')') if ns else None)
     m,rx=_SKRX[g]
@@ -389,50 +390,26 @@ def _arr(n):return f'{"→" if n>0 else "←"}{abs(n)}'
 def dual(a,b):return a if a==b else f'<span class="nv">{a}</span><span class="iv">{b}</span>'   # 지도 🔄 토글: 일반/인버스 글자 (인버스 = 180° 회전, 11/26 럭키 스샷)
 INVM=lambda u:str(u.get('map','')).startswith('인버스')
 def guide(u):
+    # 12/21 제이: 간단하게 · 스킬 줄 = 글 X (아이콘 누르면 스킬 카드에 시작 캐릭터·진화·해금 다 있음) · 보스 줄 = 정션 지도(인버스면 반전) + 게이트 + 한 줄 · 관 = 구역 지도
     r=RC['rows'].get('ed-%d'%u['n']);out=[];iv=INVM(u)
     if not r:return ''
-    if iv:out.append('🔄 <b class="hinv">인버스(반전) 모드에서만</b> 해금돼요 · 일반 모드에서는 잡아도 안 쳐줘요 · 맵이 180° 돌아가 있어요')
-    if r.get('f'):
-        f=r['f'];who=[f"{o['cn']}{'' if o['sk'] in ('기본','') else ' ['+o['sk'].strip('()').lstrip(': ')+']'}" for o in RC['opts'] if o['w']==f]
-        nm=_EW.get(f+'1',{}).get('n') or _EW.get(f,{}).get('n') or f
-        if who:out.append(f"🗡️ 시작 스킬 <b>{esc(nm)}</b>로 시작하는 캐릭터: "+' · '.join(esc(x) for x in dict.fromkeys(who)))
-        _db2=next((b for b,w in EDROP.items() if w==nm),None)
-        if who and _db2:
-            _bp2=[x for x in _MP['pins'] if x['kind']=='boss' and x['id']==_db2]
-            out.append(f"🎁 또는 " + (f"<a href=\"/vs/map.html#z{_bp2[0]['zone']}\">{esc(_ZN[_bp2[0]['zone']])}</a> 보스" if _bp2 else '숨은 오우거') + f"가 <b>{esc(_j(nm,'을','를'))}</b> 떨궈요 → 아무 캐릭터로 잡고 주워서 진화")
-        else:
-            un=RC['wun'].get(f);_db=next((b for b,w in EDROP.items() if w==nm),None)
-            if _db:
-                _bp=[x for x in _MP['pins'] if x['kind']=='boss' and x['id']==_db]
-                out.append(f"🎁 <b>{esc(_j(nm,'은','는'))}</b> " + (f"<a href=\"/vs/map.html#z{_bp[0]['zone']}\">{esc(_ZN[_bp[0]['zone']])}</a> 보스" if _bp else '숨은 오우거') + "가 떨궈요 → 그 보스를 잡고 주운 판에서 진화")
-            else:out.append(f"🎲 {esc(nm)} 시작 캐릭터 없음 · 레벨업에서 골라야 합니다"+(f" (먼저 <a href=\"#{un}\">💎{un[3:]}</a>에서 스킬 해금)" if un else ''))
-        if r['k']=='evo':
-            line=[k for k in _EW if re.sub(r'\d+$','',k)==f and re.search(r'\d+$',k)];line.sort()
-            if not line and f in _EW:line=[f,f+'2']
-            steps=' → '.join(esc(_EW[k]['n']) for k in line if k in _EW)
-            if steps:out.append('✨ 진화 단계: '+steps)
-            for k in line[1:]:
-                tp=(_EW.get(k,{}).get('p') or '').strip()
-                if tp and tp not in ('-','.'):out.append(f"✨ {esc(_EW[k]['n'])}: {esc(tp)}")
     if r['k']=='coffin':
         pc=[x for x in _MP['pins'] if x['kind']=='coffin' and x['zone']==r['z']]
-        if pc:out.append(f"📍 <a href=\"/vs/map.html#z{r['z']}\">{esc(_ZN[r['z']])}</a> · {_side(pc[0]['xm'])}"+(' (시작 화면 기준)' if r['z']==1 else ''))
+        if pc:out.append(f"🌀 포탈 {r['z']} <a href=\"/vs/map.html#z{r['z']}\">{esc(_ZN[r['z']])}</a> → {'➡' if pc[0]['xm']>0 else '⬅' if pc[0]['xm']<0 else '📍'} ⚰️ 관")
     if r['k']=='boss':
         pb=[x for x in _MP['pins'] if x['kind']=='boss' and x['zone']==r['z']]
-        b=_BS.get(pb[0]['id'],{}) if pb else {}
-        out.append(f"📍 <a href=\"/vs/map.html#z{r['z']}\">{esc(_ZN[r['z']])}</a> 보스 · {(_side(-pb[0]['xm']) if iv else _side(pb[0]['xm'])) if pb else ''} · ❤️ {b.get('hp')}{'×레벨' if b.get('hpxlv') else ''}")
-    if r['k']=='allboss':out.append('📍 <a href="/vs/map.html#z7">정션</a>에서 6구역 보스를 한 판에 전부 · 디바 5번 필수')
-    if r['k']=='ogre':out.append('📍 <b>게이트에 들어가지 말고 정션에서 남쪽으로 날아가기</b> · 일시정지 지도의 💀 표시 · 인버스는 북쪽 · 🎁 에메랄드 휴거 드랍')
+        bn=esc(pb[0]['label']) if pb else '보스'
+        out.append(('🔄 <b class="hinv">인버스</b> · ' if iv else '')+f"🌀 포탈 {r['z']} <a href=\"/vs/map.html#z{r['z']}\">{esc(_ZN[r['z']])}</a> → <img class=\"ic\" src=\"/assets/vs/cv/boss_skull.png\" alt=\"\"><span class=\"pop\" data-pop=\"EB_{pb[0]['id'] if pb else ''}\">{bn}</span>")
+    if r['k']=='allboss':out.append('🌀 정션 → 6구역 보스를 한 판에 전부 · 디바 5번')
+    if r['k']=='ogre':out.append('🌀 정션 → ⬇ 남쪽으로 날아가기 (게이트 X) → 같은 정션이 또 나옴 → 남쪽 게이트 자리 보스 소환존 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">숨은 오우거'+(' · 인버스는 북쪽' if iv else ''))
     if r['k']=='disk':out.append('🛒 본편 <b>달빛</b> 시작에서 9시(왼쪽)로 한참 가면 상인 <b>크산티아</b>가 DLC 디스크를 팔아요 · 달빛은 <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)로 열려요')
     mm=''
-    if r['k'] in ('coffin','boss'):
-        z=r['z'];hit=[x for x in _MP['pins'] if x['zone']==z and x['kind']==r['k']][:1]
-        def _mp(x,cls):
-            ic={'coffin':'⚰️','boss':'👹','portal':'🌀','item':'💍'}[x['kind']];xm=(f'<b>{_arr(x["xm"])}</b>' if x['xm'] else '')
-            px,py=x["x"]/256*100,x["y"]/280*100
-            return f'<span class="mp {cls}" style="left:{px:.1f}%;top:{py:.1f}%">{ic}{xm if cls=="hit" else ""}</span>'
-        others=''.join(_mp(x,'dim') for x in _MP['pins'] if x['zone']==z and x not in hit)
-        mm=f'<a class="mmap" href="/vs/map.html#z{z}" title="크게 보기"><img src="/assets/vs/ed/map/z{z}.png" alt="{esc(_ZN[z])} 지도" loading="lazy">{others}{"".join(_mp(x,"hit") for x in hit)}<i>🔍 {esc(_ZN[z])} 지도{" · 🔄 인버스는 지도에서 반전 버튼" if iv else ""}</i></a>'
+    if r['k']=='coffin':
+        z=r['z'];mm=f'<a class="mmap" href="/vs/map.html#z{z}" title="크게 보기"><img src="/assets/vs/ed/map/z{z}.png" alt="{esc(_ZN[z])} 지도" loading="lazy">'+''.join(f'<span class="mp hit" style="left:{x["x"]/256*100:.1f}%;top:{x["y"]/280*100:.1f}%">⚰️<b>{"➡" if x["xm"]>0 else "⬅" if x["xm"]<0 else ""}</b></span>' for x in _MP['pins'] if x['zone']==z and x['kind']=='coffin')+f'<i>🔍 {esc(_ZN[z])} 지도</i></a>'
+    if r['k']=='boss':   # 정션 지도 + 들어갈 게이트만 금색 · 인버스 = 180° 돌린 정션
+        z=r['z'];g=[x for x in _MP['pins'] if x['zone']==7 and x['kind']=='portal' and re.search(r'biome(\d)',x['id']) and int(re.search(r'biome(\d)',x['id']).group(1))==z]
+        gs=''.join(f'<span class="mp hit gt" style="left:{(256-x["x"] if iv else x["x"])/256*100:.1f}%;top:{(280-x["y"] if iv else x["y"])/280*100:.1f}%">🌀<b>{z}</b></span>' for x in g)
+        mm=f'<a class="mmap{" inv" if iv else ""}" href="/vs/map.html#z7" title="정션 지도"><img src="/assets/vs/ed/map/z7.png" alt="정션 지도" loading="lazy"{" style=\"transform:rotate(180deg)\"" if iv else ""}>{gs}<i>🌀 정션{" (반전)" if iv else ""} · 포탈 {z}</i></a>'
     return ''.join(f'<p class="guide">{x}</p>' for x in out)+mm
 
 FIXT={'시우그나스':'시그나스','디바 5호':'디바 5번'}
@@ -1701,6 +1678,26 @@ def _edcard():
             if dro:it['dro']=dro
             it.pop('e',None);it.pop('f',None)
 _edcard()
+# 💎 12/21 제이: 캐릭터 카드 시작 스킬 = 스킨 그림 → 스킬 아이콘 (스킬이 다른 스킨만) · 👥 같이 다님(짝꿍 + 짝꿍 스킬) · 🧍 솔로 가능 꼬리표
+def _edcharcard():
+    SKF={'Dual Swords':'skin_dualswordsman','KickKick':'skin_eme_b_kick','Vector Ray':'skin_eme_f_pistol','레트로 포드':'skin_eme_d_retro','배틀 탱크':'skin_eme_d_tank','무버':'skin_eme_d_move','생크스':'skin_eme_d_shan','패러독스':'skin_eme_d_para','버지니아':'skin_eme_d_katana','Default':'skin_eme_select','Blood':'skin_eme_s_blood',': 무사시':'skin_eme_mus',': 코마치':'skin_eme_kom',': 보':'skin_eme_boh',': 수쿠네':'skin_eme_suk'}
+    W={v.get('n'):k for k,v in items.items() if k.startswith('ED_EME')}
+    CH=json.loads((D/'ed/chars.json').read_text(encoding='utf-8'));byko={c['ko'].split()[0]:c for c in CH}
+    for c in CH:
+        k='CH_'+c['id'];it=items.get(k)
+        if not it:continue
+        rows=[];seen=set()
+        for sk in c.get('skins') or [{'ko':'기본','start':c['start']}]:
+            if '솔로' in sk['ko'] or sk['start'] in seen or sk['start'] not in W:continue
+            seen.add(sk['start']);f=SKF.get(sk['ko'],'default');img=f"/assets/vs/ed/c/{c['id'].lower()}_{f}.png"
+            if not (R/img.lstrip('/')).exists():img=it.get('i')
+            rows.append([img,sk['ko'].lstrip(': ').strip('()'),W[sk['start']]])
+        if rows:it['skx']=rows
+        m=re.search(r'(\S+?)(?:와|과) 팀을 구성',c.get('desc',''))
+        if m and m.group(1) in byko:
+            p=byko[m.group(1)];it['tmx']=['CH_'+p['id'],W.get(p['start'])]
+        if any('솔로' in sk['ko'] for sk in c.get('skins',[])):it['solo']=1
+_edcharcard()
 (D/'items.json').write_text(json.dumps(items,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('collection unlock lines',sum(1 for k in _colk if _UL.get(k)),'/',len(_colk))
 print('lockmap',len(LMAP),sum(1 for k in LMAP if k.startswith('CH_')),'chars')

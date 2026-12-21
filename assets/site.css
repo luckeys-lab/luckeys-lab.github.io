@@ -842,3 +842,6 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .buyask{position:fixed;z-index:10000;background:#1b1f33;border:2px solid #ffd84d;border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);max-width:300px}
 .buyask p{margin:0 0 8px;font-size:14px}.buyask small{opacity:.7;margin-left:4px}
 .buyask button{border:0;border-radius:8px;padding:6px 14px;font-weight:800;margin-right:6px;cursor:pointer}.buyask .y{background:#ffd84d;color:#111}.buyask .n{background:#3a3f5a;color:#fff}
+.skx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0}.skimg{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}.skn{font-size:12px;opacity:.8}
+.solo{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:2px 8px}
+.mmap.inv .mp{}.mmap .mp.gt b{color:#ffd84d}
