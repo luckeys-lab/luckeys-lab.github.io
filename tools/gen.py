@@ -389,9 +389,12 @@ def _side(n):return '포탈 도착 화면' if n==0 else (f'오른쪽으로 {n}�
 def _arr(n):return f'{"→" if n>0 else "←"}{abs(n)}'
 def dual(a,b):return a if a==b else f'<span class="nv">{a}</span><span class="iv">{b}</span>'   # 지도 🔄 토글: 일반/인버스 글자 (인버스 = 180° 회전, 11/26 럭키 스샷)
 INVM=lambda u:str(u.get('map','')).startswith('인버스')
+_SKI='<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">'
 def guide(u):
     # 12/21 제이: 간단하게 · 스킬 줄 = 글 X (아이콘 누르면 스킬 카드에 시작 캐릭터·진화·해금 다 있음) · 보스 줄 = 정션 지도(인버스면 반전) + 게이트 + 한 줄 · 관 = 구역 지도
     r=RC['rows'].get('ed-%d'%u['n']);out=[];iv=INVM(u)
+    if u['n'] in (36,37):     # 12/21 제이: 섬광 = 시작 무기 + 보스 드랍 무기 진화 (레시피는 X)
+        return '<p class="guide">'+f"👤 디바 5번 ({'레트로 포드' if u['n']==36 else '버지니아'}) → 시작 무기 + {_SKI}보스 {2 if u['n']==36 else 4}마리 드랍 무기 들고 진화 → ✨ 기술 {7 if u['n']==36 else 11}가지에 섬광"+'</p>'
     if not r:return ''
     if r['k']=='coffin':
         pc=[x for x in _MP['pins'] if x['kind']=='coffin' and x['zone']==r['z']]
