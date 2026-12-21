@@ -1281,11 +1281,11 @@ _SK='<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">'
 _EDSEC={'EME_CATS':(['EME_MAGICALL'],'👤 아메야 아이슬링 → 고양이를 최대한 많이 모으기 (싸우려는 고양이까지) → 마녀의 고양이 진화 (흉포한 굶주림 · 돌가면)',1,['GATTI']),
  'EME_KINA':([],'에메랄드 디오라마를 한 번 클리어 → 다시 시작하자마자 바로 나가기',1,[]),
  'EME_IMAKOO':(['EME_MECHKATANA'],'👤 디바 5번 · 마나의 노래 진화 (마력의 결정체) → 🌀 포탈 6 프로비던스 → '+_SK+'살아있는 고뇌 처치',1,['SONG']),
- 'EME_DEMON':([],'🌀 포탈 3 그렐론 → '+_SK+'최종 황제를 <b>얼린 상태</b>로 처치 (시곗바늘 · 회중시계로 얼리기) · 문구의 "가장 괴물 같은 모습" = 인버스(악마 형태)일 수 있음',1,['LANCET'])}
+ 'EME_DEMON':([],'🌀 포탈 3 그렐론 → '+_SK+'최종 황제를 <b>얼린 상태</b>로 처치 · ❄️ 시곗바늘 · 천상의 장창 · 플뢰레 · 드레스 검 · 에스파타 로페라 · 회중시계 · 소르베토 · 문구의 "가장 괴물 같은 모습" = 인버스(악마 형태)일 수 있음',1,['LANCET','ICELANCE2','ED_EME_RAPIER1','ED_EME_RAPIER2','ED_EME_RAPIER3','CONEOFCOLD'])}
 def _edsg(r):
     v=_EDSEC.get(r['id'])
     if not v:return ''
-    return '<p class="guide">'+skillify(_chipify0(v[1]),'b')+(' · 🟡 확인 중' if v[2] else '')+'</p>'
+    return '<p class="guide">'+skillify(_chipify0(v[1]),'ED').replace('회중시계','<img class="ic" src="/assets/vs/i/PocketWatch1.png" alt="">회중시계')+(' · 🟡 확인 중' if v[2] else '')+'</p>'
 def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
     k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
     if not v:return ''
