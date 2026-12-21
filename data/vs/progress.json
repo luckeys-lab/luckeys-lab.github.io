@@ -1,8 +1,8 @@
 {
 "all": {
 "total": 737,
-"left": 73,
-"pct": 90
+"left": 60,
+"pct": 92
 },
 "groups": {
 "base": {
@@ -198,75 +198,9 @@
 "cv": {
 "name": "🦇 캐슬바니아",
 "total": 158,
-"left": 13,
-"items": [
-{
-"k": "s-tp_soleil",
-"w": "🔐 비밀",
-"t": "tp_soleil"
-},
-{
-"k": "s-tp_dmitri",
-"w": "🔐 비밀",
-"t": "tp_dmitri"
-},
-{
-"k": "s-tp_joachim",
-"w": "🔐 비밀",
-"t": "tp_joachim"
-},
-{
-"k": "s-tp_walter",
-"w": "🔐 비밀",
-"t": "tp_walter"
-},
-{
-"k": "s-tp_carmilla",
-"w": "🔐 비밀",
-"t": "tp_carmilla"
-},
-{
-"k": "s-tp_olrox",
-"w": "🔐 비밀",
-"t": "tp_olrox"
-},
-{
-"k": "s-tp_fleaman",
-"w": "🔐 비밀",
-"t": "tp_fleaman"
-},
-{
-"k": "s-tp_succubus",
-"w": "🔐 비밀",
-"t": "tp_succubus"
-},
-{
-"k": "s-tp_sniper",
-"w": "🔐 비밀",
-"t": "tp_sniper"
-},
-{
-"k": "s-tp_blackmore",
-"w": "🔐 비밀",
-"t": "tp_blackmore"
-},
-{
-"k": "s-tp_malphas",
-"w": "🔐 비밀",
-"t": "tp_malphas"
-},
-{
-"k": "s-tp_death",
-"w": "🔐 비밀",
-"t": "tp_death"
-},
-{
-"k": "s-tp_galamoth",
-"w": "🔐 비밀",
-"t": "tp_galamoth"
-}
-],
-"pct": 92
+"left": 0,
+"items": [],
+"pct": 100
 },
 "ac": {
 "name": "🏛️ 안테 챔버",
