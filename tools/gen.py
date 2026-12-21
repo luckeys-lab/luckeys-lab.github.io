@@ -1278,13 +1278,20 @@ def _cvloc_main(v,b):
 _CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella','tp_librarian':'tp_arsenal'}   # 같은 문장 = 같은 조건 → 한 줄
 # 💎 12/21 제이: 디오라마 비밀 4 공략 (프리마게임즈 · 디스트럭토이드 정리 · 전부 🟡 럭키 확인 전) · (캐릭터, 한 줄, 확인중, 무기)
 _SK='<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">'
-_EDSEC={'EME_CATS':(['EME_MAGICALL'],'👤 아메야 아이슬링 → 고양이를 최대한 많이 모으기 (싸우려는 고양이까지) → 마녀의 고양이 진화 (흉포한 굶주림 · 돌가면)',1,['GATTI']),
- 'EME_KINA':([],'에메랄드 디오라마를 한 번 클리어 → 다시 시작하자마자 바로 나가기',1,[]),
+_EDSEC={'EME_CATS':(['EME_MAGICALL'],'👤 아메야 아이슬링 → 고양이 30마리 이상 소환 (여러 판 누적 · 투사체 수 ↑) → 마녀의 고양이 진화',0,['GATTI']),
+ 'EME_KINA':([],'에메랄드 디오라마를 한 번 클리어 → 다시 시작하자마자 바로 나가기',0,[]),
  'EME_IMAKOO':(['EME_MECHKATANA'],'👤 디바 5번 · 마나의 노래 진화 (마력의 결정체) → 🌀 포탈 6 프로비던스 → '+_SK+'살아있는 고뇌 처치',1,['SONG']),
  'EME_DEMON':([],'🌀 포탈 3 그렐론 → '+_SK+'최종 황제를 <b>얼린 상태</b>로 처치 · ❄️ 시곗바늘 · 천상의 장창 · 플뢰레 · 드레스 검 · 에스파타 로페라 · 회중시계 · 소르베토 · 문구의 "가장 괴물 같은 모습" = 인버스(악마 형태)일 수 있음',1,['LANCET','ICELANCE2','ED_EME_RAPIER1','ED_EME_RAPIER2','ED_EME_RAPIER3','CONEOFCOLD'])}
+def _edjm(z):   # 12/21 제이: 비밀 보스 줄도 보스 사냥 줄처럼 정션 지도 + 게이트
+    g=[x for x in _MP['pins'] if x['zone']==7 and x['kind']=='portal' and re.search(r'biome(\d)',x['id']) and int(re.search(r'biome(\d)',x['id']).group(1))==z]
+    gs=''.join(f'<span class="mp hit gt" style="left:{x["x"]/256*100:.1f}%;top:{x["y"]/280*100:.1f}%">🌀<b>{z}</b></span>' for x in g)
+    return f'<a class="mmap" href="/vs/map.html#z7" title="정션 지도"><img src="/assets/vs/ed/map/z7.png" alt="정션 지도" loading="lazy">{gs}<i>🌀 정션 · 포탈 {z}</i></a>'
+_EDSECZ={'EME_IMAKOO':6,'EME_DEMON':3}
 def _edsg(r):
     v=_EDSEC.get(r['id'])
     if not v:return ''
+    return _edsg0(v)+(_edjm(_EDSECZ[r['id']]) if r['id'] in _EDSECZ else '')
+def _edsg0(v):
     return '<p class="guide">'+skillify(_chipify0(v[1]),'ED').replace('회중시계','<img class="ic" src="/assets/vs/i/PocketWatch1.png" alt="">회중시계')+(' · 🟡 확인 중' if v[2] else '')+'</p>'
 def _cvsg(r):   # 12/13 성 비밀 공략 한 줄 (캐릭터 · 공략 · 위치)
     k=_CVDUP.get(r['id'],r['id']);v=_CVSEC.get(k)
