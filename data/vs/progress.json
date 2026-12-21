@@ -1,26 +1,15 @@
 {
 "all": {
 "total": 737,
-"left": 60,
+"left": 58,
 "pct": 92
 },
 "groups": {
 "base": {
 "name": "🧛 본편",
 "total": 403,
-"left": 2,
-"items": [
-{
-"k": "b-DefeatBatDragons",
-"w": "⚔ 특정 대상",
-"t": "광기의 숲 박쥐 드래곤"
-},
-{
-"k": "s-BatDragonsCount2",
-"w": "⚔ 특정 대상",
-"t": "일 몰리제 박쥐 드래곤"
-}
-],
+"left": 0,
+"items": [],
 "pct": 100
 },
 "ms": {
