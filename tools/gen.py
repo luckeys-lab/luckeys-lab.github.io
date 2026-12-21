@@ -393,7 +393,7 @@ def guide(u):
     if not r:return ''
     if iv:out.append('🔄 <b class="hinv">인버스(반전) 모드에서만</b> 해금돼요 · 일반 모드에서는 잡아도 안 쳐줘요 · 맵이 180° 돌아가 있어요')
     if r.get('f'):
-        f=r['f'];who=[f"{o['cn']}{'' if o['sk'] in ('기본','') else ' ['+o['sk'].strip('()')+']'}" for o in RC['opts'] if o['w']==f]
+        f=r['f'];who=[f"{o['cn']}{'' if o['sk'] in ('기본','') else ' ['+o['sk'].strip('()').lstrip(': ')+']'}" for o in RC['opts'] if o['w']==f]
         nm=_EW.get(f+'1',{}).get('n') or _EW.get(f,{}).get('n') or f
         if who:out.append(f"🗡️ 시작 스킬 <b>{esc(nm)}</b>로 시작하는 캐릭터: "+' · '.join(esc(x) for x in dict.fromkeys(who)))
         _db2=next((b for b,w in EDROP.items() if w==nm),None)
@@ -2046,7 +2046,7 @@ for _c in json.loads((D/'ed/chars.json').read_text(encoding='utf-8')):
         _base=_w==_c['start'];_k=_c['id'] if _base else _c['id']+'~'+_sk
         _nd=[_EDCU[_c['id']]]+([_EDSK[_sk]] if _sk in _EDSK else [])
         _it=items.get('CH_'+_c['id'],{})
-        BRC['chars'].append({'c':_k,'ms':1,'cn':_c['ko']+('' if _base else f' ({_sk})'),'ci':_it.get('i'),'w':[_EDW.get(_w,_w)],'wn':_w,'wi':items.get(_EDW.get(_w,''),{}).get('i'),'need':_nd})
+        BRC['chars'].append({'c':_k,'ms':1,'cn':_c['ko']+('' if _base else f" ({_sk.strip('()').lstrip(': ')})"),'ci':_it.get('i'),'w':[_EDW.get(_w,_w)],'wn':_w,'wi':items.get(_EDW.get(_w,''),{}).get('i'),'need':_nd})
 _EDWROW={3:'플뢰레',4:'플뢰레',5:'스플래셔',6:'스플래셔',7:'펀치',8:'펀치',9:'킥',10:'킥',11:'세이버 기관총',12:'세이버 기관총',13:'이글 건',14:'이글 건',15:'슈퍼 미사일',16:'슈퍼 미사일',17:'트윈 드래곤',18:'트윈 드래곤',19:'정령 반지',20:'정령 반지',26:'타운 소드',27:'타운 소드',28:'블러드 스타',29:'블러드 스타'}
 _EDWHO={'츠나노리':'EME_RAPIERDUAL','시우그나스':'EME_SWORDBITE','시그나스':'EME_SWORDBITE','아메야':'EME_MAGICALL','디바':'EME_MECHKATANA'}
 for _x in BRC['dx']['ed']:
