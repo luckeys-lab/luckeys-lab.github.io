@@ -1283,7 +1283,7 @@ _CVDUP={'tp_innocent':'tp_familiar','tp_loretta':'tp_stella','tp_librarian':'tp_
 _SK='<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">'
 _EDSEC={'EME_CATS':(['EME_MAGICALL'],'👤 아메야 아이슬링 → 고양이 30마리 이상 소환 (여러 판 누적 · 투사체 수 ↑) → 마녀의 고양이 진화',0,['GATTI']),
  'EME_KINA':([],'에메랄드 디오라마를 한 번 클리어 → 다시 시작하자마자 바로 나가기',0,[]),
- 'EME_IMAKOO':(['EME_MECHKATANA'],'👤 디바 5번 · 마나의 노래 진화 (마력의 결정체) → 🌀 포탈 6 프로비던스 → '+_SK+'살아있는 고뇌 처치',1,['SONG']),
+ 'EME_IMAKOO':(['EME_MECHKATANA'],'👤 디바 5번 · 마나의 노래 진화 (마력의 결정체) → 🌀 포탈 6 프로비던스 → '+_SK+'살아있는 고뇌 처치',0,['SONG']),
  'EME_DEMON':([],'🌀 포탈 3 그렐론 → '+_SK+'최종 황제를 <b>얼린 상태</b>로 처치 · ❄️ 시곗바늘 · 천상의 장창 · 플뢰레 · 드레스 검 · 에스파타 로페라 · 회중시계 · 소르베토 · 문구의 "가장 괴물 같은 모습" = 인버스(악마 형태)일 수 있음',1,['LANCET','ICELANCE2','ED_EME_RAPIER1','ED_EME_RAPIER2','ED_EME_RAPIER3','CONEOFCOLD'])}
 def _edjm(z):   # 12/21 제이: 비밀 보스 줄도 보스 사냥 줄처럼 정션 지도 + 게이트
     g=[x for x in _MP['pins'] if x['zone']==7 and x['kind']=='portal' and re.search(r'biome(\d)',x['id']) and int(re.search(r'biome(\d)',x['id']).group(1))==z]
