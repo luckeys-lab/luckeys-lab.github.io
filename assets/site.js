@@ -198,7 +198,7 @@
       if(y)y.classList.toggle('show',rows.length>0&&n===rows.length)}
     rows.forEach(function(r){var c=r.querySelector('summary input');c.checked=!!S[r.dataset.id];
       c.addEventListener('click',function(e){e.stopPropagation()});
-      c.addEventListener('change',function(){if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply()})});
+      c.addEventListener('change',function(){if(c.checked&&window.LLBUY)LLBUY.ask(r.dataset.id,c);if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply()})});
     function bar(id,attr,set){var b=document.getElementById(id);if(!b)return;b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
       [].forEach.call(b.querySelectorAll('button'),function(x){x.classList.toggle('on',x===t)});set(t.dataset[attr]);apply()})}
     bar('fType','f',function(v){fT=v});bar('fGrp','g',function(v){fG=v;[].forEach.call(list.querySelectorAll('.secblk'),function(x){x.style.display=(!v||v==='secret')?'':'none'});[].forEach.call(list.querySelectorAll('.lhd:not(.sh)'),function(x){x.classList.toggle('gh',v==='main'||v==='secret')});var sp=list.querySelector('.secblk details.spells');if(sp&&v==='secret')sp.open=true});bar('fScope','s',function(v){fS=v});
@@ -380,9 +380,16 @@
   (function(){var K='ll_buy';function get(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
     function has(id){if(get()[id])return true;try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&((X.bc&&X.bc.indexOf(id)>=0)||(X.oc&&X.oc.indexOf(id)>=0)))}catch(e){return false}}
     function set(id,v){var b=get();if(v)b[id]=1;else delete b[id];try{localStorage.setItem(K,JSON.stringify(b))}catch(e){}[].forEach.call(document.querySelectorAll('[data-buy="'+id+'"]'),function(x){if(x.type==='checkbox')x.checked=v;x.classList&&x.classList.toggle('on',v)})}
-    window.LLBUY={has:has,set:set};
+    var NBP=null;function nb(){return NBP||(NBP=fetch('/data/vs/buy.json').then(function(r){return r.json()}))}
+    function ask(ids,anchor){nb().then(function(B){var id=null;String(ids).split(',').some(function(r){if(B.r[r]&&!has(B.r[r])){id=B.r[r];return true}});if(!id)return;
+      var o=document.getElementById('buyask');if(o)o.remove();o=document.createElement('div');o.id='buyask';o.className='buyask';
+      o.innerHTML='<p>💰 <b>'+(B.n[id]||id).replace(/[<>&]/g,'')+'</b>도 샀나요? <small>'+B.p[id].toLocaleString()+' 골드</small></p><button type="button" class="y">샀어요</button><button type="button" class="n">아직</button>';
+      document.body.appendChild(o);var r=anchor&&anchor.getBoundingClientRect?anchor.getBoundingClientRect():null;
+      o.style.top=Math.min(innerHeight-o.offsetHeight-8,Math.max(8,(r?r.bottom+6:innerHeight/2)))+'px';o.style.left=Math.max(8,Math.min(innerWidth-o.offsetWidth-8,(r?r.left:20)))+'px';
+      o.querySelector('.y').onclick=function(){set(id,true);o.remove();document.dispatchEvent(new CustomEvent('llbuy'))};o.querySelector('.n').onclick=function(){o.remove()}})}
+    window.LLBUY={has:has,set:set,ask:ask};
     var rows=document.querySelectorAll('details.ul'),tiles=document.querySelectorAll('[data-ch]');if(!rows.length&&!tiles.length)return;
-    fetch('/data/vs/buy.json').then(function(r){return r.json()}).then(function(NB){
+    nb().then(function(B){var NB=B.p;
       [].forEach.call(rows,function(r){var rw=r.querySelector('.rw');if(!rw||rw.textContent.indexOf('캐릭터')<0)return;var p=rw.querySelector('.pop[data-pop^="CH_"],.pop[data-pop^="DC_"]');if(!p)return;var id=p.dataset.pop.slice(3);if(!NB[id])return;
         var s=r.querySelector('summary');if(!s||s.querySelector('.buyck'))return;var l=document.createElement('label');l.className='buyck';l.title='게임에서 샀으면 체크 · '+NB[id]+' 골드';
         l.innerHTML='<input type="checkbox" data-buy="'+id+'">💰 구입';var c=l.firstChild;c.checked=has(id);l.addEventListener('click',function(e){e.stopPropagation()});c.addEventListener('change',function(){set(id,c.checked)});s.insertBefore(l,s.querySelector('.k')||null)});

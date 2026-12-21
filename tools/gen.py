@@ -2069,7 +2069,15 @@ for _c in BRC['chars']:
     _id=_c['c'].split('~')[0]
     if _id in _BUY and any('Coffin' in r or r.startswith('s-') or '관을' in (_RBT.get(r,{}).get('t') or '') or '관을' in (_RBT.get(r,{}).get('t') or '') for r in _c.get('need',[])):_BUY.pop(_id,None)
 for _id in ('ARENGIJUS','ROSE','AVATAR','GYORUNTIN','SCOREJ','EX_SEFIROTTO'):_BUY.pop(_id,None)
-BRC['buy']=_BUY;(D/'buy.json').write_text(json.dumps(_BUY,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+# 12/21 제이: 해금 줄(보상 = 사야 하는 캐릭터) → 체크할 때 '샀나요?' 창 · r = 줄 → 캐릭터 · n = 이름
+_BR={};_BN={}
+for _c in BRC['chars']:
+    _id=_c['c'].split('~')[0]
+    if _id in _BUY and '~' not in _c['c']:
+        _BN[_id]=_c.get('cn') or _id
+        for r in _c.get('need',[])[:1]:_BR[r]=_id
+_BUYJ={'p':_BUY,'r':_BR,'n':_BN}
+BRC['buy']=_BUY;(D/'buy.json').write_text(json.dumps(_BUYJ,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:

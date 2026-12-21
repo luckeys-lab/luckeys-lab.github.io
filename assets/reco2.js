@@ -167,7 +167,7 @@
     root.innerHTML=h}
 
   function bind(){root.addEventListener('click',function(e){var t;
-    if(t=e.target.closest('.rq')){var S0=LS('ll_chk',{});t.dataset.q.split(',').forEach(function(q){if(t.checked)S0[q]=1;else delete S0[q]});SV('ll_chk',S0);S=S0;t.closest('li')&&t.closest('li').classList.toggle('done',t.checked);try{document.dispatchEvent(new CustomEvent('llchk',{detail:'reco2'}))}catch(x){}return}
+    if(t=e.target.closest('.rq')){if(t.checked&&window.LLBUY)LLBUY.ask(t.dataset.q,t);/* 💰 12/21 제이: 캐릭터 주는 줄 체크 → 샀나요? */var S0=LS('ll_chk',{});t.dataset.q.split(',').forEach(function(q){if(t.checked)S0[q]=1;else delete S0[q]});SV('ll_chk',S0);S=S0;t.closest('li')&&t.closest('li').classList.toggle('done',t.checked);try{document.dispatchEvent(new CustomEvent('llchk',{detail:'reco2'}))}catch(x){}return}
     if(e.target.closest('.pop'))return;
     if(e.target.closest('.r2x')){OPT.close&&OPT.close();return}
     if(t=e.target.closest('.r2re')){draw(1);return}
