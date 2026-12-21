@@ -1971,7 +1971,7 @@ def _dsec(g,r):
         _sr=_CVSR.get(r['id'],{});x['rkw']=list(_sr.get('weaponListToUnlock') or []);x['rkc']=[_sr['characterToUnlock']] if _sr.get('characterToUnlock') else []
         x['ch'],x['g'],x['q'],x['w']=v[0],v[1],v[2],v[4];x['swl']=_swl(r['id']);x['gh']=_cvic(v[1])+_cvloc(r['id'])+(' · 🟡 확인 중' if v[2] else '');x['need']+=v[3];x['nl']={k:_SNM.get(k,k) for gg in v[3] for k in gg}
     elif g=='ed' and r['id'] in _EDSEC:   # 12/21 디오라마 비밀 공략
-        v=_EDSEC[r['id']];x['ch'],x['q'],x['w']=v[0],v[2],v[3];x['g']=v[1];x['gh']=skillify(_chipify0(v[1]),'b')+(' · 🟡 확인 중' if v[2] else '')
+        v=_EDSEC[r['id']];x['ch'],x['q'],x['w']=v[0],v[2],v[3];x['g']=v[1];x['gh']=_edsg0(v)[len('<p class="guide">'):-4]+(_edjm(_EDSECZ[r['id']]) if r['id'] in _EDSECZ else '')   # 12/21 제이: 추천에도 정션 지도
     elif g=='cv':   # 12/19 제이: 공략 없는 성 비밀도 추천에 (남았는데 "추천할 게 없습니다" X) · 보상 캐릭터 + 🟡 공략 준비 중
         if r['id'] in _CVDUP:return None
         _sr=_CVSR.get(r['id'],{});_c=_sr.get('characterToUnlock')
