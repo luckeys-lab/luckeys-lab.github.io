@@ -2032,9 +2032,16 @@ for _g in ['cv','ed']:
     if _L:BRC['dsecs'][_g]=_L   # 12/9 제이: DLC 비밀도 추천 · 12/12 공략 · 캐릭터 · 중복 합치기
 _CVB=json.loads((D/'dlc/dlc_breco.json').read_text(encoding='utf-8'))   # 🧭 12/6 DLC 전부 추천 카드 (tools/proto/dlcreco.py)
 BRC['rows'].update(_CVB['rows']);BRC['chars']+=_CVB['chars'];BRC['stages']+=_CVB['stages']
+_own={}
+for _c in BRC['chars']:
+    for _n in _c['need']:_own.setdefault(_n,set()).add(_c['c'].split('~')[0])
+for _k,_v in BRC['rows'].items():   # 12/22 제이: 관 줄 = 그 관에서 나오는 캐릭터를 조건으로 걸면 처음부터 안 뜸 → 조건 X
+    if _v.get('ch') and set(_v['ch'])<=_own.get(_k,set()):_v['ch']=[]
+if 'ms-MOON24_FindPearlMagatama' in BRC['rows']:BRC['rows']['ms-MOON24_FindPearlMagatama']['nl']=1   # 12/22 제이: 펄 마가타마 = 처음엔 못 찾음 (선행 조건 🟡) → 추천 X
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
 _EDU=json.loads((D/'ed/unlocks.json').read_text(encoding='utf-8'))['unlocks']   # 12/20 제이: 새 추천 창에 💎 디오라마 일반 해금도 (없으면 비밀만 혼자 뜸)
+BRC['dx']['ms']=[x for x in BRC['dx'].get('ms',[]) if x['id']!='ms-MOON25_EvolveFestiveWinds']   # 12/22 제이: 펄 들고 하는 줄도 펄 조건 알 때까지 X
 BRC['dx']={g:v for g,v in BRC['dx'].items() if v}
 _XCND=json.loads((D/'dlc/extra_cond.json').read_text(encoding='utf-8'))
 _DXM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))   # 12/9 제이: ➕ 칸 정리 (tools/proto/dlcdx.py)
@@ -2140,6 +2147,7 @@ _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'rwh':' · '.join(link_names(r) for r in u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
 for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0])+oyeok(_u['k'].split('-')[0],_u['n']),'rw':' · '.join(_u['rw']),'rwh':' · '.join(dlc_rw(r,_u['k'].split('-')[0]) for r in _u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
+if 'ms-MOON16_DefeatBossRuins' in _rb:_rb['ms-MOON16_DefeatBossRuins']['need']=[['ms-MOON03_EvolveSilverWind']]   # 12/22 제이: 오로치마리오 = 1판 X · 일단 뒤로 (몇 판째인지 🟡)
 for _k in _CFK:
     if _k in _rb and 'mmap' not in (_rb[_k].get('g') or ''):_rb[_k]['g']=(_rb[_k].get('g') or '')+_cfmap(_k)
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
