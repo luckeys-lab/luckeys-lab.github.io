@@ -211,7 +211,7 @@
     document.addEventListener('click',function(e){var b=e.target.closest('.fgx button');if(!b)return;[].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});var sc=b.closest('.sec');if(sc)sc.setAttribute('data-gx',b.dataset.gx||'')});   // 12/9 🤫 비밀 칩
     apply();
     document.addEventListener('llchk',function(e){if(e.detail!=='bar'&&e.detail!=='save'&&e.detail!=='reco2')return;/* 12/22 제이: 추천 창 체크 → 목록에도 바로 */try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}
-      rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]});apply()});
+      rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]});window.__r2q=e.detail==='reco2';try{apply()}finally{window.__r2q=false}});
     // 🧭 추천 순서 ↔ 📜 게임 순서 (본편 줄만 · 번호는 게임 순서 그대로)
     // 정렬: 🎮 게임 순서(기본) / 🧭 추천 순서 · 칸마다 추천 스위치 바로 아래 (11/27 럭키)
     var om='game';try{om=localStorage.getItem('ll_order')||'game'}catch(e){}
@@ -334,7 +334,7 @@
       // 창 밖을 누르거나 ESC → 접기
       document.addEventListener('click',function(e){if(!e.target.isConnected)return;if(mode==='open'&&!bar.contains(e.target)&&!e.target.closest('#popbox')){setMode('min')}});
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mode==='open'){setMode('min')}});
-      document.addEventListener('llchk',function(e){if(mode==='open'&&(e.detail==='list'||e.detail==='save'||e.detail==='grp'))draw()});   // 범위·세이브·목록 바뀌면 새로 계산
+      document.addEventListener('llchk',function(e){if(window.__r2q)return;/* 12/22 제이: 추천 창에서 체크 → 목록만 바뀌고 추천 창은 그대로 (🔄 눌러야 다시 계산) */if(mode==='open'&&(e.detail==='list'||e.detail==='save'||e.detail==='grp'))draw()});   // 범위·세이브·목록 바뀌면 새로 계산
       draw()};document.head.appendChild(rs2)}
   // 🔒 해금 표시 (11/26): ☑ 체크(모바일 OK) → 해금/미해금 · 💾 세이브 → 모음(금테)/아직(흐림) · 아무것도 없으면 전부 원래 색
   var LM=null,LMing=false;
