@@ -251,7 +251,7 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
 DTIP['ms-MOON17_EvolveBubbles']=['<span class="pop" data-pop="DW_BUBBLES"><img class="ic" src="/assets/vs/dlc/ms/w_bubbles.png" alt="">밀레 볼레 블루</span> 얻기 · 🛒 상인 1000골드 · 🍬 사탕 상자에서도 나옴']   # 12/22 제이: 상인이 팖 · 미앙 판 사탕 상자에서도
-_LUN='👤 스피리토소 (시작 무기 루나마이트) → ⏱ 시간 지나면 바닥에 루나 무기 드롭 · 🟡 드롭 조건 확인 중'   # 12/22 제이
+_LUN='👤 스피리토소 (시작 무기 루나마이트) → ✨ 고유 능력으로 루나 무기가 바닥에 잔뜩 떨어짐'   # 12/22 제이
 for _k in ['ms-MOON19_GetLunarMightToLevel6','ms-MOON20_GetLunarBightToLevel6','ms-MOON21_GetLunarSightToLevel6','ms-MOON22_UniteLunarWeapons']:DTIP[_k]=[_LUN]
 DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
 # 12/16 제이: 캐슬 98~102 "라인 전부 진화" = 누적 · 라인별 재료 → 진화 + 체크 목록 (세이브 = CollectedWeapons · 키 ev:진화무기)
