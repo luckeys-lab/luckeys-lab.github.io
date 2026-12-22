@@ -2051,7 +2051,7 @@ for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x i
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
 _EDU=json.loads((D/'ed/unlocks.json').read_text(encoding='utf-8'))['unlocks']   # 12/20 제이: 새 추천 창에 💎 디오라마 일반 해금도 (없으면 비밀만 혼자 뜸)
 for _x in BRC['dx'].get('ms',[]):
-    if _x['id']=='ms-MOON25_EvolveFestiveWinds':_x['nd']=['ms-MOON24_FindPearlMagatama']   # 12/22 제이: 펄 풀린 뒤 (게코진 다음)
+    if _x['id']=='ms-MOON25_EvolveFestiveWinds':_x['nd']=['ms-MOON22_UniteLunarWeapons']   # 12/22 제이: 게코진 생기면 22번이랑 같이
 BRC['dx']={g:v for g,v in BRC['dx'].items() if v}
 _XCND=json.loads((D/'dlc/extra_cond.json').read_text(encoding='utf-8'))
 _DXM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))   # 12/9 제이: ➕ 칸 정리 (tools/proto/dlcdx.py)
