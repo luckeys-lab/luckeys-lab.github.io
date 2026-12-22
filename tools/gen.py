@@ -251,7 +251,8 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
 DTIP['ms-MOON17_EvolveBubbles']=['<span class="pop" data-pop="DW_BUBBLES"><img class="ic" src="/assets/vs/dlc/ms/w_bubbles.png" alt="">밀레 볼레 블루</span> 얻기 · 🛒 상인 1000골드 · 🍬 사탕 상자에서도 나옴']   # 12/22 제이: 상인이 팖 · 미앙 판 사탕 상자에서도
-_LUN='👤 스피리토소 → 📍 바닥 드롭'   # 12/22 제이
+_LUN='👤 스피리토소 → 📍 바닥 드롭'
+DTIP['ms-MOON24_FindPearlMagatama']=['👤 게코진 → 시작부터 들고 있음']   # 12/22 제이
 for _k in ['ms-MOON19_GetLunarMightToLevel6','ms-MOON20_GetLunarBightToLevel6','ms-MOON21_GetLunarSightToLevel6','ms-MOON22_UniteLunarWeapons']:DTIP[_k]=[_LUN]
 DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
 # 12/16 제이: 캐슬 98~102 "라인 전부 진화" = 누적 · 라인별 재료 → 진화 + 체크 목록 (세이브 = CollectedWeapons · 키 ev:진화무기)
@@ -2045,11 +2046,12 @@ for _k,_v in BRC['rows'].items():   # 12/22 제이: 관 줄 = 그 관에서 나�
 BRC['drop']['ms']={'f':{'MS_LUNAR3_BIGHT':['ms-MOON17_EvolveBubbles'],'MS_LUNAR2_SIGHT':['ms-MOON17_EvolveBubbles']}}
 for _k in ['ms-MOON20_GetLunarBightToLevel6','ms-MOON21_GetLunarSightToLevel6','ms-MOON22_UniteLunarWeapons']:
     if _k in BRC['rows']:BRC['rows'][_k]['ch']=['SPIRITOSO']
-if 'ms-MOON24_FindPearlMagatama' in BRC['rows']:BRC['rows']['ms-MOON24_FindPearlMagatama']['nl']=1   # 12/22 제이: 펄 마가타마 = 처음엔 못 찾음 (선행 조건 🟡) → 추천 X
+if 'ms-MOON24_FindPearlMagatama' in BRC['rows']:BRC['rows']['ms-MOON24_FindPearlMagatama']['ch']=['GEKKOJIN']   # 12/22 제이: 펄 마가타마 = 게코진이 처음부터 들고 있음
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
 _EDU=json.loads((D/'ed/unlocks.json').read_text(encoding='utf-8'))['unlocks']   # 12/20 제이: 새 추천 창에 💎 디오라마 일반 해금도 (없으면 비밀만 혼자 뜸)
-BRC['dx']['ms']=[x for x in BRC['dx'].get('ms',[]) if x['id']!='ms-MOON25_EvolveFestiveWinds']   # 12/22 제이: 펄 들고 하는 줄도 펄 조건 알 때까지 X
+for _x in BRC['dx'].get('ms',[]):
+    if _x['id']=='ms-MOON25_EvolveFestiveWinds':_x['nd']=['ms-MOON24_FindPearlMagatama']   # 12/22 제이: 펄 풀린 뒤 (게코진 다음)
 BRC['dx']={g:v for g,v in BRC['dx'].items() if v}
 _XCND=json.loads((D/'dlc/extra_cond.json').read_text(encoding='utf-8'))
 _DXM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))   # 12/9 제이: ➕ 칸 정리 (tools/proto/dlcdx.py)
