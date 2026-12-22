@@ -210,7 +210,7 @@
       o.addEventListener('change',function(){only=o.checked;oo.forEach(function(x){x.checked=only});try{localStorage.setItem('ll_only',only?'1':'0')}catch(e){}apply()})})}
     document.addEventListener('click',function(e){var b=e.target.closest('.fgx button');if(!b)return;[].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});var sc=b.closest('.sec');if(sc)sc.setAttribute('data-gx',b.dataset.gx||'')});   // 12/9 🤫 비밀 칩
     apply();
-    document.addEventListener('llchk',function(e){if(e.detail!=='bar'&&e.detail!=='save')return;try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}
+    document.addEventListener('llchk',function(e){if(e.detail!=='bar'&&e.detail!=='save'&&e.detail!=='reco2')return;/* 12/22 제이: 추천 창 체크 → 목록에도 바로 */try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}
       rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]});apply()});
     // 🧭 추천 순서 ↔ 📜 게임 순서 (본편 줄만 · 번호는 게임 순서 그대로)
     // 정렬: 🎮 게임 순서(기본) / 🧭 추천 순서 · 칸마다 추천 스위치 바로 아래 (11/27 럭키)
