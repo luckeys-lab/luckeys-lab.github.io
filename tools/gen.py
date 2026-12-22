@@ -254,6 +254,10 @@ DTIP['ms-MOON17_EvolveBubbles']=['<span class="pop" data-pop="DW_BUBBLES"><img c
 _LUN='👤 스피리토소 → 📍 바닥 드롭'
 DTIP['ms-MOON24_FindPearlMagatama']=['👤 게코진 → 시작부터 들고 있음']   # 12/22 제이
 for _k in ['ms-MOON19_GetLunarMightToLevel6','ms-MOON20_GetLunarBightToLevel6','ms-MOON21_GetLunarSightToLevel6','ms-MOON22_UniteLunarWeapons']:DTIP[_k]=[_LUN]
+DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
+DTIP['fs-FOSC22_FindMap_Foscari']=['📍 숨겨진 입구 안']   # 12/23 제이: 지도는 숨겨진 입구에
+DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt="">애벌레 새미</a>',
+ '<a class="mmap" href="/vs/map.html#m-foscari" title="지도"><img src="/assets/vs/map/d/fs1.png" alt="Foscari 호수 지도" loading="lazy"><span class="mp hit" style="left:87.4%;top:32.1%"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt=""></span><i>📍 Foscari 호수</i></a>']   # 12/23 제이 블로그 지도 보고 자리 찍음
 DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
 # 12/16 제이: 캐슬 98~102 "라인 전부 진화" = 누적 · 라인별 재료 → 진화 + 체크 목록 (세이브 = CollectedWeapons · 키 ev:진화무기)
 _LNM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))['line']
@@ -2152,6 +2156,9 @@ for _c in BRC['chars']:
         for r in _c.get('need',[])[:1]:_BR[r]=_id
 _BUYJ={'p':_BUY,'r':_BR,'n':_BN}
 BRC['buy']=_BUY;(D/'buy.json').write_text(json.dumps(_BUYJ,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+for _g,_xs in BRC['dx'].items():   # 12/23 제이: 누적 줄도 보상 캐릭터를 조건으로 걸면 안 뜸 (포스카리 새미 6000)
+    for _x in _xs:
+        if _x.get('ch') and set(_x['ch'])<=_own.get(_x['id'],set()):_x['ch']=[]
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
