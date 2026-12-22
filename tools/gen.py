@@ -1397,6 +1397,31 @@ def _splp(g):n=len(_spsec.get(g) or []);return f'<p class="smore spgo"><a href="
 for _g in list(_spsec)+list(DLCP)+['base','ed']:
     _ut=_ut.replace(f'<!--SPL:{_g}-->',_splp(_g))
     _ut=_ut.replace(f'<!--SPLX:{_g}-->',(f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀</div>{_splp(_g)}<p class="note">이 DLC 비밀은 주문으로만 열립니다</p></div>') if _splp(_g) else '')
+# 12/22 제이: 관 줄은 전부 지도 (관 자리에 ⚰️) · 해금 목록 + 추천 창
+_CFM0={m['k']:m for m in json.loads((D/'base_map.json').read_text(encoding='utf-8'))}
+_CFM0.update({m['k']:m for m in json.loads((D/'dlc/maps.json').read_text(encoding='utf-8'))})
+_CFZ={z['z']:z for z in json.loads((D/'cv/zmap.json').read_text(encoding='utf-8'))['zones']}
+_CFK={'b-FindCoffinStage1':'FOREST','b-FindCoffinStage2':'LIBRARY','b-FindCoffinStage3':'WAREHOUSE','b-FindCoffinStage4':'TOWER','b-FindCoffinStage5':'CHAPEL',
+ 'ms-MOON01_FindCoffin':'MOONSPELL','fs-FOSC01_FindCoffin':'FOSCARI','em-CHAL01_FindCoffin':'POLUS','og-FB_01_Find__Coffin':'FB_GALUGA','og-FB_10_Find__Coffin':'FB_HIGHWAY',
+ 'ac-LEM_FindCoffin1':'LEM_CHAMBER','bm-BMN01_FindCoffinMalice':'BMN_BLOODMOON',
+ 'cv-TP_Leon_FindCoffin1':('cz',1,'CVC_TP_LEON'),'cv-TP_Julius_FindCoffin2':('cz',4,'CVC_TP_JULIUS'),'cv-TP_Dracula_FindCoffin3':('cz',5,'CVC_TP_DRACULA'),'cv-TP_Reinhardt_FindCoffin4':('cz',6,'CVC_TP_REINHARDT')}
+def _cfmap(k):
+    v=_CFK.get(k)
+    if not v:return ''
+    if isinstance(v,tuple):
+        z=_CFZ[v[1]];ps=[q['pos'] for q in z['pins'] if q.get('t')==v[2]]
+        img,href,lb=z['img'],f'/vs/map.html#cz{v[1]}',f'{v[1]-1}구역'
+    else:
+        m=_CFM0[v];ps=[o['pos'] for o in m['o'] if o['t']=='CFF']
+        img,href,lb=m['img'],'/vs/map.html#m-'+v.lower(),m['n']
+    if not ps:return ''
+    mk=''.join(f'<span class="mp hit" style="left:{x:.1f}%;top:{y:.1f}%">⚰️</span>' for x,y in ps)
+    return f'<a class="mmap" href="{href}" title="지도"><img src="{img}" alt="{esc(lb)} 지도" loading="lazy">{mk}<i>⚰️ {esc(lb)}</i></a>'
+for _k in _CFK:
+    _i=_ut.find(f'data-id="{_k}"')
+    if _i<0:continue
+    _j=_ut.find('</details>',_i);_j=_ut.rfind('</div>',_i,_j)
+    if _j>0 and 'class="mmap"' not in _ut[_i:_j]:_ut=_ut[:_j]+_cfmap(_k)+_ut[_j:]
 _up.write_text(_ut,encoding='utf-8')
 print('secrets',sum(len(g['rows']) for g in SEC))
 
@@ -2115,6 +2140,8 @@ _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'rwh':' · '.join(link_names(r) for r in u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
 for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0])+oyeok(_u['k'].split('-')[0],_u['n']),'rw':' · '.join(_u['rw']),'rwh':' · '.join(dlc_rw(r,_u['k'].split('-')[0]) for r in _u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
+for _k in _CFK:
+    if _k in _rb and 'mmap' not in (_rb[_k].get('g') or ''):_rb[_k]['g']=(_rb[_k].get('g') or '')+_cfmap(_k)
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))
 
