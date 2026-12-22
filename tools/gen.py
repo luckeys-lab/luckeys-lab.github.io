@@ -250,7 +250,7 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
     items[_k]['cbx']={'dr':[x if x in items else 'DW_'+x for x in _dr if x in items or 'DW_'+x in items],
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
-DTIP['ms-MOON16_DefeatBossRuins']=['1판에 바로 · 📍 관 옆 · 시금치 옆 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 맵 곳곳에 박혀 있음 · 첫 판에 잡을 수 있다는 게 핵심
+DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
 # 12/16 제이: 캐슬 98~102 "라인 전부 진화" = 누적 · 라인별 재료 → 진화 + 체크 목록 (세이브 = CollectedWeapons · 키 ev:진화무기)
 _LNM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))['line']
 _LNB={'cv-TP_Selector_CoatOfArms':['WHIP','AXE','CROSS','KNIFE','HOLYWATER','HOLYBOOK','DIAMOND','LIGHTNING']}   # 16 = 본편 8 + 캐슬 8 (영문 "all 16 vampire killing tool lines")
@@ -2148,6 +2148,46 @@ _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'rwh':' · '.join(link_names(r) for r in u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
 for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0])+oyeok(_u['k'].split('-')[0],_u['n']),'rw':' · '.join(_u['rw']),'rwh':' · '.join(dlc_rw(r,_u['k'].split('-')[0]) for r in _u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
+# 12/22 제이: 찾기 줄 = 필드 위치 지도 (전체 DLC) · 아이템 자리가 맵 데이터에 있는 것만 · 이미 위치 그림 있는 줄은 그대로
+_FIX={}
+for _m in json.loads((D/'base_map.json').read_text(encoding='utf-8'))+json.loads((D/'dlc/maps.json').read_text(encoding='utf-8')):
+    for _o in _m['o']:_FIX.setdefault(_o['t'],{}).setdefault(_m['k'],[]).append(_o['pos'])
+_FIZ={}
+for _z in _CFZ.values():
+    for _q in _z['pins']:_FIZ.setdefault(_q['t'],{}).setdefault(_z['z'],[]).append(_q['pos'])
+def _fdmap(k):
+    R=BRC['rows'].get(k) or {};t=re.sub('<[^>]+>','',(_rb.get(k) or {}).get('t',''))
+    if 'Coffin' in k or not re.search(r'찾|발견',t):return ''
+    out=[]
+    for x in (R.get('w') or [])+(R.get('it') or []):
+        for c in (x,'DW_'+x):
+            if c in _FIX:
+                ms=_FIX[c];sel=[m for m in ms if m in (R.get('st') or [])] or list(ms)
+                for mk in sel[:2]:
+                    m=_CFM0[mk];ic=(items.get(c) or items.get(x) or {}).get('i','')
+                    mk2=''.join(f'<span class="mp hit" style="left:{a:.1f}%;top:{b:.1f}%">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '📍')+'</span>' for a,b in {tuple(p) for p in ms[mk]})
+                    out.append(f'<a class="mmap" href="/vs/map.html#m-{mk.lower()}" title="지도"><img src="{m["img"]}" alt="{esc(m["n"])} 지도" loading="lazy">{mk2}<i>📍 {esc(m["n"])}</i></a>')
+                break
+            if c in _FIZ:
+                for zn,ps in list(_FIZ[c].items())[:2]:
+                    z=_CFZ[zn];ic=(items.get(c) or items.get(x) or {}).get('i','')
+                    mk2=''.join(f'<span class="mp hit" style="left:{a:.1f}%;top:{b:.1f}%">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '📍')+'</span>' for a,b in ps)
+                    out.append(f'<a class="mmap" href="/vs/map.html#cz{zn}" title="지도"><img src="{z["img"]}" alt="지도" loading="lazy">{mk2}<i>📍 {zn-1}구역</i></a>')
+                break
+    return ''.join(out)
+_FDN=[]
+_upt=_up.read_text(encoding='utf-8')
+for _k in list(_rb):
+    _h=_fdmap(_k)
+    if not _h:continue
+    _i=_upt.find(f'data-id="{_k}"')
+    if _i>=0:
+        _j=_upt.find('</details>',_i);_bd=_upt[_i:_j]
+        if not('mmap' in _bd or 'ucrop' in _bd or '/map/c/' in _bd):
+            _j=_upt.rfind('</div>',_i,_j);_upt=_upt[:_j]+_h+_upt[_j:]
+    if 'mmap' not in (_rb[_k].get('g') or ''):_rb[_k]['g']=(_rb[_k].get('g') or '')+_h
+    _FDN.append(_k)
+_up.write_text(_upt,encoding='utf-8');print('찾기 지도',len(_FDN),_FDN)
 for _k in _CFK:
     if _k in _rb and 'mmap' not in (_rb[_k].get('g') or ''):_rb[_k]['g']=(_rb[_k].get('g') or '')+_cfmap(_k)
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
