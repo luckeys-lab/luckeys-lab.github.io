@@ -250,6 +250,7 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
     items[_k]['cbx']={'dr':[x if x in items else 'DW_'+x for x in _dr if x in items or 'DW_'+x in items],
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
 DTIP={}
+DTIP['ms-MOON16_DefeatBossRuins']=['1판에 바로 · 📍 관 옆 · 시금치 옆 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 맵 곳곳에 박혀 있음 · 첫 판에 잡을 수 있다는 게 핵심
 # 12/16 제이: 캐슬 98~102 "라인 전부 진화" = 누적 · 라인별 재료 → 진화 + 체크 목록 (세이브 = CollectedWeapons · 키 ev:진화무기)
 _LNM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))['line']
 _LNB={'cv-TP_Selector_CoatOfArms':['WHIP','AXE','CROSS','KNIFE','HOLYWATER','HOLYBOOK','DIAMOND','LIGHTNING']}   # 16 = 본편 8 + 캐슬 8 (영문 "all 16 vampire killing tool lines")
