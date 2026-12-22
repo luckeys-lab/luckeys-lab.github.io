@@ -346,7 +346,7 @@
     var lk=function(k){var a=C&&LM&&LM[k];return !!a&&!a.some(function(x){return S[x]})};
     var T=function(el,c,v){el.classList.toggle(c,!!v)};
     [].forEach.call(document.querySelectorAll('[data-col]'),function(el){var L=lk(el.dataset.lk||('ED_'+el.dataset.col)),g=X&&cw[U(el.dataset.col)];T(el,'locked',L&&!g);T(el,'got',g);T(el,'miss',X&&!g&&!L);T(el,'sok',X?g:!L)});
-    [].forEach.call(document.querySelectorAll('[data-kill]'),function(el){var n=X?(X.kc[el.dataset.kill]||0):0;T(el,'miss',X&&!n);T(el,'sok',n);var b=el.querySelector('.bkill');if(b)b.textContent=!X?'':n>0?'처치 '+n.toLocaleString():n<0?'처치함':'아직 못 잡음'});
+    [].forEach.call(document.querySelectorAll('[data-kill]'),function(el){T(el,'miss',0);T(el,'sok',1);var b=el.querySelector('.bkill');if(b)b.textContent=''});   /* 12/22 제이: 우화집 = 다 찾았다고 치고 · 처치 수 X · 생김새만 */
     [].forEach.call(document.querySelectorAll('[data-ch]'),function(el){var id=el.dataset.ch,L=lk('CH_'+id)||(X&&!uc[id]);T(el,'locked',L);T(el,'unbought',X&&!L&&!bc[id]);T(el,'sok',(X||C)&&!L)});
     [].forEach.call(document.querySelectorAll('[data-ek]'),function(el){T(el,'locked',lk(el.dataset.ek))});
     [].forEach.call(document.querySelectorAll('[data-evo]'),function(el){var g=X&&cw[U(el.dataset.evo)],L=!g&&!(X&&uw[U(el.dataset.evo)])&&el.dataset.parts.split(',').some(function(p){return lk(p)||(X&&!cw[U(p)]&&!uw[U(p)])});   /* 12/14 제이: 세이브에 해금된 진화 = 🔒 말고 회색 */
