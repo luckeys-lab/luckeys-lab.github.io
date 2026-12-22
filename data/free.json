@@ -1,7 +1,28 @@
 {
  "_about": "🎁 이번주 무료게임 카드 · 시간은 UTC(Z) · 페이지 JS가 지금 시각으로 '지금 무료 / 곧 무료 / 지난 무료' 자동 분류 · 매주 금요일 아침 예약 작업이 갱신 · 출처 = 각 스토어 공식(에픽 freeGamesPromotions API)",
- "updated": "2026-12-20T22:47:07Z",
+ "updated": "2026-12-22T22:56:13Z",
  "games": [
+  {
+   "store": "epic",
+   "title": "Demonic Mahjong",
+   "start": "2026-12-21T16:00:00Z",
+   "end": "2026-12-22T16:00:00Z",
+   "img": "https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-185x7.png",
+   "url": "https://store.epicgames.com/ko/p/demonic-mahjong-b2778d",
+   "genre": "로그라이크 · 덱빌딩 · 마작 퍼즐",
+   "desc": "마작 패로 족보를 맞춰 악마를 상대하고, 판마다 얻는 패와 유물로 덱을 키워 가는 게임입니다. 마작 규칙을 몰라도 차근차근 배울 수 있습니다.",
+   "fit": "발라트로처럼 조합을 짜서 점수를 폭발시키는 로그라이크를 좋아하는 사람"
+  },
+  {
+   "store": "epic",
+   "title": "미스터리 게임 7 (홀리데이 세일)",
+   "start": "2026-12-22T16:00:00Z",
+   "end": "2026-12-23T16:00:00Z",
+   "img": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "url": "https://store.epicgames.com/ko/free-games",
+   "genre": "공개 전",
+   "desc": "에픽 홀리데이 세일 미스터리 게임입니다. 어떤 게임인지는 무료가 시작될 때 공개됩니다."
+  },
   {
    "store": "epic",
    "title": "Graveyard Keeper",
