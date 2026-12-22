@@ -255,6 +255,7 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
 DTIP={}
 DTIP['ms-MOON17_EvolveBubbles']=['<span class="pop" data-pop="DW_BUBBLES"><img class="ic" src="/assets/vs/dlc/ms/w_bubbles.png" alt="">밀레 볼레 블루</span> 얻기 · 🛒 상인 1000골드 · 🍬 사탕 상자에서도 나옴']   # 12/22 제이: 상인이 팖 · 미앙 판 사탕 상자에서도
 _LUN='👤 스피리토소 → 📍 바닥 드롭'
+for _k in ['fs-FOSC03_GetStreamToLevel6','fs-FOSC04_GetStrikeToLevel6','fs-FOSC05_UniteSpells']:DTIP[_k]=['👤 엘리노어 → 📍 바닥 드롭']   # 12/23 제이
 DTIP['ms-MOON24_FindPearlMagatama']=['👤 게코진 → 시작부터 들고 있음']   # 12/22 제이
 for _k in ['ms-MOON19_GetLunarMightToLevel6','ms-MOON20_GetLunarBightToLevel6','ms-MOON21_GetLunarSightToLevel6','ms-MOON22_UniteLunarWeapons']:DTIP[_k]=[_LUN]
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
@@ -2053,6 +2054,10 @@ for _k,_v in BRC['rows'].items():   # 12/22 제이: 관 줄 = 그 관에서 나�
 BRC['drop']['ms']={'f':{'MS_LUNAR3_BIGHT':['ms-MOON17_EvolveBubbles'],'MS_LUNAR2_SIGHT':['ms-MOON17_EvolveBubbles']}}
 for _k in ['ms-MOON20_GetLunarBightToLevel6','ms-MOON21_GetLunarSightToLevel6','ms-MOON22_UniteLunarWeapons']:
     if _k in BRC['rows']:BRC['rows'][_k]['ch']=['SPIRITOSO']
+# 12/23 제이: 포스카리 마법주문 = 엘리노어 고유 능력으로 바닥 드롭 → 3 · 4 · 5번 엘리노어로
+BRC['drop']['fs']={'f':{'SPELL_STREAM':['fs-FOSC01_FindCoffin'],'SPELL_STRIKE':['fs-FOSC01_FindCoffin']}}
+for _k in ['fs-FOSC03_GetStreamToLevel6','fs-FOSC04_GetStrikeToLevel6','fs-FOSC05_UniteSpells']:
+    if _k in BRC['rows']:BRC['rows'][_k]['ch']=['ELEANOR']
 if 'ms-MOON24_FindPearlMagatama' in BRC['rows']:BRC['rows']['ms-MOON24_FindPearlMagatama']['ch']=['GEKKOJIN']   # 12/22 제이: 펄 마가타마 = 게코진이 처음부터 들고 있음
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
