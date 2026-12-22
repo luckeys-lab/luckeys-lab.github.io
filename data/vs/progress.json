@@ -1,8 +1,8 @@
 {
 "all": {
 "total": 737,
-"left": 40,
-"pct": 95
+"left": 33,
+"pct": 96
 },
 "groups": {
 "base": {
@@ -15,45 +15,9 @@
 "ms": {
 "name": "🌙 문스펠",
 "total": 25,
-"left": 7,
-"items": [
-{
-"k": "ms-MOON01_FindCoffin",
-"w": "📍 위치",
-"t": "문스펠산에서 관을 찾아서 엽니다."
-},
-{
-"k": "ms-MOON13_Defeat6kWater",
-"w": "⚔ 특정 대상",
-"t": "갓파를 6000마리 처치합니다."
-},
-{
-"k": "ms-MOON14_FindNightSword",
-"w": "📍 위치",
-"t": "밤의 검을 발견합니다."
-},
-{
-"k": "ms-MOON24_FindPearlMagatama",
-"w": "📍 위치",
-"t": "펄 마가타마 찾기."
-},
-{
-"k": "ms-MOON25_EvolveFestiveWinds",
-"w": "⚔ 특정 조건",
-"t": "미앙 문스펠로 펄 마가타마를 소지한 상태에서 은빛 흐름 획득하기."
-},
-{
-"k": "ms-MOON16_DefeatBossRuins",
-"w": "⚔ 특정 대상",
-"t": "문스펠산에서 오로치마리오를 처치합니다."
-},
-{
-"k": "ms-MOON18_FindMap_Moonspell",
-"w": "📍 위치",
-"t": "Moonspell 산 지도를 찾습니다."
-}
-],
-"pct": 72
+"left": 0,
+"items": [],
+"pct": 100
 },
 "fs": {
 "name": "🌊 포스카리",
