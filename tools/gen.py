@@ -255,7 +255,7 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
 DTIP={}
 DTIP['ms-MOON17_EvolveBubbles']=['<span class="pop" data-pop="DW_BUBBLES"><img class="ic" src="/assets/vs/dlc/ms/w_bubbles.png" alt="">밀레 볼레 블루</span> 얻기 · 🛒 상인 1000골드 · 🍬 사탕 상자에서도 나옴']   # 12/22 제이: 상인이 팖 · 미앙 판 사탕 상자에서도
 _LUN='👤 스피리토소 → 📍 바닥 드롭'
-for _k in ['fs-FOSC03_GetStreamToLevel6','fs-FOSC04_GetStrikeToLevel6','fs-FOSC05_UniteSpells']:DTIP[_k]=['👤 엘리노어 → 📍 바닥 드롭']   # 12/23 제이
+for _k in ['fs-FOSC03_GetStreamToLevel6','fs-FOSC04_GetStrikeToLevel6','fs-FOSC05_UniteSpells']:DTIP[_k]=['👤 엘리노어 → Lv10 <span class="pop" data-pop="DW_SPELL_STREAM"><img class="ic" src="/assets/vs/dlc/fs/w_spell_stream.png" alt="">유창본</span> · Lv20 <span class="pop" data-pop="DW_SPELL_STRIKE"><img class="ic" src="/assets/vs/dlc/fs/w_spell_strike.png" alt="">전능본</span>']   # 12/23 제이: 엘리노어 고유 능력 = 레벨 보상
 DTIP['ms-MOON24_FindPearlMagatama']=['👤 게코진 → 시작부터 들고 있음']   # 12/22 제이
 for _k in ['ms-MOON19_GetLunarMightToLevel6','ms-MOON20_GetLunarBightToLevel6','ms-MOON21_GetLunarSightToLevel6','ms-MOON22_UniteLunarWeapons']:DTIP[_k]=[_LUN]
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
