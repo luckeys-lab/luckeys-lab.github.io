@@ -261,7 +261,7 @@ for _k in ['ms-MOON19_GetLunarMightToLevel6','ms-MOON20_GetLunarBightToLevel6','
 DTIP['fs-FOSC10_BreakSeal1']=['👤 케이타 → 🔵 호수의 봉인 (요정의 호수)','<a class="mmap" href="/vs/map.html#m-foscari" title="지도"><img src="/assets/vs/map/d/fs1.png" alt="Foscari 호수 지도" loading="lazy"><span class="mp hit" style="left:85.9%;top:16.2%">🔵</span><i>📍 Foscari 호수</i></a>']   # 12/23 제이: 봉인 지도
 DTIP['fs-FOSC11_BreakSeal2']=['👤 마루토 → 🔵 심연의 봉인','<a class="mmap" href="/vs/map.html#m-foscari2" title="지도"><img src="/assets/vs/map/d/fs2.png" alt="Foscari 심연 지도" loading="lazy"><span class="mp hit" style="left:51.4%;top:73.6%">🔵</span><i>📍 Foscari 심연</i></a>']
 DTIP['fs-FOSC12_BreakSeal3']=['👤 엘리노어 → 🔵 추방자의 봉인','<a class="mmap" href="/vs/map.html#m-foscari2" title="지도"><img src="/assets/vs/map/d/fs2.png" alt="Foscari 심연 지도" loading="lazy"><span class="mp hit" style="left:35.2%;top:12.3%">🔵</span><i>📍 Foscari 심연</i></a>']
-DTIP['fs-FOSC19_Defeat6kHorror']=['📍 Foscari 심연 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_rotghoul.png" alt="">부패 구울</a> · ⏱ 0~13분에 자주']   # 12/23 제이: 게임 소스 웨이브 (0·1·5·6·9·10·13·23분)
+DTIP['fs-FOSC19_Defeat6kHorror']=['📍 Foscari 심연 → 🔵 봉인 부술 때 몰려 나옴 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_rotghoul.png" alt="">부패 구울</a>']   # 12/23 제이: 게임 소스 웨이브 (0·1·5·6·9·10·13·23분)
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
 DTIP['fs-FOSC22_FindMap_Foscari']=['📍 숨겨진 입구 안']   # 12/23 제이: 지도는 숨겨진 입구에
 DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt="">애벌레 새미</a>',
