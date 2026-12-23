@@ -1,8 +1,8 @@
 {
 "all": {
 "total": 737,
-"left": 33,
-"pct": 96
+"left": 24,
+"pct": 97
 },
 "groups": {
 "base": {
@@ -22,55 +22,9 @@
 "fs": {
 "name": "🌊 포스카리",
 "total": 22,
-"left": 9,
-"items": [
-{
-"k": "fs-FOSC01_FindCoffin",
-"w": "📍 위치",
-"t": "Foscari 호수에서 관을 찾고 엽니다."
-},
-{
-"k": "fs-FOSC10_BreakSeal1",
-"w": "⚔ 특정 조건",
-"t": "케이타로 호수의 봉인을 파괴합니다."
-},
-{
-"k": "fs-FOSC11_BreakSeal2",
-"w": "⚔ 특정 조건",
-"t": "마루토로 심연의 봉인을 파괴합니다."
-},
-{
-"k": "fs-FOSC12_BreakSeal3",
-"w": "⚔ 특정 조건",
-"t": "엘리노어로 추방자의 봉인을 파괴합니다."
-},
-{
-"k": "fs-FOSC18_Defeat6kFairy",
-"w": "⚔ 특정 대상",
-"t": "총 6000마리의 새미를 처치합니다."
-},
-{
-"k": "fs-FOSC19_Defeat6kHorror",
-"w": "⚔ 특정 대상",
-"t": "충 6000마리의 썩어가는 구울을 처치합니다."
-},
-{
-"k": "fs-FOSC20_DefeatBossLake",
-"w": "⚔ 특정 대상",
-"t": "Foscari 호수에서 가에야의 아바타를 처치합니다."
-},
-{
-"k": "fs-FOSC21_DefeatBossAbyss",
-"w": "⚔ 특정 대상",
-"t": "Foscari 심연에서 제네비를 처치합니다."
-},
-{
-"k": "fs-FOSC22_FindMap_Foscari",
-"w": "📍 위치",
-"t": "Foscari 호수를 찾습니다."
-}
-],
-"pct": 59
+"left": 0,
+"items": [],
+"pct": 100
 },
 "em": {
 "name": "🚀 긴급회의",
