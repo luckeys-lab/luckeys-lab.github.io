@@ -207,6 +207,9 @@ DLCU=json.loads((D/'dlc/unlocks.json').read_text(encoding='utf-8'))   # 11/27 ·
 for _g in DLCU.values():   # 12/23 제이: 원문에 '지도'가 빠진 지도 줄 = 원문 그대로 + 🗺 지도 따로 (포스카리 22)
     for _r in _g['rows']:
         if any('지도' in _x for _x in _r.get('rw',[])) and '지도' not in _r['text']:_r['text']+=' · 🗺 지도'
+for _g in DLCU.values():   # 12/25 제이: 빡빡한 하이웨이 스테이지는 9번(C-U-레이저 진화)이 염 (stageToUnlock FB_HIGHWAY) → 10번 관은 9번 다음
+    for _r in _g['rows']:
+        if _r['k']=='og-FB_10_Find__Coffin' and ['og-FB_09_EvolveLaser'] not in _r.setdefault('need',[]):_r['need'].append(['og-FB_09_EvolveLaser'])
 NEEDI=_needinfo()
 # 💡 본편 공략 한 줄 (확인된 것만 · 11/27)
 _BATD='📍 박쥐 드래곤 나오는 곳: <a href="/vs/map.html#m-forest"><b>광기의 숲</b></a> 위쪽 가운데 · <b>일 몰리제</b> 위쪽 · 일시정지 지도에 <b>?</b> 표시가 있어서 찾기 쉬움'   # 12/7
