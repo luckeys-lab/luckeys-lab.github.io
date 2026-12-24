@@ -43,6 +43,7 @@
         if(!x.who&&sc.length){x.who=sc;return}   // 시작 스킬로 들고 있는 캐릭터 추천 (확정)
         if(DR&&DR.f&&DR.f[w]&&DR.f[w].every(has)){x.tg.push('📍 필드');return}
         if(DR&&DR.b&&DR.b.indexOf(w)>=0&&!(DR.bn&&DR.bn[w]&&!DR.bn[w].every(has))){x.tg.push('🎁 보스 드랍'+(DR.bb&&DR.bb[w]?' · '+DR.bb[w]:''));return}
+        if(wlock(w)&&BR.lock[w].indexOf(k)>=0){x.tg.push('📍 필드');return}   /* 12/24 제이: 이 줄이 바로 그 스킬을 주는 줄 = 필드에서 줍는 스킬 (생명 징후 스캔 Lv7 · 1판) */
         if(wlock(w)&&!BR.lock[w].some(function(l){return /Find/.test(l)&&BR.rows[l]&&!BR.rows[l].nl&&!has(l)})){bad=true;return}   /* 12/22 제이: 같은 판에 찾을 수 있는 스킬은 안 막힘 (밤의 검 찾기 → 진화 · 1판) */
         x.tg.push('🎲 상자 운')});
       R.it.forEach(function(w){var l=BR.lock[w];if(l&&l.indexOf(k)<0&&!l.some(has))bad=true});
@@ -101,7 +102,9 @@
       cs.forEach(function(c){c.L=c.L.filter(function(x){return !x.sec||x===keep})})});
     // 정렬 · 판 순서
     var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box||c.clk});
-    L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
+    L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});/* 12/24 제이: 레벨 줄은 짝인 진화 줄 바로 앞에 (생명 징후 Lv7 → 진화) */
+      c.L.slice().forEach(function(x){if(!/ToLevel/i.test(x.id)||!RB[x.id])return;var g=x.id.split('-')[0],n=RB[x.id].n,y=c.L.filter(function(z){return z.id.split('-')[0]===g&&RB[z.id]&&RB[z.id].n===n+1&&/Evolve|Unite/.test(z.id)})[0];if(!y)return;
+        c.L.splice(c.L.indexOf(x),1);c.L.splice(c.L.indexOf(y),0,x)});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
     L.sort(function(a,b){return ((b.box||b.clk?1:0)-(a.box||a.clk?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
     // 👤 추천 캐릭터
     var cnt={};L.forEach(function(c){c.L.forEach(function(x){var sn={};(x.who||[]).forEach(function(w){w=cb(w);if(sn[w])return;sn[w]=1;cnt[w]=(cnt[w]||0)+1})})});
