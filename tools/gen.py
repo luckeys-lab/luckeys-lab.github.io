@@ -142,6 +142,7 @@ def skillify(h,g='b'):   # 12/8 럭키: 해금 문구 안 스킬 이름 앞 아�
             if not kg and k.startswith('DW_'):continue
             if kg:m[v['n']]=k
             else:m.setdefault(v['n'],k)
+        if g=='og':m.update({'장벽':'DW_FB_BARRIER','수류탄':'DW_FB_GRENADE','래피드파이어':'DW_FB_RAPIDFIRE'})   # 12/25 제이: 줍는 아이템도 아이콘
         if g=='ED':m.update({'스피릿 링':'ED_EME_MAGIC1','에메랄드 황홀감':'ED_EME_WAVE'})   # 12/21 제이: 해금 문구가 다른 이름으로 부름
         ns=sorted((n for n in m if len(n)>=2),key=len,reverse=True)
         _SKRX[g]=(m,re.compile(r'(<span class="pop[^>]*>.*?</span>|<[^>]+>)|('+'|'.join(map(re.escape,ns))+')') if ns else None)
@@ -267,6 +268,7 @@ DTIP['fs-FOSC12_BreakSeal3']=['👤 엘리노어 → 🔵 추방자의 봉인','
 DTIP['fs-FOSC19_Defeat6kHorror']=['📍 Foscari 심연 → ⏱ 일정 시간마다 떼로 나옴 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_rotghoul.png" alt="">부패 구울</a>']   # 12/24 제이: 봉인 상관없이 주기적으로 떼로 · 12/23: 게임 소스 웨이브 (0·1·5·6·9·10·13·23분)
 DTIP['fs-FOSC21_DefeatBossAbyss']=['📍 Foscari 심연 → 🔵 봉인 깨면 <a href="/vs/bestiary.html#fs">제네비</a> 등장 → 처치 · ❤️ 부활 챙겨 가기',DTIP['fs-FOSC11_BreakSeal2'][1]]   # 12/24 제이: 봉인석 깨지면서 제네비 나옴 → 이벤트 중 처치
 DTIP['em-CHAL19_DefeatBoss25']=['⏱ 25분 스테이지 보스 · ❤️ 체력 = 내 레벨 비례 · ❄️ 빙결 · 묵주 안 통함 → 화력 갖추고 일찍 잡기']   # 12/24 제이: 40분 버텨도 못 잡음 · 25분 🟡 (줄 이름 DefeatBoss25)
+DTIP['og-FB_29_DefeatBoss']=['⏱ 25분 스테이지 보스']   # 12/25 소스 stageData FB_GALUGA 25분 BOSS_FB_TAKA
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
 DTIP['fs-FOSC22_FindMap_Foscari']=['📍 숨겨진 입구 안']   # 12/23 제이: 지도는 숨겨진 입구에
 DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt="">애벌레 새미</a>',
