@@ -269,6 +269,7 @@ DTIP['fs-FOSC19_Defeat6kHorror']=['📍 Foscari 심연 → ⏱ 일정 시간마�
 DTIP['fs-FOSC21_DefeatBossAbyss']=['📍 Foscari 심연 → 🔵 봉인 깨면 <a href="/vs/bestiary.html#fs">제네비</a> 등장 → 처치 · ❤️ 부활 챙겨 가기',DTIP['fs-FOSC11_BreakSeal2'][1]]   # 12/24 제이: 봉인석 깨지면서 제네비 나옴 → 이벤트 중 처치
 DTIP['em-CHAL19_DefeatBoss25']=['⏱ 25분 스테이지 보스 · ❤️ 체력 = 내 레벨 비례 · ❄️ 빙결 · 묵주 안 통함 → 화력 갖추고 일찍 잡기']   # 12/24 제이: 40분 버텨도 못 잡음 · 25분 🟡 (줄 이름 DefeatBoss25)
 DTIP['og-FB_29_DefeatBoss']=['⏱ 25분 스테이지 보스']   # 12/25 소스 stageData FB_GALUGA 25분 BOSS_FB_TAKA
+DTIP['og-FB_26_DefeatSpecial']=['⏱ 27분 경고 → 📍 네오 시티 북동쪽 건물 → 🔴 붉은 발판 밟기 → 빅 퍼즈','<a class="mmap" href="/vs/map.html#m-fb_galuga" title="지도"><img src="/assets/vs/map/d/og1.png" alt="네오 갈루가 지도" loading="lazy"><span class="mp hit" style="left:61.1%;top:15.3%">🔴</span><i>🔴 붉은 발판</i></a>']   # 12/25 제이: 빅 퍼즈 가는 길 · 발판 = 맵 데이터 BossPlateSpawn
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
 DTIP['fs-FOSC22_FindMap_Foscari']=['📍 숨겨진 입구 안']   # 12/23 제이: 지도는 숨겨진 입구에
 DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt="">애벌레 새미</a>',
