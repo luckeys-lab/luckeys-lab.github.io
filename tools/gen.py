@@ -987,7 +987,7 @@ BMAP=json.loads((D/'base_map.json').read_text(encoding='utf-8'))
 _MSKIP=('PIZZA','Pizza','ASTRALSTAIR_PIZZA','StartLeft','StartRight','Coffin')   # Coffin = 시작 자리 오브젝트 · 진짜 관 아님 (11/29 럭키: 시작 위치엔 관 절대 없음)
 def _dir(xm,ym):return _clock(xm,ym)
 def _mrow(o,tiled):
-    ic=f'<img class="ic" src="{o["i"]}" alt="">' if o.get('i') else '📍 '
+    ic=f'<img class="ic" src="{o["i"]}" alt="">' if o.get('i') else (f'<b class="bno">{o["_no"]}</b> ' if o.get('_no') else '⚰️ ' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else '📍 ')
     nm=f'<span class="pop" data-pop="{o["t"]}">{esc(o["n"])}</span>' if o['t'] in items else esc(o['n'])
     ch=''
     cf=' class="mcof"' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else ''
@@ -1024,6 +1024,10 @@ def _mcard(m):
     elif m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
     else:how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
     if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천'
+    _NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';_k=0   # 12/25 제이: 아이콘 없는 핀 = 번호 (뭐가 뭔지 구분) · 관 = 하이라이트만
+    for o in ob:
+        o.pop('_no',None)
+        if not o.get('i') and o['t'] not in('CFF','Coffin','COFFIN_LYCA'):o['_no']=_NO[_k%20];_k+=1
     grp={}
     for o in ob:
         if m.get('ins') and o['xm']==0 and o['ym']==0:continue   # 시작 칸 = 아래 확대 지도
@@ -1033,7 +1037,7 @@ def _mcard(m):
         n=len(os_)
         for i,o in enumerate(os_):
             dx=(i-(n-1)/2)*22
-            img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<img src="/assets/vs/i/coffin.png" alt="">' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else '<i>📍</i>')
+            img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<i class="bdot"></i>' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else f'<i class="bno">{o["_no"]}</i>')
             ch=''
             pop=f' data-pop="{o["t"]}"' if o['t'] in items else ''
             cof=' bcof' if o['t'] in('CFF','Coffin') else ' brel' if o['t'].startswith('RELIC_') else ''
