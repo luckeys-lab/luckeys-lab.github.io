@@ -38,12 +38,12 @@
       if(R.ch.length){var oc=R.ch.filter(function(c){return own[c]});if(!oc.length)return;x.who=oc}
       // 스킬 조건: 시작 캐릭터 · 필드 · 보스 드랍 · 상자 운
       var bad=false,DR=(BR.drop||{})[R.g];
-      R.w.forEach(function(w){var sc=starters(w),wc=x.who?sc.filter(function(c){return x.who.indexOf(c)>=0}):sc;
+      R.w.forEach(function(w){if(BR.lock[w]&&BR.lock[w].indexOf(k)>=0){x.tg.push('📍 필드');return}   /* 12/24 제이: 이 줄이 그 스킬을 주는 줄 = 필드에서 줍는 스킬 · 캐릭터 안 묶음 (생명 징후 Lv7) */
+        var sc=starters(w),wc=x.who?sc.filter(function(c){return x.who.indexOf(c)>=0}):sc;
         if(x.who&&wc.length){x.who=wc;return}   // 그 캐릭터 시작 스킬
         if(!x.who&&sc.length){x.who=sc;return}   // 시작 스킬로 들고 있는 캐릭터 추천 (확정)
         if(DR&&DR.f&&DR.f[w]&&DR.f[w].every(has)){x.tg.push('📍 필드');return}
         if(DR&&DR.b&&DR.b.indexOf(w)>=0&&!(DR.bn&&DR.bn[w]&&!DR.bn[w].every(has))){x.tg.push('🎁 보스 드랍'+(DR.bb&&DR.bb[w]?' · '+DR.bb[w]:''));return}
-        if(wlock(w)&&BR.lock[w].indexOf(k)>=0){x.tg.push('📍 필드');return}   /* 12/24 제이: 이 줄이 바로 그 스킬을 주는 줄 = 필드에서 줍는 스킬 (생명 징후 스캔 Lv7 · 1판) */
         if(wlock(w)&&!BR.lock[w].some(function(l){return /Find/.test(l)&&BR.rows[l]&&!BR.rows[l].nl&&!has(l)})){bad=true;return}   /* 12/22 제이: 같은 판에 찾을 수 있는 스킬은 안 막힘 (밤의 검 찾기 → 진화 · 1판) */
         x.tg.push('🎲 상자 운')});
       R.it.forEach(function(w){var l=BR.lock[w];if(l&&l.indexOf(k)<0&&!l.some(has))bad=true});
