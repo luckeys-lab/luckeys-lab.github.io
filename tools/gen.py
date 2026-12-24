@@ -2067,6 +2067,11 @@ for _c in BRC['chars']:
 for _k,_v in BRC['rows'].items():   # 12/22 제이: 관 줄 = 그 관에서 나오는 캐릭터를 조건으로 걸면 처음부터 안 뜸 → 조건 X
     if _v.get('ch') and set(_v['ch'])<=_own.get(_k,set()):_v['ch']=[]
 # 12/22 제이: 루나 무기 = 스피리토소(시작 루나마이트)로 하다 보면 시간 지나서 바닥에 드롭 (조건 🟡)
+# 12/25 제이: 맵 바닥에 놓인 무기 = 📍 필드 (시작 캐릭터 없어도 첫판에 줍고 진화 · 프리즘 라스 · 귀소 실패 · 메탈 클로)
+for _m in json.loads((D/'dlc/maps.json').read_text(encoding='utf-8')):
+    for _o in _m['o']:
+        if _o['t'].startswith('DW_') and _m.get('g'):
+            BRC['drop'].setdefault(_m['g'],{}).setdefault('f',{}).setdefault(_o['t'][3:],[])
 # 12/24 제이: 긴급회의 진화 = 그 캐릭터 시작 무기 → 캐릭터 판에 같이 (디노로 신고! 진화)
 for _k,_c in {'em-CHAL03_EvolveReport':'C1_CREWMATE','em-CHAL05_EvolveTongue':'C1_IMPOSTOR','em-CHAL07_EvolveSwipe':'C1_ENGINEER','em-CHAL09_EvolveSamples':'C1_SCIENTIST','em-CHAL11_EvolveVent':'C1_SHAPESHIFTER','em-CHAL16_EvolveGarbage':'C1_GUARDIAN'}.items():
     if _k in BRC['rows']:BRC['rows'][_k]['ch']=[_c]
@@ -2200,7 +2205,8 @@ for _z in _CFZ.values():
     for _q in _z['pins']:_FIZ.setdefault(_q['t'],{}).setdefault(_z['z'],[]).append(_q['pos'])
 def _fdmap(k):
     R=BRC['rows'].get(k) or {};t=re.sub('<[^>]+>','',(_rb.get(k) or {}).get('t',''))
-    if 'Coffin' in k or not re.search(r'찾|발견',t):return ''
+    _fw=[w for w in (R.get('w') or []) if w in BRC['drop'].get(k.split('-')[0],{}).get('f',{}) and not BRC['drop'][k.split('-')[0]]['f'][w]]   # 12/25 제이: 바닥 무기 진화 줄도 무기 자리 지도
+    if 'Coffin' in k or not (re.search(r'찾|발견',t) or (_fw and '진화' in t)):return ''
     out=[]
     for x in (R.get('w') or [])+(R.get('it') or []):
         for c in (x,'DW_'+x):

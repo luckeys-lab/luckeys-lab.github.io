@@ -39,6 +39,7 @@
       // 스킬 조건: 시작 캐릭터 · 필드 · 보스 드랍 · 상자 운
       var bad=false,DR=(BR.drop||{})[R.g];
       R.w.forEach(function(w){if(BR.lock[w]&&BR.lock[w].indexOf(k)>=0){x.tg.push('📍 필드');return}   /* 12/24 제이: 이 줄이 그 스킬을 주는 줄 = 필드에서 줍는 스킬 · 캐릭터 안 묶음 (생명 징후 Lv7) */
+        if(DR&&DR.f&&DR.f[w]&&!DR.f[w].length){x.tg.push('📍 필드');return}   /* 12/25 제이: 맵 바닥 무기는 캐릭터 안 묶고 필드 */
         var sc=starters(w),wc=x.who?sc.filter(function(c){return x.who.indexOf(c)>=0}):sc;
         if(x.who&&wc.length){x.who=wc;return}   // 그 캐릭터 시작 스킬
         if(!x.who&&sc.length){x.who=sc;return}   // 시작 스킬로 들고 있는 캐릭터 추천 (확정)
