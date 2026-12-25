@@ -294,7 +294,7 @@ DTIP['em-CHAL19_DefeatBoss25']=['⏱ 25분 스테이지 보스 · ❤️ 체력 
 DTIP['og-FB_29_DefeatBoss']=['⏱ 25분 스테이지 보스']   # 12/25 소스 stageData FB_GALUGA 25분 BOSS_FB_TAKA
 _DISK=['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> → 시작에서 9시(왼쪽)로 한참(1분 반쯤) → 상인 <b>크산티아</b> → 디스크 구매 · 💰 <b>50,000골드</b> 모아서 가기 · 달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에']   # 12/25 제이: DLC 디스크 (조커 · 에메랄드)
 DTIP['ac-LEM_FindJokerDisc']=list(_DISK)
-DTIP['ac-LEM_DefeatBoss']='⏱ 25분 스테이지 보스 · 크림슨 하트'   # 12/25 제이
+DTIP['ac-LEM_DefeatBoss']=['⏱ 25분 스테이지 보스 · 크림슨 하트']   # 12/25 제이
 DTIP['og-FB_10_Find__Coffin']=['🗺 지도로 관 위치 보면서 가기 → 가까워지면 천천히 · 지나치면 다시 시작','🧲 뒤로 못 가니까 자석 필수 · 진화한 펜신 파차 있으면 상인 빼고 다 끌어옴']   # 12/25 제이: 하이웨이 팁
 DTIP['og-FB_26_DefeatSpecial']=['⏱ 27분 경고 → 📍 네오 시티 북동쪽 건물 → 🔴 붉은 발판 밟기 → 빅 퍼즈','<a class="mmap" href="/vs/map.html#m-fb_galuga" title="지도"><img src="/assets/vs/map/d/og1.png" alt="네오 갈루가 지도" loading="lazy"><span class="mp hit" style="left:61.1%;top:15.3%">🔴</span><i>🔴 붉은 발판</i></a>']   # 12/25 제이: 빅 퍼즈 가는 길 · 발판 = 맵 데이터 BossPlateSpawn
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
