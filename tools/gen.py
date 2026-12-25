@@ -180,8 +180,10 @@ def skillify(h,g='b'):   # 12/8 럭키: 해금 문구 안 스킬 이름 앞 아�
         if h[mm.end():mm.end()+4]==' 아르카':return mm.group(0)   # 아르카나 이름 (게임 킬러 아르카…)
         k=m[mm.group(2)];return f'<span class="pop" data-pop="{k}"><img class="ic" src="{items[k]["i"]}" alt="">{mm.group(2)}</span>'
     return rx.sub(f,h)
+_BOSSTXT={'한 번의 플레이에서 애쉬타르, 사르곤, 신도단, 바알 처치하기.': '한 번의 플레이에서 <span class="pop b25c" data-pop="BOSS_BMN_BOSS_ASHTART"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>애쉬타르</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_SARGON"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>사르곤</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_CONGREGATION"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>신도단</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알</b></span> 처치하기.', '붉은 달 장원에서 바알타사르 처치하기.': '붉은 달 장원에서 <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span> 처치하기.'}   # 12/26 제이: 블러드문 17·19 · 보스 이름 → 💀 보스 카드
 def chipify(h,g='b'):
     """h = 이미 esc 된 글 (태그 안은 안 건드림) · 낱말 중간은 건너뜀"""
+    if h in _BOSSTXT:return _BOSSTXT[h]   # 12/26 제이: 문장 속 보스 = 보스 카드
     return skillify(_chipify0(h,g),g)
 def _chipify0(h,g='b'):
     m,rx=_chipmap(g)
@@ -307,8 +309,8 @@ DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 
 DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
 
 # ⏱ 12/25 제이: 25분 보스 카드 (DLC 공통) · 줄의 "⏱ 25분 스테이지 보스"를 누르면 팝업 · 소스 stageData minute 25 bosses
-DTIP['bm-BMN21_DefeatBaal']=['<span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span> 처치 · 📍 위치 🟡 확인 중']   # 12/26 제이: 보스 카드 · 지도 보스 = 해골
-DTIP['bm-BMN19_DefeatAllBosses']=['한 판에 보스 → <span class="pop b25c" data-pop="BOSS_BMN_BOSS_ASHTART"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>애쉬타트</b></span> · <span class="pop b25c" data-pop="BOSS_BMN_BOSS_SARGON"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>사르곤</b></span> · <span class="pop b25c" data-pop="BOSS_BMN_BOSS_CONGREGATION"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>신도단</b></span> · <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span>','🟡 럭키 확인: 3마리 잡고 해금됨 · 📍 위치 확인 중']
+DTIP['bm-BMN21_DefeatBaal']=['📍 텔레포트 → 오른쪽 위 전용 방 → 바알타사르 🟡','<a class="mmap" href="/vs/map.html#m-bmn_bloodmoon" title="지도"><img src="/assets/vs/map/d/bm.png" alt="붉은 달 장원 지도" loading="lazy"><span class="mp hit" style="left:88.8%;top:4.5%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span></a>']   # 12/26 제이: 게임 TELEPORT(enemyType BAALTHASAR_EVENT)
+DTIP['bm-BMN19_DefeatAllBosses']=['🟡 럭키 확인: 3마리 잡고 해금됨 · 사르곤 = 순간이동함 · 바알타사르 = 텔레포트로 가는 전용 방 🟡','<a class="mmap" href="/vs/map.html#m-bmn_bloodmoon" title="지도"><img src="/assets/vs/map/d/bm.png" alt="붉은 달 장원 지도" loading="lazy"><span class="mp hit" style="left:66.1%;top:42.7%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>애쉬타르</b></span><span class="mp hit" style="left:59.2%;top:9.3%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>사르곤</b></span><span class="mp hit" style="left:20.5%;top:30.9%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>신도단</b></span><span class="mp hit" style="left:88.8%;top:4.5%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span></a>']   # 12/26 제이: 보스마다 위치 (게임 BossSpawn)
 _B25=[('ms-MOON16_DefeatBossRuins','ms','MS_OROCHIMARIO','문스펠산',''),('fs-FOSC20_DefeatBossLake','fs','FS_BOSS_AGAEA','Foscari 호수',''),
       ('em-CHAL19_DefeatBoss25','em','CHAL_ANIMEXXL','Polus 레플리카','🔥 화력 갖추고 일찍 잡기 · 🃏 아르카나 게임 킬러로 레벨 낮게 유지하면 체력도 낮아짐 🟡'),('og-FB_29_DefeatBoss','og','BOSS_FB_TAKA','갈루가 정글',''),
       ('ac-LEM_DefeatBoss','ac','LEM_BOSS_CRIMSONHEART','안테 챔버',''),('bm-BMN24_25MinuteBoss','bm','BMN_LAMASHTU','붉은 달 장원','')]
@@ -1087,6 +1089,7 @@ def _mcard(m):
     # 12/25 제이: 윗줄 범례 뺌 (아래 아이콘 목록이 범례) · 맵 고유 안내만 남김
     _mspec=how if (m['k']=='FB_HIGHWAY' or m.get('road')) else (how.split(' · 달빛 15분',1)[1].join(['달빛 15분','']) if m['k']=='STAGEX' else '')
     _NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';_k=0   # 12/25 제이: 아이콘 없는 핀 = 번호 (뭐가 뭔지 구분) · 관 = 하이라이트만
+    if m['k']=='BMN_BLOODMOON':ob=ob+[{'t':'BOSS_'+e,'n':n,'i':'/assets/vs/cv/boss_skull.png','xm':0,'ym':0,'ch':None,'pos':[round(x,1),round(y,1)]} for e,n,(x,y) in [('BMN_BOSS_ASHTART','애쉬타트',(66.07638888888889, 42.65548890221956)),('BMN_BOSS_SARGON','사르곤',(59.229166666666664, 9.330293941211758)),('BMN_BOSS_CONGREGATION','신도단',(20.540208333333332, 30.922375524895024)),('BMN_BOSS_BAALTHASAR','바알타사르',(88.8, 4.5))]]   # 12/26 제이: 지도 보스 = 해골
     for o in ob:
         if o['t']=='ARCANACHEST' and not o.get('i'):o['i']='/assets/vs/i/BoxArcana.png'
         if o['t']=='BossPlateSpawn' and not o.get('i'):o['i']='/assets/vs/cv/boss_skull.png'   # 12/26 제이: 지도 보스 = 해골   # 12/25 제이: 번호 말고 보라 상자 아이콘 (게임 BoxArcana)
