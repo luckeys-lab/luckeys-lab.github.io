@@ -75,6 +75,7 @@
       var ic=function(k){var x=ITEMS&&ITEMS[k];if(!x)return esc(k);return '<span class="pop in" data-pop="'+k+'">'+(x.i?'<img class="ic" src="'+x.i+'" alt="">':'')+esc(x.n)+'</span>'};
       var DE={ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'},rows=it.ev.filter(function(r){return !r[2]||hasG(r[2])}).map(function(r){return '<div class="er">'+(r[2]?DE[r[2]]+' ':'')+r[0].map(ic).join(' + ')+' = '+ic(r[1])+'</div>'}).join('');
       
+      if(it.tipx)h+='<div class="tip">'+esc(it.tipx)+'</div>';   /* 12/26 제이: 외부 방해자 만렙 */
       h+='<table class="evt"><tr><th>진화</th><td>'+rows+'</td></tr>'+scsRow(it)+unl(it)+'</table>';return h}
     if(it.cs){   // 12/17 제이: 캐릭터 카드 능력치 (본편 + DLC · 기본값과 다른 것만)
       var CSN={maxHp:['❤️','체력'],armor:['🛡️','방어력'],regen:['💗','회복'],moveSpeed:['👟','이동 속도'],power:['💪','힘'],area:['📐','범위'],speed:['💨','투사체 속도'],duration:['⏳','지속시간'],amount:['🔢','투사체 수'],cooldown:['⏱️','쿨타임'],luck:['🍀','행운'],growth:['📈','성장'],greed:['💰','탐욕'],curse:['💀','저주'],magnet:['🧲','자석'],revivals:['💫','부활'],rerolls:['🔄','새로고침'],skips:['⏭️','건너뛰기'],banish:['🚫','추방'],charm:['💘','매혹'],shields:['🛡','보호막'],defang:['🦷','무력화']};

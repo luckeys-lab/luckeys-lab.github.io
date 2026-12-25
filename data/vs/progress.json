@@ -1,7 +1,7 @@
 {
 "all": {
 "total": 737,
-"left": 16,
+"left": 13,
 "pct": 98
 },
 "groups": {
@@ -71,25 +71,9 @@
 "ac": {
 "name": "🏛️ 안테 챔버",
 "total": 11,
-"left": 3,
-"items": [
-{
-"k": "ac-LEM_FindJokerDisc",
-"w": "📍 위치",
-"t": "조커 디스크를 찾아 구매하세요."
-},
-{
-"k": "ac-LEM_FindCoffin1",
-"w": "📍 위치",
-"t": "안테 챔버교에서 관을 찾아서 열어보세요."
-},
-{
-"k": "ac-LEM_DefeatBoss",
-"w": "⚔ 특정 대상",
-"t": "안테 챔버에서 크림슨 하트를 물리치세요."
-}
-],
-"pct": 73
+"left": 0,
+"items": [],
+"pct": 100
 },
 "bm": {
 "name": "🌕 블러드문",
