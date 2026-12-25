@@ -1026,12 +1026,20 @@ def _mcard(m):
     far=''.join(f'<li>📍 {esc(f["n"])} · <b>{_dir(f["xm"],f["ym"])}</b> (아주 멀리)</li>' for f in m['far'])
     if m['k']=='FB_HIGHWAY':how='오른쪽으로만 자동 진행하는 고속도로 맵 · 뒤로 못 감 · 관은 오른쪽으로 2분쯤 달리면 나오고, 지나치면 다시 시작해야 합니다';ob=[o for o in ob if o['t']=='CFF'];m=dict(m,o=ob)
     elif m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
-    else:how=('반복 맵 · ⭐ = 시작 · 🟡 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · 🟡 관 · 🟢 유물 · 아이콘 = 실제 자리')
+    else:how=('반복 맵 · ⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 아이콘 = 실제 자리')
     if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천'
     _NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';_k=0   # 12/25 제이: 아이콘 없는 핀 = 번호 (뭐가 뭔지 구분) · 관 = 하이라이트만
-    for o in ob:
-        o.pop('_no',None)
-        if not o.get('i') and o['t'] not in('CFF','Coffin','COFFIN_LYCA'):o['_no']=_NO[_k%20];_k+=1
+    if m['k'].upper()=='POLUS':ob=[o for o in ob if o['t']!='ARCANACHEST']   # 12/25 제이: Polus 아르카나 상자는 맵에 없음
+    _nn=[o for o in ob if not o.get('i') and o['t'] not in('CFF','Coffin','COFFIN_LYCA')]
+    _ord=[];[_ord.append(o.get('n','')) for o in _nn if o.get('n','') not in _ord]
+    for o in ob:o.pop('_no',None)
+    _leg=[]
+    for _n in _ord:   # 같은 이름끼리 번호 이어서 (발판 ①~⑤)
+        _a=_k
+        for o in _nn:
+            if o.get('n','')==_n:o['_no']=_NO[_k%20];_k+=1
+        _leg.append(f'{_NO[_a%20]}{"~"+_NO[(_k-1)%20] if _k-1>_a else ""} {esc(_n)}')
+    if _leg:how+=' · '+' · '.join(_leg)
     grp={}
     for o in ob:
         if m.get('ins') and o['xm']==0 and o['ym']==0:continue   # 시작 칸 = 아래 확대 지도
@@ -1041,7 +1049,7 @@ def _mcard(m):
         n=len(os_)
         for i,o in enumerate(os_):
             dx=(i-(n-1)/2)*22
-            img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<i class="bdot"></i>' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else f'<i class="bno">{o["_no"]}</i>')
+            img=f'<img src="{o["i"]}" alt="">' if o.get('i') else ('<i class="bcofi">⚰️</i>' if o['t'] in('CFF','Coffin','COFFIN_LYCA') else f'<i class="bno">{o["_no"]}</i>')
             ch=''
             pop=f' data-pop="{o["t"]}"' if o['t'] in items else ''
             cof=' bcof' if o['t'] in('CFF','Coffin') else ' brel' if o['t'].startswith('RELIC_') else ''
