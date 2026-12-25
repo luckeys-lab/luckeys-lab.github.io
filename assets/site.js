@@ -382,8 +382,8 @@
     var d=bk?n-bk.n:(n>=10?n:0),i=bkb.querySelector('b');i.textContent=d?(d>0?'+'+d:d):'';bkb.title=d?'🔖 저장한 뒤로 체크가 바뀌었어요 · 다시 저장':'🔖 내 체크 저장 · 불러오기'};
   // 💰 12/21 제이: 캐릭터 구입 체크 (사야 하는 캐릭터만 · ll_buy · 세이브 BoughtCharacters 도 산 걸로)
   (function(){var K='ll_buy';function get(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
-    function has(id){if(get()[id])return true;try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&((X.bc&&X.bc.indexOf(id)>=0)||(X.oc&&X.oc.indexOf(id)>=0)))}catch(e){return false}}
-    function set(id,v){var b=get();if(v)b[id]=1;else delete b[id];try{localStorage.setItem(K,JSON.stringify(b))}catch(e){}[].forEach.call(document.querySelectorAll('[data-buy="'+id+'"]'),function(x){if(x.type==='checkbox')x.checked=v;x.classList&&x.classList.toggle('on',v)})}
+    function has(id){var g=get();if(id in g)return !!g[id];/* 12/25 제이: 손으로 누른 게 세이브보다 우선 (0 = 안 샀음) */try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&((X.bc&&X.bc.indexOf(id)>=0)||(X.oc&&X.oc.indexOf(id)>=0)))}catch(e){return false}}
+    function set(id,v){var b=get();b[id]=v?1:0;try{localStorage.setItem(K,JSON.stringify(b))}catch(e){}[].forEach.call(document.querySelectorAll('[data-buy="'+id+'"]'),function(x){if(x.type==='checkbox')x.checked=v;x.classList&&x.classList.toggle('on',v)})}
     var NBP=null;function nb(){return NBP||(NBP=fetch('/data/vs/buy.json').then(function(r){return r.json()}))}
     function ask(ids,anchor){nb().then(function(B){var id=null;String(ids).split(',').some(function(r){if(B.r[r]&&!has(B.r[r])){id=B.r[r];return true}});if(!id)return;
       var o=document.getElementById('buyask');if(o)o.remove();o=document.createElement('div');o.id='buyask';o.className='buyask';

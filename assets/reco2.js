@@ -19,7 +19,7 @@
 
   function calc(){
     S=LS('ll_chk',{});G=LS('ll_rgrp',{base:1});
-    var BUY=BR.buy||{},bought=function(id){try{if(JSON.parse(localStorage.getItem('ll_buy')||'{}')[id])return true;var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&((X.bc&&X.bc.indexOf(id)>=0)||(X.oc&&X.oc.indexOf(id)>=0)))}catch(e){return false}};
+    var BUY=BR.buy||{},bought=function(id){try{var g=JSON.parse(localStorage.getItem('ll_buy')||'{}');if(id in g)return !!g[id];var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&((X.bc&&X.bc.indexOf(id)>=0)||(X.oc&&X.oc.indexOf(id)>=0)))}catch(e){return false}};
     var NOBUY=[];BR.chars.forEach(function(c){var id=c.c.split('~')[0];if(c.c.indexOf('~')<0&&BUY[id]&&ok(c.need)&&!bought(id))NOBUY.push(c)});   /* 💰 12/21 제이: 해금됐지만 안 산 캐릭터는 추천 X */
     var CH=BR.chars.filter(function(c){return c.c.indexOf('~')>0?c.need.every(has):ok(c.need)}).filter(function(c){var id=c.c.split('~')[0];return !BUY[id]||bought(id)})/* 12/21 유화: 스킨 = 캐릭터 + 스킨 해금 둘 다 */,own={};CH.forEach(function(c){own[c.c]=c});
     var ST=BR.stages.filter(function(x){return ok(x.need)}),stn={};ST.forEach(function(x){stn[x.s]=x.sn});
