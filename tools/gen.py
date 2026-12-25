@@ -57,6 +57,13 @@ def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab='',intro=None):
 <div class="cpw"><nav class="cpside" aria-label="DLC">{''.join(side)}</nav><div class="cpbody"{(' '+wrap) if wrap else ''}>{''.join(body)}</div></div></div>'''
 RSEN={'ms':'Legacy of the Moonspell','fs':'Tides of the Foscari','em':'Emergency Meeting','og':'Operation Guns','cv':'Ode to Castlevania','ed':'Emerald Diorama','ac':'Ante Chamber','bm':'Legacy of the Bloodmoon'}   # 12/25 제이: 스팀 DLC 이름 (PC는 스팀에서 DLC 켜고 끔)
 RSAPP={'ms':2230760,'fs':2313550,'em':2690330,'og':2887680,'cv':3210350,'ed':3451100,'ac':3929770,'bm':4781330}   # 12/25 제이: 카드 배경 = 스팀 DLC 배너 (홈 배너랑 같은 그림)
+def _mord(o):   # 12/25 제이: 지도 목록 순서 = 이벤트형(관 · 번호 핀 · 지도 유물) → 새 스킬 → 메탈리오 · 반지 맨 끝
+    t=o['t']
+    if t in('CFF','Coffin','COFFIN_LYCA'):return 0
+    if o.get('_no'):return 1
+    if t.startswith('RELIC_MAP'):return 2
+    if t in('LEFT','RIGHT','SILVER','GOLD'):return 9+('LEFT','RIGHT','SILVER','GOLD').index(t)
+    return 5
 def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
     od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
     return f'<div class="rsw{" rsbg" if k in RSAPP else ""}" data-grp="{k}"{(f' style="--rsbg:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{RSAPP[k]}/header.jpg)"') if k in RSAPP else ""}><span>🧭 <b>{lb} 추천</b>{(f'<em class="rsen">{RSEN[k]}</em>') if k in RSEN else ''}<small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어가요</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
@@ -1063,7 +1070,7 @@ def _mcard(m):
     if m.get('zones'):how='⭐ = 시작 · ①②③ = 구역 · 🔒 룰렛 N승 = 상인 룰렛에 N번 당첨되면 열리는 다리 · 맵이 위아래로 반복됨 · 가장자리 ↑↓숫자 = 그 기둥에서 맵이 그만큼 위/아래로 반복된 곳에 있음 (일시정지 지도와 같음)'
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}{('<p class="munl mzon">'+esc(m['zinfo'])+'</p>') if m.get('zinfo') else ''}{('<p class="mtip">'+link_names(_MTIP[m['k']])+'</p>') if m['k'] in _MTIP else ''}
 <div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
-{_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in ob)}{far}</ul></section>'''
+{_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in sorted(ob,key=_mord))}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
