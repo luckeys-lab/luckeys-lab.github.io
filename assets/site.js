@@ -419,18 +419,18 @@
     if(und){var ub=document.createElement('button');ub.type='button';ub.className='qchk qund';ub.textContent='↩ 한 번에 체크 되돌리기';bt.parentNode.insertBefore(ub,bt.nextSibling);
       ub.addEventListener('click',function(){if(!confirm('한 번에 체크하기 전 상태로 되돌릴까요?'))return;try{localStorage.setItem('ll_chk',localStorage.getItem('ll_chk_undo'));localStorage.removeItem('ll_chk_undo')}catch(e){}location.reload()})}
     bt.addEventListener('click',function(){fetch('/data/vs/quick.json?v='+VER).then(function(r){return r.json()}).then(function(Q){
-      var gs=Object.keys(Q.groups);var g=document.createElement('div');g.className='sguide';
+      var gs=Object.keys(Q.groups);/* 12/25 제이: 다시 누르면 해제 · 이미 다 체크된 묶음은 체크된 채로 열림 → 끄고 적용하면 그 묶음 해제 */var S1={};try{S1=JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(e){}var NW1={};(Q['new']||[]).forEach(function(k){NW1[k]=1});var FULL={};gs.forEach(function(k){var L=Q.groups[k].filter(function(c){return !NW1[c]});FULL[k]=L.length&&L.every(function(c){return S1[c]})});var g=document.createElement('div');g.className='sguide';
       g.innerHTML='<div class="sgc qbox"><button type="button" class="sgx" aria-label="닫기">✕</button><h3>⚡ 한 번에 체크</h3><p class="sub">이미 <b>다 깬 것</b>을 고르면 전부 체크됩니다 · 그다음 <b>안 깬 것만 체크 해제</b>하면 내 진행 상황과 같아집니다</p><div class="qgrid">'+
-        gs.map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(k==='base'?' checked':'')+'> '+Q.names[k]+' <small>'+Q.groups[k].length+'</small></label>'}).join('')+
-        '</div><div class="qopt"><label><input type="checkbox" id="qsec"> 🤫 비밀(수수께끼)도 포함</label><label><input type="checkbox" id="qnew"> 🆕 1.17 새 해금도 포함</label><p class="note">🔑 주문은 숨겨진 코드라 항상 빼고 체크합니다</p></div><button type="button" class="qgo">선택한 것 전부 체크</button></div>';
+        gs.map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(FULL[k]?' checked data-full="1"':'')+'> '+Q.names[k]+' <small>'+Q.groups[k].length+'</small></label>'}).join('')+
+        '</div><div class="qopt"><label><input type="checkbox" id="qsec"> 🤫 비밀(수수께끼)도 포함</label><label><input type="checkbox" id="qnew"> 🆕 1.17 새 해금도 포함</label><p class="note">🔑 주문은 숨겨진 코드라 항상 빼고 체크합니다</p></div><button type="button" class="qgo">✅ 적용 (켠 묶음 체크 · 끈 묶음 해제)</button></div>';
       document.body.appendChild(g);
       g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.sgx'))g.remove()});
-      g.querySelector('.qgo').addEventListener('click',function(){var sel=[].map.call(g.querySelectorAll('.qgrid input:checked'),function(i){return i.value});if(!sel.length){alert('하나 이상 골라 주세요');return}
+      g.querySelector('.qgo').addEventListener('click',function(){var sel=[].map.call(g.querySelectorAll('.qgrid input:checked'),function(i){return i.value}),off=[].filter.call(g.querySelectorAll('.qgrid input[data-full]'),function(i){return !i.checked}).map(function(i){return i.value});if(!sel.length&&!off.length){alert('하나 이상 골라 주세요');return}
         var sec=g.querySelector('#qsec').checked,nw=g.querySelector('#qnew').checked,NW={};Q['new'].forEach(function(k){NW[k]=1});
         var S={};try{S=JSON.parse(localStorage.getItem('ll_chk')||'{}');localStorage.setItem('ll_chk_undo',JSON.stringify(S))}catch(e){}
-        var n=0;sel.forEach(function(k){(Q.groups[k]||[]).concat(sec?(Q.sec[k]||[]):[]).forEach(function(c){if(!nw&&NW[c])return;if(!S[c]){S[c]=1;n++}})});
+        var n=0;sel.forEach(function(k){(Q.groups[k]||[]).concat(sec?(Q.sec[k]||[]):[]).forEach(function(c){if(!nw&&NW[c])return;if(!S[c]){S[c]=1;n++}})});var m=0;off.forEach(function(k){(Q.groups[k]||[]).concat(Q.sec[k]||[]).forEach(function(c){if(S[c]){delete S[c];m++}})});
         try{localStorage.setItem('ll_chk',JSON.stringify(S))}catch(e){}
-        alert('✅ '+n+'개를 체크했습니다\n이제 아직 안 깬 것만 체크를 해제해 주세요\n(잘못 눌렀으면 맨 위 ↩ 되돌리기)');location.reload()})})});})();
+        alert((n?'✅ '+n+'개를 체크했습니다\n이제 아직 안 깬 것만 체크를 해제해 주세요\n':'')+(m?'☐ '+m+'개를 해제했습니다\n💾 세이브를 다시 읽으면 깬 건 다시 체크돼요\n':'')+'(잘못 눌렀으면 맨 위 ↩ 되돌리기)');location.reload()})})});})();
   var rs=document.getElementById('dkReco');
   if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';rs.parentNode.insertBefore(bkb,rs.nextSibling);
     bkb.addEventListener('click',function(){bookmark()});setTimeout(bkBadge,0);document.addEventListener('llchk',function(){setTimeout(bkBadge,0)})}
