@@ -57,10 +57,20 @@ def cpage(icon,name,tabs,top='',wrap='',hide=(),xtab='',intro=None):
 <div class="cpw"><nav class="cpside" aria-label="DLC">{''.join(side)}</nav><div class="cpbody"{(' '+wrap) if wrap else ''}>{''.join(body)}</div></div></div>'''
 RSEN={'ms':'Legacy of the Moonspell','fs':'Tides of the Foscari','em':'Emergency Meeting','og':'Operation Guns','cv':'Ode to Castlevania','ed':'Emerald Diorama','ac':'Ante Chamber','bm':'Legacy of the Bloodmoon'}   # 12/25 제이: 스팀 DLC 이름 (PC는 스팀에서 DLC 켜고 끔)
 RSAPP={'ms':2230760,'fs':2313550,'em':2690330,'og':2887680,'cv':3210350,'ed':3451100,'ac':3929770,'bm':4781330}   # 12/25 제이: 카드 배경 = 스팀 DLC 배너 (홈 배너랑 같은 그림)
+def _mlist(ob,tiled):   # 12/25 제이: 같은 이름 번호 핀은 한 줄로 (①~⑤ 긴급사태 발판)
+    out=[];seen=set()
+    for o in sorted(ob,key=_mord):
+        if o.get('_no'):
+            n=o.get('n','')
+            if n in seen:continue
+            seen.add(n);g=[x['_no'] for x in ob if x.get('_no') and x.get('n','')==n]
+            out.append(f'<li><b class="bno">{g[0]}{"~"+g[-1] if len(g)>1 else ""}</b> {esc(n)}</li>');continue
+        out.append(_mrow(o,tiled))
+    return ''.join(out)
 def _mord(o):   # 12/25 제이: 지도 목록 순서 = 이벤트형(관 · 번호 핀 · 지도 유물) → 새 스킬 → 메탈리오 · 반지 맨 끝
     t=o['t']
     if t in('CFF','Coffin','COFFIN_LYCA'):return 0
-    if o.get('_no'):return 1
+    if o.get('_no') or t=='ARCANACHEST':return 1
     if t.startswith('RELIC_MAP'):return 2
     if t in('LEFT','RIGHT','SILVER','GOLD'):return 9+('LEFT','RIGHT','SILVER','GOLD').index(t)
     return 5
@@ -1036,7 +1046,8 @@ def _mcard(m):
     else:how=('반복 맵 · ⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 아이콘 = 실제 자리')
     if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천'
     _NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';_k=0   # 12/25 제이: 아이콘 없는 핀 = 번호 (뭐가 뭔지 구분) · 관 = 하이라이트만
-    if m['k'].upper()=='POLUS':ob=[o for o in ob if o['t']!='ARCANACHEST']   # 12/25 제이: Polus 아르카나 상자는 맵에 없음
+    for o in ob:
+        if o['t']=='ARCANACHEST' and not o.get('i'):o['i']='/assets/vs/i/BoxArcana.png'   # 12/25 제이: 번호 말고 보라 상자 아이콘 (게임 BoxArcana)
     _nn=[o for o in ob if not o.get('i') and o['t'] not in('CFF','Coffin','COFFIN_LYCA')]
     _ord=[];[_ord.append(o.get('n','')) for o in _nn if o.get('n','') not in _ord]
     for o in ob:o.pop('_no',None)
@@ -1070,7 +1081,7 @@ def _mcard(m):
     if m.get('zones'):how='⭐ = 시작 · ①②③ = 구역 · 🔒 룰렛 N승 = 상인 룰렛에 N번 당첨되면 열리는 다리 · 맵이 위아래로 반복됨 · 가장자리 ↑↓숫자 = 그 기둥에서 맵이 그만큼 위/아래로 반복된 곳에 있음 (일시정지 지도와 같음)'
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}{('<p class="munl mzon">'+esc(m['zinfo'])+'</p>') if m.get('zinfo') else ''}{('<p class="mtip">'+link_names(_MTIP[m['k']])+'</p>') if m['k'] in _MTIP else ''}
 <div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
-{_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{"".join(_mrow(o,m["tiled"]) for o in sorted(ob,key=_mord))}{far}</ul></section>'''
+{_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{_mlist(ob,m["tiled"])}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
