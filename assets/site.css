@@ -860,3 +860,7 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* 12/25 제이: 추천 스위치에 스팀 DLC 영어 이름 */
 .rsw .rsen{display:block;font-style:normal;font-size:.78em;color:#9aa0c8;letter-spacing:.02em;margin:1px 0 2px}
+/* 12/25 제이: 추천 스위치 카드 배경 = DLC 배너 (왼쪽 어둡게 → 글씨 또렷) */
+.rsw.rsbg{background-image:linear-gradient(90deg,#161a30 0%,#161a30 38%,rgba(22,26,48,.78) 62%,rgba(22,26,48,.35) 100%),var(--rsbg);background-size:cover;background-position:right center;background-repeat:no-repeat}
+@media (max-width:640px){.rsw.rsbg{background-image:linear-gradient(90deg,#161a30 0%,rgba(22,26,48,.9) 55%,rgba(22,26,48,.55) 100%),var(--rsbg)}}
+.rsw.rsbg{min-height:74px;border-style:solid;border-color:rgba(230,184,79,.45)}
