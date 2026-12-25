@@ -1045,6 +1045,8 @@ def _mcard(m):
     elif m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
     else:how=('반복 맵 · ⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 아이콘 = 실제 자리')
     if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천'
+    # 12/25 제이: 윗줄 범례 뺌 (아래 아이콘 목록이 범례) · 맵 고유 안내만 남김
+    _mspec=how if (m['k']=='FB_HIGHWAY' or m.get('road')) else (how.split(' · 달빛 15분',1)[1].join(['달빛 15분','']) if m['k']=='STAGEX' else '')
     _NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';_k=0   # 12/25 제이: 아이콘 없는 핀 = 번호 (뭐가 뭔지 구분) · 관 = 하이라이트만
     for o in ob:
         if o['t']=='ARCANACHEST' and not o.get('i'):o['i']='/assets/vs/i/BoxArcana.png'   # 12/25 제이: 번호 말고 보라 상자 아이콘 (게임 BoxArcana)
@@ -1081,7 +1083,7 @@ def _mcard(m):
     if m.get('zones'):how='⭐ = 시작 · ①②③ = 구역 · 🔒 룰렛 N승 = 상인 룰렛에 N번 당첨되면 열리는 다리 · 맵이 위아래로 반복됨 · 가장자리 ↑↓숫자 = 그 기둥에서 맵이 그만큼 위/아래로 반복된 곳에 있음 (일시정지 지도와 같음)'
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}{('<p class="munl mzon">'+esc(m['zinfo'])+'</p>') if m.get('zinfo') else ''}{('<p class="mtip">'+link_names(_MTIP[m['k']])+'</p>') if m['k'] in _MTIP else ''}
 <div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
-{_mins(m)}<p class="note">{how} · 소모품은 표시 안 함 · 아이콘을 누르면 설명 · ⛶ 크게 보기</p><ul class="mlist">{_mlist(ob,m["tiled"])}{far}</ul></section>'''
+{_mins(m)}{(f'<p class="note">{_mspec}</p>') if _mspec else ""}<ul class="mlist"><li class="mst">⭐ 시작</li>{_mlist(ob,m["tiled"])}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)
     return f'<p class="sub">{lb} 지도 {len(ms)}곳 · 게임 맵 데이터로 그림 · 아이콘을 누르면 설명</p><p class="secnav">{nav}</p>'+''.join(_mcard(m) for m in ms)
