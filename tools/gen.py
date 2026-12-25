@@ -65,7 +65,9 @@ def _mlist(ob,tiled):   # 12/25 제이: 같은 이름 번호 핀은 한 줄로 (
             if n in seen:continue
             seen.add(n);g=[x['_no'] for x in ob if x.get('_no') and x.get('n','')==n]
             out.append(f'<li><b class="bno">{g[0]}{"~"+g[-1] if len(g)>1 else ""}</b> {esc(n)}</li>');continue
-        out.append(_mrow(o,tiled))
+        k=('r',o.get('n',''),o.get('i'))   # 12/25 제이: 같은 이름·아이콘은 한 줄만 (라이케움 관 21개 · 매혹구 2개)
+        if k in seen:continue
+        seen.add(k);out.append(_mrow(o,tiled))
     return ''.join(out)
 def _mord(o):   # 12/25 제이: 지도 목록 순서 = 이벤트형(관 · 번호 핀 · 지도 유물) → 새 스킬 → 메탈리오 · 반지 맨 끝
     t=o['t']
