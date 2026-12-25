@@ -6,6 +6,7 @@ import json,pathlib,html,re,os
 R=pathlib.Path(__file__).resolve().parent.parent
 D=R/'data/vs'
 items=json.loads((D/'items.json').read_text(encoding='utf-8'))
+items['DW_FB_RAPIDPICK']={'n':'래피드 파이어','t':'아이템 · 🔫 작전 총기','d':'잠깐 동안 속도가 두 배, 쿨타임이 절반이 됩니다.','i':'/assets/vs/dlc/og/w_fb_rapidpickup.png','g':'og','nl':1,'u0':1,'hx':1}   # 12/25 제이: 줍는 래피드 파이어 (게임 안 이름표 FB_RAPIDFIRE = 단총이라 따로)
 # 디오라마 그림 (tools/proto/edimg.py → data/vs/ed/img.json)
 IMG=json.loads((D/'ed/img.json').read_text(encoding='utf-8'))
 for _k,_p in IMG['icons'].items():
@@ -142,7 +143,7 @@ def skillify(h,g='b'):   # 12/8 럭키: 해금 문구 안 스킬 이름 앞 아�
             if not kg and k.startswith('DW_'):continue
             if kg:m[v['n']]=k
             else:m.setdefault(v['n'],k)
-        if g=='og':m.update({'장벽':'DW_FB_BARRIER','수류탄':'DW_FB_GRENADE','래피드파이어':'DW_FB_RAPIDFIRE'})   # 12/25 제이: 줍는 아이템도 아이콘
+        if g=='og':m.update({'장벽':'DW_FB_BARRIER','수류탄':'DW_FB_GRENADE','래피드파이어':'DW_FB_RAPIDPICK'})   # 12/25 제이: 줍는 아이템도 아이콘
         if g=='ED':m.update({'스피릿 링':'ED_EME_MAGIC1','에메랄드 황홀감':'ED_EME_WAVE'})   # 12/21 제이: 해금 문구가 다른 이름으로 부름
         ns=sorted((n for n in m if len(n)>=2),key=len,reverse=True)
         _SKRX[g]=(m,re.compile(r'(<span class="pop[^>]*>.*?</span>|<[^>]+>)|('+'|'.join(map(re.escape,ns))+')') if ns else None)
