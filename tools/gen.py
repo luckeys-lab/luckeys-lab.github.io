@@ -290,7 +290,7 @@ DTIP['fs-FOSC10_BreakSeal1']=['👤 케이타 → 🔵 호수의 봉인 (요정�
 DTIP['fs-FOSC11_BreakSeal2']=['👤 마루토 → 🔵 심연의 봉인','<a class="mmap" href="/vs/map.html#m-foscari2" title="지도"><img src="/assets/vs/map/d/fs2.png" alt="Foscari 심연 지도" loading="lazy"><span class="mp hit" style="left:51.4%;top:73.6%">🔵</span><i>📍 Foscari 심연</i></a>']
 DTIP['fs-FOSC12_BreakSeal3']=['👤 엘리노어 → 🔵 추방자의 봉인','<a class="mmap" href="/vs/map.html#m-foscari2" title="지도"><img src="/assets/vs/map/d/fs2.png" alt="Foscari 심연 지도" loading="lazy"><span class="mp hit" style="left:35.2%;top:12.3%">🔵</span><i>📍 Foscari 심연</i></a>']
 DTIP['fs-FOSC19_Defeat6kHorror']=['📍 Foscari 심연 → ⏱ 일정 시간마다 떼로 나옴 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_rotghoul.png" alt="">부패 구울</a>']   # 12/24 제이: 봉인 상관없이 주기적으로 떼로 · 12/23: 게임 소스 웨이브 (0·1·5·6·9·10·13·23분)
-DTIP['fs-FOSC21_DefeatBossAbyss']=['📍 Foscari 심연 → 🔵 봉인 깨면 <a href="/vs/bestiary.html#fs">제네비</a> 등장 → 처치 · ❤️ 부활 챙겨 가기',DTIP['fs-FOSC11_BreakSeal2'][1]]   # 12/24 제이: 봉인석 깨지면서 제네비 나옴 → 이벤트 중 처치
+DTIP['fs-FOSC21_DefeatBossAbyss']=['📍 Foscari 심연 → 🔵 봉인 깨면 <a href="/vs/bestiary.html#fs">제네비</a> 등장 → 처치 · ❤️ 부활 챙겨 가기',DTIP['fs-FOSC11_BreakSeal2'][1].replace('>🔵</span>','><img class=\"ic\" src=\"/assets/vs/cv/boss_skull.png\" alt=\"\"></span>')]   # 12/24 제이: 봉인석 깨지면서 제네비 나옴 → 이벤트 중 처치
 DTIP['em-CHAL19_DefeatBoss25']=['⏱ 25분 스테이지 보스 · ❤️ 체력 = 내 레벨 비례 · ❄️ 빙결 · 묵주 안 통함 → 화력 갖추고 일찍 잡기']   # 12/24 제이: 40분 버텨도 못 잡음 · 25분 🟡 (줄 이름 DefeatBoss25)
 DTIP['og-FB_29_DefeatBoss']=['⏱ 25분 스테이지 보스']   # 12/25 소스 stageData FB_GALUGA 25분 BOSS_FB_TAKA
 _DISK=['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> → 시작에서 9시(왼쪽)로 한참(1분 반쯤) → 상인 <b>크산티아</b> → 디스크 구매 · 💰 <b>50,000골드</b> 모아서 가기 · 달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에']   # 12/25 제이: DLC 디스크 (조커 · 에메랄드)
@@ -299,7 +299,7 @@ _SAB='🔧 <span class="pop in" data-pop="DW_LEM_ACC_SABOTEUR"><img class="ic" s
 for _k in ['ac-LEM_EvolveInfernolatro','ac-LEM_EvolveFibonacci','ac-LEM_EvolveGrosMichel','ac-LEM_EvolveRichRocket']:DTIP[_k]=[_SAB]
 DTIP['ac-LEM_DefeatBoss']=['⏱ 25분 스테이지 보스 · 크림슨 하트']   # 12/25 제이
 DTIP['og-FB_10_Find__Coffin']=['🗺 지도로 관 위치 보면서 가기 → 가까워지면 천천히 · 지나치면 다시 시작','🧲 뒤로 못 가니까 자석 필수 · 진화한 펜신 파차 있으면 상인 빼고 다 끌어옴']   # 12/25 제이: 하이웨이 팁
-DTIP['og-FB_26_DefeatSpecial']=['⏱ 27분 경고 → 📍 네오 시티 북동쪽 건물 → 🔴 붉은 발판 밟기 → 빅 퍼즈','<a class="mmap" href="/vs/map.html#m-fb_galuga" title="지도"><img src="/assets/vs/map/d/og1.png" alt="네오 갈루가 지도" loading="lazy"><span class="mp hit" style="left:61.1%;top:15.3%">🔴</span><i>🔴 붉은 발판</i></a>']   # 12/25 제이: 빅 퍼즈 가는 길 · 발판 = 맵 데이터 BossPlateSpawn
+DTIP['og-FB_26_DefeatSpecial']=['⏱ 27분 경고 → 📍 네오 시티 북동쪽 건물 → 🔴 붉은 발판 밟기 → 💀 빅 퍼즈','<a class="mmap" href="/vs/map.html#m-fb_galuga" title="지도"><img src="/assets/vs/map/d/og1.png" alt="네오 갈루가 지도" loading="lazy"><span class="mp hit" style="left:61.1%;top:15.3%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""></span><i>🔴 붉은 발판</i></a>']   # 12/25 제이: 빅 퍼즈 가는 길 · 발판 = 맵 데이터 BossPlateSpawn
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
 DTIP['fs-FOSC22_FindMap_Foscari']=['📍 숨겨진 입구 안']   # 12/23 제이: 지도는 숨겨진 입구에
 DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt="">애벌레 새미</a>',
@@ -307,13 +307,23 @@ DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 
 DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
 
 # ⏱ 12/25 제이: 25분 보스 카드 (DLC 공통) · 줄의 "⏱ 25분 스테이지 보스"를 누르면 팝업 · 소스 stageData minute 25 bosses
-DTIP['bm-BMN21_DefeatBaal']=['<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">보스 <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_baalthasar.png" alt="">바알타사르</a> 처치']   # 12/25 제이: 우화집 아이콘
-DTIP['bm-BMN19_DefeatAllBosses','🟡 럭키 확인: 3마리 잡고 해금됨 (바알타사르는 19번에서 따로)']=['<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">한 판에 보스 다 잡기 → <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_ashtart.png" alt="">애쉬타트</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_sargon.png" alt="">사르곤</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_congregation.png" alt="">신도단</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_baalthasar.png" alt="">바알타사르</a>','🟡 럭키 확인: 3마리 잡고 해금됨 (바알타사르는 19번에서 따로)']
+DTIP['bm-BMN21_DefeatBaal']=['<span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span> 처치 · 📍 위치 🟡 확인 중']   # 12/26 제이: 보스 카드 · 지도 보스 = 해골
+DTIP['bm-BMN19_DefeatAllBosses']=['한 판에 보스 → <span class="pop b25c" data-pop="BOSS_BMN_BOSS_ASHTART"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>애쉬타트</b></span> · <span class="pop b25c" data-pop="BOSS_BMN_BOSS_SARGON"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>사르곤</b></span> · <span class="pop b25c" data-pop="BOSS_BMN_BOSS_CONGREGATION"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>신도단</b></span> · <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span>','🟡 럭키 확인: 3마리 잡고 해금됨 · 📍 위치 확인 중']
 _B25=[('ms-MOON16_DefeatBossRuins','ms','MS_OROCHIMARIO','문스펠산',''),('fs-FOSC20_DefeatBossLake','fs','FS_BOSS_AGAEA','Foscari 호수',''),
       ('em-CHAL19_DefeatBoss25','em','CHAL_ANIMEXXL','Polus 레플리카','🔥 화력 갖추고 일찍 잡기 · 🃏 아르카나 게임 킬러로 레벨 낮게 유지하면 체력도 낮아짐 🟡'),('og-FB_29_DefeatBoss','og','BOSS_FB_TAKA','갈루가 정글',''),
       ('ac-LEM_DefeatBoss','ac','LEM_BOSS_CRIMSONHEART','안테 챔버',''),('bm-BMN24_25MinuteBoss','bm','BMN_LAMASHTU','붉은 달 장원','')]
 _B25G={'ms':'🌙 문스펠','fs':'🌊 포스카리','em':'🚀 긴급회의','og':'🔫 작전 총기','ac':'🏛️ 안테 챔버','bm':'🌕 블러드문'}
 _DBE0=json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))
+
+for _e,_st in [('BMN_BOSS_ASHTART','붉은 달 장원'),('BMN_BOSS_SARGON','붉은 달 장원'),('BMN_BOSS_CONGREGATION','붉은 달 장원'),('BMN_BOSS_BAALTHASAR','붉은 달 장원')]:   # 12/26 제이: 블러드문 보스 카드
+    _b=next((b for G in _DBE0.values() for b in G if b['id']==_e),None)
+    if not _b:continue
+    _r=_b.get('res',{});_im=[]
+    if _r.get('Freeze',0)>=1:_im.append('❄️ 빙결')
+    if _r.get('Rosary'):_im.append('📿 묵주')
+    if _r.get('Debuffs'):_im.append('🌀 디버프')
+    if _r.get('Defang'):_im.append('🟡 무력화(Defang)')
+    items['BOSS_'+_e]={'n':_b['n'],'t':'💀 보스 · 🌕 블러드문','d':'','i':_b['i'],'b25':{'tm':'','st':_st,'hp':('내 레벨 × '+str(_b['hp'])) if _b.get('hpxlv') else '','im':_im,'tip':'','l':'/vs/bestiary.html#bm'}}
 for _k,_g,_e,_st,_tip in _B25:
     _b=next((b for G in _DBE0.values() for b in G if b['id']==_e),None)
     if not _b:continue
@@ -1078,7 +1088,8 @@ def _mcard(m):
     _mspec=how if (m['k']=='FB_HIGHWAY' or m.get('road')) else (how.split(' · 달빛 15분',1)[1].join(['달빛 15분','']) if m['k']=='STAGEX' else '')
     _NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';_k=0   # 12/25 제이: 아이콘 없는 핀 = 번호 (뭐가 뭔지 구분) · 관 = 하이라이트만
     for o in ob:
-        if o['t']=='ARCANACHEST' and not o.get('i'):o['i']='/assets/vs/i/BoxArcana.png'   # 12/25 제이: 번호 말고 보라 상자 아이콘 (게임 BoxArcana)
+        if o['t']=='ARCANACHEST' and not o.get('i'):o['i']='/assets/vs/i/BoxArcana.png'
+        if o['t']=='BossPlateSpawn' and not o.get('i'):o['i']='/assets/vs/cv/boss_skull.png'   # 12/26 제이: 지도 보스 = 해골   # 12/25 제이: 번호 말고 보라 상자 아이콘 (게임 BoxArcana)
     _nn=[o for o in ob if not o.get('i') and o['t'] not in('CFF','Coffin','COFFIN_LYCA')]
     _ord=[];[_ord.append(o.get('n','')) for o in _nn if o.get('n','') not in _ord]
     for o in ob:o.pop('_no',None)

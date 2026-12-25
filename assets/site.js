@@ -58,7 +58,7 @@
   function scsRow(it){return (it.scs&&it.scs.length)?'<tr><th>시작 캐릭터</th><td>'+it.scs.map(chip).join(' ')+'</td></tr>':''}
   function card(it,self){
     if(it.b25){var B=it.b25;   /* ⏱ 12/25 제이: 25분 보스 카드 */
-      return '<div class="b25k"><span class="ty">'+esc(it.t)+'</span><img class="b25i" src="'+it.i+'" alt=""><b class="b25n">'+esc(it.n)+'</b><div class="b25t">⏱ 25:00 등장</div><table class="evt">'+
+      return '<div class="b25k"><span class="ty">'+esc(it.t)+'</span><img class="b25i" src="'+it.i+'" alt=""><b class="b25n">'+esc(it.n)+'</b>'+(B.tm===''?'':'<div class="b25t">'+(B.tm||'⏱ 25:00 등장')+'</div>')+'<table class="evt">'+
         '<tr><th>📍 스테이지</th><td>'+esc(B.st)+'</td></tr>'+(B.hp?'<tr><th>❤️ 체력</th><td>'+esc(B.hp)+'</td></tr>':'')+(B.im.length?'<tr><th>🛡️ 안 통함</th><td>'+B.im.map(esc).join(' · ')+'</td></tr>':'')+(B.tip?'<tr><th>💡 공략</th><td>'+esc(B.tip)+'</td></tr>':'')+
         '</table><a class="go" href="'+B.l+'">우화집 →</a></div>'}
     var h='<span class="ty">'+esc(it.t)+'</span><b>'+(it.i?'<img class="ic big" src="'+it.i+'" alt="">':'')+esc(it.n)+'</b>'+(it.fn?'<div class="fn">'+esc(it.fn)+'</div>':'')+'<div class="dsc">'+lk(it.d,self)+'</div>';
