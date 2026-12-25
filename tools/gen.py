@@ -2259,7 +2259,7 @@ for _r,_w in [('ac-LEM_EvolveInfernolatro','LEM_INFERNO1'),('ac-LEM_EvolveFibona
     if _r in BRC['rows']:BRC['rows'][_r]['w']=[_w]   # 12/25 제이: 진화도 그 캐릭터로
 for _x in BRC['dx'].get('bm',[]):   # 12/26 제이: 블러드문 점검
     if _x['id']=='bm-BMN19_DefeatAllBosses':_x['ch']=[];_x['t']=re.sub(r'<span class="pop cchip"[^>]*>.*?<b>([^<]+)</b>.*?</span>',r'<b>\1</b>',_x['t'])   # 보스 이름 = 캐릭터 아님 · 1판부터
-    if _x['id']=='bm-BMN20_BreakStatue':_x['nd']=['bm-BMN18_Defeat6000Witches']   # 108번의 교독 (16번) 다음
+    if _x['id']=='bm-BMN20_BreakStatue':_x['nd']=['bm-BMN18_Defeat6000Witches'];_x['ch']=['JAMANJATO']   # 108번의 교독 (16번) 다음 · 12/26 제이: 자만 자토로
 for _r in ['bm-BMN11_GetFireBallToLevel6','bm-BMN12_GetFireWallToLevel6']:
     if _r in BRC['rows']:BRC['rows'][_r]['w']=[];BRC['rows'][_r]['ch']=['SARGON']   # 12/26 제이: 처음부터 안 나옴 = 사르곤 전용
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')

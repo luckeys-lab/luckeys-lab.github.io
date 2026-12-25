@@ -8,7 +8,7 @@
   var LS=function(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
   var SV=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
   var SHOWN=6,GI={base:'🧛',extra:'🧛',ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕',ed:'💎'},GN={base:'본편',extra:'본편 추가',ms:'문스펠',fs:'포스카리',em:'긴급회의',og:'작전 총기',cv:'캐슬바니아',ac:'안테 챔버',bm:'블러드문',ed:'에메랄드 디오라마'};
-  var BR,RB,ORD,IT,S,G,FOC=null,OPEN=LS('ll_r2open',{});
+  var BR,RB,ORD,IT,S,G,FOC=null,CHOPEN=false,OPEN=LS('ll_r2open',{});
   var has=function(k){return !!S[k]},ok=function(nd){return !nd||!nd.length||nd.some(has)},needOK=function(k){return RB[k]&&RB[k].need.every(function(g){return g.some(has)})};
   var ro=function(n){var c=n.charCodeAt(n.length-1)-0xAC00;return n+((c>=0&&c<11172&&c%28&&c%28!==8)?'으로':'로')};
   var cb=function(k){return String(k).split('~')[0]},fm=function(x){return !!(FOC&&x.who&&x.who.some(function(w){return cb(w)===FOC}))};   /* 12/21 유화: 스킨별 칩 → 캐릭터 하나로 합침 (스킨은 카드 위 🎭 줄) */
@@ -109,8 +109,8 @@
         c.L.splice(c.L.indexOf(x),1);c.L.splice(c.L.indexOf(y),0,x)});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
     L.sort(function(a,b){return ((b.box||b.clk?1:0)-(a.box||a.clk?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
     // 👤 추천 캐릭터
-    var cnt={};L.forEach(function(c){c.L.forEach(function(x){var sn={};(x.who||[]).forEach(function(w){w=cb(w);if(sn[w])return;sn[w]=1;cnt[w]=(cnt[w]||0)+1})})});
-    var chs=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(c){return {c:c,n:cnt[c],cn:(own[c]||{}).cn||c}});
+    var cnt={},mn={};L.forEach(function(c){c.L.forEach(function(x){var sn={},no=RB[x.id]?RB[x.id].n:999;(x.who||[]).forEach(function(w){w=cb(w);if(sn[w])return;sn[w]=1;cnt[w]=(cnt[w]||0)+1;mn[w]=Math.min(mn[w]==null?999:mn[w],no)})})});
+    var chs=Object.keys(cnt).sort(function(a,b){return (mn[a]-mn[b])||(cnt[b]-cnt[a])})   /* 12/26 제이: 진행 순서 (그 캐릭터로 하는 줄 번호 빠른 순) · 끝판 캐릭터가 맨 앞에 안 오게 */.map(function(c){return {c:c,n:cnt[c],cn:(own[c]||{}).cn||c}});
     return {L:L,chs:chs,own:own,nobuy:NOBUY}}
 
   function infoLines(){var h='';if(R&&R.nobuy&&R.nobuy.length)h+='<p class="r2n">💰 해금됐지만 아직 안 산 캐릭터 '+R.nobuy.length+'명 · '+R.nobuy.map(function(c){return esc(c.cn)}).join(' · ')+' → 사고 💰 구입 체크하면 추천에 들어갑니다</p>';if(!(G.base||G.extra))return h;
@@ -156,7 +156,12 @@
   function draw(re){if(re||!R)R=calc();var h='';
     h+='<div class="r2top"><span class="r2tt">🧭 추천 해금</span><button type="button" class="r2re" title="체크 반영해서 다시 계산">🔄</button><a class="r2help" href="/vs/howto.html" title="사용법">❓</a>'+(OPT.close?'<button type="button" class="r2x" title="닫기">✕</button>':'')+'</div>';
     if(FOC&&!R.chs.some(function(c){return c.c===FOC}))FOC=null;
-    if(R.chs.length)h+='<div class="r2ch">👤 추천 캐릭터 '+R.chs.map(function(c){var k=ckey(c.c),it=IT&&IT[k];return '<button type="button" class="r2c'+(FOC===c.c?' on':'')+'" data-c="'+c.c+'">'+(it&&it.i?'<img src="'+it.i+'" alt="">':'')+esc(it?it.n:c.cn)+' <b>'+c.n+'</b></button>'}).join('')+'</div>';
+    if(R.chs.length){   /* 12/26 제이: 캐릭터 고르기 = 눌러서 펼치는 목록 · 안 골랐으면 반짝 · 고르면 강조 */
+      var cinfo=function(c){var k=ckey(c.c),it=IT&&IT[k];return {i:it&&it.i,n:it?it.n:c.cn}},sel=R.chs.filter(function(c){return c.c===FOC})[0],bt;
+      if(sel){var si=cinfo(sel);bt='<button type="button" class="r2cs on">'+(si.i?'<img src="'+si.i+'" alt="">':'')+'<span><b>'+esc(si.n)+'</b>로 하는 줄만 보는 중</span><i>'+(CHOPEN?'▴':'▾')+'</i></button>'}
+      else if(R.chs.length>1)bt='<button type="button" class="r2cs need">👤 <span>이번 판 캐릭터 고르기 <small>('+R.chs.length+'명)</small></span><i>'+(CHOPEN?'▴':'▾')+'</i></button>';
+      else bt='<button type="button" class="r2cs">👤 <span>추천 캐릭터 <small>(1명)</small></span><i>'+(CHOPEN?'▴':'▾')+'</i></button>';
+      h+='<div class="r2ch">'+bt+(CHOPEN?'<div class="r2cl"><button type="button" class="r2c'+(sel?'':' on')+'" data-c="">📋 전체 보기'+(sel?'':' <em>✔</em>')+'</button>'+R.chs.map(function(c){var ci=cinfo(c),on=FOC===c.c;return '<button type="button" class="r2c'+(on?' on':'')+'" data-c="'+c.c+'">'+(ci.i?'<img src="'+ci.i+'" alt="">':'')+'<span>'+esc(ci.n)+'</span> <b>'+c.n+'</b>'+(on?' <em>✔</em>':'')+'</button>'}).join('')+'</div>':'')+'</div>'}
     if(FOC)h+=skinLine();
     h+=infoLines();
     if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
@@ -176,7 +181,8 @@
     if(e.target.closest('.pop'))return;
     if(e.target.closest('.r2x')){OPT.close&&OPT.close();return}
     if(t=e.target.closest('.r2re')){draw(1);return}
-    if(t=e.target.closest('.r2c')){FOC=FOC===t.dataset.c?null:t.dataset.c;try{localStorage.setItem('ll_r2foc',FOC||'')}catch(_){}draw();return}
+    if(e.target.closest('.r2cs')){CHOPEN=!CHOPEN;draw();return}
+    if(t=e.target.closest('.r2c')){FOC=t.dataset.c||null;CHOPEN=false;try{localStorage.setItem('ll_r2foc',FOC||'')}catch(_){}draw();return}
     if(t=e.target.closest('.r2more')){var k=t.dataset.o;OPEN[k]=OPEN[k]===1?0:1;SV('ll_r2open',OPEN);draw();return}
     if(t=e.target.closest('.r2l')){var k2='ln|'+t.dataset.l;OPEN[k2]=OPEN[k2]===1?0:1;SV('ll_r2open',OPEN);draw();return}});
   root.addEventListener('toggle',function(e){var d=e.target;if(d.classList&&d.classList.contains('r2box')){OPEN[d.dataset.o]=d.open?1:0;SV('ll_r2open',OPEN)}},true);   // 접고 편 상태 기억
