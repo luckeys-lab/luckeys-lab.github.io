@@ -164,6 +164,7 @@ def skillify(h,g='b'):   # 12/8 럭키: 해금 문구 안 스킬 이름 앞 아�
             if not kg and k.startswith('DW_'):continue
             if kg:m[v['n']]=k
             else:m.setdefault(v['n'],k)
+        if g=='ac':m.update({'리치 로켓':'DW_LEM_PLANETS1'})   # 12/25 제이: 오역 이름도 아이콘
         if g=='og':m.update({'장벽':'DW_FB_BARRIER','수류탄':'DW_FB_GRENADE','래피드파이어':'DW_FB_RAPIDPICK','불의 무기':'DW_FB_FIREARM','칼날 석궁':'DW_FB_BLADECROSSBOW','메탈 크로우':'DW_FB_METALCLAW'})   # 12/25 제이: 오역 이름도 아이콘   # 12/25 제이: 줍는 아이템도 아이콘
         if g=='ED':m.update({'스피릿 링':'ED_EME_MAGIC1','에메랄드 황홀감':'ED_EME_WAVE'})   # 12/21 제이: 해금 문구가 다른 이름으로 부름
         ns=sorted((n for n in m if len(n)>=2),key=len,reverse=True)
@@ -194,7 +195,7 @@ def _chipify0(h,g='b'):
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
-OYEOK_N={('sec','tp_draculamega'):[('전능을 증명하세요','드라큘라로 한 판에 적 10만 처치 (한글 문구가 올록스 메가 비밀과 똑같이 들어가 있음)')],('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','TrioChallenge'):[('시코바를 처치','시코바는 장애물 코스 경주로 이기기 (영어 원문: Beat Cicova at the obstacle course)')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')],('og',12):[('불의 무기','총기')]}
+OYEOK_N={('sec','tp_draculamega'):[('전능을 증명하세요','드라큘라로 한 판에 적 10만 처치 (한글 문구가 올록스 메가 비밀과 똑같이 들어가 있음)')],('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','TrioChallenge'):[('시코바를 처치','시코바는 장애물 코스 경주로 이기기 (영어 원문: Beat Cicova at the obstacle course)')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')],('og',12):[('불의 무기','총기')],('ac',9):[('리치 로켓','천체 부스터')],('ac',10):[('리치 로켓','천체 부스터')]}
 def oyeok(g,n,L=None):
     L=L or OYEOK_N.get((g,n))
     if not L:return ''
@@ -293,6 +294,7 @@ DTIP['em-CHAL19_DefeatBoss25']=['⏱ 25분 스테이지 보스 · ❤️ 체력 
 DTIP['og-FB_29_DefeatBoss']=['⏱ 25분 스테이지 보스']   # 12/25 소스 stageData FB_GALUGA 25분 BOSS_FB_TAKA
 _DISK=['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> → 시작에서 9시(왼쪽)로 한참(1분 반쯤) → 상인 <b>크산티아</b> → 디스크 구매 · 💰 <b>50,000골드</b> 모아서 가기 · 달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에']   # 12/25 제이: DLC 디스크 (조커 · 에메랄드)
 DTIP['ac-LEM_FindJokerDisc']=list(_DISK)
+DTIP['ac-LEM_DefeatBoss']='⏱ 25분 스테이지 보스 · 크림슨 하트'   # 12/25 제이
 DTIP['og-FB_10_Find__Coffin']=['🗺 지도로 관 위치 보면서 가기 → 가까워지면 천천히 · 지나치면 다시 시작','🧲 뒤로 못 가니까 자석 필수 · 진화한 펜신 파차 있으면 상인 빼고 다 끌어옴']   # 12/25 제이: 하이웨이 팁
 DTIP['og-FB_26_DefeatSpecial']=['⏱ 27분 경고 → 📍 네오 시티 북동쪽 건물 → 🔴 붉은 발판 밟기 → 빅 퍼즈','<a class="mmap" href="/vs/map.html#m-fb_galuga" title="지도"><img src="/assets/vs/map/d/og1.png" alt="네오 갈루가 지도" loading="lazy"><span class="mp hit" style="left:61.1%;top:15.3%">🔴</span><i>🔴 붉은 발판</i></a>']   # 12/25 제이: 빅 퍼즈 가는 길 · 발판 = 맵 데이터 BossPlateSpawn
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
@@ -1981,6 +1983,7 @@ def _akw(u):
         if any(n in r for r in rs for n in ns):return w
     return 1
 BRC={'rows':{},'chars':[],'stages':[],'invk':'b-ObtainGraciasMirror','lock':{k:v for k,v in LMAP.items() if not k.startswith(('CH_','ED_'))},'cum':[]}
+BRC['selfch']=['LEM_INFERNO1','LEM_FIBONACCI1','LEM_BANANA1','LEM_PLANETS1']   # 12/25 제이: 안테 챔버 무기 = 그 캐릭터(짐보→카니오→치코트→페르케오) 시작 무기 · 필드 아님
 for u in BU:   # 유물도 "이걸 주는 해금"을 체크해야 있는 것 (예: 레벨 50 조건의 란도마조)
     for r in u['reward']:
         p,_,nm=r.partition(' ')
@@ -2229,6 +2232,8 @@ BRC['buy']=_BUY;(D/'buy.json').write_text(json.dumps(_BUYJ,ensure_ascii=False,se
 for _g,_xs in BRC['dx'].items():   # 12/23 제이: 누적 줄도 보상 캐릭터를 조건으로 걸면 안 뜸 (포스카리 새미 6000)
     for _x in _xs:
         if _x.get('ch') and set(_x['ch'])<=_own.get(_x['id'],set()):_x['ch']=[]
+for _r,_w in [('ac-LEM_EvolveInfernolatro','LEM_INFERNO1'),('ac-LEM_EvolveFibonacci','LEM_FIBONACCI1'),('ac-LEM_EvolveGrosMichel','LEM_BANANA1'),('ac-LEM_EvolveRichRocket','LEM_PLANETS1')]:
+    if _r in BRC['rows']:BRC['rows'][_r]['w']=[_w]   # 12/25 제이: 진화도 그 캐릭터로
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
