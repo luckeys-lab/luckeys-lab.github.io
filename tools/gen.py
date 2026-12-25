@@ -308,7 +308,7 @@ DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class
 
 # ⏱ 12/25 제이: 25분 보스 카드 (DLC 공통) · 줄의 "⏱ 25분 스테이지 보스"를 누르면 팝업 · 소스 stageData minute 25 bosses
 DTIP['bm-BMN21_DefeatBaal']=['<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">보스 <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_baalthasar.png" alt="">바알타사르</a> 처치']   # 12/25 제이: 우화집 아이콘
-DTIP['bm-BMN19_DefeatAllBosses']=['<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">한 판에 보스 4마리 → <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_ashtart.png" alt="">애쉬타트</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_sargon.png" alt="">사르곤</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_congregation.png" alt="">신도단</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_baalthasar.png" alt="">바알타사르</a>']
+DTIP['bm-BMN19_DefeatAllBosses','🟡 럭키 확인: 3마리 잡고 해금됨 (바알타사르는 19번에서 따로)']=['<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">한 판에 보스 다 잡기 → <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_ashtart.png" alt="">애쉬타트</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_sargon.png" alt="">사르곤</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_congregation.png" alt="">신도단</a> · <a href="/vs/bestiary.html#bm"><img class="ic" src="/assets/vs/bm/e/bmn_boss_baalthasar.png" alt="">바알타사르</a>','🟡 럭키 확인: 3마리 잡고 해금됨 (바알타사르는 19번에서 따로)']
 _B25=[('ms-MOON16_DefeatBossRuins','ms','MS_OROCHIMARIO','문스펠산',''),('fs-FOSC20_DefeatBossLake','fs','FS_BOSS_AGAEA','Foscari 호수',''),
       ('em-CHAL19_DefeatBoss25','em','CHAL_ANIMEXXL','Polus 레플리카','🔥 화력 갖추고 일찍 잡기 · 🃏 아르카나 게임 킬러로 레벨 낮게 유지하면 체력도 낮아짐 🟡'),('og-FB_29_DefeatBoss','og','BOSS_FB_TAKA','갈루가 정글',''),
       ('ac-LEM_DefeatBoss','ac','LEM_BOSS_CRIMSONHEART','안테 챔버',''),('bm-BMN24_25MinuteBoss','bm','BMN_LAMASHTU','붉은 달 장원','')]
@@ -2257,6 +2257,11 @@ for _g,_xs in BRC['dx'].items():   # 12/23 제이: 누적 줄도 보상 캐릭�
         if _x.get('ch') and set(_x['ch'])<=_own.get(_x['id'],set()):_x['ch']=[]
 for _r,_w in [('ac-LEM_EvolveInfernolatro','LEM_INFERNO1'),('ac-LEM_EvolveFibonacci','LEM_FIBONACCI1'),('ac-LEM_EvolveGrosMichel','LEM_BANANA1'),('ac-LEM_EvolveRichRocket','LEM_PLANETS1'),('bm-BMN17_EvolveScreamsOfTheVoi','BMN006_SCREAM1')]:
     if _r in BRC['rows']:BRC['rows'][_r]['w']=[_w]   # 12/25 제이: 진화도 그 캐릭터로
+for _x in BRC['dx'].get('bm',[]):   # 12/26 제이: 블러드문 점검
+    if _x['id']=='bm-BMN19_DefeatAllBosses':_x['ch']=[];_x['t']=re.sub(r'<span class="pop cchip"[^>]*>.*?<b>([^<]+)</b>.*?</span>',r'<b>\1</b>',_x['t'])   # 보스 이름 = 캐릭터 아님 · 1판부터
+    if _x['id']=='bm-BMN20_BreakStatue':_x['nd']=['bm-BMN18_Defeat6000Witches']   # 108번의 교독 (16번) 다음
+for _r in ['bm-BMN11_GetFireBallToLevel6','bm-BMN12_GetFireWallToLevel6']:
+    if _r in BRC['rows']:BRC['rows'][_r]['w']=[];BRC['rows'][_r]['ch']=['SARGON']   # 12/26 제이: 처음부터 안 나옴 = 사르곤 전용
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
