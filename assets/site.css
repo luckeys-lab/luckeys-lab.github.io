@@ -870,3 +870,12 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 /* 12/25 제이: 아래 목록 = 범례 · 번호 크게 한 줄로 */
 .mlist li b.bno{display:inline;font-size:16px;font-weight:900;color:var(--gold);margin-right:2px}
 .mlist li.mst{font-weight:700}
+
+/* ⏱ 12/25 제이: 25분 보스 카드 */
+.pop.b25c{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid #c8a24a;border-radius:999px;background:linear-gradient(90deg,rgba(200,40,40,.25),rgba(200,162,74,.18));color:#ffd98a;cursor:pointer}
+.pop.b25c b{color:#fff}
+.b25k{text-align:center}.b25k .ty{display:block;text-align:left}
+.b25i{display:block;margin:6px auto 2px;max-width:140px;max-height:140px;image-rendering:pixelated;filter:drop-shadow(0 0 10px rgba(255,60,60,.55))}
+.b25n{display:block;font-size:1.25em;color:#ffd98a;letter-spacing:.02em}
+.b25t{display:inline-block;margin:4px 0 8px;padding:2px 10px;border-radius:999px;background:#7a1d1d;color:#fff;font-weight:700;font-size:.9em}
+.b25k .evt{text-align:left}

@@ -302,6 +302,24 @@ DTIP['fs-FOSC22_FindMap_Foscari']=['📍 숨겨진 입구 안']   # 12/23 제이
 DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 → <a href="/vs/bestiary.html#fs"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt="">애벌레 새미</a>',
  '<a class="mmap" href="/vs/map.html#m-foscari" title="지도"><img src="/assets/vs/map/d/fs1.png" alt="Foscari 호수 지도" loading="lazy"><span class="mp hit" style="left:87.4%;top:32.1%"><img class="ic" src="/assets/vs/fs/e/fs_cake.png" alt=""></span><i>📍 Foscari 호수</i></a>']   # 12/23 제이 블로그 지도 보고 자리 찍음
 DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
+
+# ⏱ 12/25 제이: 25분 보스 카드 (DLC 공통) · 줄의 "⏱ 25분 스테이지 보스"를 누르면 팝업 · 소스 stageData minute 25 bosses
+_B25=[('ms-MOON16_DefeatBossRuins','ms','MS_OROCHIMARIO','문스펠산',''),('fs-FOSC20_DefeatBossLake','fs','FS_BOSS_AGAEA','Foscari 호수',''),
+      ('em-CHAL19_DefeatBoss25','em','CHAL_ANIMEXXL','Polus 레플리카','🔥 화력 갖추고 일찍 잡기 · 🃏 아르카나 게임 킬러로 레벨 낮게 유지하면 체력도 낮아짐 🟡'),('og-FB_29_DefeatBoss','og','BOSS_FB_TAKA','갈루가 정글',''),
+      ('ac-LEM_DefeatBoss','ac','LEM_BOSS_CRIMSONHEART','안테 챔버',''),('bm-BMN24_25MinuteBoss','bm','BMN_LAMASHTU','붉은 달 장원','')]
+_B25G={'ms':'🌙 문스펠','fs':'🌊 포스카리','em':'🚀 긴급회의','og':'🔫 작전 총기','ac':'🏛️ 안테 챔버','bm':'🌕 블러드문'}
+_DBE0=json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))
+for _k,_g,_e,_st,_tip in _B25:
+    _b=next((b for G in _DBE0.values() for b in G if b['id']==_e),None)
+    if not _b:continue
+    _r=_b.get('res',{});_im=[]
+    if _r.get('Freeze',0)>=1:_im.append('❄️ 빙결')
+    if _r.get('Rosary'):_im.append('📿 묵주')
+    if _r.get('Debuffs'):_im.append('🌀 디버프')
+    if _r.get('Defang'):_im.append('🟡 무력화(Defang)')
+    items['B25_'+_e]={'n':_b['n'],'t':'⏱ 25분 보스 · '+_B25G[_g],'d':'','i':_b['i'],'b25':{'st':_st,'hp':('내 레벨 × '+str(_b['hp'])) if _b.get('hpxlv') else '','im':_im,'tip':_tip,'l':'/vs/bestiary.html#'+_g}}
+    _old=[x for x in (DTIP.get(_k) or []) if '25분' not in x] if isinstance(DTIP.get(_k),list) else []
+    DTIP[_k]=['<span class="pop b25c" data-pop="B25_'+_e+'"><img class="ic" src="'+_b['i']+'" alt="">⏱ 25분 보스 · <b>'+_b['n']+'</b></span>']+_old
 # 12/16 제이: 캐슬 98~102 "라인 전부 진화" = 누적 · 라인별 재료 → 진화 + 체크 목록 (세이브 = CollectedWeapons · 키 ev:진화무기)
 _LNM=json.loads((D/'dlc/dx_meta.json').read_text(encoding='utf-8'))['line']
 _LNB={'cv-TP_Selector_CoatOfArms':['WHIP','AXE','CROSS','KNIFE','HOLYWATER','HOLYBOOK','DIAMOND','LIGHTNING']}   # 16 = 본편 8 + 캐슬 8 (영문 "all 16 vampire killing tool lines")

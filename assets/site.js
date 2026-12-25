@@ -57,6 +57,10 @@
   function evRows(w){var x=ITEMS&&ITEMS[w];if(!x||!x.ev)return '';var DE={ms:'🌙',fs:'🌊',em:'🚀',og:'🔫',cv:'🦇',ac:'🏛️',bm:'🌕'};return x.ev.filter(function(r){return !r[2]||hasG(r[2])}).map(function(r){return '<div class="er">'+(r[2]?DE[r[2]]+' ':'')+r[0].map(chip).join(' + ')+' = '+chip(r[1])+'</div>'}).join('')}
   function scsRow(it){return (it.scs&&it.scs.length)?'<tr><th>시작 캐릭터</th><td>'+it.scs.map(chip).join(' ')+'</td></tr>':''}
   function card(it,self){
+    if(it.b25){var B=it.b25;   /* ⏱ 12/25 제이: 25분 보스 카드 */
+      return '<div class="b25k"><span class="ty">'+esc(it.t)+'</span><img class="b25i" src="'+it.i+'" alt=""><b class="b25n">'+esc(it.n)+'</b><div class="b25t">⏱ 25:00 등장</div><table class="evt">'+
+        '<tr><th>📍 스테이지</th><td>'+esc(B.st)+'</td></tr>'+(B.hp?'<tr><th>❤️ 체력</th><td>'+esc(B.hp)+'</td></tr>':'')+(B.im.length?'<tr><th>🛡️ 안 통함</th><td>'+B.im.map(esc).join(' · ')+'</td></tr>':'')+(B.tip?'<tr><th>💡 공략</th><td>'+esc(B.tip)+'</td></tr>':'')+
+        '</table><a class="go" href="'+B.l+'">우화집 →</a></div>'}
     var h='<span class="ty">'+esc(it.t)+'</span><b>'+(it.i?'<img class="ic big" src="'+it.i+'" alt="">':'')+esc(it.n)+'</b>'+(it.fn?'<div class="fn">'+esc(it.fn)+'</div>':'')+'<div class="dsc">'+lk(it.d,self)+'</div>';
     if(it.cbx){   // 12/9 제이: 캐슬 지도 보스 = 드랍템 · 해금만
       var cb=it.cbx,t='',dl=(cb.dr||[]).filter(function(k){return ITEMS[k]});
