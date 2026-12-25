@@ -180,7 +180,7 @@ def skillify(h,g='b'):   # 12/8 럭키: 해금 문구 안 스킬 이름 앞 아�
         if h[mm.end():mm.end()+4]==' 아르카':return mm.group(0)   # 아르카나 이름 (게임 킬러 아르카…)
         k=m[mm.group(2)];return f'<span class="pop" data-pop="{k}"><img class="ic" src="{items[k]["i"]}" alt="">{mm.group(2)}</span>'
     return rx.sub(f,h)
-_BOSSTXT={'한 번의 플레이에서 애쉬타르, 사르곤, 신도단, 바알 처치하기.': '한 번의 플레이에서 <span class="pop b25c" data-pop="BOSS_BMN_BOSS_ASHTART"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>애쉬타르</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_SARGON"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>사르곤</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_CONGREGATION"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>신도단</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알</b></span> 처치하기.', '붉은 달 장원에서 바알타사르 처치하기.': '붉은 달 장원에서 <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span> 처치하기.'}   # 12/26 제이: 블러드문 17·19 · 보스 이름 → 💀 보스 카드
+_BOSSTXT={'자만 자토스를 6000마리 처치하기.':'<span class="pop" data-pop="MOB_BMN_JAMAN_JATO"><img class="ic" src="/assets/vs/bm/e/bmn_jaman_jato.png" alt="">자만 자토스</span>를 6000마리 처치하기.','한 번의 플레이에서 애쉬타르, 사르곤, 신도단, 바알 처치하기.': '한 번의 플레이에서 <span class="pop b25c" data-pop="BOSS_BMN_BOSS_ASHTART"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>애쉬타르</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_SARGON"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>사르곤</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_CONGREGATION"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>신도단</b></span>, <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알</b></span> 처치하기.', '붉은 달 장원에서 바알타사르 처치하기.': '붉은 달 장원에서 <span class="pop b25c" data-pop="BOSS_BMN_BOSS_BAALTHASAR"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>바알타사르</b></span> 처치하기.'}   # 12/26 제이: 블러드문 17·19 · 보스 이름 → 💀 보스 카드
 def chipify(h,g='b'):
     """h = 이미 esc 된 글 (태그 안은 안 건드림) · 낱말 중간은 건너뜀"""
     if h in _BOSSTXT:return _BOSSTXT[h]   # 12/26 제이: 문장 속 보스 = 보스 카드
@@ -193,6 +193,7 @@ def _chipify0(h,g='b'):
         st=mm.start();prev=h[st-1] if st else ''
         nx=h[mm.end():mm.end()+2]
         if ' ' not in mm.group(2) and nx[:1]==' ' and '가'<=nx[1:2]<='힣':return mm.group(0)   # 짧은 이름 + 띄고 낱말 = 다른 이름의 일부 (윈드 채찍 ≠ 캐릭터 윈드)
+        if '가'<=nx[:1]<='힣' and nx[:1] not in '을를이가은는와과로으의에도만랑께':return mm.group(0)   # 12/26 제이: 이름 뒤에 낱말이 붙음 = 다른 낱말 (자만 자토+스 · 아르카+나 · 가면+무도회)
         return mm.group(0) if '가'<=prev<='힣' else chip(m[mm.group(2)])
     return rx.sub(f,h)
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
@@ -317,6 +318,7 @@ _B25=[('ms-MOON16_DefeatBossRuins','ms','MS_OROCHIMARIO','문스펠산',''),('fs
 _B25G={'ms':'🌙 문스펠','fs':'🌊 포스카리','em':'🚀 긴급회의','og':'🔫 작전 총기','ac':'🏛️ 안테 챔버','bm':'🌕 블러드문'}
 _DBE0=json.loads((D/'dlc/bestiary.json').read_text(encoding='utf-8'))
 
+items['MOB_BMN_JAMAN_JATO']={'n':'자만 자토','t':'👾 몹 · 🌕 블러드문','d':'','i':'/assets/vs/bm/e/bmn_jaman_jato.png','b25':{'tm':'','st':'붉은 달 장원 · 맵 전체에 떼로','hp':'','im':[],'tip':'순찰 · 떼 형태도 같이 셈','l':'/vs/bestiary.html#bm'}}   # 12/26 제이: 16번 자만 자토스 = 몹
 for _e,_st in [('BMN_BOSS_ASHTART','붉은 달 장원'),('BMN_BOSS_SARGON','붉은 달 장원'),('BMN_BOSS_CONGREGATION','붉은 달 장원'),('BMN_BOSS_BAALTHASAR','붉은 달 장원')]:   # 12/26 제이: 블러드문 보스 카드
     _b=next((b for G in _DBE0.values() for b in G if b['id']==_e),None)
     if not _b:continue
