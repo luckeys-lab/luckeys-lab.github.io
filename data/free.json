@@ -1,7 +1,17 @@
 {
  "_about": "🎁 이번주 무료게임 카드 · 시간은 UTC(Z) · 페이지 JS가 지금 시각으로 '지금 무료 / 곧 무료 / 지난 무료' 자동 분류 · 매주 금요일 아침 예약 작업이 갱신 · 출처 = 각 스토어 공식(에픽 freeGamesPromotions API)",
- "updated": "2026-12-24T22:19:52Z",
+ "updated": "2026-12-25T23:01:16Z",
  "games": [
+  {
+   "store": "epic",
+   "title": "미스터리 게임 11 (홀리데이 세일)",
+   "start": "2026-12-26T16:00:00Z",
+   "end": "2026-12-27T16:00:00Z",
+   "img": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "url": "https://store.epicgames.com/ko/free-games",
+   "genre": "공개 전",
+   "desc": "에픽 홀리데이 세일 미스터리 게임입니다. 어떤 게임인지는 무료가 시작될 때 공개됩니다."
+  },
   {
    "store": "epic",
    "title": "미스터리 게임 10 (홀리데이 세일)",
