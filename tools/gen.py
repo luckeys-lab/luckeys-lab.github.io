@@ -2108,6 +2108,8 @@ for _m in json.loads((D/'dlc/maps.json').read_text(encoding='utf-8')):
     for _o in _m['o']:
         if _o['t'].startswith('DW_') and _m.get('g'):
             BRC['drop'].setdefault(_m['g'],{}).setdefault('f',{}).setdefault(_o['t'][3:],[])
+# 12/25 제이: 조커 디스크는 달빛 상인에서 삼 → 스테이지 = 달빛 (안테 챔버는 디스크 사야 열림)
+if 'ac-LEM_FindJokerDisc' in BRC['rows']:BRC['rows']['ac-LEM_FindJokerDisc']['st']=['SINKING']
 # 12/24 제이: 긴급회의 진화 = 그 캐릭터 시작 무기 → 캐릭터 판에 같이 (디노로 신고! 진화)
 for _k,_c in {'em-CHAL03_EvolveReport':'C1_CREWMATE','em-CHAL05_EvolveTongue':'C1_IMPOSTOR','em-CHAL07_EvolveSwipe':'C1_ENGINEER','em-CHAL09_EvolveSamples':'C1_SCIENTIST','em-CHAL11_EvolveVent':'C1_SHAPESHIFTER','em-CHAL16_EvolveGarbage':'C1_GUARDIAN'}.items():
     if _k in BRC['rows']:BRC['rows'][_k]['ch']=[_c]
