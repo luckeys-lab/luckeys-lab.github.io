@@ -291,6 +291,8 @@ DTIP['fs-FOSC19_Defeat6kHorror']=['📍 Foscari 심연 → ⏱ 일정 시간마�
 DTIP['fs-FOSC21_DefeatBossAbyss']=['📍 Foscari 심연 → 🔵 봉인 깨면 <a href="/vs/bestiary.html#fs">제네비</a> 등장 → 처치 · ❤️ 부활 챙겨 가기',DTIP['fs-FOSC11_BreakSeal2'][1]]   # 12/24 제이: 봉인석 깨지면서 제네비 나옴 → 이벤트 중 처치
 DTIP['em-CHAL19_DefeatBoss25']=['⏱ 25분 스테이지 보스 · ❤️ 체력 = 내 레벨 비례 · ❄️ 빙결 · 묵주 안 통함 → 화력 갖추고 일찍 잡기']   # 12/24 제이: 40분 버텨도 못 잡음 · 25분 🟡 (줄 이름 DefeatBoss25)
 DTIP['og-FB_29_DefeatBoss']=['⏱ 25분 스테이지 보스']   # 12/25 소스 stageData FB_GALUGA 25분 BOSS_FB_TAKA
+_DISK=['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> → 시작에서 9시(왼쪽)로 한참(1분 반쯤) → 상인 <b>크산티아</b> → 디스크 구매 · 달빛 = <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 사라짐 → 살 건 한 번에']   # 12/25 제이: DLC 디스크 (조커 · 에메랄드)
+DTIP['ac-LEM_FindJokerDisc']=list(_DISK)
 DTIP['og-FB_10_Find__Coffin']=['🗺 지도로 관 위치 보면서 가기 → 가까워지면 천천히 · 지나치면 다시 시작','🧲 뒤로 못 가니까 자석 필수 · 진화한 펜신 파차 있으면 상인 빼고 다 끌어옴']   # 12/25 제이: 하이웨이 팁
 DTIP['og-FB_26_DefeatSpecial']=['⏱ 27분 경고 → 📍 네오 시티 북동쪽 건물 → 🔴 붉은 발판 밟기 → 빅 퍼즈','<a class="mmap" href="/vs/map.html#m-fb_galuga" title="지도"><img src="/assets/vs/map/d/og1.png" alt="네오 갈루가 지도" loading="lazy"><span class="mp hit" style="left:61.1%;top:15.3%">🔴</span><i>🔴 붉은 발판</i></a>']   # 12/25 제이: 빅 퍼즈 가는 길 · 발판 = 맵 데이터 BossPlateSpawn
 DTIP['fs-FOSC20_DefeatBossLake']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">가에야의 아바타 처치']   # 12/23 제이
@@ -465,7 +467,7 @@ def guide(u):
         out.append(('🔄 <b class="hinv">인버스</b> · ' if iv else '')+f"🌀 포탈 {r['z']} <a href=\"/vs/map.html#z{r['z']}\">{esc(_ZN[r['z']])}</a> → <img class=\"ic\" src=\"/assets/vs/cv/boss_skull.png\" alt=\"\"><span class=\"pop\" data-pop=\"EB_{pb[0]['id'] if pb else ''}\">{bn}</span>")
     if r['k']=='allboss':out.append('🌀 정션 → 6구역 보스를 한 판에 전부 · 디바 5번')
     if r['k']=='ogre':out.append('🌀 정션 → ⬇ 남쪽으로 날아가기 (게이트 X) → 같은 정션이 또 나옴 → 남쪽 게이트 자리 보스 소환존 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">숨은 오우거'+(' · 인버스는 북쪽' if iv else ''))
-    if r['k']=='disk':out.append('🛒 본편 <b>달빛</b> 시작에서 9시(왼쪽)로 한참 가면 상인 <b>크산티아</b>가 DLC 디스크를 팔아요 · 달빛은 <a href="/vs/unlocks.html#b-Unlock4Hypers">본편 #77</a>(하이퍼 4개)로 열려요')
+    if r['k']=='disk':out+=_DISK   # 12/25 제이: 안테 챔버 조커 디스크랑 같은 문구
     mm=''
     if r['k']=='coffin':
         z=r['z'];mm=f'<a class="mmap" href="/vs/map.html#z{z}" title="크게 보기"><img src="/assets/vs/ed/map/z{z}.png" alt="{esc(_ZN[z])} 지도" loading="lazy">'+''.join(f'<span class="mp hit" style="left:{x["x"]/256*100:.1f}%;top:{x["y"]/280*100:.1f}%">⚰️<b>{"➡" if x["xm"]>0 else "⬅" if x["xm"]<0 else ""}</b></span>' for x in _MP['pins'] if x['zone']==z and x['kind']=='coffin')+f'<i>🔍 {esc(_ZN[z])} 지도</i></a>'
