@@ -893,3 +893,11 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .reco2 .r2cl .r2c span{flex:1;text-align:left}
 .reco2 .r2cl .r2c.on{background:#e6b45033;border-color:var(--gold,#e6b450);color:#fff}
 .reco2 .r2cl .r2c em{font-style:normal;color:#7dff9a}
+
+/* 🎬 12/26 제이: 영상 페이지 · 블러드문 배너 버튼 */
+.vidnt{border:1px solid #E6B84F88;border-radius:14px;padding:12px;margin:10px 0 18px;background:#E6B84F11}
+.vidnt>b{display:block;color:#ffd98a;margin-bottom:4px}
+.vidc{margin:8px 0 22px}.vidc h3{margin:6px 0}
+.vidban{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:14px 16px;min-height:74px;border:1px solid rgba(230,184,79,.6);border-radius:12px;text-decoration:none;color:#fff;background-image:linear-gradient(90deg,#3a0d14 0%,#3a0d14 35%,rgba(58,13,20,.7) 62%,rgba(58,13,20,.25) 100%),var(--rsbg);background-size:cover;background-position:right center}
+.vidban b{font-size:1.1em;color:#ffd98a}.vidban span{flex:1;opacity:.85;font-size:.92em}.vidban i{font-style:normal;font-size:1.4em;color:#ffd98a}
+.vidban:hover{border-color:#ffd98a;box-shadow:0 0 12px rgba(230,184,79,.35)}

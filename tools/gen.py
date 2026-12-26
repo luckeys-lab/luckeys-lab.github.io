@@ -77,6 +77,7 @@ def _mord(o):   # 12/25 제이: 지도 목록 순서 = 이벤트형(관 · 번�
     if t.startswith('RELIC_MAP'):return 2
     if t in('LEFT','RIGHT','SILVER','GOLD'):return 9+('LEFT','RIGHT','SILVER','GOLD').index(t)
     return 5
+_VID=json.loads((D/'videos.json').read_text(encoding='utf-8'))   # 12/26 제이: 영상 목록
 def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
     od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
     return f'<div class="rsw{" rsbg" if k in RSAPP else ""}" data-grp="{k}"{(f' style="--rsbg:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{RSAPP[k]}/header.jpg)"') if k in RSAPP else ""}><span>🧭 <b>{lb} 추천</b>{(f'<em class="rsen">{RSEN[k]}</em>') if k in RSEN else ''}<small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어가요</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
@@ -878,7 +879,7 @@ for _t,_d in DLCU.items():
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}{_lnbox(u['k'])}{dgal(u['k'])}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
-    DROWS[_t]=RSW(_t,_lb)+GBAR(_lb,len(rr),_DRD(_t))+chr(10).join(rr)+_DSB(_t)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름) · 12/9 🤫 비밀 = 게임 수수께끼
+    DROWS[_t]=(f'<a class="vidban rsbg" style="--rsbg:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{RSAPP["bm"]}/header.jpg)" href="/vs/videos.html"><b>🎬 블러드문 영상 공략</b><span>▶ {len(_VID["list"])}편 · 해금 순서대로</span><i>›</i></a>' if _t=='bm' else '')+RSW(_t,_lb)+GBAR(_lb,len(rr),_DRD(_t))+chr(10).join(rr)+_DSB(_t)   # 12/6 럭키: DLC도 본편과 같은 틀 (색만 다름) · 12/9 🤫 비밀 = 게임 수수께끼
     if _t=='cv':CVROW={re.search(r'data-id="([^"]+)"',x).group(1):x for x in rr}   # 12/7 지도 구역별 해금
     for r in rr:
         t=re.search(r'data-type="([^"]+)"',r).group(1);ALLT[t]=ALLT.get(t,0)+1
@@ -1932,6 +1933,8 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 <h1>🧭 사용법</h1>
 <p class="sub">해금을 <b>☑ 체크</b>하면 사이트 전체가 <b>내 진행 상황</b>에 맞춰 바뀌어요 · 체크는 이 기기 브라우저에만 저장돼요 (로그인 없음)</p>
 
+<a class="freehome" href="/vs/videos.html"><b>📺 사용법 영상으로 보기</b><span>해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금</span><i>›</i></a>
+
 <h2>✨ 체크하면 이렇게 돼요</h2>
 <div class="howgrid">
 <section class="howc"><h3>🧭 다음 판에 뭘 할지 골라 줘요</h3>
@@ -1994,6 +1997,18 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 <div class="ad" data-slot="end"></div>
 '''
 (R/'_src/vs/howto.html').write_text(HOW,encoding='utf-8')
+
+# ── 🎬 영상 /vs/videos.html (12/26 제이: 맨 위 공지 = 사용법 영상 · 아래 = 블러드문 영상 목록 · 데이터 data/vs/videos.json) ──
+def _yt(v,lazy=True):return f'<div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["t"])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+_vl=''.join(f'<section class="vidc" id="v{n}"><h3>{esc(v["t"])}</h3>{_yt(v)}<p class="note">{esc(v.get("d",""))} · <a href="https://youtu.be/{v["id"]}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></p></section>' for n,v in enumerate(_VID['list'],1))
+(R/'_src/vs/videos.html').write_text(f"""title: 🎬 영상 · 사용법 · 블러드문 영상 공략
+desc: LucKey's Lab 영상 · 사이트 사용법 영상과 뱀파이어 서바이벌 블러드문 DLC 해금 영상 공략.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 영상</div>
+<h1>🎬 영상</h1>
+<div class="vidnt"><b>📌 공지 · 사이트 사용법</b>{_yt(_VID['howto'])}<p class="note">해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금</p></div>
+<h2>🌕 블러드문 영상 공략</h2>
+{_vl}
+""",encoding='utf-8')
 print('howto ok')
 
 # ── 🧛 본편 추천 v1 (11/27 · 럭키가 극초반부터 플레이하며 다듬기) · data/vs/breco.json + rbar.json에 b- 줄 추가 ──

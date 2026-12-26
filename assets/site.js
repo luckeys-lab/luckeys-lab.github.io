@@ -595,8 +595,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(
   if(document.readyState!=='loading')sync();else document.addEventListener('DOMContentLoaded',function(){sync()});
 })();
 /* 12/25 제이: 사이트 맨 위 공지 · 사용법 영상 (✕ 누르면 다시 안 뜸) */
-(function(){var K='ll_nt_yt1';try{if(localStorage.getItem(K)||/\/vs\/howto\.html/.test(location.pathname))return}catch(e){}
+(function(){var K='ll_nt_yt2';try{if(localStorage.getItem(K)||/\/vs\/(howto|videos)\.html/.test(location.pathname))return}catch(e){}
 function go(){if(document.getElementById('llnt'))return;var d=document.createElement('div');d.id='llnt';
-d.innerHTML='<a href="/vs/howto.html">📺 사이트 사용법 영상이 올라왔습니다 → 보기</a><button type="button" aria-label="닫기">✕</button>';
+d.innerHTML='<a href="/vs/videos.html">🎬 사용법 · 블러드문 영상 공략이 올라왔습니다 → 보기</a><button type="button" aria-label="닫기">✕</button>';
 d.querySelector('button').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){}d.remove()};document.body.insertBefore(d,document.body.firstChild)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
