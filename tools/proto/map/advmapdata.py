@@ -3,12 +3,13 @@
 쓰는 법: python3 advr.py <bundle> /tmp/advb/<STAGE> ; python3 advmapdata.py /tmp/advb/<STAGE> ..."""
 import json,sys,pathlib
 from PIL import Image
+Image.MAX_IMAGE_PIXELS=None
 R=pathlib.Path(__file__).resolve().parents[3];J=R/'data/vs/adv/maps.json'
 M=json.load(open(J)) if J.exists() else {}
 KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Yellow':'it','RELIC':'rel'}
 for src in sys.argv[1:]:
     p=pathlib.Path(src);sk=p.name;d=json.load(open(str(p)+'.json'));im=Image.open(str(p)+'.png').convert('RGB')
-    s=min(1.0,1400/max(im.size));im=im.resize((round(im.width*s),round(im.height*s)),Image.NEAREST) if s<1 else im
+    s=min(1.0,1400/max(im.size));s=max(s,min(1.0,300/min(im.size)));im=im.resize((round(im.width*s),round(im.height*s)),Image.NEAREST) if s<1 else im
     (R/'assets/vs/map/a').mkdir(parents=True,exist_ok=True);im.save(R/f'assets/vs/map/a/{sk.lower()}.png')
     pins=[]
     for o in d['objs']:

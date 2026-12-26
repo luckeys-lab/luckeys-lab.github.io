@@ -981,3 +981,6 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .acard{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft)}.acard img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
 .acard p{margin:4px 0}.acd{font-size:13px;opacity:.8}.acard .bd{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:99px;background:#ffd98a22;color:#ffd98a;font-size:12.5px}.acm{font-size:13px}
 .awnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.awnav a{padding:8px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700}.awnav span{opacity:.6;font-size:13px}
+.agrid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.agi{position:relative;display:flex;flex-direction:column;align-items:center;width:74px;padding:6px 4px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-align:center;cursor:pointer}
+.agi img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.agi small{font-size:11px;line-height:1.25;margin-top:3px}.agi em{position:absolute;top:2px;right:4px;font-style:normal;font-size:10px;color:var(--gold2)}
+.agh{margin:8px 0 2px;font-weight:700;font-size:13px;opacity:.8}

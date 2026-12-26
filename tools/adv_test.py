@@ -72,7 +72,9 @@ def page(key,slug,color,tyo):
     stages=[k for k in {p.get('stageToUnlock') for p in P}|{c['startingStage']} if k in S and S[k][0].get('stageNumber')!='Shop']
     stages.sort(key=lambda k:snum(S[k][0]))
     title=ko(f'adventureLang/{{{key}}}header',c['name'])
-    merch={m:M[m]['merchantInventory'] for m in a['CHARACTER_DATA'] if m in M}
+    mp_=[q['t'] for k in stages if k in AM for q in AM[k]['pins'] if q['k']=='mer']   # 12/26 상인 = 맵에 놓인 상인(게임 데이터) · 없으면 예전 방식
+    merch={m:M[m]['merchantInventory'] for m in dict.fromkeys(mp_) if m in M} or {m:M[m]['merchantInventory'] for m in a['CHARACTER_DATA'] if m in M}
+    mstage={q['t']:k for k in stages if k in AM for q in AM[k]['pins'] if q['k']=='mer'}
     sold={}
     for m,inv in merch.items():
         for w in inv:sold.setdefault(w,[]).append(m)
@@ -199,14 +201,35 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
         cards.append(f'<div class="acard"><span class="pop" data-pop="{ckey(x)}"><img src="{cimg(x)}" alt=""></span><div><b class="pop" data-pop="{ckey(x)}">{esc(cname(x))}</b>'
                      f'<p class="acd">{esc(ko(f"characterLang/{{{x}}}description"))}</p><p>{hw}</p>{mer}</div></div>')
     CHR.append((slug,title,color,f'<section class="aw" id="{slug[4:]}">{hdr}<div class="acards">{"".join(cards)}</div></section>'))
+    # 📦 컬렉션: 처음부터 · 해금 · 상인 · 판에서 찾기
+    def grid(ws):
+        return '<div class="agrid">'+''.join(f'<span class="pop agi" data-pop="{wico(w)[2]}" title="{esc(wico(w)[1])}">'+(f'<img src="{wico(w)[0]}" alt="">' if wico(w)[0] else '')+f'<small>{esc(wico(w)[1])}</small></span>' for w in ws if wico(w)[2])+'</div>'
+    base=a.get('WEAPON_DATA',[]);grp={'스킬':[],'진화':[],'패시브':[],'기타':[]}
+    for w in base:
+        t_=IT.get(wico(w)[2],{}).get('t','')
+        grp['진화' if '진화' in t_ else '스킬' if t_.startswith('스킬') else '패시브' if t_=='패시브' else '기타'].append(w)
+    cs=[f'<div class="sec"><h3>✅ 처음부터 사용 가능 <small>{len(base)}</small></h3>'+''.join(f'<p class="agh">{k}</p>'+grid(v) for k,v in grp.items() if v)+'</div>']
+    ul=[(i,p['weaponToUnlock']) for i,p in enumerate(P,1) if p.get('weaponToUnlock')]
+    if ul:cs.append(f'<div class="sec"><h3>🔓 해금으로 추가 <small>{len(ul)}</small></h3><div class="agrid">'+''.join(f'<span class="pop agi" data-pop="{wico(w)[2]}"><img src="{wico(w)[0]}" alt=""><small>{esc(wico(w)[1])}</small><em>#{i}</em></span>' for i,w in ul if wico(w)[2])+'</div></div>')
+    if merch:cs.append('<div class="sec"><h3>🛒 상인 구매</h3><p class="advsm">'+esc(ko('adventureLang/adv_adventureMerchantsPopup'))+'</p>'+''.join(f'<div class="advmer">{cchip(m)}</div>'+grid(inv) for m,inv in merch.items())+'</div>')
+    fd=[(i,p['adventureUnlockData']['foundWeaponType']) for i,p in enumerate(P,1) if p['adventureUnlockData'].get('foundWeaponType') and not re.search('진화|연합|Evolve|Union',p.get('description','')+ko(f"progressLang/{{{p['adventureUnlockData']['Type']}}}description"))]
+    if fd:cs.append(f'<div class="sec"><h3>🎯 판에서 찾으면 해금 <small>{len(fd)}</small></h3><div class="agrid">'+''.join(f'<span class="pop agi" data-pop="{wico(w)[2]}"><img src="{wico(w)[0]}" alt=""><small>{esc(wico(w)[1])}</small><em>#{i}</em></span>' for i,w in fd if wico(w)[2])+'</div></div>')
+    mps=[]
+    for n_,sk in enumerate(stages,1):
+        st_=S[sk][0];nm_=ko(f'stageLang/{{{sk}}}stageName',st_.get('stageName'))
+        cofc_=next((p.get('characterToUnlock','') for p in P if p['adventureUnlockData'].get('foundCoffin') and rst(p)==sk),'')
+        tl_=(st_.get('mods') or {}).get('TimeLimit')
+        mps.append(f'<div class="sec amap"><h3>{esc(slabel(st_))} · {esc(nm_)}{(" · ⏱️ "+str(int(tl_)//60)+"분") if tl_ else ""}</h3>{mapbox(sk,st_,nm_,cofc_)}</div>')
+    MAPP.append((slug,title,color,f'<section class="aw" id="{slug[4:]}">{hdr}{"".join(mps)}</section>'))
+    COL.append((slug,title,color,f'<section class="aw" id="{slug[4:]}">{hdr}{"".join(cs)}</section>'))
     return f'<a class="advtile" href="/vs/test/{slug}.html" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><b>{esc(title)}</b><small>📜 {len(stages)}장 · 🔓 {len(P)} · 🧛 {len(a["CHARACTER_DATA"])}</small></a>'
-UNL=[];CHR=[]
+UNL=[];CHR=[];COL=[];MAPP=[]
 tiles=[page(*w) for w in W]
 (R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 어드벤처 (테스트)</div>
 <h1>📖 어드벤처</h1>
-<p class="awnav"><a href="/vs/test/adv-unlocks.html">🔓 해금</a> <a href="/vs/test/adv-chars.html">🧛 캐릭터</a> <span>🗺️ 지도 · 📦 컬렉션 · 📖 우화집 (만드는 중)</span></p>
+<p class="awnav"><a href="/vs/test/adv-unlocks.html">🔓 해금</a> <a href="/vs/test/adv-chars.html">🧛 캐릭터</a> <a href="/vs/test/adv-collection.html">📦 컬렉션</a> <a href="/vs/test/adv-maps.html">🗺️ 지도</a></p>
 <h2>🧭 추천 해금 · 이야기로 보기</h2>
 <p class="advsm">{esc(ko('adventureLang/adv_adventurePopup')).replace(chr(10),' ')}</p>
 <div class="advtiles">{"".join(tiles)}</div>
@@ -231,3 +254,21 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 캐릭터와
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
 print('base pages ok')
+
+(R/'_src/vs/test/adv-collection.html').write_text(f'''title: 🧪 테스트 · 어드벤처 컬렉션
+desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처별 사용 가능 무기 · 상인 구매.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 컬렉션</div>
+<h1>📦 어드벤처 컬렉션</h1>
+<p class="advsm">어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있어요. 처음부터 · 해금 · 상인 · 판에서 찾기로 나눴습니다.</p>
+{tabs(COL)}<div class="awall">{"".join(h for *_,h in COL)}</div>
+<script src="/assets/advbase.js"></script>
+''',encoding='utf-8')
+
+(R/'_src/vs/test/adv-maps.html').write_text(f'''title: 🧪 테스트 · 어드벤처 지도
+desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 스테이지 지도.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 지도</div>
+<h1>🗺️ 어드벤처 지도</h1>
+<p class="advsm">어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 장비 · 🟢 유물.</p>
+{tabs(MAPP)}<div class="awall">{"".join(h for *_,h in MAPP)}</div>
+<script src="/assets/advbase.js"></script>
+''',encoding='utf-8')
