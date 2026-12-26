@@ -1998,17 +1998,6 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 '''
 (R/'_src/vs/howto.html').write_text(HOW,encoding='utf-8')
 
-# ── 🎬 영상 /vs/videos.html (12/26 제이: 맨 위 공지 = 사용법 영상 · 아래 = 블러드문 영상 목록 · 데이터 data/vs/videos.json) ──
-def _yt(v,lazy=True):return f'<div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["t"])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
-_vl=''.join(f'<section class="vidc" id="v{n}"><h3>{esc(v["t"])}</h3>{_yt(v)}<p class="note">{esc(v.get("d",""))} · <a href="https://youtu.be/{v["id"]}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></p></section>' for n,v in enumerate(_VID['list'],1))
-(R/'_src/vs/videos.html').write_text(f"""title: 🎬 영상 공략 · 사용법 · 블러드문
-desc: LucKey's Lab 영상 · 사이트 사용법 영상과 뱀파이어 서바이벌 블러드문 DLC 해금 영상 공략.
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 영상 공략</div>
-<h1>🎬 영상 공략</h1>
-<div class="vidnt"><b>📌 공지 · 사이트 사용법</b>{_yt(_VID['howto'])}<p class="note">해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금 · <a href="/vs/howto.html">🧭 글로 보는 사용법 →</a></p></div>
-<h2>🌕 블러드문 영상 공략</h2>
-{_vl}
-""",encoding='utf-8')
 print('howto ok')
 
 # ── 🧛 본편 추천 v1 (11/27 · 럭키가 극초반부터 플레이하며 다듬기) · data/vs/breco.json + rbar.json에 b- 줄 추가 ──
@@ -2342,6 +2331,42 @@ _up.write_text(_upt,encoding='utf-8');print('찾기 지도',len(_FDN),_FDN)
 for _k in _CFK:
     if _k in _rb and 'mmap' not in (_rb[_k].get('g') or ''):_rb[_k]['g']=(_rb[_k].get('g') or '')+_cfmap(_k)
 (D/'ed/rbar.json').write_text(json.dumps(_rb,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+RB0=_rb   # 12/26 영상 페이지용
+# ── 🎬 영상 공략 /vs/videos.html + 편마다 /vs/video/<k>.html (12/26 제이: 목록 = 사용법 공지 + 카드 · 편 페이지 = 영상 + 이번 편 해금 + 빌드 + 진행 순서) ──
+def _yt(v):return f'<div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["t"])}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+def _ic(k):
+    it=items.get(k,{});ic=it.get('i')
+    return f'<span class="pop" data-pop="{k}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+esc(it.get('n',k))+'</span>'
+def _mmss(t):return f'{t//60:02d}:{t%60:02d}'
+_VL=_VID['list']
+_cards=''.join(f'<a class="vcard" href="/vs/video/{v["k"]}.html"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" loading="lazy"><b>{esc(v["t"])}</b><span>{esc(v.get("d",""))}</span></a>' for v in _VL)
+(R/'_src/vs/videos.html').write_text(f"""title: 🎬 영상 공략 · 사용법 · 블러드문
+desc: LucKey's Lab 영상 공략 · 사이트 사용법 영상과 뱀파이어 서바이벌 블러드문 DLC 해금 영상 공략.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 영상 공략</div>
+<h1>🎬 영상 공략</h1>
+<div class="vidnt"><b>📌 공지 · 사이트 사용법</b>{_yt(_VID['howto'])}<p class="note">해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금 · <a href="/vs/howto.html">🧭 글로 보는 사용법 →</a></p></div>
+<h2>🌕 블러드문 영상 공략</h2>
+<div class="vcards">{_cards}</div>
+""",encoding='utf-8')
+(R/'_src/vs/video').mkdir(exist_ok=True)
+for _n,v in enumerate(_VL):
+    _un=''.join(f'<li><a href="/vs/unlocks.html#{k}"><b>#{RB0[k]["n"]}</b> {RB0[k]["th"]}</a></li>' for k in v.get('un',[]) if k in RB0)
+    _ev=''.join('<li>'+(' + '.join(_ic(x) for x in e[:-1])+' → ' if len(e)>1 else '')+_ic(e[-1])+'</li>' for e in v.get('evo',[]))
+    _st=''.join(f'<li><button type="button" class="vts" data-t="{t}">{_mmss(t)}</button> {esc(x)}</li>' for t,x in v.get('steps',[]))
+    _pv=f'<a href="/vs/video/{_VL[_n-1]["k"]}.html">◀ {esc(_VL[_n-1]["t"])}</a>' if _n else '<span></span>'
+    _nx=f'<a href="/vs/video/{_VL[_n+1]["k"]}.html">{esc(_VL[_n+1]["t"])} ▶</a>' if _n+1<len(_VL) else '<span>다음 편 준비 중</span>'
+    (R/f'_src/vs/video/{v["k"]}.html').write_text(f"""title: 🎬 {v['t']} · 뱀파이어 서바이벌
+desc: LucKey's Lab 영상 공략 · {v['t']} · {v.get('d','')} · 이번 편 해금 · 빌드 · 진행 순서.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/videos.html">영상 공략</a> › {esc(v['t'])}</div>
+<h1>🎬 {esc(v['t'])}</h1>
+<div id="vplayer" data-id="{v['id']}">{_yt(v)}</div>
+<p class="note"><a href="https://youtu.be/{v['id']}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></p>
+<h2>🔓 이번 편 해금 ({len(v.get('un',[]))}개)</h2><ul class="vun">{_un}</ul>
+<h2>⚔️ 빌드</h2><div class="vbuild"><p><b>🃏 아르카나</b> {' · '.join(_ic(a) for a in v.get('arc',[]))}</p><ul>{_ev}</ul></div>
+<h2>⏱ 진행 순서</h2><p class="note">시간을 누르면 영상이 그 장면으로 갑니다</p><ol class="vsteps">{_st}</ol>
+<nav class="vnav">{_pv}<a href="/vs/videos.html">📋 목록</a>{_nx}</nav>
+<script>document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.vts');if(!b)return;var p=document.getElementById('vplayer'),f=p.querySelector('iframe');f.src='https://www.youtube-nocookie.com/embed/'+p.dataset.id+'?start='+b.dataset.t+'&autoplay=1';p.scrollIntoView({{behavior:'smooth',block:'start'}})}})</script>
+""",encoding='utf-8')
 print('breco rows',len(BRC['rows']),'chars',len(BRC['chars']),'stages',len(BRC['stages']),'cum',len(BRC['cum']))
 
 

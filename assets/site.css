@@ -901,3 +901,14 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .vidban{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:14px 16px;min-height:74px;border:1px solid rgba(230,184,79,.6);border-radius:12px;text-decoration:none;color:#fff;background-image:linear-gradient(90deg,#3a0d14 0%,#3a0d14 35%,rgba(58,13,20,.7) 62%,rgba(58,13,20,.25) 100%),var(--rsbg);background-size:cover;background-position:right center}
 .vidban b{font-size:1.1em;color:#ffd98a}.vidban span{flex:1;opacity:.85;font-size:.92em}.vidban i{font-style:normal;font-size:1.4em;color:#ffd98a}
 .vidban:hover{border-color:#ffd98a;box-shadow:0 0 12px rgba(230,184,79,.35)}
+
+/* 🎬 12/26 영상 카드 · 편 페이지 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:10px 0}
+.vcard{display:flex;flex-direction:column;border:1px solid #E6B84F66;border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;background:#161a30}
+.vcard img{width:100%;aspect-ratio:16/9;object-fit:cover}.vcard b{padding:8px 10px 2px;color:#ffd98a}.vcard span{padding:0 10px 10px;opacity:.8;font-size:.9em}
+.vcard:hover{border-color:#ffd98a}
+.vun{list-style:none;padding:0;display:grid;gap:6px}.vun a{display:block;padding:6px 10px;border:1px solid #ffffff22;border-radius:8px;text-decoration:none;color:inherit}.vun a:hover{border-color:#E6B84F}
+.vbuild ul{padding-left:18px}.vbuild li{margin:4px 0}
+.vsteps{padding-left:0;list-style:none}.vsteps li{margin:6px 0}
+.vts{font:inherit;font-variant-numeric:tabular-nums;cursor:pointer;border:1px solid #E6B84F88;background:#E6B84F1a;color:#ffd98a;border-radius:6px;padding:1px 6px;margin-right:6px}
+.vnav{display:flex;justify-content:space-between;gap:8px;margin:20px 0;flex-wrap:wrap}
