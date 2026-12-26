@@ -2,7 +2,7 @@
 """12/26 제이: 오늘(한국 새벽 5시 초기화) 접속자 · 페이지뷰 → data/stats.json
 GitHub Actions가 1시간마다 실행 · 고트카운터 export API (CSV) · 토큰 = 저장소 비밀값 GOATCOUNTER_TOKEN
 접속자 = 오늘 세션 수(중복 X) · 페이지뷰 = 오늘 기록 줄 수 · 봇 제외"""
-import os, sys, json, csv, io, time, datetime as dt, urllib.request, urllib.error
+import os, sys, json, csv, io, time, gzip, datetime as dt, urllib.request, urllib.error
 SITE = 'https://luckeys.goatcounter.com'
 TOK = os.environ.get('GOATCOUNTER_TOKEN', '').strip()
 if not TOK: print('GOATCOUNTER_TOKEN 없음 · 건너뜀'); sys.exit(0)
@@ -27,7 +27,9 @@ try:
     if int(S.get('last_hit_id', 0)) > 0: _body['start_from_hit_id'] = int(S['last_hit_id'])   # 0 을 보내면 404 (없는 기록)
     st, b = req('/api/v0/export', _body, 'POST')
 except urllib.error.HTTPError as e:
-    sys.exit(f'export 시작 실패 {e.code} {e.read()[:200]}')
+    _m = e.read()[:200]
+    if e.code in (400, 429) and (b'hour' in _m or b'rate' in _m.lower()): print('한 시간에 한 번 제한 · 다음에', _m); sys.exit(0)
+    sys.exit(f'export 시작 실패 {e.code} {_m}')
 ex = json.loads(b); eid = ex['id']
 for _ in range(60):
     time.sleep(5)
@@ -36,6 +38,7 @@ for _ in range(60):
 else: sys.exit('export 시간 초과')
 if ex.get('error'): sys.exit('export 오류 ' + str(ex['error']))
 st, b = req(f'/api/v0/export/{eid}/download')
+if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)   # 12/26: 내려받은 파일이 gzip
 rows = list(csv.reader(io.StringIO(b.decode('utf-8', 'replace'))))
 hd = rows[0] if rows else []
 col = {n.strip().lstrip('0123456789,'): i for i, n in enumerate(hd)}
