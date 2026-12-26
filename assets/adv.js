@@ -3,14 +3,14 @@
 var K='ll_adv_chk',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 var bk=document.querySelector('.advbook');if(!bk)return;var STORY=bk.classList.contains('story');
 var IN=[].slice.call(bk.querySelectorAll('input[data-k]'));
-IN.forEach(function(i){i.checked=!!S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);
- i.addEventListener('change',function(){if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(!STORY)reco()})});
+IN.forEach(function(i){i.checked=!!S[i.dataset.k];i.closest('[data-n]').classList.toggle('done',i.checked);i.addEventListener('click',function(e){e.stopPropagation()});
+ i.addEventListener('change',function(){if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];i.closest('[data-n]').classList.toggle('done',i.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(!STORY)reco()})});
 var SEC={};[].forEach.call(bk.querySelectorAll('.advch[data-sk]'),function(s){SEC[s.dataset.sk]=s});
 function lab(li){return (li.querySelector('label')||li.querySelector('.rt')).innerHTML.replace(/<input[^>]*>/,'')}
-function lk(li){var s=li.closest('.advch'),k=li.querySelector('input').dataset.k;if(STORY)return '<li class="rk"><input type="checkbox" data-rk="'+k+'"> <span class="rt"'+(li.dataset.pk?' data-pop="'+li.dataset.pk+'"':'')+'>'+lab(li)+'</span></li>';return '<li><a href="#'+(s&&s.id||'')+'">'+lab(li)+'</a></li>'}
+function lk(li){var s=li.closest('.advch'),k=li.querySelector('input').dataset.k;if(STORY)return li.outerHTML.replace(' data-n=',' data-jn=').replace('data-k=','data-rk=').replace(' open=""','');return '<li><a href="#'+(s&&s.id||'')+'">'+lab(li)+'</a></li>'}
 function reco(){
  var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
- var L=[].slice.call(bk.querySelectorAll('li[data-n]'));
+ var L=[].slice.call(bk.querySelectorAll('.advch [data-n]'));
  L.forEach(function(li){if(li.querySelector('input').checked){if(li.dataset.us)st[li.dataset.us]=1;if(li.dataset.uc)ch[li.dataset.uc]=1}});
  var ok=[];L.forEach(function(li){var d=li.dataset,done=li.querySelector('input').checked,can=(!d.st||st[d.st])&&(!d.ch||ch[d.ch]);
   li.classList.toggle('lock',!done&&!can);li.classList.toggle('now',!done&&can);if(!done&&can)ok.push(li)});
@@ -27,9 +27,9 @@ function reco(){
  var any=ok.filter(free),bySt={},byCh={};
  ok.forEach(function(li){var d=li.dataset;if(free(li))return;if(d.ch)(byCh[d.ch]=byCh[d.ch]||[]).push(li);else if(d.st)(bySt[d.st]=bySt[d.st]||[]).push(li)});
  if(STORY){var jl=ok.filter(function(li){return free(li)||li.dataset.ch&&li.dataset.ch!=c0});
-  bx.querySelector('.advrl').innerHTML=jl.length?'<ul>'+jl.map(lk).join('')+'</ul>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>';
-  [].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]');r.checked=o.checked;
-   r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));r.closest('li').classList.toggle('done',r.checked)})});return}
+  bx.querySelector('.advrl').innerHTML=jl.length?'<div>'+jl.map(lk).join('')+'</div>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>';
+  [].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]'),row=r.closest('details');r.checked=o.checked;row.classList.toggle('done',r.checked);row.classList.remove('lock','now');
+   r.addEventListener('click',function(e){e.stopPropagation()});r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));row.classList.toggle('done',r.checked)})});return}
  var order=Object.keys(SEC).filter(function(k){return bySt[k]}),h='';
  if(order.length){var k0=order[0];
   h+='<div class="advb main"><b>⭐ 이번 판 · 📜 '+SEC[k0].dataset.nm+'</b><ul>'+bySt[k0].map(lk).join('')+'</ul>'
@@ -44,7 +44,7 @@ var t=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*\S*\s*/,'');
    +(mx?'<small>'+(fit.length?'⏱️ '+mx+'분 이상 버틸 수 있는 장: '+fit.join(' · '):'⏱️ 아직 '+mx+'분 넘게 버틸 장이 안 열림')+'</small>':'')+'<ul>'+g.map(lk).join('')+'</ul></div>'});
  bx.querySelector('.advrl').innerHTML=h;
  if(STORY)[].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]');r.checked=o.checked;
-  r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));r.closest('li').classList.toggle('done',r.checked)})})}
+  r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));r.closest('[data-n],[data-jn],li').classList.toggle('done',r.checked)})})}
 reco();
 var ub=bk.querySelector('.advupd');if(ub)ub.addEventListener('click',function(){reco();var bx=bk.querySelector('.advreco');if(bx)bx.scrollIntoView({behavior:'smooth',block:'start'})});
 var b=bk.querySelector('.advmode');if(b)b.addEventListener('click',function(){var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'});

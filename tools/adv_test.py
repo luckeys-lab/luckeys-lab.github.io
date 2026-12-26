@@ -79,7 +79,21 @@ def page(key,slug,color,tyo):
         hi,ht=how(u,p.get('description','')+txt)
         pk=','.join(x for x in (ckey(p['characterToUnlock']) if p.get('characterToUnlock') else '',wico(p['weaponToUnlock'])[2] if p.get('weaponToUnlock') else '') if x)
         if key in STORY:
-            return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
+            t2=esc(txt)
+            for cc in sorted(a['CHARACTER_DATA'],key=lambda x:-len(cname(x))):
+                nm_=esc(cname(cc))
+                if nm_ and nm_ in t2:t2=t2.replace(nm_,'\x00'+cc+'\x00',1)
+            t2=re.sub('\x00([^\x00]+)\x00',lambda m:cchip(m.group(1)),t2)
+            fw=u.get('foundWeaponType')
+            if fw:
+                ic,wn,wk,_=wico(fw)
+                if wn and esc(wn) in t2:t2=t2.replace(esc(wn),chip(wk,ic,wn),1)
+            pl=f'<span class="bd">{hi} {esc(ht)}</span>' if ht else ''
+            return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
+                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
+                f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
+                f'<div class="bdy">'+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+(f'<p>{pl}</p>' if pl else '')+'</div></details>')
+        return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-pk="{pk}"><input type="checkbox" data-k="{key}:{t}"> '
                 f'<span class="rt"{(" data-pop=" + chr(34) + pk + chr(34)) if pk else ""}><b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</span><span class="arw">🎁 {" · ".join(rw)}'
                 +(f' <small class="advht">{hi} {esc(ht)}</small>' if ht else '')+'</span></li>')
@@ -102,7 +116,7 @@ def page(key,slug,color,tyo):
 <div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
 <details class="advmapw"><summary>🗺️ 지도</summary>{mph}</details>
-'''+(f'<div class="advtodo"><b>🎯 이 장에서{(" · "+esc(tip)) if tip else ""}</b><ul>{"".join(row(p,i) for i,p in todo)}</ul></div>' if todo else '')+f'{jh}</section>')
+'''+(f'<div class="advtodo"><b>🎯 이 장에서{(" · "+esc(tip)) if tip else ""}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
     rest=[(i,p) for i,p in enumerate(P,1) if i not in used]
     sc=c.get('startingCharacter');sk0=(c.get('completionSkinsReward') or [{}])[0].get('skin','')
     skin=' '.join(x for x in (ko(f'skinLang/{{{sk0}}}prefix'),cname(sc)) if x)
@@ -117,7 +131,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a></div>
 <div class="advbook{" story" if key in STORY else ""}" style="--adv:{color}">
 <header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small>{'<div class="advep">EPISODE <span>1</span></div>' if key in STORY else ''}<h1>{esc(title)}</h1>{oy}
-<div class="advhero"><img src="{cimg(sc)}" alt=""><span>주인공 · <b>{esc(cname(sc))}</b></span></div>
+<div class="advhero"><img src="{cimg(sc)}" alt=""><span>{"" if key in STORY else "주인공 · "}<b>{esc(cname(sc))}</b></span></div>
 <p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명 · 💰 소지골드 {c["startingCoins"]:,}') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
 {'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
 <section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2><div class="advrl"></div>

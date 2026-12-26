@@ -967,3 +967,6 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advbook.story .advtodo li .rt,.advreco li.rk .rt{flex:1;cursor:pointer}.advbook.story .advtodo li .arw{flex-basis:100%;padding-left:22px}
 .advreco li.rk{display:flex;gap:6px;align-items:flex-start;padding:5px 8px;margin:4px 0;border-radius:8px;background:#ffffff0a}.advreco li.rk>input{margin-top:4px}
 .advreco li.rk.done .rt{opacity:.5;text-decoration:line-through}
+.aul .arwd{font-weight:700}.aul .bd{display:inline-block;padding:2px 9px;border-radius:99px;background:#ffd98a22;color:#ffd98a;font-size:12.5px}
+.advbook.story .aul.lock{opacity:.45}.advbook.story .aul.now{box-shadow:inset 3px 0 0 var(--adv)}
+.advreco .aul{margin:6px 0}
