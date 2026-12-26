@@ -912,3 +912,26 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .vsteps{padding-left:0;list-style:none}.vsteps li{margin:6px 0}
 .vts{font:inherit;font-variant-numeric:tabular-nums;cursor:pointer;border:1px solid #E6B84F88;background:#E6B84F1a;color:#ffd98a;border-radius:6px;padding:1px 6px;margin-right:6px}
 .vnav{display:flex;justify-content:space-between;gap:8px;margin:20px 0;flex-wrap:wrap}
+
+/* 📖 12/26 제이: ADV 테스트 · 한 권의 책 */
+.advbook{max-width:760px;margin:0 auto}
+.advcover{text-align:center;padding:28px 16px 20px;border-radius:18px;border:1px solid var(--adv);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--adv) 35%,transparent),transparent 70%),#121628;margin:8px 0 14px}
+.advcover small{opacity:.7;letter-spacing:.1em}.advcover h1{margin:6px 0 12px;font-size:2em;color:var(--adv);text-shadow:0 0 18px color-mix(in srgb,var(--adv) 50%,transparent)}
+.advhero{display:inline-flex;align-items:center;gap:10px}.advhero img{width:64px;height:64px;image-rendering:pixelated}
+.advmeta{opacity:.85;margin:10px 0}
+.advmode{font:inherit;cursor:pointer;border:1px solid var(--adv);background:transparent;color:var(--adv);border-radius:999px;padding:4px 14px}
+.advcast summary{cursor:pointer;color:var(--adv);margin:6px 0}
+.advcl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.advc{display:flex;flex-direction:column;align-items:center;width:84px;font-size:.85em;text-align:center}.advc img{width:48px;height:48px;image-rendering:pixelated}
+.advch{position:relative;margin:26px 0;padding:18px 16px;border-left:3px solid var(--adv);background:linear-gradient(90deg,color-mix(in srgb,var(--adv) 10%,transparent),transparent 60%);border-radius:0 14px 14px 0}
+.advno{font-size:.85em;letter-spacing:.15em;color:var(--adv)}.advch h2{margin:2px 0 10px}
+.advstory{font-size:1.08em;line-height:1.95;font-style:italic;opacity:.92;margin:6px 0 12px;padding-left:12px;border-left:2px solid #ffffff22}
+.advstory::first-letter{font-size:1.8em;font-style:normal;color:var(--adv);font-weight:700;margin-right:2px}
+.advmapw summary{cursor:pointer;opacity:.85;margin:4px 0}.advmap{width:100%;border-radius:10px;margin:6px 0;image-rendering:pixelated}.advmap.ph{padding:30px;text-align:center;border:1px dashed #ffffff33;opacity:.7}
+.advtodo ul{list-style:none;padding:0;margin:6px 0}.advtodo li{padding:6px 8px;border-radius:8px;margin:4px 0;background:#ffffff08}
+.advtodo li.done{opacity:.5}.advtodo li.done label{text-decoration:line-through}
+.advtodo .arw{display:block;font-size:.88em;opacity:.85;margin:2px 0 0 26px}
+.advjoin{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:10px 12px;border:1px solid var(--adv);border-radius:12px;background:#0006}
+.advjoin img{width:56px;height:56px;image-rendering:pixelated}.advjoin small{display:block;color:var(--adv);letter-spacing:.1em}.advjoin b{display:block}.advjoin span{font-size:.88em;opacity:.8}
+.advend{border-left-color:#ffd98a}
+.advbook.guide .advstory,.advbook.guide .advhero,.advbook.guide .advjoin span,.advbook.guide .advend .advstory{display:none}
+.advbook.guide .advch{margin:12px 0;padding:10px 12px}

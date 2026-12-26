@@ -44,7 +44,7 @@ BASE='https://luckeys-lab.github.io/';today=datetime.date.today().isoformat()
 urls=[]
 for src in sorted((R/'_src').rglob('*.html')):
     rel=src.relative_to(R/'_src').as_posix()
-    if rel in ('404.html','vs/secrets.html') or rel.startswith('tools/'):continue   # 12/14 비밀 페이지 = 해금으로 넘기기만   # 테스트 도구는 검색 등록 안 함
+    if rel in ('404.html','vs/secrets.html') or rel.startswith(('tools/','vs/test/')):continue   # 12/14 비밀 페이지 = 해금으로 넘기기만   # 테스트 도구는 검색 등록 안 함
     urls.append(BASE+(rel[:-10] if rel.endswith('index.html') else rel))
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n'
 (R/'sitemap.xml').write_text(sm,encoding='utf-8')
