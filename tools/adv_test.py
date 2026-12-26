@@ -19,6 +19,9 @@ NOTE={'ADV_SHEMOON_001':['📍 상인: 시작 위치 바로 위']}
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 AM=json.load(open(D/'adv/maps.json')) if (D/'adv/maps.json').exists() else {}
 BM={m['k']:m for m in json.load(open(D/'base_map.json'))}
+BM.update({m['k']:m for m in json.load(open(D/'dlc/maps.json'))})   # 12/26 문스펠산 · 폴루스 · 호수 · 심연 (클래식 DLC 지도)
+BMA={'ADV_FOSCARI_006':'FOSCARI','ADV_FOSCARI_007':'FOSCARI2'}   # 데이터 tileset.mapKey = Foscari / Foscari2
+NOMAP={'MOLISE'}
 def pin(cls,x,y,inner,pop='',title=''):
     return f'<span class="bpin {cls}"'+(f' data-pop="{pop}"' if pop else '')+f' title="{esc(title)}" style="left:{x}%;top:{y}%">{inner}</span>'
 def mapbox(sk,st,nm,cofc=''):
@@ -36,7 +39,8 @@ def mapbox(sk,st,nm,cofc=''):
                 ic,wn,wk,_=wico(q['t'])
                 if ic:ps.append(pin('brel' if q['k']=='rel' else '',x,y,f'<img src="{ic}" alt="">',wk,wn))
     else:
-        bm=BM.get(st.get('tilesetStageType',''))
+        tst=st.get('tilesetStageType','');bm=BM.get(BMA.get(sk,tst))
+        if tst in NOMAP:return '<div class="advmap ph">🗺️ 맵 데이터 없음 (본편에서도 지도 파일이 없는 맵)</div>'
         if not bm:return '<div class="advmap ph">🗺️ 어드벤처 전용 맵 · 그리는 중</div>'
         img,w,h=bm['img'],bm['w'],bm['h']
         for x,y in bm.get('st',[]):ps.append(pin('bst',x,y,'⭐','','시작'))
