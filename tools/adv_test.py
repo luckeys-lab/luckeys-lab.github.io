@@ -14,6 +14,7 @@ W=[('ADV_POES_001','adv-garlic','#c9e07a',None),('ADV_IMEL_001','adv-lightdark',
    ('ADV_LMS_001','adv-moonspell','#ff9fb6',None),('ADV_TIDES_001','adv-foscari','#7fb6ff',('Foscari','포스카리')),('ADV_EMER_001','adv-emergency','#ff8a7a',None),
    ('ADV_FBLOOD_001','adv-guns','#ffc26b',('작전 총기','오퍼레이션 건즈')),('ADV_OTC_001','adv-otc','#d9a7ff',None),('ADV_BMN_001','adv-bloodmoon','#ff6b6b',None)]
 # 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
+STORY={'ADV_SHEMOON_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용
 NOTE={'ADV_SHEMOON_001':['📍 상인: 시작 위치 바로 위']}
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
@@ -108,13 +109,13 @@ def page(key,slug,color,tyo):
     body=f'''title: 🧪 테스트 · {title} · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a></div>
-<div class="advbook" style="--adv:{color}">
+<div class="advbook{" story" if key in STORY else ""}" style="--adv:{color}">
 <header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small><h1>{esc(title)}</h1>{oy}
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>주인공 · <b>{esc(cname(sc))}</b></span></div>
 <p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}</p>
-<button type="button" class="advmode">📋 공략만 보기</button></header>
+{'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
 <section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>🧭 이번 판 추천</h2><div class="advrl"></div>
-<p class="advlg">🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p></section>
+<p class="advlg">🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
 <details class="advcast"><summary>🧛 등장인물 {len(a["CHARACTER_DATA"])}명</summary><div class="advcl">{chars}</div></details>{mh}
 {"".join(ch_html)}
 '''+(f'<section class="advch advany" id="any"><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>' if rest else '')+f'''

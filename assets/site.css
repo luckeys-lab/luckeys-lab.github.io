@@ -955,3 +955,8 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advtile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:14px;border:2px solid var(--adv);background:color-mix(in srgb,var(--adv) 8%,#121628);color:inherit;text-decoration:none;text-align:center}
 .advtile img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}.advtile:hover{transform:translateY(-2px)}
 .advtile small{opacity:.75}
+/* 이야기 모드 (12/26 빙하기) */
+.advbook.story .advch[hidden],.advbook.story .advend[hidden]{display:none}
+.advreco li.rk label{display:block;padding:5px 8px;border-radius:8px;background:#ffffff0a;cursor:pointer}
+.advreco li.rk.done label{opacity:.5;text-decoration:line-through}
+.advupd{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:var(--adv);color:#111;font-weight:700;font-size:1em;cursor:pointer}
