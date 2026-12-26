@@ -77,6 +77,12 @@ def page(key,slug,color,tyo):
             ic,n,pk,_=wico(p['weaponToUnlock']);rw.append(chip(pk,ic,n))
         if p.get('goldPrize'):rw.append(f'💰 {p["goldPrize"]:,}')
         hi,ht=how(u,p.get('description','')+txt)
+        pk=','.join(x for x in (ckey(p['characterToUnlock']) if p.get('characterToUnlock') else '',wico(p['weaponToUnlock'])[2] if p.get('weaponToUnlock') else '') if x)
+        if key in STORY:
+            return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
+                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-pk="{pk}"><input type="checkbox" data-k="{key}:{t}"> '
+                f'<span class="rt"{(" data-pop=" + chr(34) + pk + chr(34)) if pk else ""}><b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</span><span class="arw">🎁 {" · ".join(rw)}'
+                +(f' <small class="advht">{hi} {esc(ht)}</small>' if ht else '')+'</span></li>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"><label><input type="checkbox" data-k="{key}:{t}"> '
                 f'<b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</label><span class="arw">🎁 {" · ".join(rw)}'
@@ -93,14 +99,14 @@ def page(key,slug,color,tyo):
         jh=''.join(f'<div class="advjoin"><img src="{cimg(j)}" alt=""><div><small>합류</small><b>{esc(cname(j))}</b><span>{esc(ko(f"characterLang/{{{j}}}description"))}</span></div></div>' for j in join)
         nt=''.join(f'<p class="advnote">{esc(x)}</p>' for x in NOTE.get(sk,[]))
         ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}">
-<div class="advno">{esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
+<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
 <details class="advmapw"><summary>🗺️ 지도</summary>{mph}</details>
 '''+(f'<div class="advtodo"><b>🎯 이 장에서{(" · "+esc(tip)) if tip else ""}</b><ul>{"".join(row(p,i) for i,p in todo)}</ul></div>' if todo else '')+f'{jh}</section>')
     rest=[(i,p) for i,p in enumerate(P,1) if i not in used]
     sc=c.get('startingCharacter');sk0=(c.get('completionSkinsReward') or [{}])[0].get('skin','')
     skin=' '.join(x for x in (ko(f'skinLang/{{{sk0}}}prefix'),cname(sc)) if x)
-    chars=''.join(f'<span class="pop advc" data-pop="{ckey(x)}"><img src="{cimg(x)}" alt=""><b>{esc(cname(x))}</b></span>' for x in a['CHARACTER_DATA'])
+    chars=''.join(f'<span class="pop advc" data-c="{x}" data-pop="{ckey(x)}"><img src="{cimg(x)}" alt=""><b>{esc(cname(x))}</b></span>' for x in a['CHARACTER_DATA'])
     mh=''
     if merch:
         mh='<details class="advcast"><summary>🛒 상인 '+str(len(merch))+'명 · 파는 물건</summary><p class="advsm">'+esc(ko('adventureLang/adv_adventureMerchantsPopup'))+'</p>'+''.join(
@@ -110,15 +116,15 @@ def page(key,slug,color,tyo):
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a></div>
 <div class="advbook{" story" if key in STORY else ""}" style="--adv:{color}">
-<header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small><h1>{esc(title)}</h1>{oy}
+<header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small>{'<div class="advep">EPISODE <span>1</span></div>' if key in STORY else ''}<h1>{esc(title)}</h1>{oy}
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>주인공 · <b>{esc(cname(sc))}</b></span></div>
-<p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}</p>
+<p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명 · 💰 소지골드 {c["startingCoins"]:,}') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
 {'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
-<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>🧭 이번 판 추천</h2><div class="advrl"></div>
+<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2><div class="advrl"></div>
 <p class="advlg">🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
-<details class="advcast"><summary>🧛 등장인물 {len(a["CHARACTER_DATA"])}명</summary><div class="advcl">{chars}</div></details>{mh}
+<details class="advcast advparty"><summary>{(f'🛡️ 원정대 <span class="advcnt">1 / {len(a["CHARACTER_DATA"])}</span>') if key in STORY else (f'🧛 등장인물 {len(a["CHARACTER_DATA"])}명')}</summary><div class="advcl">{chars}</div></details>{mh}
 {"".join(ch_html)}
-'''+(f'<section class="advch advany" id="any"><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>' if rest else '')+f'''
+'''+(f'<section class="advch advany" id="any"{" hidden" if key in STORY else ""}><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>' if rest else '')+f'''
 <section class="advch advend"><div class="advno">에필로그</div><h2>🏆 어드벤처 완료</h2>
 <p class="advstory">모든 해금을 마치면 이야기가 끝납니다.</p>
 <p>🎁 기본 게임 금화 <b>{c["completionCoinReward"]:,}</b>{(" · 스킨 <b>"+esc(skin)+"</b> ("+esc(ko(f"skinLang/{{{sk0}}}description"))+")") if sk0 else ""}</p></section>

@@ -960,3 +960,10 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advreco li.rk label{display:block;padding:5px 8px;border-radius:8px;background:#ffffff0a;cursor:pointer}
 .advreco li.rk.done label{opacity:.5;text-decoration:line-through}
 .advupd{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:var(--adv);color:#111;font-weight:700;font-size:1em;cursor:pointer}
+.advbook.story .advany[hidden]{display:none}
+.advep{margin:6px 0 -4px;font-size:.8em;letter-spacing:.3em;color:var(--adv);font-weight:700}.advep span{letter-spacing:0;font-size:1.2em}
+.advparty .advc.unk img{filter:brightness(0) opacity(.55)}.advparty .advc.unk{cursor:default}
+.advbook.story .advtodo li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}.advbook.story .advtodo li>input{margin-top:4px}
+.advbook.story .advtodo li .rt,.advreco li.rk .rt{flex:1;cursor:pointer}.advbook.story .advtodo li .arw{flex-basis:100%;padding-left:22px}
+.advreco li.rk{display:flex;gap:6px;align-items:flex-start;padding:5px 8px;margin:4px 0;border-radius:8px;background:#ffffff0a}.advreco li.rk>input{margin-top:4px}
+.advreco li.rk.done .rt{opacity:.5;text-decoration:line-through}
