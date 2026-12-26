@@ -1,0 +1,25 @@
+# 12/26 제이: 오늘 접속자 · 페이지뷰 (한국 새벽 5시 초기화) · 1시간마다
+name: stats
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: stats
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/gcstats.py
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+      - run: |
+          git config user.name stats-bot
+          git config user.email stats-bot@users.noreply.github.com
+          git add data/stats.json data/stats_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "통계 갱신"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD && exit 0; sleep 5; done
+          exit 1

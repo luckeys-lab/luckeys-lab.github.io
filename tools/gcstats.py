@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""12/26 제이: 오늘(한국 새벽 5시 초기화) 접속자 · 페이지뷰 → data/stats.json
+GitHub Actions가 1시간마다 실행 · 고트카운터 export API (CSV) · 토큰 = 저장소 비밀값 GOATCOUNTER_TOKEN
+접속자 = 오늘 세션 수(중복 X) · 페이지뷰 = 오늘 기록 줄 수 · 봇 제외"""
+import os, sys, json, csv, io, time, datetime as dt, urllib.request, urllib.error
+SITE = 'https://luckeys.goatcounter.com'
+TOK = os.environ.get('GOATCOUNTER_TOKEN', '').strip()
+if not TOK: print('GOATCOUNTER_TOKEN 없음 · 건너뜀'); sys.exit(0)
+ST = 'data/stats_state.json'; OUT = 'data/stats.json'
+KST = dt.timezone(dt.timedelta(hours=9))
+now = dt.datetime.now(KST)
+day0 = (now - dt.timedelta(hours=5)).replace(hour=5, minute=0, second=0, microsecond=0)   # 오늘 새벽 5시 (한국)
+day = day0.strftime('%Y-%m-%d')
+
+def req(path, data=None, method='GET'):
+    r = urllib.request.Request(SITE + path, data=json.dumps(data).encode() if data is not None else None, method=method,
+        headers={'Authorization': 'Bearer ' + TOK, 'Content-Type': 'application/json'})
+    with urllib.request.urlopen(r, timeout=60) as f: return f.status, f.read()
+
+try: S = json.load(open(ST))
+except Exception: S = {}
+if S.get('day') != day: S = {'day': day, 'last_hit_id': S.get('last_hit_id', 0), 'sess': [], 'pv': 0}
+
+# export 시작 (한 시간에 한 번만 됨)
+try:
+    st, b = req('/api/v0/export', {'format': 'csv', 'start_from_hit_id': int(S.get('last_hit_id', 0))}, 'POST')
+except urllib.error.HTTPError as e:
+    sys.exit(f'export 시작 실패 {e.code} {e.read()[:200]}')
+ex = json.loads(b); eid = ex['id']
+for _ in range(60):
+    time.sleep(5)
+    st, b = req(f'/api/v0/export/{eid}'); ex = json.loads(b)
+    if ex.get('finished_at'): break
+else: sys.exit('export 시간 초과')
+if ex.get('error'): sys.exit('export 오류 ' + str(ex['error']))
+st, b = req(f'/api/v0/export/{eid}/download')
+rows = list(csv.reader(io.StringIO(b.decode('utf-8', 'replace'))))
+hd = rows[0] if rows else []
+col = {n.strip().lstrip('0123456789,'): i for i, n in enumerate(hd)}
+def g(r, *names):
+    for n in names:
+        i = col.get(n)
+        if i is not None and i < len(r): return r[i]
+    return ''
+sess = set(S['sess']); pv = S['pv']
+for r in rows[1:]:
+    if not r: continue
+    if g(r, 'Bot') not in ('', '0', 'false'): continue
+    if g(r, 'IsEvent') in ('true', '1'): continue
+    try: t = dt.datetime.fromisoformat(g(r, 'Date').replace('Z', '+00:00'))
+    except Exception: continue
+    if t < day0: continue
+    pv += 1; sess.add(g(r, 'Session'))
+if ex.get('last_hit_id'): S['last_hit_id'] = ex['last_hit_id']
+S['sess'] = sorted(sess); S['pv'] = pv
+json.dump(S, open(ST, 'w'))
+json.dump({'day': day, 'visitors': len(sess), 'pageviews': pv, 'updated': now.strftime('%Y-%m-%d %H:%M')}, open(OUT, 'w'), ensure_ascii=False)
+print('ok', day, len(sess), pv, 'rows', len(rows) - 1)
