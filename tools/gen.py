@@ -2001,11 +2001,11 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 # ── 🎬 영상 /vs/videos.html (12/26 제이: 맨 위 공지 = 사용법 영상 · 아래 = 블러드문 영상 목록 · 데이터 data/vs/videos.json) ──
 def _yt(v,lazy=True):return f'<div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}" title="{esc(v["t"])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
 _vl=''.join(f'<section class="vidc" id="v{n}"><h3>{esc(v["t"])}</h3>{_yt(v)}<p class="note">{esc(v.get("d",""))} · <a href="https://youtu.be/{v["id"]}" target="_blank" rel="noopener">▶ 유튜브에서 보기</a></p></section>' for n,v in enumerate(_VID['list'],1))
-(R/'_src/vs/videos.html').write_text(f"""title: 🎬 영상 · 사용법 · 블러드문 영상 공략
+(R/'_src/vs/videos.html').write_text(f"""title: 🎬 영상 공략 · 사용법 · 블러드문
 desc: LucKey's Lab 영상 · 사이트 사용법 영상과 뱀파이어 서바이벌 블러드문 DLC 해금 영상 공략.
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 영상</div>
-<h1>🎬 영상</h1>
-<div class="vidnt"><b>📌 공지 · 사이트 사용법</b>{_yt(_VID['howto'])}<p class="note">해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금</p></div>
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 영상 공략</div>
+<h1>🎬 영상 공략</h1>
+<div class="vidnt"><b>📌 공지 · 사이트 사용법</b>{_yt(_VID['howto'])}<p class="note">해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금 · <a href="/vs/howto.html">🧭 글로 보는 사용법 →</a></p></div>
 <h2>🌕 블러드문 영상 공략</h2>
 {_vl}
 """,encoding='utf-8')
