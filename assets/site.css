@@ -942,3 +942,16 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advtip{margin:4px 0;color:#ffd98a}
 .advtodo li.lock{opacity:.4}.advtodo li.lock label::before{content:"🔒 "}
 .advtodo li.now{box-shadow:inset 3px 0 0 var(--adv);background:color-mix(in srgb,var(--adv) 12%,transparent)}
+/* 🧭 ADV 9개 세계 · 묶음 추천 */
+.advhow{font-size:.9em}.advht{opacity:.7;margin-left:4px}
+.advnote{margin:6px 0;padding:6px 10px;border-radius:8px;background:#ffd98a1a;color:#ffd98a}
+.advb{margin:8px 0;padding:8px 10px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff14}
+.advb.main{border:2px solid var(--adv);background:color-mix(in srgb,var(--adv) 10%,transparent)}
+.advb>b{display:block;margin-bottom:2px}.advb small{display:block;opacity:.8;margin-top:6px}
+.advlg{margin:8px 0 0;font-size:.85em;opacity:.7}
+.advmer{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin:6px 0}.advmer>span:last-child{display:flex;gap:6px;flex-wrap:wrap}
+.advoy{margin:2px 0;font-size:.85em;opacity:.75}.advsm{opacity:.75;font-size:.9em}
+.advtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+.advtile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:14px;border:2px solid var(--adv);background:color-mix(in srgb,var(--adv) 8%,#121628);color:inherit;text-decoration:none;text-align:center}
+.advtile img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}.advtile:hover{transform:translateY(-2px)}
+.advtile small{opacity:.75}

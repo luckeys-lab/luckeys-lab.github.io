@@ -1,83 +1,137 @@
 #!/usr/bin/env python3
-"""12/26 제이: ADV 테스트 페이지 (숨은 페이지 · 메뉴 X) · 한 권의 책처럼 · 첫 시험 = 빙하기의 종말
-데이터 = 게임 resources.assets (AdventureData · AdventureStages · I2Languages 한글)"""
-import json,html,pathlib
+"""12/26 제이: ADV 테스트 페이지 (숨은 페이지 · 메뉴 X) · 한 권의 책처럼 · 9개 세계 전부
+데이터 = 게임 resources.assets (AdventureData · AdventureStages · AdventureMerchants · I2Languages 한글)
+gen.py 가 안 돌림 → 손으로: python3 tools/adv_test.py && python3 tools/build.py"""
+import json,html,pathlib,re
 R=pathlib.Path(__file__).resolve().parent.parent;D=R/'data/vs'
 A=json.load(open(D/'adv/AdventureData.json',encoding='utf-8-sig'));S=json.load(open(D/'adv/AdventureStages.json',encoding='utf-8-sig'))
+M=json.load(open(D/'adv/AdventureMerchants.json',encoding='utf-8-sig'))
 KO=json.load(open(D/'adv/ko.json',encoding='utf-8'));IT=json.load(open(D/'items.json',encoding='utf-8'))
 esc=lambda s:html.escape(str(s or ''))
 def ko(k,d=''):return KO.get(k) or d
+# 세계 순서 · 주소 · 색 · 제목 오역(게임 문구 그대로 + 오역 표시)
+W=[('ADV_POES_001','adv-garlic','#c9e07a',None),('ADV_IMEL_001','adv-lightdark','#e0c6ff',None),('ADV_SHEMOON_001','adv-iceage','#7fd8d0',None),
+   ('ADV_LMS_001','adv-moonspell','#ff9fb6',None),('ADV_TIDES_001','adv-foscari','#7fb6ff',('Foscari','포스카리')),('ADV_EMER_001','adv-emergency','#ff8a7a',None),
+   ('ADV_FBLOOD_001','adv-guns','#ffc26b',('작전 총기','오퍼레이션 건즈')),('ADV_OTC_001','adv-otc','#d9a7ff',None),('ADV_BMN_001','adv-bloodmoon','#ff6b6b',None)]
+# 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
+NOTE={'ADV_SHEMOON_001':['📍 상인: 시작 위치 바로 위']}
+MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
+def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
+def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):
-    p,n,s=ko(f'characterLang/{{{c}}}prefix'),ko(f'characterLang/{{{c}}}charName',c),ko(f'characterLang/{{{c}}}surname')
-    return ' '.join(x for x in (p,n,s) if x)
-def cimg(c):
-    it=IT.get('CH_'+c) or {};return it.get('i') or f'/assets/vs/c/{c.lower()}.png'
+    p,n,s=ko(f'characterLang/{{{c}}}prefix'),ko(f'characterLang/{{{c}}}charName'),ko(f'characterLang/{{{c}}}surname')
+    n=' '.join(x for x in (p,n,s) if x);return n or citem(c).get('n') or c
+def cimg(c):return citem(c).get('i') or f'/assets/vs/c/{c.lower()}.png'
+def wkey(w):
+    for k in (w,'DW_'+w,'ED_'+w):
+        if k in IT:return k
+    return ''
 def wico(w):
-    it=IT.get(w) or IT.get('DW_'+w) or {};return it.get('i'),it.get('n',w),('DW_'+w if 'DW_'+w in IT else w)
-MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop'}
-def page(key,slug,color):
+    k=wkey(w);it=IT.get(k,{});return it.get('i'),it.get('n',w),k,it.get('t','')
+def chip(k,ic,n):return (f'<span class="pop" data-pop="{k}">' if k else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+esc(n)+'</span>'
+def cchip(c):return chip(ckey(c),cimg(c),cname(c))
+def snum(st):
+    m=re.match(r'Chapter (\d+)',st.get('stageNumber',''));return int(m.group(1)) if m else 50+st.get('order',0)
+def slabel(st):
+    n=st.get('stageNumber','');m=re.match(r'(Chapter|Stage) (\d+)',n)
+    if m:return f'제 {m.group(2)}장'
+    return {'Bonus':'보너스','Challenge':'도전','???':'???','':'번외'}.get(n,n)
+
+def page(key,slug,color,tyo):
     a=A[key];c=a['coreAdventureData'];P=a['PROGRESS_DATA']
-    stages=[k for k in S if S[k][0].get('stageNumber','').startswith('Chapter') and any(p.get('stageToUnlock')==k for p in P) or k==c['startingStage']]
-    stages=sorted(set(stages),key=lambda k:S[k][0].get('order',99))
+    stages=[k for k in {p.get('stageToUnlock') for p in P}|{c['startingStage']} if k in S and S[k][0].get('stageNumber')!='Shop']
+    stages.sort(key=lambda k:snum(S[k][0]))
     title=ko(f'adventureLang/{{{key}}}header',c['name'])
+    merch={m:M[m]['merchantInventory'] for m in a['CHARACTER_DATA'] if m in M}
+    sold={}
+    for m,inv in merch.items():
+        for w in inv:sold.setdefault(w,[]).append(m)
+    def how(u,en=''):
+        w=u.get('foundWeaponType')
+        if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):return '✨','진화'
+        if w:
+            t=wico(w)[3]
+            if w in sold:return '🛒','상인: '+' · '.join(cname(m) for m in sold[w])
+            return ('🍬','사탕 상자 · 레벨업') if t=='스킬' else ('⬆️','레벨업 · 상인')
+        if u.get('foundCoffin'):return '⚰️','관'
+        if u.get('requiredEnemyKillType'):return '💀','처치'
+        if u.get('requiredMinute'):return '⏱️','생존'
+        if u.get('requiredLevel'):return '⬆️','레벨'
+        return '🎯',''
+    SNM=sorted(((ko(f'stageLang/{{{k}}}stageName',S[k][0].get('stageName')),k) for k in stages),key=lambda x:-len(x[0]))
+    def rst(p):
+        u=p['adventureUnlockData'];r=u.get('requiredStage','')
+        if r:return r
+        txt=ko(f'progressLang/{{{u["Type"]}}}description',p['description'])
+        for nm,k in SNM:
+            if nm and nm in txt:return k   # 데이터엔 장이 없지만 문구에 장 이름이 있으면 그 장
+        return ''
     def row(p,i):
-        t=p['adventureUnlockData']['Type'];txt=ko(f'progressLang/{{{t}}}description',p['description'])
+        u=p['adventureUnlockData'];t=u['Type'];txt=ko(f'progressLang/{{{t}}}description',p['description'])
         rw=[]
-        if p.get('characterToUnlock'):ch=p['characterToUnlock'];rw.append(f'<span class="pop" data-pop="CH_{ch}"><img class="ic" src="{cimg(ch)}" alt="">{esc(cname(ch))}</span>')
+        if p.get('characterToUnlock'):rw.append(cchip(p['characterToUnlock']))
         if p.get('stageToUnlock'):
             sk=p['stageToUnlock'];rw.append('📜 '+esc(ko(f'stageLang/{{{sk}}}stageName','평면 바자회' if 'BAZAAR' in sk else sk)))
         if p.get('weaponToUnlock'):
-            ic,n,pk=wico(p['weaponToUnlock']);rw.append(f'<span class="pop" data-pop="{pk}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+esc(n)+'</span>')
+            ic,n,pk,_=wico(p['weaponToUnlock']);rw.append(chip(pk,ic,n))
         if p.get('goldPrize'):rw.append(f'💰 {p["goldPrize"]:,}')
-        u=p['adventureUnlockData']
-        return f'<li data-n="{i}" data-st="{u.get("requiredStage","")}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"><label><input type="checkbox" data-k="{key}:{t}"> <b>#{i}</b> {esc(txt)}</label><span class="arw">🎁 {" · ".join(rw)}</span></li>'
+        hi,ht=how(u,p.get('description','')+txt)
+        return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
+                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"><label><input type="checkbox" data-k="{key}:{t}"> '
+                f'<b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</label><span class="arw">🎁 {" · ".join(rw)}'
+                +(f' <small class="advht">{hi} {esc(ht)}</small>' if ht else '')+'</span></li>')
     used=set();ch_html=[]
     for n,sk in enumerate(stages,1):
         st=S[sk][0];nm=ko(f'stageLang/{{{sk}}}stageName',st.get('stageName'));ds=ko(f'stageLang/{{{sk}}}description',st.get('description'))
-        tip=ko(f'stageLang/{{{sk}}}tips');tl=st.get('tilesetStageType','');mp=MAPS.get(tl)
+        tip=ko(f'stageLang/{{{sk}}}tips');mp=MAPS.get(st.get('tilesetStageType',''))
+        tl=(st.get('mods') or {}).get('TimeLimit');tlm=int(tl)//60 if tl else 0
         mph=f'<img class="advmap" src="/assets/vs/map/b/{mp}.png" alt="{esc(nm)} 지도" loading="lazy">' if mp else '<div class="advmap ph">🗺️ 어드벤처 전용 맵 · 그리는 중</div>'
-        todo=[(i,p) for i,p in enumerate(P,1) if p['adventureUnlockData'].get('requiredStage')==sk]
+        todo=[(i,p) for i,p in enumerate(P,1) if rst(p)==sk]
         used|={i for i,_ in todo}
         join=[p['characterToUnlock'] for _,p in todo if p.get('characterToUnlock')]
         jh=''.join(f'<div class="advjoin"><img src="{cimg(j)}" alt=""><div><small>합류</small><b>{esc(cname(j))}</b><span>{esc(ko(f"characterLang/{{{j}}}description"))}</span></div></div>' for j in join)
-        ch_html.append(f'''<section class="advch" id="ch{n}">
-<div class="advno">{esc(st.get("stageNumber","").replace("Chapter","제"))}장</div><h2>{esc(nm)}</h2>
-<p class="advstory">{esc(ds)}</p>
+        nt=''.join(f'<p class="advnote">{esc(x)}</p>' for x in NOTE.get(sk,[]))
+        ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}">
+<div class="advno">{esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
+<p class="advstory">{esc(ds)}</p>{nt}
 <details class="advmapw"><summary>🗺️ 지도</summary>{mph}</details>
-<div class="advtodo"><b>🎯 이 장에서{(" · "+esc(tip)) if tip else ""}</b><ul>{"".join(row(p,i) for i,p in todo)}</ul></div>{jh}</section>''')
+'''+(f'<div class="advtodo"><b>🎯 이 장에서{(" · "+esc(tip)) if tip else ""}</b><ul>{"".join(row(p,i) for i,p in todo)}</ul></div>' if todo else '')+f'{jh}</section>')
     rest=[(i,p) for i,p in enumerate(P,1) if i not in used]
     sc=c.get('startingCharacter');sk0=(c.get('completionSkinsReward') or [{}])[0].get('skin','')
     skin=' '.join(x for x in (ko(f'skinLang/{{{sk0}}}prefix'),cname(sc)) if x)
-    chars=''.join(f'<span class="pop advc" data-pop="CH_{x}"><img src="{cimg(x)}" alt=""><b>{esc(cname(x))}</b></span>' for x in a['CHARACTER_DATA'])
+    chars=''.join(f'<span class="pop advc" data-pop="{ckey(x)}"><img src="{cimg(x)}" alt=""><b>{esc(cname(x))}</b></span>' for x in a['CHARACTER_DATA'])
+    mh=''
+    if merch:
+        mh='<details class="advcast"><summary>🛒 상인 '+str(len(merch))+'명 · 파는 물건</summary><p class="advsm">'+esc(ko('adventureLang/adv_adventureMerchantsPopup'))+'</p>'+''.join(
+            f'<div class="advmer">{cchip(m)}<span>'+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in inv)+'</span></div>' for m,inv in merch.items())+'</details>'
+    oy=f'<p class="advoy">오역: {esc(tyo[0])} → {esc(tyo[1])}</p>' if tyo else ''
     body=f'''title: 🧪 테스트 · {title} · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 어드벤처 (테스트)</div>
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a></div>
 <div class="advbook" style="--adv:{color}">
-<header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small><h1>{esc(title)}</h1>
+<header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small><h1>{esc(title)}</h1>{oy}
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>주인공 · <b>{esc(cname(sc))}</b></span></div>
 <p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}</p>
 <button type="button" class="advmode">📋 공략만 보기</button></header>
-<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>🧭 지금 할 수 있는 해금</h2><div class="advrl"></div></section>
-<details class="advcast"><summary>🧛 등장인물 {len(a["CHARACTER_DATA"])}명</summary><div class="advcl">{chars}</div></details>
+<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>🧭 이번 판 추천</h2><div class="advrl"></div>
+<p class="advlg">🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p></section>
+<details class="advcast"><summary>🧛 등장인물 {len(a["CHARACTER_DATA"])}명</summary><div class="advcl">{chars}</div></details>{mh}
 {"".join(ch_html)}
-<section class="advch advany" id="any"><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>
+'''+(f'<section class="advch advany" id="any"><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>' if rest else '')+f'''
 <section class="advch advend"><div class="advno">에필로그</div><h2>🏆 어드벤처 완료</h2>
 <p class="advstory">모든 해금을 마치면 이야기가 끝납니다.</p>
 <p>🎁 기본 게임 금화 <b>{c["completionCoinReward"]:,}</b>{(" · 스킨 <b>"+esc(skin)+"</b> ("+esc(ko(f"skinLang/{{{sk0}}}description"))+")") if sk0 else ""}</p></section>
 </div>
-<script>(function(){{var K='ll_adv_chk',S={{}};try{{S=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
-document.querySelectorAll('.advbook input[data-k]').forEach(function(i){{i.checked=!!S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);i.addEventListener('change',function(){{if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}}})}});
-function reco(){{var bx=document.querySelector('.advreco');if(!bx)return;var st={{}},ch={{}};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
-var L=[].slice.call(document.querySelectorAll('.advch li[data-n]'));
-L.forEach(function(li){{if(li.querySelector('input').checked){{if(li.dataset.us)st[li.dataset.us]=1;if(li.dataset.uc)ch[li.dataset.uc]=1}}}});
-var ok=[];L.forEach(function(li){{var done=li.querySelector('input').checked,can=(!li.dataset.st||st[li.dataset.st])&&(!li.dataset.ch||ch[li.dataset.ch]);li.classList.toggle('lock',!done&&!can);li.classList.toggle('now',!done&&can);if(!done&&can)ok.push(li)}});
-var grp={{}};ok.forEach(function(li){{if(li.dataset.ch&&li.dataset.min){{(grp[li.dataset.ch]=grp[li.dataset.ch]||[]).push(li)}}}});
-var h=ok.length?'':'<p>🏆 다 끝났습니다!</p>';
-Object.keys(grp).forEach(function(c){{var g=grp[c];if(g.length>1){{var mx=Math.max.apply(null,g.map(function(x){{return +x.dataset.min}}));var nm=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*/,'').replace(/\d+분.*$/,'');h+='<p class="advtip">⚡ '+nm+mx+'분 생존하면 '+g.map(function(x){{return '#'+x.dataset.n}}).join(' · ')+' 한 판에 끝</p>'}}}});
-h+='<ul>'+ok.map(function(li){{return '<li><a href="#'+(li.closest('.advch').id||'')+'">'+li.querySelector('label').innerHTML.replace(/<input[^>]*>/,'')+'</a></li>'}}).join('')+'</ul>';
-bx.querySelector('.advrl').innerHTML=h}}
-reco();document.querySelectorAll('.advbook input[data-k]').forEach(function(i){{i.addEventListener('change',reco)}});
-var b=document.querySelector('.advmode'),bk=document.querySelector('.advbook');b.addEventListener('click',function(){{var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'}})}})()</script>
+<script src="/assets/adv.js"></script>
 '''
     (R/'_src/vs/test').mkdir(parents=True,exist_ok=True);(R/f'_src/vs/test/{slug}.html').write_text(body,encoding='utf-8')
-page('ADV_SHEMOON_001','adv-iceage','#7fd8d0')
+    return f'<a class="advtile" href="/vs/test/{slug}.html" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><b>{esc(title)}</b><small>📜 {len(stages)}장 · 🔓 {len(P)} · 🧛 {len(a["CHARACTER_DATA"])}</small></a>'
+tiles=[page(*w) for w in W]
+(R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
+desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 어드벤처 (테스트)</div>
+<h1>📖 어드벤처</h1>
+<p class="advsm">{esc(ko('adventureLang/adv_adventurePopup')).replace(chr(10),' ')}</p>
+<div class="advtiles">{"".join(tiles)}</div>
+''',encoding='utf-8')
+print('ok',len(tiles))

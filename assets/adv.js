@@ -1,0 +1,36 @@
+// 12/26 ADV 책 페이지: 체크 저장 · 🧭 이번 판 추천(묶음) · 공략만 보기
+(function(){
+var K='ll_adv_chk',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+var bk=document.querySelector('.advbook');if(!bk)return;
+var IN=[].slice.call(bk.querySelectorAll('input[data-k]'));
+IN.forEach(function(i){i.checked=!!S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);
+ i.addEventListener('change',function(){if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}reco()})});
+var SEC={};[].forEach.call(bk.querySelectorAll('.advch[data-sk]'),function(s){SEC[s.dataset.sk]=s});
+function lab(li){return li.querySelector('label').innerHTML.replace(/<input[^>]*>/,'')}
+function lk(li){var s=li.closest('.advch');return '<li><a href="#'+(s&&s.id||'')+'">'+lab(li)+'</a></li>'}
+function reco(){
+ var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
+ var L=[].slice.call(bk.querySelectorAll('li[data-n]'));
+ L.forEach(function(li){if(li.querySelector('input').checked){if(li.dataset.us)st[li.dataset.us]=1;if(li.dataset.uc)ch[li.dataset.uc]=1}});
+ var ok=[];L.forEach(function(li){var d=li.dataset,done=li.querySelector('input').checked,can=(!d.st||st[d.st])&&(!d.ch||ch[d.ch]);
+  li.classList.toggle('lock',!done&&!can);li.classList.toggle('now',!done&&can);if(!done&&can)ok.push(li)});
+ if(!ok.length){bx.querySelector('.advrl').innerHTML='<p>🏆 다 끝났습니다!</p>';return}
+ var c0=bx.dataset.c0,free=function(li){var d=li.dataset;return !d.st&&(!d.ch||(d.ch==c0&&!d.min))};
+ var any=ok.filter(free),bySt={},byCh={};
+ ok.forEach(function(li){var d=li.dataset;if(free(li))return;if(d.ch)(byCh[d.ch]=byCh[d.ch]||[]).push(li);else if(d.st)(bySt[d.st]=bySt[d.st]||[]).push(li)});
+ var order=Object.keys(SEC).filter(function(k){return bySt[k]}),h='';
+ if(order.length){var k0=order[0];
+  h+='<div class="advb main"><b>⭐ 이번 판 · 📜 '+SEC[k0].dataset.nm+'</b><ul>'+bySt[k0].map(lk).join('')+'</ul>'
+   +(any.length?'<small>🎒 같이 챙기기 (어느 장에서든)</small><ul>'+any.map(lk).join('')+'</ul>':'')+'</div>';
+  order.slice(1).forEach(function(k){h+='<div class="advb"><b>📜 '+SEC[k].dataset.nm+'에서도 가능</b><ul>'+bySt[k].map(lk).join('')+'</ul></div>'})}
+ else if(any.length)h+='<div class="advb main"><b>⭐ 이번 판 · 어느 장이든</b><ul>'+any.map(lk).join('')+'</ul></div>';
+ Object.keys(byCh).forEach(function(c){var g=byCh[c],mx=Math.max.apply(null,g.map(function(x){return +x.dataset.min||0}));
+var t=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*\S*\s*/,'');
+  var who=t.split(/로 |으로 /)[0];
+  var fit=mx?Object.keys(SEC).filter(function(k){var tl=+SEC[k].dataset.tl;return st[k]&&(!tl||tl>=mx)}).map(function(k){return SEC[k].dataset.nm}):[];
+  h+='<div class="advb"><b>🧛 '+who+(mx?'로 '+mx+'분 생존':'로')+' → '+g.map(function(x){return '#'+x.dataset.n}).join(' · ')+(g.length>1?' 한 판에':'')+'</b>'
+   +(mx?'<small>'+(fit.length?'⏱️ '+mx+'분 이상 버틸 수 있는 장: '+fit.join(' · '):'⏱️ 아직 '+mx+'분 넘게 버틸 장이 안 열림')+'</small>':'')+'<ul>'+g.map(lk).join('')+'</ul></div>'});
+ bx.querySelector('.advrl').innerHTML=h}
+reco();
+var b=bk.querySelector('.advmode');if(b)b.addEventListener('click',function(){var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'});
+})();
