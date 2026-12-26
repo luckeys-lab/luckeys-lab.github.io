@@ -23,7 +23,9 @@ if S.get('day') != day: S = {'day': day, 'last_hit_id': S.get('last_hit_id', 0),
 
 # export 시작 (한 시간에 한 번만 됨)
 try:
-    st, b = req('/api/v0/export', {'format': 'csv', 'start_from_hit_id': int(S.get('last_hit_id', 0))}, 'POST')
+    _body = {'format': 'csv'}
+    if int(S.get('last_hit_id', 0)) > 0: _body['start_from_hit_id'] = int(S['last_hit_id'])   # 0 을 보내면 404 (없는 기록)
+    st, b = req('/api/v0/export', _body, 'POST')
 except urllib.error.HTTPError as e:
     sys.exit(f'export 시작 실패 {e.code} {e.read()[:200]}')
 ex = json.loads(b); eid = ex['id']
