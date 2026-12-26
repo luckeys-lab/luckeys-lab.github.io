@@ -935,3 +935,10 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advend{border-left-color:#ffd98a}
 .advbook.guide .advstory,.advbook.guide .advhero,.advbook.guide .advjoin span,.advbook.guide .advend .advstory{display:none}
 .advbook.guide .advch{margin:12px 0;padding:10px 12px}
+/* 🧭 ADV 추천 */
+.advreco{margin:10px 0 18px;padding:12px 14px;border:2px solid var(--adv);border-radius:14px;background:color-mix(in srgb,var(--adv) 8%,#121628)}
+.advreco h2{margin:0 0 6px;font-size:1.1em;color:var(--adv)}
+.advreco ul{list-style:none;padding:0;margin:6px 0 0}.advreco li{margin:4px 0}.advreco a{color:inherit;text-decoration:none;display:block;padding:5px 8px;border-radius:8px;background:#ffffff0a}.advreco a:hover{background:#ffffff18}
+.advtip{margin:4px 0;color:#ffd98a}
+.advtodo li.lock{opacity:.4}.advtodo li.lock label::before{content:"🔒 "}
+.advtodo li.now{box-shadow:inset 3px 0 0 var(--adv);background:color-mix(in srgb,var(--adv) 12%,transparent)}

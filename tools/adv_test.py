@@ -29,7 +29,8 @@ def page(key,slug,color):
         if p.get('weaponToUnlock'):
             ic,n,pk=wico(p['weaponToUnlock']);rw.append(f'<span class="pop" data-pop="{pk}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+esc(n)+'</span>')
         if p.get('goldPrize'):rw.append(f'💰 {p["goldPrize"]:,}')
-        return f'<li><label><input type="checkbox" data-k="{key}:{t}"> <b>#{i}</b> {esc(txt)}</label><span class="arw">🎁 {" · ".join(rw)}</span></li>'
+        u=p['adventureUnlockData']
+        return f'<li data-n="{i}" data-st="{u.get("requiredStage","")}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"><label><input type="checkbox" data-k="{key}:{t}"> <b>#{i}</b> {esc(txt)}</label><span class="arw">🎁 {" · ".join(rw)}</span></li>'
     used=set();ch_html=[]
     for n,sk in enumerate(stages,1):
         st=S[sk][0];nm=ko(f'stageLang/{{{sk}}}stageName',st.get('stageName'));ds=ko(f'stageLang/{{{sk}}}description',st.get('description'))
@@ -56,15 +57,26 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>주인공 · <b>{esc(cname(sc))}</b></span></div>
 <p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}</p>
 <button type="button" class="advmode">📋 공략만 보기</button></header>
+<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>🧭 지금 할 수 있는 해금</h2><div class="advrl"></div></section>
 <details class="advcast"><summary>🧛 등장인물 {len(a["CHARACTER_DATA"])}명</summary><div class="advcl">{chars}</div></details>
 {"".join(ch_html)}
-<section class="advch advany"><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>
+<section class="advch advany" id="any"><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>
 <section class="advch advend"><div class="advno">에필로그</div><h2>🏆 어드벤처 완료</h2>
 <p class="advstory">모든 해금을 마치면 이야기가 끝납니다.</p>
 <p>🎁 기본 게임 금화 <b>{c["completionCoinReward"]:,}</b>{(" · 스킨 <b>"+esc(skin)+"</b> ("+esc(ko(f"skinLang/{{{sk0}}}description"))+")") if sk0 else ""}</p></section>
 </div>
 <script>(function(){{var K='ll_adv_chk',S={{}};try{{S=JSON.parse(localStorage.getItem(K)||'{{}}')}}catch(e){{}}
 document.querySelectorAll('.advbook input[data-k]').forEach(function(i){{i.checked=!!S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);i.addEventListener('change',function(){{if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];i.closest('li').classList.toggle('done',i.checked);try{{localStorage.setItem(K,JSON.stringify(S))}}catch(e){{}}}})}});
+function reco(){{var bx=document.querySelector('.advreco');if(!bx)return;var st={{}},ch={{}};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
+var L=[].slice.call(document.querySelectorAll('.advch li[data-n]'));
+L.forEach(function(li){{if(li.querySelector('input').checked){{if(li.dataset.us)st[li.dataset.us]=1;if(li.dataset.uc)ch[li.dataset.uc]=1}}}});
+var ok=[];L.forEach(function(li){{var done=li.querySelector('input').checked,can=(!li.dataset.st||st[li.dataset.st])&&(!li.dataset.ch||ch[li.dataset.ch]);li.classList.toggle('lock',!done&&!can);li.classList.toggle('now',!done&&can);if(!done&&can)ok.push(li)}});
+var grp={{}};ok.forEach(function(li){{if(li.dataset.ch&&li.dataset.min){{(grp[li.dataset.ch]=grp[li.dataset.ch]||[]).push(li)}}}});
+var h=ok.length?'':'<p>🏆 다 끝났습니다!</p>';
+Object.keys(grp).forEach(function(c){{var g=grp[c];if(g.length>1){{var mx=Math.max.apply(null,g.map(function(x){{return +x.dataset.min}}));var nm=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*/,'').replace(/\d+분.*$/,'');h+='<p class="advtip">⚡ '+nm+mx+'분 생존하면 '+g.map(function(x){{return '#'+x.dataset.n}}).join(' · ')+' 한 판에 끝</p>'}}}});
+h+='<ul>'+ok.map(function(li){{return '<li><a href="#'+(li.closest('.advch').id||'')+'">'+li.querySelector('label').innerHTML.replace(/<input[^>]*>/,'')+'</a></li>'}}).join('')+'</ul>';
+bx.querySelector('.advrl').innerHTML=h}}
+reco();document.querySelectorAll('.advbook input[data-k]').forEach(function(i){{i.addEventListener('change',reco)}});
 var b=document.querySelector('.advmode'),bk=document.querySelector('.advbook');b.addEventListener('click',function(){{var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'}})}})()</script>
 '''
     (R/'_src/vs/test').mkdir(parents=True,exist_ok=True);(R/f'_src/vs/test/{slug}.html').write_text(body,encoding='utf-8')
