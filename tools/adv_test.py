@@ -96,7 +96,7 @@ def page(key,slug,color,tyo):
         for nm,k in SNM:
             if nm and nm in txt:return k   # 데이터엔 장이 없지만 문구에 장 이름이 있으면 그 장
         return ''
-    def row(p,i):
+    def row(p,i,cl=False):
         u=p['adventureUnlockData'];t=u['Type'];txt=ko(f'progressLang/{{{t}}}description',p['description'])
         rw=[]
         if p.get('characterToUnlock'):rw.append(cchip(p['characterToUnlock']))
@@ -107,7 +107,7 @@ def page(key,slug,color,tyo):
         if p.get('goldPrize'):rw.append(f'💰 {p["goldPrize"]:,}')
         hi,ht=how(u,p.get('description','')+txt)
         pk=','.join(x for x in (ckey(p['characterToUnlock']) if p.get('characterToUnlock') else '',wico(p['weaponToUnlock'])[2] if p.get('weaponToUnlock') else '') if x)
-        if key in STORY:
+        if cl or key in STORY:
             t2=esc(txt)
             for cc in sorted(a['CHARACTER_DATA'],key=lambda x:-len(cname(x))):
                 nm_=esc(cname(cc))
@@ -176,13 +176,58 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <script src="/assets/adv.js"></script>
 '''
     (R/'_src/vs/test').mkdir(parents=True,exist_ok=True);(R/f'_src/vs/test/{slug}.html').write_text(body,encoding='utf-8')
+    # 12/26 기본 페이지(클래식 방식): 🔓 해금 · 🧛 캐릭터 섹션
+    ug=[]
+    for n_,sk in enumerate(stages,1):
+        st_=S[sk][0];nm_=ko(f'stageLang/{{{sk}}}stageName',st_.get('stageName'))
+        rr=[(i,p) for i,p in enumerate(P,1) if rst(p)==sk]
+        if rr:ug.append(f'<div class="sec"><h3>{esc(slabel(st_))} · {esc(nm_)} <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rr)+'</div>')
+    if rest:ug.append('<div class="sec"><h3>🎯 언제든 <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rest)+'</div>')
+    hdr=(f'<div class="awh" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><div><h2>{esc(title)}</h2>{oy}'
+         f'<p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,} · <a href="/vs/test/{slug}.html">📖 이야기로 보기</a></p></div><b class="awc"></b></div>')
+    UNL.append((slug,title,color,f'<section class="aw" id="{slug[4:]}" data-adv="{key}">{hdr}{"".join(ug)}</section>'))
+    how_={}
+    for i,p in enumerate(P,1):
+        if p.get('characterToUnlock'):how_.setdefault(p['characterToUnlock'],[]).append((i,p))
+    cards=[]
+    for x in a['CHARACTER_DATA']:
+        if x==sc:hw='<span class="bd">⭐ 처음부터 · 주인공</span>'
+        elif x in how_:
+            hw=''.join(f'<span class="bd">#{i} {esc(ko(chr(112)+"rogressLang/{"+p["adventureUnlockData"]["Type"]+"}description",p["description"]))}</span>' for i,p in how_[x])
+        else:hw='<span class="bd">🟡 합류 조건 데이터 없음</span>'
+        mer=('<p class="acm">🛒 상인 · '+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in merch[x])+'</p>') if x in merch else ''
+        cards.append(f'<div class="acard"><span class="pop" data-pop="{ckey(x)}"><img src="{cimg(x)}" alt=""></span><div><b class="pop" data-pop="{ckey(x)}">{esc(cname(x))}</b>'
+                     f'<p class="acd">{esc(ko(f"characterLang/{{{x}}}description"))}</p><p>{hw}</p>{mer}</div></div>')
+    CHR.append((slug,title,color,f'<section class="aw" id="{slug[4:]}">{hdr}<div class="acards">{"".join(cards)}</div></section>'))
     return f'<a class="advtile" href="/vs/test/{slug}.html" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><b>{esc(title)}</b><small>📜 {len(stages)}장 · 🔓 {len(P)} · 🧛 {len(a["CHARACTER_DATA"])}</small></a>'
+UNL=[];CHR=[]
 tiles=[page(*w) for w in W]
 (R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 어드벤처 (테스트)</div>
 <h1>📖 어드벤처</h1>
+<p class="awnav"><a href="/vs/test/adv-unlocks.html">🔓 해금</a> <a href="/vs/test/adv-chars.html">🧛 캐릭터</a> <span>🗺️ 지도 · 📦 컬렉션 · 📖 우화집 (만드는 중)</span></p>
+<h2>🧭 추천 해금 · 이야기로 보기</h2>
 <p class="advsm">{esc(ko('adventureLang/adv_adventurePopup')).replace(chr(10),' ')}</p>
 <div class="advtiles">{"".join(tiles)}</div>
 ''',encoding='utf-8')
 print('ok',len(tiles))
+
+def tabs(L):return '<nav class="awtabs">'+''.join(f'<a href="#{sl[4:]}" style="--adv:{co}">{esc(t)}</a>' for sl,t,co,_ in L)+'</nav>'
+(R/'_src/vs/test/adv-unlocks.html').write_text(f'''title: 🧪 테스트 · 어드벤처 해금
+desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 해금 224개.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 해금</div>
+<h1>🔓 어드벤처 해금</h1>
+<p class="advsm">9개 어드벤처 · 해금 224개 · 체크는 📖 이야기 페이지와 같이 저장돼요. 줄을 누르면 보상 · 방법이 펼쳐집니다.</p>
+{tabs(UNL)}<div class="awall">{"".join(h for *_,h in UNL)}</div>
+<script src="/assets/advbase.js"></script>
+''',encoding='utf-8')
+(R/'_src/vs/test/adv-chars.html').write_text(f'''title: 🧪 테스트 · 어드벤처 캐릭터
+desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 캐릭터와 합류 조건.
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 캐릭터</div>
+<h1>🧛 어드벤처 캐릭터</h1>
+<p class="advsm">어드벤처마다 따로 모으는 캐릭터와 합류 조건 · 🛒 상인으로 나오는 캐릭터는 파는 물건까지.</p>
+{tabs(CHR)}<div class="awall">{"".join(h for *_,h in CHR)}</div>
+<script src="/assets/advbase.js"></script>
+''',encoding='utf-8')
+print('base pages ok')

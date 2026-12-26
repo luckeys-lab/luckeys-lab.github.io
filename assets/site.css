@@ -971,3 +971,13 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advbook.story .aul.lock{opacity:.45}.advbook.story .aul.now{box-shadow:inset 3px 0 0 var(--adv)}
 .advreco .aul{margin:6px 0}
 .advmapw .bmw{margin-top:6px}.bpin.bmer img{width:24px;height:24px}.bpin.bmer b{top:-14px;font-size:12px}
+/* 어드벤처 기본 페이지 */
+.awtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.awtabs a{padding:6px 11px;border-radius:99px;border:1.5px solid var(--adv);color:inherit;text-decoration:none;font-size:13.5px}
+.awtabs a.on{background:var(--adv);color:#111;font-weight:700}
+.aw[hidden]{display:none}.awh{display:flex;gap:12px;align-items:center;margin:8px 0 12px;padding:12px;border-radius:14px;border:2px solid var(--adv);background:color-mix(in srgb,var(--adv) 8%,#121628)}
+.awh img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}.awh h2{margin:0}.awh>div{flex:1}.awc{font-size:1.1em;color:var(--adv);white-space:nowrap}
+.aw .sec h3{margin:16px 0 8px;font-size:1.05em}.aw .sec h3 small{opacity:.7;font-weight:400}
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.acard{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft)}.acard img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
+.acard p{margin:4px 0}.acd{font-size:13px;opacity:.8}.acard .bd{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:99px;background:#ffd98a22;color:#ffd98a;font-size:12.5px}.acm{font-size:13px}
+.awnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.awnav a{padding:8px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700}.awnav span{opacity:.6;font-size:13px}
