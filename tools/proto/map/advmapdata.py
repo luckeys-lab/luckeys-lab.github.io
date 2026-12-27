@@ -54,4 +54,32 @@ for b,sks in BASE.items():
         til=tiling(sk);img,w,h,n=image(T/f'base_{b}',f'base_{b}'+('_t' if til else ''),til)
         M[sk]={'img':img,'w':w,'h':h,'tile':n==3,'base':b,'pins':pins(d,n,sk,BB.get(str(T/f'base_{b}')))}
 json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
+# 12/27 반복 맵 숨은 값(xMultiplier · yMultiplier): 클래식 유제품 공장처럼 "시작에서 몇 칸(맵 한 장) 떨어졌나"
+#  → 맵 N×N 이어 붙이고 시작은 가운데 칸 · 배수 있는 아이템 = 시작 + 배수 칸 · 배수 0 = 가운데 칸 안 제자리
+#  ⚠️ 시험: 아이스크림만 (제이 스샷 일치 확인 후 다른 반복 맵) · 어드벤처는 유물 안 나옴 → 유물 핀 뺌 (verify_list)
+MULT={'ADV_SHEMOON_002'}
+from PIL import ImageChops
+for sk in MULT:
+    f=T/f'{sk}.json'
+    if not f.exists() or sk not in M:continue
+    d=json.load(open(f));im=Image.open(T/f'{sk}.png').convert('RGB')
+    bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox();l,t,r,b=bb;im=im.crop(bb)
+    ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name'])]
+    mx=max([abs(int(float(o['props'].get(k,0)))) for o in ob for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2
+    tw=max(40,1400//N);th=round(tw*im.height/im.width);im=im.resize((tw,th),Image.LANCZOS)   # 칸 먼저 줄이고 이어 붙임(메모리)
+    big=Image.new('RGB',(tw*N,th*N))
+    for i in range(N):
+        for j in range(N):big.paste(im,(i*tw,j*th))
+    out=f'{sk.lower()}.png';big.quantize(colors=256,method=Image.FASTOCTREE).save(R/f'assets/vs/map/a/{out}')
+    st=next(o for o in ob if o['name']=='PlayerStart');fx=lambda o:(o['x']-l)/(r-l);fy=lambda o:(o['y']-t)/(b-t)
+    P=[]
+    for o in ob:
+        kd=KEEP[o['name']]
+        if kd=='rel':continue
+        xm=int(float(o['props'].get('xMultiplier',0)));ym=int(float(o['props'].get('yMultiplier',0)))
+        if xm or ym:x=(c+fx(st)+xm)/N;y=(c+fy(st)+ym)/N
+        else:x=(c+fx(o))/N;y=(c+fy(o))/N
+        P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym})
+    M[sk].update({'img':f'/assets/vs/map/a/{out}','w':big.width,'h':big.height,'tile':False,'mult':N,'pins':P})
+    json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 for k,v in M.items():print(k,v['w'],v['h'],'3x3' if v['tile'] else '',len(v['pins']),'mer:'+','.join(q['t'] for q in v['pins'] if q['k']=='mer'))
