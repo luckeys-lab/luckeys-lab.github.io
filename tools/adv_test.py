@@ -31,6 +31,7 @@ def mapbox(sk,st,nm,cofc=''):
         m=AM[sk];img,w,h=m['img'],m['w'],m['h'];seen={}
         for q in m['pins']:
             x,y=q['x'],q['y'];kk=(x,y);n_=seen.get(kk,0);seen[kk]=n_+1;x=round(x+n_*2.2,1)   # 같은 자리 겹침 → 옆으로
+            if q['k']=='rel':continue   # 12/27 어드벤처에선 유물 안 나옴 (verify_list)
             if q['k']=='st':ps.append(pin('bst',x,y,'⭐','','시작'))
             elif q['k']=='cof':
                 c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
@@ -50,7 +51,7 @@ def mapbox(sk,st,nm,cofc=''):
             if it.get('t')=='소모품' or not o_.get('i'):continue
             x,y=o_['pos'];ps.append(pin('brel' if o_['t'].startswith('RELIC') else '',x,y,f'<img src="{o_["i"]}" alt="">',o_['t'],o_['n']))
     return (f'<div class="bmw"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
-            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비 · 🟢 유물'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else '')+'</p>'))
+            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else '')+'</p>'))
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
 def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):
@@ -273,7 +274,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처별 사용 �
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 스테이지 지도.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 지도</div>
 <h1>🗺️ 어드벤처 지도</h1>
-<p class="advsm">어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 장비 · 🟢 유물.</p>
+<p class="advsm">어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).</p>
 {tabs(MAPP)}<div class="awall">{"".join(h for *_,h in MAPP)}</div>
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')

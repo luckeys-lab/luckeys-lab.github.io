@@ -57,14 +57,15 @@ json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/27 반복 맵 숨은 값(xMultiplier · yMultiplier): 클래식 유제품 공장처럼 "시작에서 몇 칸(맵 한 장) 떨어졌나"
 #  → 맵 N×N 이어 붙이고 시작은 가운데 칸 · 배수 있는 아이템 = 시작 + 배수 칸 · 배수 0 = 가운데 칸 안 제자리
 #  ⚠️ 시험: 아이스크림만 (제이 스샷 일치 확인 후 다른 반복 맵) · 어드벤처는 유물 안 나옴 → 유물 핀 뺌 (verify_list)
-MULT={'ADV_SHEMOON_002'}
+MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001'}   # 12/27 1장 = 제이 스샷 일치
 from PIL import ImageChops
 for sk in MULT:
-    f=T/f'{sk}.json'
+    bk=next((b for b,v in BASE.items() if sk in v),None);src=T/(f'base_{bk}' if bk else sk)   # 본편 맵 쓰는 장은 base_ 렌더 + 그 장 묶음
+    f=T/f'{src.name}.json'
     if not f.exists() or sk not in M:continue
-    d=json.load(open(f));im=Image.open(T/f'{sk}.png').convert('RGB')
+    d=json.load(open(f));im=Image.open(str(src)+'.png').convert('RGB')
     bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox();l,t,r,b=bb;im=im.crop(bb)
-    ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name'])]
+    ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name']) and not (o['go'].split('/')[2].startswith('ADV') and o['go'].split('/')[2]!=sk)]
     mx=max([abs(int(float(o['props'].get(k,0)))) for o in ob for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2
     tw=max(40,1400//N);th=round(tw*im.height/im.width);im=im.resize((tw,th),Image.LANCZOS)   # 칸 먼저 줄이고 이어 붙임(메모리)
     big=Image.new('RGB',(tw*N,th*N))
