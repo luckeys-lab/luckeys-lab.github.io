@@ -24,31 +24,12 @@ BMA={'ADV_FOSCARI_006':'FOSCARI','ADV_FOSCARI_007':'FOSCARI2'}   # 데이터 til
 NOMAP={'MOLISE'}
 def pin(cls,x,y,inner,pop='',title=''):
     return f'<span class="bpin {cls}"'+(f' data-pop="{pop}"' if pop else '')+f' title="{esc(title)}" style="left:{x}%;top:{y}%">{inner}</span>'
-# 12/27 제이 스샷으로 확인한 장 (나머지는 규칙으로 그림 🟡)
-SEEN={'ADV_SHEMOON_001':{'mer':'시작 바로 아래'},'ADV_SHEMOON_002':{'cof':'11시 방향'}}
-def layout(sk,m,cofc=''):
-    """🧭 시작 주변 배치도: 어드벤처는 아이템을 데이터 자리가 아니라 시작 둘레에 깜 (반지·메탈리오 방향 고정 · 장비는 빈 칸 쌍으로)"""
-    L=m.get('lay',{});sn=SEEN.get(sk)
-    def cell(d):
-        w=L.get(d)
-        if not w:return '<div class="axc"></div>'
-        ic,wn,wk,_=wico(w);return f'<div class="axc"><span class="pop" data-pop="{wk}" title="{esc(wn)}">'+(f'<img src="{ic}" alt="">' if ic else '')+f'<small>{esc(wn)}</small></span></div>'
-    g=''.join(cell(d) if d!='C' else '<div class="axc axs">⭐<small>시작</small></div>' for d in ['NW','N','NE','W','C','E','SW','S','SE'])
-    ex=[]
-    if m.get('mers'):ex.append('🛒 어드벤처 상인 '+' '.join(cchip(x) for x in m['mers'])+(f' · {esc(sn["mer"])}' if sn and sn.get('mer') else ''))
-    if m.get('hascof') or cofc:ex.append('⚰️ 관'+(' · '+cchip(cofc) if cofc else '')+(f' · {esc(sn["cof"])}' if sn and sn.get('cof') else ' · 위치 확인 중'))
-    if m.get('more'):ex.append('➕ 그 밖에 '+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in m['more']))
-    if m.get('rel'):ex.append('🟢 유물(데이터) '+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in m['rel'])+' · 게임 화면에선 안 보였음' if sn else '🟢 유물(데이터) '+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in m['rel'])+' 🟡')
-    if not L and not ex:return ''
-    return (f'<div class="axw"><b>🧭 시작 주변 배치 {"✅ 게임 화면 확인" if sn else "🟡 규칙으로 그림"}</b>'+(f'<div class="axg">{g}</div>' if L else '')
-            +''.join(f'<p class="axe">{x}</p>' for x in ex)+'</div>')
 def mapbox(sk,st,nm,cofc=''):
     """12/26 ADV 지도: 전용 맵(게임 번들) 또는 본편 맵 + 핀 · ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 장비 · 유물 (소모품 X)"""
-    ps=[];lay=''
+    ps=[]
     if sk in AM:
-        m=AM[sk];img,w,h=m['img'],m['w'],m['h'];seen={};lay=layout(sk,m,cofc)
+        m=AM[sk];img,w,h=m['img'],m['w'],m['h'];seen={}
         for q in m['pins']:
-            if q['k'] in ('cof','mer','it','rel'):continue   # 12/27 어드벤처 배치는 배치도로
             x,y=q['x'],q['y'];kk=(x,y);n_=seen.get(kk,0);seen[kk]=n_+1;x=round(x+n_*2.2,1)   # 같은 자리 겹침 → 옆으로
             if q['k']=='st':ps.append(pin('bst',x,y,'⭐','','시작'))
             elif q['k']=='cof':
@@ -68,8 +49,8 @@ def mapbox(sk,st,nm,cofc=''):
             it=IT.get(o_['t'],{})
             if it.get('t')=='소모품' or not o_.get('i'):continue
             x,y=o_['pos'];ps.append(pin('brel' if o_['t'].startswith('RELIC') else '',x,y,f'<img src="{o_["i"]}" alt="">',o_['t'],o_['n']))
-    return lay+(f'<div class="bmw"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
-            +('<p class="advsm">⭐ 시작 · 🏪 공통 상인(트라우저 · 사서)'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else '')+'</p>'))
+    return (f'<div class="bmw"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
+            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 🏪 공통 상인(트라우저 · 사서) · 장비 · 🟢 유물'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else '')+'</p>'))
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
 def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):

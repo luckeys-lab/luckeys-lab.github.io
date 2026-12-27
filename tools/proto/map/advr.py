@@ -1,11 +1,7 @@
 import UnityPy,sys,json
 from PIL import Image
-f,out=sys.argv[1],sys.argv[2];deps=sys.argv[3:]
+f,out=sys.argv[1],sys.argv[2]
 e=UnityPy.load(f);O={o.path_id:o for o in e.objects}
-IDX={}
-for d in deps:
-    for af in UnityPy.load(d).assets:IDX[af.name.split('/')[-1]]={o.path_id:o for o in af.objects.values()}
-MF=e.assets[0];EXT=[x.path.split('/')[-1] for x in MF.externals]
 def tt(o):return o.read_typetree()
 GO={};TR={};MB={}
 for o in e.objects:
@@ -27,8 +23,7 @@ def path(gopid):
     while t['m_Father']['m_PathID']:
         t=TR[t['m_Father']['m_PathID']];ns.append(gname(t['m_GameObject']['m_PathID']))
     return '/'.join(reversed(ns))
-import os
-SK={'Spawning','PlayerWall','Collision','Collisions','Spawners'}|({'Walls','FakeWalls'} if os.environ.get('SKIPW') else set())
+SK={'Spawning','PlayerWall','Collision','Collisions','Spawners'}
 rend={}
 for o in e.objects:
     if o.type.name=='TilemapRenderer':
@@ -45,25 +40,18 @@ def spr(pid):
         s=O[pid].read();im=s.image;r=s.m_Rect;pv=s.m_Pivot
         spc[pid]=(im,r.width,r.height,pv.x,pv.y)
     return spc[pid]
-P=32;cells=[];MISS=set()
+P=32;cells=[]
 for so,nm,g,t in maps:
-    if nm in SK or any(k in path(g).lower() for k in ('spawn','playerwall')) or (os.environ.get('SKIPW') and nm.lower() in ('walls','fakewalls')):print('skip',path(g));continue
+    if nm in SK or any(k in path(g).lower() for k in ('spawn','playerwall')):print('skip',path(g));continue
     ox,oy=wpos(g)
     for pos,tl in t['m_Tiles']:
         si=tl['m_TileSpriteIndex']
         if si>=len(t['m_TileSpriteArray']):continue
-        dd=t['m_TileSpriteArray'][si]['m_Data'];fid,sp=dd['m_FileID'],dd['m_PathID']
-        if not sp:continue
-        if fid:
-            cab=EXT[fid-1] if fid-1<len(EXT) else ''
-            ob=IDX.get(cab,{}).get(sp)
-            if not ob:MISS.add(cab);continue
-            sp=('x',cab,sp);O[sp]=ob
-        elif sp not in O:continue
+        sp=t['m_TileSpriteArray'][si]['m_Data']['m_PathID']
+        if not sp or sp not in O:continue
         m=t['m_TileMatrixArray'][tl['m_TileMatrixIndex']]['m_Data']
         cells.append((pos['x']+ox/0.32,pos['y']+oy/0.32,sp,m['e00'],m['e11'],m['e01']))
     print('layer',so,path(g),len(t['m_Tiles']))
-print('missing deps',MISS) if MISS else None
 xs=[c[0] for c in cells];ys=[c[1] for c in cells]
 x0,x1,y0,y1=int(min(xs))-2,int(max(xs))+3,int(min(ys))-2,int(max(ys))+3
 W,H=(x1-x0)*P,(y1-y0)*P
@@ -85,7 +73,7 @@ for o in e.objects:
     g=t.get('m_GameObject',{}).get('m_PathID')
     if not g or g not in GO:continue
     if 'm_TiledName' in t or 'm_Type' in t and 'm_TileId' not in t:
-        x,y=wpos(g);objs.append({'id':t.get('m_Id',0),'go':path(g),'name':t.get('m_TiledName',''),'type':t.get('m_Type',''),'x':round((x/0.32-x0)*P),'y':round(H-(y/0.32-y0)*P),
+        x,y=wpos(g);objs.append({'go':path(g),'name':t.get('m_TiledName',''),'type':t.get('m_Type',''),'x':round((x/0.32-x0)*P),'y':round(H-(y/0.32-y0)*P),
               'props':{p['m_Name']:p['m_Value'] for p in t.get('m_CustomProperties',[])}})
 json.dump({'w':W,'h':H,'x0':x0,'y0':y0,'objs':objs},open(out+'.json','w'),ensure_ascii=False,indent=0)
 print(W,H,len(objs))
