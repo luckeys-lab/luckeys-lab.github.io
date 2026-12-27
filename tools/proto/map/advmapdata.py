@@ -1,21 +1,57 @@
 #!/usr/bin/env python3
-"""12/26 ADV 전용 맵: advr.py 결과(<out>.png/.json) → assets/vs/map/a/<stage>.png + data/vs/adv/maps.json
-쓰는 법: python3 advr.py <bundle> /tmp/advb/<STAGE> ; python3 advmapdata.py /tmp/advb/<STAGE> ..."""
-import json,sys,pathlib
+"""12/26~27 ADV 지도 데이터: advr.py 결과(/tmp/advb/<이름>.png/.json) → assets/vs/map/a/*.png + data/vs/adv/maps.json
+- 어드벤처 전용 맵: /tmp/advb/<STAGE>
+- 본편 맵을 쓰는 장: /tmp/advb/base_<맵> 안의 ADV_<스테이지> 묶음(어드벤처 상인 · 관 · 장비) + 본편 장비 + MRC(공통 상인)
+- 반복 맵(tileset.isTiling)은 3×3으로 이어 붙이고 핀은 가운데 칸에만
+쓰는 법: python3 advmapdata.py  (있는 것만 처리)"""
+import json,pathlib,os
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
-R=pathlib.Path(__file__).resolve().parents[3];J=R/'data/vs/adv/maps.json'
-M=json.load(open(J)) if J.exists() else {}
-KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Yellow':'it','RELIC':'rel'}
-for src in sys.argv[1:]:
-    p=pathlib.Path(src);sk=p.name;d=json.load(open(str(p)+'.json'));im=Image.open(str(p)+'.png').convert('RGB')
-    s=min(1.0,1400/max(im.size));s=max(s,min(1.0,300/min(im.size)));im=im.resize((round(im.width*s),round(im.height*s)),Image.NEAREST) if s<1 else im
-    (R/'assets/vs/map/a').mkdir(parents=True,exist_ok=True);im.save(R/f'assets/vs/map/a/{sk.lower()}.png')
-    pins=[]
+R=pathlib.Path(__file__).resolve().parents[3];J=R/'data/vs/adv/maps.json';T=pathlib.Path('/tmp/advb')
+S=json.load(open(R/'data/vs/adv/AdventureStages.json',encoding='utf-8-sig'))
+M={}
+KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Yellow':'it','RELIC':'rel','MRC':'mrc'}
+BASE={'whiteout':['ADV_SHEMOON_001'],'chapel':['ADV_IME_6_Magna','ADV_SHEMOON_003'],'coop':['ADV_SHEMOON_005'],'forest':['ADV_POE_2_Forest','ADV_IME_3_Forest'],
+      'library':['ADV_IME_2_Library'],'tower':['ADV_IME_4_Tower'],'astralstair':['ADV_IME_5_Stair'],'moonspell':['ADV_M007MOONSPELL'],
+      'foscari':['ADV_FOSCARI_006'],'foscari2':['ADV_FOSCARI_007'],'polus':['ADV_CHAL_006_Trouble']}
+def tiling(sk):return bool(((S.get(sk) or [{}])[0].get('tileset') or {}).get('isTiling'))
+IMC={};BB={}
+def image(src,out,til):
+    key=(src,til)
+    if key in IMC:return IMC[key]
+    im=Image.open(str(src)+'.png').convert('RGB');n=1
+    if til and max(im.size)<=2600:
+        from PIL import ImageChops
+        bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox()   # 바탕색 여백 잘라야 이음매 없음
+        BB[str(src)]=bb;im=im.crop(bb)
+        n=3;big=Image.new('RGB',(im.width*3,im.height*3))
+        for i in range(3):
+            for j in range(3):big.paste(im,(i*im.width,j*im.height))
+        im=big
+    s=min(1.0,1400/max(im.size));s=max(s,min(1.0,300/min(im.size)))
+    if s<1:im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS if n==3 else Image.NEAREST)
+    (R/'assets/vs/map/a').mkdir(parents=True,exist_ok=True);im.quantize(colors=256,method=Image.FASTOCTREE).save(R/f'assets/vs/map/a/{out}.png')
+    IMC[key]=(f'/assets/vs/map/a/{out}.png',im.width,im.height,n);return IMC[key]
+def pins(d,n,grp=None,bb=None):
+    out=[]
     for o in d['objs']:
-        kd=KEEP.get(o['name'])
-        if not kd or o['go'].count('/')<3:continue
-        pins.append({'k':kd,'t':o['type'],'x':round(o['x']/d['w']*100,1),'y':round(o['y']/d['h']*100,1)})
-    M[sk]={'img':f'/assets/vs/map/a/{sk.lower()}.png','w':im.width,'h':im.height,'pins':pins}
-    print(sk,im.size,len(pins))
+        kd=KEEP.get(o['name']);p=o['go'].split('/')
+        if not kd or len(p)<4:continue
+        if p[2].startswith('ADV') and p[2]!=grp:continue          # 다른 어드벤처 묶음은 뺌
+        if n==3:
+            l,t,r,b=bb;x=((o['x']-l)/(r-l)+1)/3*100;y=((o['y']-t)/(b-t)+1)/3*100
+        else:x=o['x']/d['w']*100;y=o['y']/d['h']*100
+        out.append({'k':kd,'t':o['type'],'x':round(x,1),'y':round(y,1)})
+    return out
+for f in sorted(T.glob('ADV_*.json')):
+    sk=f.stem;d=json.load(open(f));til=tiling(sk)
+    img,w,h,n=image(T/sk,sk.lower(),til);M[sk]={'img':img,'w':w,'h':h,'tile':n==3,'pins':pins(d,n,None,BB.get(str(T/sk)))}
+for b,sks in BASE.items():
+    f=T/f'base_{b}.json'
+    if not f.exists():continue
+    d=json.load(open(f))
+    for sk in sks:
+        til=tiling(sk);img,w,h,n=image(T/f'base_{b}',f'base_{b}'+('_t' if til else ''),til)
+        M[sk]={'img':img,'w':w,'h':h,'tile':n==3,'base':b,'pins':pins(d,n,sk,BB.get(str(T/f'base_{b}')))}
 json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
+for k,v in M.items():print(k,v['w'],v['h'],'3x3' if v['tile'] else '',len(v['pins']),'mer:'+','.join(q['t'] for q in v['pins'] if q['k']=='mer'))

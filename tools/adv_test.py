@@ -15,7 +15,7 @@ W=[('ADV_POES_001','adv-garlic','#c9e07a',None),('ADV_IMEL_001','adv-lightdark',
    ('ADV_FBLOOD_001','adv-guns','#ffc26b',('작전 총기','오퍼레이션 건즈')),('ADV_OTC_001','adv-otc','#d9a7ff',None),('ADV_BMN_001','adv-bloodmoon','#ff6b6b',None)]
 # 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
 STORY={'ADV_SHEMOON_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용
-NOTE={'ADV_SHEMOON_001':['📍 상인: 시작 위치 바로 위']}
+NOTE={}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 AM=json.load(open(D/'adv/maps.json')) if (D/'adv/maps.json').exists() else {}
 BM={m['k']:m for m in json.load(open(D/'base_map.json'))}
@@ -34,10 +34,11 @@ def mapbox(sk,st,nm,cofc=''):
             if q['k']=='st':ps.append(pin('bst',x,y,'⭐','','시작'))
             elif q['k']=='cof':
                 c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
+            elif q['k']=='mrc':ps.append(pin('bmrc',x,y,'<b>🏪</b>','','공통 상인 자리 · 트라우저(본편 해금) · 미스터 사서(캐슬 해금)'))
             elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>🛒</b>',ckey(q['t']),'상인 · '+cname(q['t'])))
             else:
                 ic,wn,wk,_=wico(q['t'])
-                if ic:ps.append(pin('brel' if q['k']=='rel' else '',x,y,f'<img src="{ic}" alt="">',wk,wn))
+                if ic:ps.append(pin('brel' if q['k']=='rel' else '',x,y,f'<img src="{ic}" alt="">',wk,wn+(' · 이미 가진 유물이면 안 나옴' if q['k']=='rel' else '')))
     else:
         tst=st.get('tilesetStageType','');bm=BM.get(BMA.get(sk,tst))
         if tst in NOMAP:return '<div class="advmap ph">🗺️ 맵 데이터 없음 (본편에서도 지도 파일이 없는 맵)</div>'
@@ -49,7 +50,7 @@ def mapbox(sk,st,nm,cofc=''):
             if it.get('t')=='소모품' or not o_.get('i'):continue
             x,y=o_['pos'];ps.append(pin('brel' if o_['t'].startswith('RELIC') else '',x,y,f'<img src="{o_["i"]}" alt="">',o_['t'],o_['n']))
     return (f'<div class="bmw"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
-            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 상인 · 장비 · 🟢 유물</p>'))
+            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 🏪 공통 상인(트라우저 · 사서) · 장비 · 🟢 유물'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else '')+'</p>'))
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
 def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):

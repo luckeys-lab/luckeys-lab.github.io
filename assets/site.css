@@ -990,3 +990,4 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advbook.story .advch.past .advfold{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:inherit;font-size:1em;font-weight:700;cursor:pointer}
 .advbook.story .advch.past .advfold .fr{color:#ffd98a;font-weight:400}
 .advbook.story .advch.past.open .advfold{margin-bottom:10px}
+.bpin.bmrc{width:22px;height:22px;border-radius:50%;background:#2a2f4a;border:2px solid #ffd98a;display:flex;align-items:center;justify-content:center}.bpin.bmrc b{font-size:12px;position:static}
