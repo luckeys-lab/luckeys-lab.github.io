@@ -41,7 +41,7 @@ def pins(d,n,grp=None,bb=None):
         if n==3:
             l,t,r,b=bb;x=((o['x']-l)/(r-l)+1)/3*100;y=((o['y']-t)/(b-t)+1)/3*100
         else:x=o['x']/d['w']*100;y=o['y']/d['h']*100
-        out.append({'k':kd,'t':o['type'],'x':round(x,1),'y':round(y,1)})
+        out.append({'k':kd,'t':o['type'],'x':round(x,1),'y':round(y,1),'id':o.get('id',0),'g':int(p[2]==grp)})
     return out
 for f in sorted(T.glob('ADV_*.json')):
     sk=f.stem;d=json.load(open(f));til=tiling(sk)
@@ -53,5 +53,23 @@ for b,sks in BASE.items():
     for sk in sks:
         til=tiling(sk);img,w,h,n=image(T/f'base_{b}',f'base_{b}'+('_t' if til else ''),til)
         M[sk]={'img':img,'w':w,'h':h,'tile':n==3,'base':b,'pins':pins(d,n,sk,BB.get(str(T/f'base_{b}')))}
+# 12/27 제이 스샷 2장으로 찾은 규칙: 어드벤처는 아이템을 데이터 자리 대신 시작 주변에 깜
+#  반지·메탈리오 = 종류별 방향 고정 · 장비 = 데이터 번호 순으로 빈 칸을 마주 보는 쌍으로 (십자 서→동→북→남, 그다음 대각 11→5→1→7시)
+YD={'SILVER':'N','GOLD':'S','LEFT':'W','RIGHT':'E'}
+CARD=['W','E','N','S'];DIAG=['NW','SE','NE','SW']
+for sk,m in M.items():
+    lay={};more=[];own=lambda q:True   # 12/27 제이: 어느 장이든 배치는 거의 같음 → 장비 전부 시작 둘레로
+    for q in sorted([q for q in m['pins'] if own(q) and q['k']=='it' and q['t'] in YD],key=lambda q:q['id']):
+        d=YD[q['t']]
+        if d not in lay:lay[d]=q['t']
+        else:more.append(q['t'])
+    for q in sorted([q for q in m['pins'] if own(q) and q['k']=='it' and q['t'] not in YD],key=lambda q:q['id']):
+        f=next((d for d in CARD+DIAG if d not in lay),None)
+        if f:lay[f]=q['t']
+        else:more.append(q['t'])
+    m['lay']=lay;m['more']=more
+    m['rel']=[q['t'] for q in m['pins'] if own(q) and q['k']=='rel']
+    m['mers']=list(dict.fromkeys(q['t'] for q in m['pins'] if q['k']=='mer'))
+    m['hascof']=any(q['k']=='cof' for q in m['pins'])
 json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 for k,v in M.items():print(k,v['w'],v['h'],'3x3' if v['tile'] else '',len(v['pins']),'mer:'+','.join(q['t'] for q in v['pins'] if q['k']=='mer'))
