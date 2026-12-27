@@ -93,6 +93,6 @@
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),G='https://luckeys.goatcounter.com';try{m=localStorage.getItem('ll_me')}catch(e){}
 if(m){b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기)</small>'}else{var t=document.createElement('script');t.async=1;t.src='//gc.zgo.at/count.js';t.setAttribute('data-goatcounter',G+'/count');document.head.appendChild(t)}
 function c(q){return fetch(G+'/counter/TOTAL.json'+q).then(function(r){return r.ok?r.json():{count:'0'}}).then(function(d){return d.count}).catch(function(){return '-'})}
-c('').then(function(v){b.innerHTML+='<span class="gcv">🌐 전체 방문 <b>'+v+'</b></span>'})/* 12/28 제이: 안 되는 오늘 숫자는 빼고 되는 것만(고트카운터 누적) · 오늘 숫자는 /vs/test/stats-test.html 에서 시험 후 다시 */})()</script></footer>
+var u=new Date().toISOString().slice(0,10);Promise.all([c('?start='+u+'&end='+u),c('')]).then(function(v){b.innerHTML+='<span class="gcv">👤 오늘 방문 <b>'+v[0]+'</b> · 🌐 전체 방문 <b>'+v[1]+'</b></span>'})/* 12/28 제이: 오늘 = 공개 카운터 UTC 날짜(한국 오전 9시 초기화) · 전체 = 누적 · 오늘 숫자는 /vs/test/stats-test.html 에서 시험 후 다시 */})()</script></footer>
 <script src="/assets/site.js?v=846d4f3d" defer></script>
 </body></html>
