@@ -34,7 +34,7 @@ def mapbox(sk,st,nm,cofc=''):
             if q['k']=='st':ps.append(pin('bst',x,y,'⭐','','시작'))
             elif q['k']=='cof':
                 c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
-            elif q['k']=='mrc':ps.append(pin('bmrc',x,y,'<b>🏪</b>','','공통 상인 자리 · 트라우저(본편 해금) · 미스터 사서(캐슬 해금)'))
+            elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','DC_TP_LIBRARIAN','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
             elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>🛒</b>',ckey(q['t']),'상인 · '+cname(q['t'])))
             else:
                 ic,wn,wk,_=wico(q['t'])
@@ -50,7 +50,7 @@ def mapbox(sk,st,nm,cofc=''):
             if it.get('t')=='소모품' or not o_.get('i'):continue
             x,y=o_['pos'];ps.append(pin('brel' if o_['t'].startswith('RELIC') else '',x,y,f'<img src="{o_["i"]}" alt="">',o_['t'],o_['n']))
     return (f'<div class="bmw"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
-            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 🏪 공통 상인(트라우저 · 사서) · 장비 · 🟢 유물'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else '')+'</p>'))
+            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비 · 🟢 유물'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else '')+'</p>'))
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
 def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):
