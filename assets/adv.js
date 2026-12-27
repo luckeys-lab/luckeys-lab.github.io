@@ -17,6 +17,8 @@ function reco(){
  if(STORY){var last=null;Object.keys(SEC).forEach(function(k){var on=!!st[k];SEC[k].hidden=!on;if(on)last=SEC[k]});
   var any0=bk.querySelector('.advany'),end=bk.querySelector('.advend');if(end)end.hidden=!!ok.length||L.some(function(li){return !li.querySelector('input').checked});
   if(last)last.after(bx);
+  Object.keys(SEC).forEach(function(k){var sc=SEC[k],past=!!st[k]&&sc!==last;sc.classList.toggle('past',past);if(!past)sc.classList.remove('open');
+   var left=[].filter.call(sc.querySelectorAll('[data-n] input[data-k]'),function(i){return !i.checked}).length,fr=sc.querySelector('.advfold .fr');if(fr)fr.textContent=left?' · 남은 '+left:''});
   var ks=Object.keys(SEC),ep=bk.querySelector('.advep span');if(ep&&last)ep.textContent=ks.indexOf(last.dataset.sk)+1;
   var mem=[].slice.call(bk.querySelectorAll('.advparty .advc')),got=0;
   mem.forEach(function(m){var on=!!ch[m.dataset.c],b=m.querySelector('b');if(!m.dataset.nm)m.dataset.nm=b.textContent;if(!m.dataset.pk)m.dataset.pk=m.dataset.pop||'';
@@ -46,6 +48,7 @@ var t=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*\S*\s*/,'');
  if(STORY)[].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]');r.checked=o.checked;
   r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));r.closest('[data-n],[data-jn],li').classList.toggle('done',r.checked)})})}
 reco();
+[].forEach.call(bk.querySelectorAll('.advfold'),function(b){b.addEventListener('click',function(){b.closest('.advch').classList.toggle('open')})});
 var ub=bk.querySelector('.advupd');if(ub)ub.addEventListener('click',function(){reco();var bx=bk.querySelector('.advreco');if(bx)bx.scrollIntoView({behavior:'smooth',block:'start'})});
 var b=bk.querySelector('.advmode');if(b)b.addEventListener('click',function(){var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'});
 })();

@@ -149,7 +149,7 @@ def page(key,slug,color,tyo):
         jh=''.join(f'<div class="advjoin"><img src="{cimg(j)}" alt=""><div><small>합류</small><b>{esc(cname(j))}</b><span>{esc(ko(f"characterLang/{{{j}}}description"))}</span></div></div>' for j in join)
         nt=''.join(f'<p class="advnote">{esc(x)}</p>' for x in NOTE.get(sk,[]))
         ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}">
-<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
+{(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} ✅<span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
 <details class="advmapw"><summary>🗺️ 지도</summary>{mph}</details>
 '''+(f'<div class="advtodo"><b>🎯 이 장에서{(" · "+esc(tip)) if tip else ""}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')

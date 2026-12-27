@@ -984,3 +984,9 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .agrid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.agi{position:relative;display:flex;flex-direction:column;align-items:center;width:74px;padding:6px 4px;border-radius:10px;background:var(--soft);border:1px solid var(--line);text-align:center;cursor:pointer}
 .agi img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.agi small{font-size:11px;line-height:1.25;margin-top:3px}.agi em{position:absolute;top:2px;right:4px;font-style:normal;font-size:10px;color:var(--gold2)}
 .agh{margin:8px 0 2px;font-weight:700;font-size:13px;opacity:.8}
+.advfold{display:none}
+.advbook.story .advch.past:not(.open)>*:not(.advfold){display:none}
+.advbook.story .advch.past{padding-top:6px;padding-bottom:6px}
+.advbook.story .advch.past .advfold{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:inherit;font-size:1em;font-weight:700;cursor:pointer}
+.advbook.story .advch.past .advfold .fr{color:#ffd98a;font-weight:400}
+.advbook.story .advch.past.open .advfold{margin-bottom:10px}
