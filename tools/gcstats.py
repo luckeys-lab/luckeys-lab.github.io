@@ -37,10 +37,13 @@ for _ in range(60):
     if ex.get('finished_at'): break
 else: sys.exit('export 시간 초과')
 if ex.get('error'): sys.exit('export 오류 ' + str(ex['error']))
+print('진단 export: num_rows', ex.get('num_rows'), 'size', ex.get('size'), 'last_hit_id 있음', bool(ex.get('last_hit_id')), 'finished', bool(ex.get('finished_at')))   # 12/28 원인 찾기 (토큰·계정 정보 X)
 st, b = req(f'/api/v0/export/{eid}/download')
+print('진단 download: status', st, 'bytes', len(b), 'gzip', b[:2] == b'\x1f\x8b')
 if b[:2] == b'\x1f\x8b': b = gzip.decompress(b)   # 12/26: 내려받은 파일이 gzip
 rows = list(csv.reader(io.StringIO(b.decode('utf-8', 'replace'))))
 hd = rows[0] if rows else []
+print('진단 csv: 줄', len(rows), '머리', [h[:20] for h in hd][:20])
 col = {n.strip().lstrip('0123456789,'): i for i, n in enumerate(hd)}
 def g(r, *names):
     for n in names:

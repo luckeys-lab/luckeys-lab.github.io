@@ -1,0 +1,18 @@
+title: 🧪 테스트 · 통계
+desc: 테스트 페이지 · 방문 통계 시험.
+<div class="crumb"><a href="/">홈</a> › 통계 시험 (숨은 페이지)</div>
+<h1>📊 통계 시험</h1>
+<p class="advsm">12/28 · 바닥글에 넣기 전에 여기서 확인. A = 고트카운터 공개 카운터(토큰 없음 · 페이지에서 바로) · B = 1시간마다 GitHub가 받아 온 기록(data/stats.json).</p>
+<h2>A. 공개 카운터 (페이지에서 바로)</h2>
+<table class="tbl" id="ta"><tr><th>범위</th><th>숫자</th><th>요청</th></tr></table>
+<h2>B. 1시간마다 받아 온 기록</h2>
+<pre id="tb" style="white-space:pre-wrap">불러오는 중…</pre>
+<script>(function(){
+var G='https://luckeys.goatcounter.com/counter/TOTAL.json',T=document.getElementById('ta');
+function d(o){var x=new Date(Date.now()+o*3600e3);return x.toISOString().slice(0,10)}
+var kst=d(9),kst5=d(4),utc=d(0);
+var L=[['전체',''],['최근 1주','?start=week'],['최근 1달','?start=month'],['오늘 (한국 날짜 '+kst+')','?start='+kst+'&end='+kst],['오늘 (새벽 5시 기준 날짜 '+kst5+')','?start='+kst5+'&end='+kst5],['오늘 (UTC 날짜 '+utc+')','?start='+utc+'&end='+utc]];
+L.forEach(function(l){var tr=document.createElement('tr');tr.innerHTML='<td>'+l[0]+'</td><td><b>…</b></td><td><small>'+(l[1]||'(없음)')+'</small></td>';T.appendChild(tr);
+ fetch(G+l[1]).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){tr.children[1].innerHTML='<b>'+j.count+'</b>'}).catch(function(e){tr.children[1].textContent='실패 '+e})});
+fetch('/data/stats.json?'+Date.now()).then(function(r){return r.text()}).then(function(t){document.getElementById('tb').textContent=t}).catch(function(e){document.getElementById('tb').textContent='실패 '+e});
+})();</script>
