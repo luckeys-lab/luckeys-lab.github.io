@@ -168,7 +168,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="advbook{" story" if key in STORY else ""}" style="--adv:{color}">
 <header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small>{'<div class="advep">EPISODE <span>1</span></div>' if key in STORY else ''}<h1>{esc(title)}</h1>{oy}
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>{"" if key in STORY else "주인공 · "}<b>{esc(cname(sc))}</b></span></div>
-<p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명 · 💰 소지골드 {c["startingCoins"]:,}') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
+<p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
 {'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
 <section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}"><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2><div class="advrl"></div>
 <p class="advlg">🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
