@@ -234,13 +234,15 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
         return '<div class="agrid">'+''.join(gi(w) for w in sorted(ws,key=wk_) if wico(w)[2])+'</div>'
     def gridn(L):
         return '<div class="agrid">'+''.join(gi(w,i) for i,w in sorted(L,key=lambda x:(wk_(x[1]),x[0])) if wico(w)[2])+'</div>'
-    base=a.get('WEAPON_DATA',[])
-    cs=[f'<div class="sec"><h3>✅ 처음부터 사용 가능 <small>{len(base)}</small></h3>'+grid(base)+'</div>']
-    ul=[(i,p['weaponToUnlock']) for i,p in enumerate(P,1) if p.get('weaponToUnlock')]
-    if ul:cs.append(f'<div class="sec"><h3>🔓 해금으로 추가 <small>{len(ul)}</small></h3><div>'+gridn(ul)+'</div></div>')
-    if merch:cs.append('<div class="sec"><h3>🛒 상인 구매</h3><p class="advsm">'+esc(ko('adventureLang/adv_adventureMerchantsPopup'))+'</p>'+''.join(f'<div class="advmer">{cchip(m)}</div>'+grid(inv) for m,inv in merch.items())+'</div>')
-    fd=[(i,p['adventureUnlockData']['foundWeaponType']) for i,p in enumerate(P,1) if p['adventureUnlockData'].get('foundWeaponType') and not re.search('진화|연합|Evolve|Union',p.get('description','')+ko(f"progressLang/{{{p['adventureUnlockData']['Type']}}}description"))]
-    if fd:cs.append(f'<div class="sec"><h3>🎯 판에서 찾으면 해금 <small>{len(fd)}</small></h3><div>'+gridn(fd)+'</div></div>')
+    # 12/28 제이: 컬렉션 = 그 세계에 나오는 무기 · 패시브 전부 (해금 여부 구분 X) · 스킬 / 패시브 / 진화로 정렬 · 진화만 금색 박스 · 상인은 🏪 시장 탭으로
+    alls=list(dict.fromkeys(list(a.get('WEAPON_DATA',[]))+[p['weaponToUnlock'] for p in P if p.get('weaponToUnlock')]
+        +[p['adventureUnlockData']['foundWeaponType'] for p in P if p['adventureUnlockData'].get('foundWeaponType')]+[w for inv in merch.values() for w in inv]))
+    alls=[w for w in alls if wico(w)[2]];alls=[w for i,w in enumerate(alls) if wico(w)[2] not in {wico(x)[2] for x in alls[:i]}]
+    for m,inv in merch.items():MER.setdefault(m,{'inv':inv,'w':[]})['w'].append(key)
+    G_={0:[],1:[],2:[],3:[]}
+    for w in alls:G_[wk_(w)].append(w)
+    NM={0:'⚔️ 스킬',1:'🛡️ 패시브',2:'✨ 진화',3:'📦 기타'}
+    cs=[f'<div class="sec{" agevobox" if g==2 else ""}"><h3>{NM[g]} <small>{len(G_[g])}</small></h3>'+grid(G_[g])+'</div>' for g in (0,1,2,3) if G_[g]]
     mps=[]
     for n_,sk in enumerate(stages,1):
         st_=S[sk][0];nm_=ko(f'stageLang/{{{sk}}}stageName',st_.get('stageName'))
@@ -250,7 +252,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
     MAPP.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(mps)}</section>'))
     COL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(cs)}</section>'))
     return f'<a class="advtile" href="/vs/test/{slug}.html" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><b>{esc(title)}</b><small>📜 {len(stages)}장 · 🔓 {len(P)} · 🧛 {len(a["CHARACTER_DATA"])}</small></a>'
-UNL=[];CHR=[];COL=[];MAPP=[]
+UNL=[];CHR=[];COL=[];MAPP=[];MER={}
 tiles=[page(*w) for w in W]
 (R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
@@ -264,6 +266,15 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
 print('ok',len(tiles))
 
 SLUG={w[0]:w[1][4:] for w in W}
+# 🏪 시장 (컬렉션 페이지 왼쪽 탭 맨 아래) · 12/28 제이: 상인은 세계별 시장에 다 있고 판매 목록도 같음 → 한 명당 한 번 · 세계 아이콘만 (맵 상인은 지도 핀으로)
+WI['MARKET']=('🏪','시장');SLUG['MARKET']='market'
+def _gi(w):
+    ic,wn,k_,_=wico(w);t_=IT.get(k_,{}).get('t','');ev='진화' in t_
+    return f'<span class="pop agi{" agevo" if ev else ""}" data-pop="{k_}" title="{esc(wn)}">'+(f'<img src="{ic}" alt="">' if ic else '')+f'<small>{esc(wn)}</small></span>'
+def _wk(w):
+    t_=IT.get(wico(w)[2],{}).get('t','');return 2 if '진화' in t_ else 0 if t_.startswith('스킬') else 1 if t_=='패시브' else 3
+_mk=''.join(f'<div class="advmer">{cchip(m)} <span class="mkw">'+''.join(f'<i title="{esc(WI[k][1])}">{WI[k][0]}</i>' for k in v['w'])+'</span></div><div class="agrid">'+''.join(_gi(w) for w in sorted(v['inv'],key=_wk) if wico(w)[2])+'</div>' for m,v in MER.items())
+COL.append(('MARKET','시장','#e8c25a',f'<section class="aw sec cpt" id="t-market" data-tab="market" data-lb="🏪 시장" style="--tc:#e8c25a"><div class="sec"><h3>🏪 시장 <small>상인 {len(MER)}명</small></h3><p class="advsm">모든 상인은 세계별 시장에 있고, 판매 목록은 어디서 만나도 같아요. 이름 옆 아이콘 = 그 상인이 있는 세계 · 맵에서 만나는 상인은 🗺️ 지도에서 확인하세요.</p>{_mk}</div></section>'))
 def tabs(L):   # 12/28 제이: 클래식 해금 페이지 DLC 탭과 같은 모양(.cp · .cpside · .cpt-b) · 탭 기억 = ll_tabadv
     return '<nav class="cpside" aria-label="어드벤처">'+''.join(f'<a class="cpt-b" href="#{SLUG[k]}" data-tab="{SLUG[k]}" style="--tc:{co}"><i>{WI[k][0]}</i><b>{WI[k][1]}</b><small class="acn"></small></a>' for k,t,co,_ in L)+'</nav>'
 def cp(ic,h1,sub,L):return f'<div class="cp" data-tk="adv"><div class="cphead"><span class="cpi">{ic}</span><h1>{h1}</h1><span class="cpn"></span><span class="cpc"></span></div><p class="sub cpsub">{sub}</p><div class="cpw">{tabs(L)}<div class="cpbody">{"".join(h for *_,h in L)}</div></div></div>'
