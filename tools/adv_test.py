@@ -134,18 +134,17 @@ def page(key,slug,color,tyo):
             to=''
             if not ev:   # "○○을 진화시키세요" = ○○이 재료 쪽 (마법 지팡이 → 신성한 지팡이)
                 ev=next((e for e in evs if w in e[0] and len(e)<3),None);to=(' → '+wchip(ev[1])) if ev else ''
-            if ev:
-                G.append('✨ 진화: '+' + '.join(wchip(x) for x in ev[0])+to)
+            if ev:   # 12/28 제이: 진화 줄 먼저 → 아래에 재료별 "○○ 🛒 상인 누구" (간단하게)
+                mats=[];sub_=''
                 for x in ev[0]:
-                    if wkey(x) in BASEW or x==w:continue
                     sub=REV.get(x)
-                    if sub and '진화' in IT.get(wkey(x),{}).get('t',''):   # 재료가 진화 무기면 한 번 더 (피눈물 = 채찍 + 검은 심장)
-                        G.append(wchip(x)+' = '+' + '.join(wchip(y) for y in sub[0]))
-                        for y in sub[0]:
-                            if wkey(y) in BASEW:continue
-                            for l in where(y):G.append(wchip(y)+' → '+l)
-                        continue
-                    for l in where(x):G.append(wchip(x)+' → '+l)
+                    if x!=w and sub and '진화' in IT.get(wkey(x),{}).get('t',''):
+                        sub_=' ('+wchip(x)+' = '+' + '.join(wchip(y) for y in sub[0])+')';mats+=list(sub[0])
+                    else:mats.append(x)
+                G.append('✨ 진화: '+' + '.join(wchip(x) for x in ev[0])+to+sub_)
+                for x in dict.fromkeys(mats):
+                    if x==w or wkey(x) in BASEW or x not in sold:continue
+                    G.append(wchip(x)+' 🛒 상인 '+' · '.join(mchip(m) for m in sold[x]))
         elif w:G+=where(w)
         if u.get('foundCoffin') and sk:
             lc=LOC.get('@cof:'+sk)
