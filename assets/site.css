@@ -1018,3 +1018,5 @@ html.advlock,html.advlock body{overflow:hidden}
 .advov.in .advph{opacity:1;filter:none}
 .advov.hasbg::before{transform:scale(1);transition:transform var(--T,14s) linear}
 .advov.hasbg.in::before{transform:scale(1.12)}
+/* 12/28 제이: ADV 세계 탭 — .aw{display:flex}가 .cpt{display:none}을 덮어서 모든 세계가 다 보이던 문제 */
+.cp .aw.cpt{display:none}.cp .aw.cpt.on{display:block}
