@@ -129,14 +129,15 @@ def page(key,slug,color,tyo):
     REV={}
     for it_ in IT.values():
         for e in it_.get('ev',[]) or []:
-            if len(e)<3:REV.setdefault(e[1],e)
+            if len(e)<3:REV.setdefault(e[1],e);REV.setdefault(wkey(e[1]) or e[1],e)
     def guide(u,en,sk):
         G=[];w=None if u.get('requiredEnemyKillType') else u.get('foundWeaponType')
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):
-            evs=IT.get(wkey(w),{}).get('ev',[]);ev=next((e for e in evs if e[1]==w),None)
+            W_=wkey(w) or w;evs=IT.get(W_,{}).get('ev',[]) or []
+            ev=next((e for e in evs if (wkey(e[1]) or e[1])==W_),None) or REV.get(W_) or REV.get(w)   # 12/28 키 모양 달라도 (TP_ ↔ DW_TP_)
             to=''
             if not ev:   # "○○을 진화시키세요" = ○○이 재료 쪽 (마법 지팡이 → 신성한 지팡이)
-                ev=next((e for e in evs if w in e[0] and len(e)<3),None);to=(' → '+wchip(ev[1])) if ev else ''
+                ev=next((e for e in evs if W_ in [wkey(x) or x for x in e[0]] and len(e)<3),None);to=(' → '+wchip(ev[1])) if ev else ''
             if ev:   # 12/28 제이: 진화 줄 먼저 → 아래에 재료별 "○○ 🛒 상인 누구" (간단하게)
                 mats=[];sub_=''
                 for x in ev[0]:
