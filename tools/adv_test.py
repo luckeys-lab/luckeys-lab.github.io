@@ -224,18 +224,23 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
                      f'<p class="acd">{esc(ko(f"characterLang/{{{x}}}description"))}</p><p>{hw}</p>{mer}</div></div>')
     CHR.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}<div class="acards">{"".join(cards)}</div></section>'))
     # 📦 컬렉션: 처음부터 · 해금 · 상인 · 판에서 찾기
+    # 12/28 제이: 스킬 → 패시브 → 진화 순 · 스킬 · 패시브는 붙이고 진화만 박스 색 (금색)
+    def wk_(w):
+        t_=IT.get(wico(w)[2],{}).get('t','');return 2 if '진화' in t_ else 0 if t_.startswith('스킬') else 1 if t_=='패시브' else 3
+    def gi(w,i=None):
+        ic,wn,k_,_=wico(w)
+        return f'<span class="pop agi{" agevo" if wk_(w)==2 else ""}" data-pop="{k_}" title="{esc(wn)}">'+(f'<img src="{ic}" alt="">' if ic else '')+f'<small>{esc(wn)}</small>'+(f'<em>#{i}</em>' if i else '')+'</span>'
     def grid(ws):
-        return '<div class="agrid">'+''.join(f'<span class="pop agi" data-pop="{wico(w)[2]}" title="{esc(wico(w)[1])}">'+(f'<img src="{wico(w)[0]}" alt="">' if wico(w)[0] else '')+f'<small>{esc(wico(w)[1])}</small></span>' for w in ws if wico(w)[2])+'</div>'
-    base=a.get('WEAPON_DATA',[]);grp={'스킬':[],'진화':[],'패시브':[],'기타':[]}
-    for w in base:
-        t_=IT.get(wico(w)[2],{}).get('t','')
-        grp['진화' if '진화' in t_ else '스킬' if t_.startswith('스킬') else '패시브' if t_=='패시브' else '기타'].append(w)
-    cs=[f'<div class="sec"><h3>✅ 처음부터 사용 가능 <small>{len(base)}</small></h3>'+''.join(f'<p class="agh">{k}</p>'+grid(v) for k,v in grp.items() if v)+'</div>']
+        return '<div class="agrid">'+''.join(gi(w) for w in sorted(ws,key=wk_) if wico(w)[2])+'</div>'
+    def gridn(L):
+        return '<div class="agrid">'+''.join(gi(w,i) for i,w in sorted(L,key=lambda x:(wk_(x[1]),x[0])) if wico(w)[2])+'</div>'
+    base=a.get('WEAPON_DATA',[])
+    cs=[f'<div class="sec"><h3>✅ 처음부터 사용 가능 <small>{len(base)}</small></h3>'+grid(base)+'</div>']
     ul=[(i,p['weaponToUnlock']) for i,p in enumerate(P,1) if p.get('weaponToUnlock')]
-    if ul:cs.append(f'<div class="sec"><h3>🔓 해금으로 추가 <small>{len(ul)}</small></h3><div class="agrid">'+''.join(f'<span class="pop agi" data-pop="{wico(w)[2]}"><img src="{wico(w)[0]}" alt=""><small>{esc(wico(w)[1])}</small><em>#{i}</em></span>' for i,w in ul if wico(w)[2])+'</div></div>')
+    if ul:cs.append(f'<div class="sec"><h3>🔓 해금으로 추가 <small>{len(ul)}</small></h3><div>'+gridn(ul)+'</div></div>')
     if merch:cs.append('<div class="sec"><h3>🛒 상인 구매</h3><p class="advsm">'+esc(ko('adventureLang/adv_adventureMerchantsPopup'))+'</p>'+''.join(f'<div class="advmer">{cchip(m)}</div>'+grid(inv) for m,inv in merch.items())+'</div>')
     fd=[(i,p['adventureUnlockData']['foundWeaponType']) for i,p in enumerate(P,1) if p['adventureUnlockData'].get('foundWeaponType') and not re.search('진화|연합|Evolve|Union',p.get('description','')+ko(f"progressLang/{{{p['adventureUnlockData']['Type']}}}description"))]
-    if fd:cs.append(f'<div class="sec"><h3>🎯 판에서 찾으면 해금 <small>{len(fd)}</small></h3><div class="agrid">'+''.join(f'<span class="pop agi" data-pop="{wico(w)[2]}"><img src="{wico(w)[0]}" alt=""><small>{esc(wico(w)[1])}</small><em>#{i}</em></span>' for i,w in fd if wico(w)[2])+'</div></div>')
+    if fd:cs.append(f'<div class="sec"><h3>🎯 판에서 찾으면 해금 <small>{len(fd)}</small></h3><div>'+gridn(fd)+'</div></div>')
     mps=[]
     for n_,sk in enumerate(stages,1):
         st_=S[sk][0];nm_=ko(f'stageLang/{{{sk}}}stageName',st_.get('stageName'))
