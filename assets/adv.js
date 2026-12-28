@@ -18,13 +18,16 @@ function typeOnce(sec){
  var p=sec.querySelector('.advstory');if(!p||RM)return;
  var no=sec.querySelector('.advno'),h=sec.querySelector('h2'),ov=document.createElement('div');ov.className='advov';
  ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));
- ov.innerHTML='<div class="advovr"><div class="advovt"><small>'+(no?no.textContent.split(' · ')[0]:'')+'</small><h2>'+(h?h.textContent:'')+'</h2><p></p></div></div>';
- ov.querySelector('p').textContent=p.textContent;document.body.appendChild(ov);document.documentElement.classList.add('advlock');
- var t=ov.querySelector('.advovt'),H=innerHeight,th=t.offsetHeight,dist=H+th,sec_=Math.max(8,Math.min(40,dist/45));   // 1초에 약 45px
- t.style.transform='translateY('+H+'px)';
- requestAnimationFrame(function(){requestAnimationFrame(function(){t.style.transition='transform '+sec_+'s linear';t.style.transform='translateY('+(-th)+'px)'})});
- setTimeout(function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');sec.scrollIntoView({block:'start'})},sec_*1000-1500);
- setTimeout(function(){ov.remove()},sec_*1000+600)}
+ // 12/28 제이: 공백 줄이기 → 가운데 박스 · 박스 높이 = 글 길이 (최대 화면 60%) · 짧으면 나타나서 머물기 · 길면 넘치는 만큼만 올라감
+ ov.innerHTML='<div class="advovb"><small>'+(no?no.textContent.split(' · ')[0]:'')+'</small><h2>'+(h?h.textContent:'')+'</h2><div class="advovw"><p></p></div></div>';
+ var q=ov.querySelector('p'),w=ov.querySelector('.advovw');q.textContent=p.textContent;document.body.appendChild(ov);document.documentElement.classList.add('advlock');
+ var ph=q.offsetHeight,wh=Math.min(ph,Math.round(innerHeight*0.6)),over=ph-wh,L=q.textContent.length;
+ w.style.height=wh+'px';if(over>0)w.classList.add('ovf');
+ var read=Math.max(4,Math.min(12,L/14)),scr=over>0?over/30:0,T=1.2+read+scr;   // 읽는 시간(1초에 약 14자) + 넘친 만큼 스크롤(1초에 30px)
+ requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
+  if(over>0)setTimeout(function(){q.style.transition='transform '+scr+'s linear';q.style.transform='translateY('+(-over)+'px)'},(1.2+read/2)*1000)})});
+ setTimeout(function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');sec.scrollIntoView({block:'start'})},T*1000);
+ setTimeout(function(){ov.remove()},T*1000+2100)}
 function reco(){
  var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
  var L=[].slice.call(bk.querySelectorAll('.advch [data-n]'));
