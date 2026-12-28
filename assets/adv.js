@@ -18,6 +18,7 @@ function typeOnce(sec){
  var p=sec.querySelector('.advstory');if(!p||RM)return;
  var no=sec.querySelector('.advno'),h=sec.querySelector('h2'),ov=document.createElement('div');ov.className='advov';
  ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));
+ if(sec.dataset.bg){ov.classList.add('hasbg');ov.style.setProperty('--bg','url("'+sec.dataset.bg+'")')}   // 12/28 제이: 이야기에 맞는 동화책 그림 배경
  // 12/28 제이: 공백 줄이기 → 가운데 박스 · 박스 높이 = 글 길이 (최대 화면 60%) · 짧으면 나타나서 머물기 · 길면 넘치는 만큼만 올라감
  ov.innerHTML='<div class="advovb"><small>'+(no?no.textContent.split(' · ')[0]:'')+'</small><h2>'+(h?h.textContent:'')+'</h2><div class="advovw"><p></p></div></div>';
  var q=ov.querySelector('p'),w=ov.querySelector('.advovw');q.textContent=p.textContent;document.body.appendChild(ov);document.documentElement.classList.add('advlock');

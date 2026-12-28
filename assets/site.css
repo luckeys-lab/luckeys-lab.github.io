@@ -1008,3 +1008,7 @@ html.advlock,html.advlock body{overflow:hidden}
 .advx{margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25)}
 .advx>small{display:block;margin:0 0 8px;color:var(--adv,#c9e07a);font-weight:700}
 .advxr{font-size:.8em;opacity:.8;margin-left:6px;white-space:nowrap}
+.advov.hasbg{background:#05060c}
+.advov.hasbg::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover no-repeat;opacity:.85}
+.advov.hasbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(5,6,12,.72),rgba(5,6,12,.35) 70%)}
+.advov.hasbg .advovb{z-index:1;text-shadow:0 2px 6px #000}

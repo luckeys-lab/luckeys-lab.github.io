@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+<!-- 12/28 빙하기 EP1 인트로 배경 · 동화책 삽화 시험 (유화 그림 · 게임 캐릭터 아님: 망토 쓴 누군지 모를 영웅) -->
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0d1530"/><stop offset=".55" stop-color="#22385f"/><stop offset="1" stop-color="#5d86a8"/>
+ </linearGradient>
+ <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#fdfbf0"/><stop offset=".7" stop-color="#e9eedf"/><stop offset="1" stop-color="#cdd9d6"/>
+ </radialGradient>
+ <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#cfe6ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#dfeef7"/><stop offset="1" stop-color="#a9c6dc"/>
+ </linearGradient>
+ <linearGradient id="snow2" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#eef6fb"/><stop offset="1" stop-color="#bcd5e6"/>
+ </linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff9e45" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="flame" cx=".5" cy=".65" r=".55">
+  <stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffc14d"/><stop offset="1" stop-color="#ff7a2e"/>
+ </radialGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#7a4b33"/><stop offset="1" stop-color="#4a2a1c"/>
+ </linearGradient>
+ <linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#8e3b34"/><stop offset="1" stop-color="#5a2125"/>
+ </linearGradient>
+ <radialGradient id="vig" cx=".5" cy=".5" r=".75">
+  <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05060c" stop-opacity=".75"/>
+ </radialGradient>
+ <filter id="paper" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/>
+ </filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs>
+
+<!-- 하늘 · 달 -->
+<rect width="1200" height="800" fill="url(#sky)"/>
+<circle cx="930" cy="170" r="190" fill="url(#halo)"/>
+<circle cx="930" cy="170" r="78" fill="url(#moon)"/>
+<circle cx="905" cy="150" r="12" fill="#d6ddd2" opacity=".7"/><circle cx="955" cy="195" r="8" fill="#d6ddd2" opacity=".6"/><circle cx="940" cy="135" r="6" fill="#d6ddd2" opacity=".5"/>
+<!-- 별 -->
+<g fill="#eaf3ff" opacity=".8">
+ <circle cx="120" cy="90" r="2"/><circle cx="260" cy="150" r="1.6"/><circle cx="400" cy="70" r="2.2"/><circle cx="560" cy="130" r="1.5"/>
+ <circle cx="700" cy="60" r="1.8"/><circle cx="1110" cy="90" r="2"/><circle cx="1060" cy="300" r="1.4"/><circle cx="330" cy="250" r="1.4"/>
+</g>
+
+<!-- 먼 얼음산 -->
+<path d="M0 430 L120 300 L200 360 L330 230 L450 350 L560 280 L690 380 L800 300 L920 390 L1040 290 L1200 380 L1200 520 L0 520Z" fill="#7d9fbf" opacity=".75"/>
+<path d="M330 230 L300 290 L345 270 L370 300 L390 280 Z M800 300 L780 340 L810 330 L830 350Z M1040 290 L1015 340 L1050 320 L1070 345Z M120 300 L100 340 L130 325 L150 345Z" fill="#e6f1fa" opacity=".8"/>
+<path d="M0 500 L150 400 L260 450 L400 380 L520 460 L640 410 L760 470 L900 400 L1050 470 L1200 430 L1200 600 L0 600Z" fill="#9dbbd4"/>
+
+<!-- 눈밭 -->
+<path d="M0 560 Q300 500 600 545 T1200 535 L1200 800 L0 800Z" fill="url(#snow)"/>
+<path d="M0 650 Q250 600 520 640 T1200 630 L1200 800 L0 800Z" fill="url(#snow2)"/>
+
+<!-- 랜턴 빛 (눈밭 위로 번짐) -->
+<ellipse cx="640" cy="610" rx="330" ry="150" fill="url(#glow)" opacity=".55"/>
+
+<!-- 관 (얼음에 반쯤 묻힘 · 뚜껑 옆으로 밀림) -->
+<g transform="translate(420 520) rotate(-6)">
+ <path d="M0 40 L60 0 L250 0 L300 40 L250 120 L60 120Z" fill="url(#wood)" stroke="#2e1810" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M22 42 L68 14 L242 14 L280 42 L240 106 L68 106Z" fill="#2a1a16"/>
+ <!-- 해골 (누워 있음) -->
+ <g fill="#efe9da" stroke="#b8ad95" stroke-width="2">
+  <ellipse cx="95" cy="58" rx="26" ry="22"/>
+  <rect x="82" y="72" width="26" height="12" rx="4"/>
+ </g>
+ <g fill="#3a2a24"><ellipse cx="86" cy="55" rx="6" ry="7"/><ellipse cx="104" cy="55" rx="6" ry="7"/><path d="M93 64 l3 6 h-6z"/></g>
+ <g stroke="#efe9da" stroke-width="5" stroke-linecap="round" fill="none">
+  <path d="M125 60 H225"/>
+  <path d="M145 60 Q138 46 150 40 M145 60 Q138 74 150 80 M168 60 Q161 45 173 39 M168 60 Q161 75 173 81 M191 60 Q184 46 196 41 M191 60 Q184 74 196 79"/>
+  <path d="M225 60 L260 48 M225 60 L262 74"/>
+ </g>
+ <!-- 서리 -->
+ <path d="M0 40 L60 0 L250 0 L300 40" fill="none" stroke="#e6f3fb" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+</g>
+<!-- 밀려난 뚜껑 -->
+<g transform="translate(330 585) rotate(14)">
+ <path d="M0 30 L50 0 L215 0 L255 30 L215 92 L50 92Z" fill="url(#wood)" stroke="#2e1810" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M118 22 V70 M98 40 H138" stroke="#c99a5a" stroke-width="7" stroke-linecap="round"/>
+ <path d="M0 30 L50 0 L215 0" fill="none" stroke="#e6f3fb" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+</g>
+<!-- 관을 덮은 눈 -->
+<path d="M240 690 Q330 640 420 652 Q520 610 620 645 Q700 628 800 660 Q900 650 1000 680 L1200 690 L1200 800 L0 800 L0 700Z" fill="url(#snow2)"/>
+
+<!-- 꽂힌 삽 -->
+<g transform="translate(860 470) rotate(12)">
+ <rect x="-5" y="0" width="10" height="150" rx="4" fill="#6b4a32"/>
+ <rect x="-18" y="-6" width="36" height="12" rx="6" fill="#6b4a32"/>
+ <path d="M-26 150 H26 L20 200 Q0 220 -20 200Z" fill="#9aa6ad" stroke="#5f6b72" stroke-width="3"/>
+</g>
+<path d="M820 640 Q870 615 920 640Z" fill="#eef6fb"/>
+
+<!-- 망토 영웅 (뒷모습 · 누군지 모름) -->
+<g transform="translate(760 455)">
+ <ellipse cx="0" cy="190" rx="70" ry="14" fill="#6f8ea8" opacity=".45"/>
+ <path d="M-55 185 Q-60 90 -32 40 Q0 10 32 40 Q60 90 55 185 Q0 198 -55 185Z" fill="url(#cloak)"/>
+ <path d="M-32 40 Q0 -28 32 40 Q0 58 -32 40Z" fill="#7a2f2b"/>
+ <path d="M0 -6 Q-26 6 -30 38 Q0 50 30 38 Q26 6 0 -6Z" fill="#6b2626"/>
+ <path d="M-55 185 Q0 198 55 185" fill="none" stroke="#f1f7fb" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+ <path d="M-34 60 Q0 74 34 60" fill="none" stroke="#e9d9b8" stroke-width="7" stroke-linecap="round"/>
+ <!-- 랜턴 든 팔 -->
+ <path d="M-30 80 Q-70 95 -88 120" fill="none" stroke="#5a2125" stroke-width="20" stroke-linecap="round"/>
+ <line x1="-90" y1="122" x2="-90" y2="140" stroke="#3b2a22" stroke-width="3"/>
+ <circle cx="-90" cy="168" r="90" fill="url(#glow)"/>
+ <rect x="-106" y="140" width="32" height="44" rx="6" fill="#3b2a22"/>
+ <rect x="-101" y="146" width="22" height="32" rx="4" fill="#ffe3a0"/>
+ <path d="M-90 172 Q-99 160 -90 148 Q-82 160 -90 172Z" fill="url(#flame)"/>
+</g>
+
+<!-- 불씨 (생명의 불꽃이 해골 쪽으로) -->
+<g fill="#ffcf6b" filter="url(#soft)">
+ <circle cx="640" cy="590" r="5"/><circle cx="610" cy="566" r="4"/><circle cx="578" cy="552" r="3.5" opacity=".9"/>
+ <circle cx="548" cy="546" r="3" opacity=".8"/><circle cx="520" cy="548" r="2.6" opacity=".7"/><circle cx="498" cy="556" r="2.2" opacity=".6"/>
+ <circle cx="660" cy="560" r="3" opacity=".7"/><circle cx="625" cy="535" r="2.4" opacity=".6"/>
+</g>
+
+<!-- 눈송이 -->
+<g fill="#f4f9ff">
+ <circle cx="80" cy="200" r="4" opacity=".8"/><circle cx="190" cy="330" r="3" opacity=".7"/><circle cx="300" cy="120" r="3.5" opacity=".75"/>
+ <circle cx="470" cy="210" r="4.5" opacity=".8"/><circle cx="620" cy="300" r="3" opacity=".7"/><circle cx="760" cy="180" r="3.6" opacity=".75"/>
+ <circle cx="1080" cy="230" r="4" opacity=".8"/><circle cx="1150" cy="420" r="3" opacity=".7"/><circle cx="1010" cy="470" r="4.4" opacity=".8"/>
+ <circle cx="140" cy="480" r="4" opacity=".75"/><circle cx="60" cy="620" r="3.4" opacity=".7"/><circle cx="1130" cy="640" r="4" opacity=".75"/>
+ <circle cx="380" cy="420" r="2.6" opacity=".6"/><circle cx="700" cy="420" r="2.8" opacity=".6"/><circle cx="900" cy="330" r="3" opacity=".65"/>
+</g>
+
+<!-- 종이 질감 · 가장자리 어둡게 · 그림책 테두리 -->
+<rect width="1200" height="800" filter="url(#paper)"/>
+<rect width="1200" height="800" fill="url(#vig)"/>
+<rect x="18" y="18" width="1164" height="764" rx="22" fill="none" stroke="#f3ead2" stroke-opacity=".35" stroke-width="3"/>
+<rect x="30" y="30" width="1140" height="740" rx="16" fill="none" stroke="#f3ead2" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="2 8"/>
+</svg>
