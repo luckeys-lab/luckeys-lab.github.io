@@ -1872,7 +1872,7 @@ SKF=D/'sync_keys.json'
 SKL=json.loads(SKF.read_text(encoding='utf-8')) if SKF.exists() else []
 _have=set(SKL)
 _new=[k for k in list(json.loads((D/'ach_keys.json').read_text(encoding='utf-8')).values())+['ed-%d'%u['n'] for u in U['unlocks']]+['s-'+x for x in json.loads((D/'secret_keys.json').read_text(encoding='utf-8'))]
-      +['cw:'+k for k in sorted(items) if not k.startswith(('CH_','EB_','EC_','TP_'))]
+      +['cw:'+k for k in sorted(items) if not k.startswith(('CH_','EB_','EC_','TP_','MER_'))]
       +['sw:'+w for _v in _CVSR.values() for w in (_v.get('weaponListToUnlock') or []) if len(_v.get('weaponListToUnlock') or [])>=2]
       +['uc:'+k[3:] for k in sorted(items) if k.startswith('CH_')]+['bc:'+k[3:] for k in sorted(items) if k.startswith('CH_')]
       +['kc:'+b['id'] for b in BE]+['rg:base','rg:extra','rg:ed']+['kc:'+b['id'] for b in BBE]
