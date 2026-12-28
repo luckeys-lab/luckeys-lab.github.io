@@ -57,8 +57,9 @@ json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/27 반복 맵 숨은 값(xMultiplier · yMultiplier): 클래식 유제품 공장처럼 "시작에서 몇 칸(맵 한 장) 떨어졌나"
 #  → 맵 N×N 이어 붙이고 시작은 가운데 칸 · 배수 있는 아이템 = 시작 + 배수 칸 · 배수 0 = 가운데 칸 안 제자리
 #  ⚠️ 시험: 아이스크림만 (제이 스샷 일치 확인 후 다른 반복 맵) · 어드벤처는 유물 안 나옴 → 유물 핀 뺌 (verify_list)
-MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres','ADV_SHEMOON_003','ADV_SHEMOON_004','ADV_SHEMOON_005','ADV_POE_2_Forest','ADV_POE_3_Woods'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
+MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres','ADV_SHEMOON_003','ADV_SHEMOON_004','ADV_SHEMOON_005','ADV_POE_2_Forest','ADV_POE_3_Woods','ADV_IME_2_Library'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
 from PIL import ImageChops
+HROW={'ADV_IME_2_Library'}   # 12/29 제이: 좌우만 반복 · 위아래는 한 번 (빛과 어둠 2장 화려한 도서관)
 NOYEL={'ADV_SHEMOON_003'}   # 12/28 제이: 빙하기 3장은 금 · 은 · 메탈 반지 안 나옴 (🟡 앞 장에서 이미 주워서?)
 for sk in MULT:
     bk=next((b for b,v in BASE.items() if sk in v),None);src=T/(f'base_{bk}' if bk else sk)   # 본편 맵 쓰는 장은 base_ 렌더 + 그 장 묶음
@@ -68,10 +69,11 @@ for sk in MULT:
     bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox();l,t,r,b=bb;im=im.crop(bb)
     ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name']) and not (o['go'].split('/')[2].startswith('ADV') and o['go'].split('/')[2]!=sk)]
     mx=max([abs(int(float(o['props'].get(k,0)))) for o in ob for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2
-    tw=max(40,1400//N);th=round(tw*im.height/im.width);im=im.resize((tw,th),Image.LANCZOS)   # 칸 먼저 줄이고 이어 붙임(메모리)
-    big=Image.new('RGB',(tw*N,th*N))
+    NR,cy=(1,0) if sk in HROW else (N,c)
+    tw=max(40,(2800 if sk in HROW else 1400)//N);th=round(tw*im.height/im.width);im=im.resize((tw,th),Image.LANCZOS)   # 칸 먼저 줄이고 이어 붙임(메모리)
+    big=Image.new('RGB',(tw*N,th*NR))
     for i in range(N):
-        for j in range(N):big.paste(im,(i*tw,j*th))
+        for j in range(NR):big.paste(im,(i*tw,j*th))
     out=f'{sk.lower()}.png';big.quantize(colors=256,method=Image.FASTOCTREE).save(R/f'assets/vs/map/a/{out}')
     st=next(o for o in ob if o['name']=='PlayerStart');fx=lambda o:(o['x']-l)/(r-l);fy=lambda o:(o['y']-t)/(b-t)
     P=[]
@@ -80,8 +82,8 @@ for sk in MULT:
         if kd=='rel':continue
         if sk in NOYEL and o['type'] in ('LEFT','RIGHT','GOLD','SILVER'):continue
         xm=int(float(o['props'].get('xMultiplier',0)));ym=int(float(o['props'].get('yMultiplier',0)))
-        if xm or ym:x=(c+fx(st)+xm)/N;y=(c+fy(st)+ym)/N
-        else:x=(c+fx(o))/N;y=(c+fy(o))/N
+        if xm or ym:x=(c+fx(st)+xm)/N;y=(cy+fy(st)+ym)/NR
+        else:x=(c+fx(o))/N;y=(cy+fy(o))/NR
         P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
     # 12/28 제이: 같은 장비가 여러 자리(클로버 4 · 시금치 4)면 하나만 → 나올 확률 제일 높은 자리(같으면 시작에서 가까운 쪽)
     best={}
