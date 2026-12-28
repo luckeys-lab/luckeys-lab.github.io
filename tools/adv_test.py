@@ -21,7 +21,7 @@ WALIAS={'KNIFE':['칼'],'VENTO2':['붉은장비 덩굴']}   # 게임 원문 이�
 #  AFTER = 이 장이 열려야 일지에 나옴 (마늘 진화 = 붉은 심장 → 2장 젠나로 상인에서 삼 · 첫판엔 해금 안 됨)
 #  RND = 열외 칸: 랜덤 이벤트로 먼저 풀릴 수 있음 (제이가 1장 첫판에서 몰리사니 떼로 해금)
 ENDING=set()   # 12/28 은퇴를 엔딩으로 했다가 되돌림 → 제이: 은퇴 = 일 몰리제 (식물 많은 맵 · 플레이함)
-GUIDE={'ADV_POES_001'}   # 12/28 해금 공략 줄 (마늘 먼저 → 검수 후 전체)
+GUIDE={w[0] for w in W}   # 12/28 제이: 해금 공략 줄 규칙 전체 적용 (마늘 검수 후)
 AFTER={'POES_ACH012':'ADV_POE_2_Forest'}
 RND={'POES_ACH006':'몰리사니 떼'}
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
@@ -98,7 +98,9 @@ def page(key,slug,color,tyo):
     import math
     def clk(dx,dy):
         if not dx and not dy:return '시작 근처'
-        h=round(math.degrees(math.atan2(dx,-dy))/30)%12;return f'{h or 12}시'
+        v=(math.degrees(math.atan2(dx,-dy))/30)%12;f=v-math.floor(v)
+        if abs(f-.5)<.08:a_=int(math.floor(v))%12;return f'{a_ or 12}~{(a_+1)%12 or 12}시'   # 대각선 정가운데 = 10~11시
+        h=round(v)%12;return f'{h or 12}시'
     def dist(q,stq):
         if 'xm' in q and (q['xm'] or q['ym']):
             xm,ym=q['xm'],q['ym'];c=clk(xm,ym)
