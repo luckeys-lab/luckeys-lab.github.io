@@ -98,7 +98,7 @@ def page(key,slug,color,tyo):
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):return '✨','진화'
         if w:
             t=wico(w)[3]
-            if w in sold:return '🛒','상인: '+' · '.join(cname(m) for m in sold[w])
+            if w in sold:return '🛒','상인 '+' · '.join(cname(m) for m in sold[w])+'에게서 구매 가능'
             return ('🍬','사탕 상자 · 레벨업') if t=='스킬' else ('⬆️','레벨업 · 상인')
         if u.get('foundCoffin'):return '⚰️','관'
         if u.get('requiredEnemyKillType'):return '💀','처치'
@@ -142,6 +142,9 @@ def page(key,slug,color,tyo):
                         if m:
                             t2=t2[:m.start()]+(f'<span class="pop" data-pop="{wk}">' if wk else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+m.group(0)+'</span>'+t2[m.end():];break
             pl=f'<span class="bd">{hi} {esc(ht)}</span>' if ht else ''
+            fw_=u.get('foundWeaponType')
+            if hi=='🛒' and fw_ in sold:   # 12/28 제이: "상인 ○○에게서 구매 가능" · 이름 = 상인 카드
+                pl='<span class="bd">🛒 상인 '+' · '.join(f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>' for m in sold[fw_])+'에게서 구매 가능</span>'
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER[t]}"' if t in AFTER else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
