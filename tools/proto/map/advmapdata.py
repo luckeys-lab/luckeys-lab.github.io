@@ -57,8 +57,9 @@ json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/27 반복 맵 숨은 값(xMultiplier · yMultiplier): 클래식 유제품 공장처럼 "시작에서 몇 칸(맵 한 장) 떨어졌나"
 #  → 맵 N×N 이어 붙이고 시작은 가운데 칸 · 배수 있는 아이템 = 시작 + 배수 칸 · 배수 0 = 가운데 칸 안 제자리
 #  ⚠️ 시험: 아이스크림만 (제이 스샷 일치 확인 후 다른 반복 맵) · 어드벤처는 유물 안 나옴 → 유물 핀 뺌 (verify_list)
-MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
+MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres','ADV_SHEMOON_003'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
 from PIL import ImageChops
+NOYEL={'ADV_SHEMOON_003'}   # 12/28 제이: 빙하기 3장은 금 · 은 · 메탈 반지 안 나옴 (🟡 앞 장에서 이미 주워서?)
 for sk in MULT:
     bk=next((b for b,v in BASE.items() if sk in v),None);src=T/(f'base_{bk}' if bk else sk)   # 본편 맵 쓰는 장은 base_ 렌더 + 그 장 묶음
     f=T/f'{src.name}.json'
@@ -77,10 +78,16 @@ for sk in MULT:
     for o in ob:
         kd=KEEP[o['name']]
         if kd=='rel':continue
+        if sk in NOYEL and o['type'] in ('LEFT','RIGHT','GOLD','SILVER'):continue
         xm=int(float(o['props'].get('xMultiplier',0)));ym=int(float(o['props'].get('yMultiplier',0)))
         if xm or ym:x=(c+fx(st)+xm)/N;y=(c+fy(st)+ym)/N
         else:x=(c+fx(o))/N;y=(c+fy(o))/N
         P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym})
+    from collections import defaultdict   # 12/28 같은 칸에 겹친 핀(왕관 · 티라미수)은 좌우로 살짝 벌림 · 게임에서도 그 근처에 같이 있음
+    G=defaultdict(list)
+    for q in P:G[(q['x'],q['y'])].append(q)
+    for g in G.values():
+        for i,q in enumerate(g):q['x']=round(q['x']+(i-(len(g)-1)/2)*1.6,1)
     M[sk].update({'img':f'/assets/vs/map/a/{out}','w':big.width,'h':big.height,'tile':False,'mult':N,'pins':P})
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 for k,v in M.items():print(k,v['w'],v['h'],'3x3' if v['tile'] else '',len(v['pins']),'mer:'+','.join(q['t'] for q in v['pins'] if q['k']=='mer'))
