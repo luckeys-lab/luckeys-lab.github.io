@@ -82,7 +82,15 @@ for sk in MULT:
         xm=int(float(o['props'].get('xMultiplier',0)));ym=int(float(o['props'].get('yMultiplier',0)))
         if xm or ym:x=(c+fx(st)+xm)/N;y=(c+fy(st)+ym)/N
         else:x=(c+fx(o))/N;y=(c+fy(o))/N
-        P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym})
+        P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
+    # 12/28 제이: 같은 장비가 여러 자리(클로버 4 · 시금치 4)면 하나만 → 나올 확률 제일 높은 자리(같으면 시작에서 가까운 쪽)
+    best={}
+    for q in P:
+        if q['k']!='it':continue
+        r=(-q['ch'],abs(q['xm'])+abs(q['ym']));
+        if q['t'] not in best or r<best[q['t']][0]:best[q['t']]=(r,q)
+    P=[q for q in P if q['k']!='it' or best[q['t']][1] is q]
+    for q in P:q.pop('ch',None)
     from collections import defaultdict   # 12/28 같은 칸에 겹친 핀(왕관 · 티라미수)은 좌우로 살짝 벌림 · 게임에서도 그 근처에 같이 있음
     G=defaultdict(list)
     for q in P:G[(q['x'],q['y'])].append(q)
