@@ -3,6 +3,7 @@
 // 하루 = 한국 새벽 5시 ~ 다음날 새벽 5시
 // GET /hit?new=1  → 페이지뷰 +1 (new=1 이면 오늘 방문자 +1) · 숫자 돌려줌
 // GET /stats      → 숫자만 (안 셈)
+// GET /days?n=30  → 날짜별 (안 셈)
 const ALLOW = ['https://luckeys-lab.github.io'];
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse/i;
 
@@ -42,6 +43,12 @@ export default {
         ]);
       }
       return new Response(JSON.stringify(await read(db, day)), { headers: h });
+    }
+    // 12/28 제이: 날짜별 통계 (통계 페이지용 · 안 셈) · /days?n=30 → 최근 n일
+    if (url.pathname === '/days') {
+      const n = Math.min(366, Math.max(1, parseInt(url.searchParams.get('n') || '30', 10) || 30));
+      const r = await db.prepare('SELECT day, pv, uv FROM daily ORDER BY day DESC LIMIT ?').bind(n).all();
+      return new Response(JSON.stringify({ days: r.results || [] }), { headers: h });
     }
     if (url.pathname === '/stats') return new Response(JSON.stringify(await read(db, day)), { headers: h });
     return new Response(JSON.stringify({ ok: true, day }), { headers: h });

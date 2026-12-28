@@ -3,7 +3,7 @@
 <script>try{var _q=new URLSearchParams(location.search).get('me');if(_q==='1')localStorage.setItem('ll_me','1');if(_q==='0')localStorage.removeItem('ll_me')}catch(e){}</script><!-- 12/28 제이: GA4 · 고트카운터 지움 · 관리자 모드(?me=1)만 남김 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>접속자 통계 (제이 전용) · LucKey's Lab</title>
-<meta name="description" content="LucKey's Lab 접속자 통계 (GA4 · 제이 전용).">
+<meta name="description" content="LucKey's Lab 접속자 통계 (우리 카운터 · 제이 전용).">
 <meta name="theme-color" content="#1E2346">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,10 +49,19 @@
 <main>
 <div class="crumb"><a href="/">홈</a> › 도구</div>
 <h1>📊 접속자 통계 <span class="testbadge">🔒 제이 전용</span></h1>
-<p class="sub">GA4 데이터를 데이터 스튜디오로 모아 보는 통계판 · 보고서 주인(제이) 구글 계정으로 로그인해야 숫자가 보입니다 · GA4 숫자는 하루쯤 늦게 쌓여요</p>
-<p><a class="btn-line" href="https://datastudio.google.com/reporting/8d0d103e-9050-4095-9e07-458016a0c552" target="_blank" rel="noopener">📊 통계판 새 창으로 열기 →</a> · <a href="https://analytics.google.com/" target="_blank" rel="noopener">GA4</a> · <a href="https://search.google.com/search-console" target="_blank" rel="noopener">서치 콘솔</a> · <a href="https://searchadvisor.naver.com/" target="_blank" rel="noopener">네이버 서치어드바이저</a></p>
-<div class="statsframe"><iframe src="https://datastudio.google.com/embed/reporting/8d0d103e-9050-4095-9e07-458016a0c552" frameborder="0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" loading="lazy" title="접속자 통계판"></iframe></div>
-<p class="note">통계판이 안 보이고 "삽입 허용 안 됨"이 뜨면: 데이터 스튜디오 보고서에서 <b>공유 ▾ → 보고서 삽입 → 삽입 사용</b>을 켜 주세요. 그래도 안 되면 위의 "새 창으로 열기"를 쓰면 됩니다.</p>
+<p class="sub">우리 카운터 (Cloudflare luckeys-counter) · 하루 = 한국 새벽 5시 초기화 · 🌐 전체 = 고트카운터 마지막 값 1,241 + 우리 카운터 누적 방문자 · 이 페이지는 숫자를 세지 않아요</p>
+<div class="stbox" id="stnow">불러오는 중…</div>
+<h2>📅 날짜별</h2>
+<div id="stdays"><p class="note">불러오는 중…</p></div>
+<h2>🔎 검색 등록</h2>
+<p><a class="btn-line" href="https://search.google.com/search-console" target="_blank" rel="noopener">구글 서치 콘솔 →</a> · <a class="btn-line" href="https://searchadvisor.naver.com/" target="_blank" rel="noopener">네이버 서치어드바이저 →</a></p>
+<style>.stbox{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.stbox .c{flex:1 1 140px;padding:14px;border-radius:14px;border:1px solid var(--gold);background:#ffffff08;text-align:center}.stbox .c b{display:block;font-size:1.8em}.sttab{width:100%;border-collapse:collapse}.sttab th,.sttab td{padding:6px 8px;border-bottom:1px solid #ffffff1a;text-align:right}.sttab th:first-child,.sttab td:first-child{text-align:left}.sttab .bar{display:inline-block;height:8px;border-radius:4px;background:var(--gold);vertical-align:middle;margin-left:6px}</style>
+<script>(function(){var W='https://luckeys-counter.puhahah.workers.dev',BASE=1241,f=function(n){return (+n||0).toLocaleString('ko-KR')};
+fetch(W+'/stats').then(function(r){return r.json()}).then(function(s){document.getElementById('stnow').innerHTML=
+'<div class="c">👤 오늘 방문자<b>'+f(s.uv)+'</b></div><div class="c">📄 오늘 페이지뷰<b>'+f(s.pv)+'</b></div><div class="c">🌐 전체 방문자<b>'+f(BASE+(s.total_uv||0))+'</b><small>우리 카운터 '+f(s.total_uv)+'</small></div><div class="c">📚 전체 페이지뷰<b>'+f(s.total_pv)+'</b><small>우리 카운터만</small></div>'}).catch(function(){document.getElementById('stnow').textContent='카운터에 연결이 안 돼요'});
+fetch(W+'/days?n=60').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var L=d.days||[];if(!L.length)throw 0;var mx=Math.max.apply(null,L.map(function(x){return x.pv}))||1;
+document.getElementById('stdays').innerHTML='<table class="sttab"><tr><th>날짜</th><th>👤 방문자</th><th>📄 페이지뷰</th></tr>'+L.map(function(x){return '<tr><td>'+x.day+'</td><td>'+f(x.uv)+'</td><td>'+f(x.pv)+'<span class="bar" style="width:'+Math.round(x.pv/mx*80)+'px"></span></td></tr>'}).join('')+'</table>'})
+.catch(function(){document.getElementById('stdays').innerHTML='<p class="note">📅 날짜별은 카운터에 <b>/days</b>를 추가하면 보여요 (tools/cf_counter.js 새 코드를 Cloudflare Worker에 붙여 넣고 배포)</p>'})})();</script>
 </main>
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),W='https://luckeys-counter.puhahah.workers.dev',BASE=1241;try{m=localStorage.getItem('ll_me')}catch(e){}
 if(m){[].forEach.call(document.querySelectorAll('a.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
