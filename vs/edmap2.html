@@ -41,7 +41,7 @@
    </div>
   </div></div>
  <div class="grp"><button type="button">🛠 도구 <i>▼</i></button>
-  <div class="grp-body"><div class="chips"><a class="pc-only" href="/tools/save.html">💾 세이브 자동 체크 <small>🧪 테스트</small></a></div></div></div>
+  <div class="grp-body"><div class="chips"><a class="pc-only" href="/tools/save.html">💾 세이브 자동 체크 <small>🧪 테스트</small></a><a class="adm" href="/vs/test/adv.html" hidden>🧪 테스트 페이지 <small>🔒 관리자</small></a></div></div></div>
  <div class="grp"><button type="button">🎬 리뷰 <i>▼</i></button>
   <div class="grp-body"><div class="chips"><a href="/review/free.html">🎮 게임 소식</a></div></div></div>
  <div class="grp"><a href="/all.html">📚 전체 글 <span>›</span></a></div>
@@ -99,7 +99,7 @@
 <div class="bdy"><p class="rw">🎁 보상 → 캐릭터 <span class="pop" data-pop="CH_EME_MRS"><img class="ic" src="/assets/vs/ed/c/eme_mrs_default.png" alt="" loading="lazy">미스터 S</span></p><p><span class="bd bd-own">전용 · <span class="pop" data-pop="CH_EME_MECHKATANA"><img class="ic" src="/assets/vs/ed/c/eme_mechkatana_skin_eme_d_retro.png" alt="" loading="lazy">디바 5번</span> 🗡️<span class="pop" data-pop="ED_EME_MECH1"><img class="ic" src="/assets/vs/ed/i/EME_MECH1.png" alt="" loading="lazy">슈퍼 미사일</span></span> · 📍 인버스 · 6 프로비던스</p><p class="guide">🔄 <b class="hinv">인버스</b> · 🌀 포탈 6 <a href="/vs/map.html#z6">프로비던스</a> → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><span class="pop" data-pop="EB_EME_GATEBOSS_LIVINGANGUISH">살아있는 고뇌</span></p><a class="mmap inv" href="/vs/map.html#z7" title="정션 지도"><img src="/assets/vs/ed/map/z7.png" alt="정션 지도" loading="lazy" style="transform:rotate(180deg)"><span class="mp hit gt" style="left:45.3%;top:24.3%">🌀<b>6</b></span><i>🌀 정션 (반전) · 포탈 6</i></a><p class="need">🔒 먼저: <a href="#ed-1">#💎1</a> 스테이지 에메랄드 디오라마 · 유물 에메랄드 디스크</p></div></details></details></section></div>
 </main>
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),W='https://luckeys-counter.puhahah.workers.dev',BASE=1241;try{m=localStorage.getItem('ll_me')}catch(e){}
-if(m){b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
+if(m){[].forEach.call(document.querySelectorAll('a.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
 var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=localStorage.getItem('ll_cfday')}catch(e){}var nw=ls!==dy?1:0;
 fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})

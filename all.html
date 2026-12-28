@@ -41,7 +41,7 @@
    </div>
   </div></div>
  <div class="grp"><button type="button">🛠 도구 <i>▼</i></button>
-  <div class="grp-body"><div class="chips"><a class="pc-only" href="/tools/save.html">💾 세이브 자동 체크 <small>🧪 테스트</small></a></div></div></div>
+  <div class="grp-body"><div class="chips"><a class="pc-only" href="/tools/save.html">💾 세이브 자동 체크 <small>🧪 테스트</small></a><a class="adm" href="/vs/test/adv.html" hidden>🧪 테스트 페이지 <small>🔒 관리자</small></a></div></div></div>
  <div class="grp"><button type="button">🎬 리뷰 <i>▼</i></button>
   <div class="grp-body"><div class="chips"><a href="/review/free.html">🎮 게임 소식</a></div></div></div>
  <div class="grp"><a href="/all.html">📚 전체 글 <span>›</span></a></div>
@@ -61,7 +61,7 @@
 <div class="tiles"><a class="tile" href="/review/free.html"><b>🎁 이번주 무료게임</b><span>매주 금요일 갱신</span></a></div>
 </main>
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),W='https://luckeys-counter.puhahah.workers.dev',BASE=1241;try{m=localStorage.getItem('ll_me')}catch(e){}
-if(m){b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
+if(m){[].forEach.call(document.querySelectorAll('a.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
 var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=localStorage.getItem('ll_cfday')}catch(e){}var nw=ls!==dy?1:0;
 fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})
