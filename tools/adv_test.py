@@ -148,7 +148,7 @@ def page(key,slug,color,tyo):
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER[t]}"' if t in AFTER else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
-                f'<div class="bdy">'+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+(f'<p>{pl}</p>' if pl else '')+'</div></details>')
+                f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-pk="{pk}"><input type="checkbox" data-k="{key}:{t}"> '
                 f'<span class="rt"{(" data-pop=" + chr(34) + pk + chr(34)) if pk else ""}><b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</span><span class="arw">🎁 {" · ".join(rw)}'
