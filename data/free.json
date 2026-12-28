@@ -1,16 +1,38 @@
 {
  "_about": "🎁 이번주 무료게임 카드 · 시간은 UTC(Z) · 페이지 JS가 지금 시각으로 '지금 무료 / 곧 무료 / 지난 무료' 자동 분류 · 매주 금요일 아침 예약 작업이 갱신 · 출처 = 각 스토어 공식(에픽 freeGamesPromotions API)",
- "updated": "2026-12-26T22:50:39Z",
+ "updated": "2026-12-28T22:56:31Z",
  "games": [
   {
    "store": "epic",
-   "title": "미스터리 게임 12 (홀리데이 세일)",
-   "start": "2026-12-27T16:00:00Z",
-   "end": "2026-12-28T16:00:00Z",
+   "title": "미스터리 게임 14 (홀리데이 세일)",
+   "start": "2026-12-29T16:00:00Z",
+   "end": "2026-12-30T16:00:00Z",
    "img": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
    "url": "https://store.epicgames.com/ko/free-games",
    "genre": "공개 전",
    "desc": "에픽 홀리데이 세일 미스터리 게임입니다. 어떤 게임인지는 무료가 시작될 때 공개됩니다."
+  },
+  {
+   "store": "epic",
+   "title": "Alien: Isolation",
+   "start": "2026-12-28T16:00:00Z",
+   "end": "2026-12-29T16:00:00Z",
+   "img": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
+   "url": "https://store.epicgames.com/ko/p/alien-isolation",
+   "genre": "서바이벌 호러 · 잠입",
+   "desc": "엘렌 리플리의 딸 아만다가 어머니의 행방을 찾아 우주 정거장 세바스토폴에 들어갔다가 정체불명의 에이리언에게 쫓기는 서바이벌 호러입니다. 맞서 싸우기보다 숨고 피하며 모자란 자원으로 버텨야 합니다.",
+   "fit": "영화 에이리언 1편 같은 숨 막히는 긴장감을 좋아하는 호러 팬"
+  },
+  {
+   "store": "epic",
+   "title": "Monument Valley 3",
+   "start": "2026-12-27T16:00:00Z",
+   "end": "2026-12-28T16:00:00Z",
+   "img": "https://cdn1.epicgames.com/spt-assets/4b555b48044646f78cb7a98425cc083e/monument-valley-3-128ta.png",
+   "url": "https://store.epicgames.com/ko/p/monument-valley-3-e8f642",
+   "genre": "퍼즐 · 착시 · 힐링",
+   "desc": "눈의 착각을 이용해 길이 이어지는 기묘한 건축물 사이로 주인공을 안내하는 퍼즐 게임입니다. 이번 편에서는 배를 타고 바다를 건너며 새로운 세계를 탐험합니다.",
+   "fit": "짧은 시간에 아름다운 화면과 가벼운 퍼즐을 즐기고 싶은 사람"
   },
   {
    "store": "epic",
@@ -25,13 +47,14 @@
   },
   {
    "store": "epic",
-   "title": "미스터리 게임 10 (홀리데이 세일)",
+   "title": "DEATHLOOP",
    "start": "2026-12-25T16:00:00Z",
    "end": "2026-12-26T16:00:00Z",
-   "img": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "url": "https://store.epicgames.com/ko/free-games",
-   "genre": "공개 전",
-   "desc": "에픽 홀리데이 세일 미스터리 게임입니다. 어떤 게임인지는 무료가 시작될 때 공개됩니다."
+   "img": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
+   "url": "https://store.epicgames.com/ko/p/deathloop",
+   "genre": "1인칭 슈터 · 잠입 · 타임 루프",
+   "desc": "같은 하루가 끝없이 되풀이되는 섬 블랙리프에서 암살자 콜트가 하루 안에 목표 여덟 명을 처치해 루프를 끊으려는 1인칭 슈터입니다. 경쟁 암살자 줄리아나를 다른 플레이어가 조종해 끼어들 수도 있습니다.",
+   "fit": "디스아너드처럼 잠입과 총격을 섞어 퍼즐 풀듯 동선을 짜는 걸 좋아하는 사람"
   },
   {
    "store": "epic",
