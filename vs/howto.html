@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=621d2f6d">
+<link rel="stylesheet" href="/assets/site.css?v=a12a4ec1">
 </head><body>
 <header class="bar">
  <a class="brand" href="/"><img src="/assets/logo.svg" alt="">LucKey's Lab</a>
@@ -120,5 +120,5 @@ var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=lo
 fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})
 /* 12/28 제이: 우리 카운터(Cloudflare luckeys-counter · tools/cf_counter.js) · 오늘 = 한국 새벽 5시 초기화 · 전체 = 고트카운터 마지막 값 1241 + 우리 카운터 누적 방문자 · 관리자(?me=1)는 안 셈 */})()</script></footer>
-<script src="/assets/site.js?v=621d2f6d" defer></script>
+<script src="/assets/site.js?v=a12a4ec1" defer></script>
 </body></html>

@@ -2210,47 +2210,60 @@
 },
 "ADV_POE_3_Woods": {
 "img": "/assets/vs/map/a/adv_poe_3_woods.png",
-"w": 1400,
-"h": 1378,
-"tile": true,
+"w": 1395,
+"h": 1377,
+"tile": false,
 "pins": [
 {
 "k": "cof",
 "t": "",
-"x": 58.0,
-"y": 40.4
+"x": 46.5,
+"y": 82.4,
+"xm": 0,
+"ym": 3
 },
 {
 "k": "mer",
 "t": "PUGNALA",
-"x": 36.9,
-"y": 40.5
+"x": 45.6,
+"y": 46.8,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "st",
 "t": "",
-"x": 41.8,
-"y": 47.3
+"x": 47.3,
+"y": 49.1,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "mer",
 "t": "POPPEA",
-"x": 41.0,
-"y": 40.5
+"x": 47.0,
+"y": 46.8,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "mer",
 "t": "GIOVANNA",
-"x": 39.0,
-"y": 40.5
+"x": 46.3,
+"y": 46.8,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "it",
 "t": "GREED",
-"x": 57.4,
-"y": 40.9
+"x": 48.1,
+"y": 82.4,
+"xm": 0,
+"ym": 3
 }
-]
+],
+"mult": 9
 },
 "ADV_POE_4_Orchard": {
 "img": "/assets/vs/map/a/adv_poe_4_orchard.png",
