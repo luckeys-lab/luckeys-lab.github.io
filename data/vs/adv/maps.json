@@ -2928,55 +2928,62 @@
 "mult": 21
 },
 "ADV_SHEMOON_005": {
-"img": "/assets/vs/map/a/base_coop_t.png",
-"w": 1400,
-"h": 1400,
-"tile": true,
+"img": "/assets/vs/map/a/adv_shemoon_005.png",
+"w": 1386,
+"h": 1386,
+"tile": false,
 "base": "coop",
 "pins": [
 {
 "k": "st",
 "t": "",
-"x": 48.4,
-"y": 43.2
+"x": 49.9,
+"y": 49.4,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "it",
 "t": "FIREBALL",
-"x": 60.4,
-"y": 39.1
+"x": 65.0,
+"y": 49.4,
+"xm": 5,
+"ym": 0
 },
 {
 "k": "it",
 "t": "HOLYWATER",
-"x": 60.4,
-"y": 39.1
+"x": 71.1,
+"y": 49.4,
+"xm": 7,
+"ym": 0
 },
 {
 "k": "it",
 "t": "PARMA",
-"x": 60.4,
-"y": 39.1
-},
-{
-"k": "rel",
-"t": "RELIC_SPEEDUP",
-"x": 53.1,
-"y": 43.2
+"x": 52.9,
+"y": 49.4,
+"xm": 1,
+"ym": 0
 },
 {
 "k": "mrc",
 "t": "",
-"x": 61.5,
-"y": 40.1
+"x": 51.0,
+"y": 49.1,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "it",
 "t": "TRIASSO1",
-"x": 60.4,
-"y": 39.1
+"x": 50.9,
+"y": 49.0,
+"xm": 0,
+"ym": 0
 }
-]
+],
+"mult": 33
 },
 "ADV_POE_2_Forest": {
 "img": "/assets/vs/map/a/base_forest_t.png",
