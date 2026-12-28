@@ -143,7 +143,7 @@ def page(key,slug,color,tyo):
                     else:mats.append(x)
                 G.append('✨ 진화: '+' + '.join(wchip(x) for x in ev[0])+to+sub_)
                 for x in dict.fromkeys(mats):
-                    if x==w or wkey(x) in BASEW or x not in sold:continue
+                    if x not in sold:continue   # 12/28 제이: 기본 무기 · 패시브라도 파는 상인 있으면 표시 (#8 빈 책)
                     G.append(wchip(x)+' 🛒 상인 '+' · '.join(mchip(m) for m in sold[x]))
         elif w:G+=where(w)
         if u.get('foundCoffin') and sk:
