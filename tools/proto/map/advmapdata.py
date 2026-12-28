@@ -98,4 +98,16 @@ for sk in MULT:
         for i,q in enumerate(g):q['x']=round(q['x']+(i-(len(g)-1)/2)*1.6,1)
     M[sk].update({'img':f'/assets/vs/map/a/{out}','w':big.width,'h':big.height,'tile':False,'mult':N,'pins':P})
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
+# 12/28 제이: 숨은 값이 없는(전부 0) 맵도 같은 장비 여러 자리면 하나만 · 시작에서 가까운 자리
+DEDUP={'ADV_POE_4_Orchard'}   # 썩은 과수원 = 제이 스샷 일치 (시작 위 꽃 · 클로버 · 시금치 · 월계수 무더기 + 멀리 북쪽 붉은 장미 덩쿨)
+for sk in DEDUP:
+    if sk not in M:continue
+    st=next((q for q in M[sk]['pins'] if q['k']=='st'),None);seen={};out=[]
+    for q in sorted(M[sk]['pins'],key=lambda q:((q['x']-st['x'])**2+(q['y']-st['y'])**2) if st else 0):
+        if q['k']=='it':
+            if q['t'] in seen:continue
+            seen[q['t']]=1
+        out.append(q)
+    M[sk]['pins']=out
+json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 for k,v in M.items():print(k,v['w'],v['h'],'3x3' if v['tile'] else '',len(v['pins']),'mer:'+','.join(q['t'] for q in v['pins'] if q['k']=='mer'))
