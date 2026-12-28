@@ -2687,29 +2687,36 @@
 },
 "ADV_SHEMOON_004": {
 "img": "/assets/vs/map/a/adv_shemoon_004.png",
-"w": 1400,
-"h": 548,
+"w": 1395,
+"h": 510,
 "tile": false,
 "pins": [
 {
 "k": "st",
 "t": "",
-"x": 73.9,
-"y": 54.2
+"x": 51.6,
+"y": 50.2,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "mrc",
 "t": "",
-"x": 60.3,
-"y": 46.5
+"x": 50.7,
+"y": 49.6,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "cof",
 "t": "",
-"x": 26.1,
-"y": 57.6
+"x": 71.6,
+"y": 90.2,
+"xm": 3,
+"ym": 6
 }
-]
+],
+"mult": 15
 },
 "ADV_SHEMOON_001": {
 "img": "/assets/vs/map/a/adv_shemoon_001.png",
