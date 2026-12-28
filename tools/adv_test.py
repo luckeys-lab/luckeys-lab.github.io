@@ -25,6 +25,9 @@ GUIDE={w[0] for w in W}   # 12/28 제이: 해금 공략 줄 규칙 전체 적용
 AFTER={'POES_ACH012':'ADV_POE_2_Forest'}
 RND={'POES_ACH006':'몰리사니 떼'}
 NMS=sorted(((k,v['n']) for k,v in IT.items() if not k.startswith('MER_') and v.get('n') and len(v['n'])>=3 and v.get('t','').split(' ')[0] in('스킬','패시브','진화')),key=lambda x:-len(x[1]))
+import hashlib
+def imv(u):   # 12/29 지도 그림 바뀌면 폰이 예전 그림 기억 안 하게 (?v=)
+    f=R/u.lstrip('/');return u+('?v='+hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else '')
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵이에요. 반지 4개 위치는 럭키 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멀어요) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노예요. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩이에요.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -39,7 +42,7 @@ def mapbox(sk,st,nm,cofc=''):
     """12/26 ADV 지도: 전용 맵(게임 번들) 또는 본편 맵 + 핀 · ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 장비 · 유물 (소모품 X)"""
     ps=[]
     if sk in AM:
-        m=AM[sk];img,w,h=m['img'],m['w'],m['h'];seen={}
+        m=AM[sk];img,w,h=imv(m['img']),m['w'],m['h'];seen={}
         for q in m['pins']:
             x,y=q['x'],q['y'];kk=(x,y);n_=seen.get(kk,0);seen[kk]=n_+1;x=round(x+n_*2.2,1)   # 같은 자리 겹침 → 옆으로
             if q['k']=='rel':continue   # 12/27 어드벤처에선 유물 안 나옴 (verify_list)
@@ -55,7 +58,7 @@ def mapbox(sk,st,nm,cofc=''):
         tst=st.get('tilesetStageType','');bm=BM.get(BMA.get(sk,tst))
         if tst in NOMAP:return '<div class="advmap ph">🗺️ 맵 데이터 없음 (본편에서도 지도 파일이 없는 맵)</div>'
         if not bm:return '<div class="advmap ph">🗺️ 어드벤처 전용 맵 · 그리는 중</div>'
-        img,w,h=bm['img'],bm['w'],bm['h']
+        img,w,h=imv(bm['img']),bm['w'],bm['h']
         for x,y in bm.get('st',[]):ps.append(pin('bst',x,y,'⭐','','시작'))
         for o_ in bm.get('o',[]):
             it=IT.get(o_['t'],{})

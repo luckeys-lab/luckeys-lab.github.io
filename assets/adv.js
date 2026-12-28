@@ -29,12 +29,17 @@ function typeOnce(sec){
   if(!nshort&&(end||vb||(cur.length>=2&&pt)||t.length>=12)||i==ws.length-1){lines.push(t);cur=[]}});
  lines.forEach(function(t){var sp=document.createElement('span');sp.className='advph';sp.textContent=t;q.appendChild(sp)});
  document.body.appendChild(ov);document.documentElement.classList.add('advlock');
- var n=lines.length,sps=q.querySelectorAll('.advph'),lh=sps[0]?sps[0].offsetHeight:36,ph=q.offsetHeight,wh=Math.min(ph,lh*5,Math.round(innerHeight*0.6));   // 12/29 제이: 스크롤 보이게 = 최대 5줄 창 · 새 줄은 아래에서 나오고 위로 밀림
- w.style.height=wh+'px';if(ph>wh)w.classList.add('ovf');
+ var n=lines.length,sps=q.querySelectorAll('.advph'),lh=sps[0]?sps[0].offsetHeight:36,ph=q.offsetHeight;
+ // 12/29 제이: 창 = 위아래 한 줄씩 여유 (최대 7줄) · 새 줄은 아래 여유 칸 위에서 나오고 · 넘치면 부드럽게 계속 올라감
+ var wh=Math.min(ph+lh*2,lh*7,Math.round(innerHeight*0.62));q.style.paddingTop=lh+'px';
+ w.style.height=wh+'px';w.classList.add('ovf');
  var fi=1,hold=2,step=Math.max(0.4,Math.min(1,(10-fi-hold)/n)),T=fi+n*step+hold;   // 줄당 최대 1초 · 많으면 빨리 · 합계 10초 이하
  ov.style.setProperty('--T',(T+2)+'s');
+ var vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
+ var tot=k<0?0:(ph-vis),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6;
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
-  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on');var bt=sp.offsetTop-sps[0].offsetTop+sp.offsetHeight;if(bt>wh){q.style.transition='transform .5s ease';q.style.transform='translateY('+(wh-bt)+'px)'}},(fi+i*step)*1000)})})});
+  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on')},(fi+i*step)*1000)});
+  if(tot>0)setTimeout(function(){q.style.transition='transform '+(t1-t0)+'s linear';q.style.transform='translateY('+(-tot)+'px)'},t0*1000)})});
  setTimeout(function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');sec.scrollIntoView({block:'start'})},T*1000);
  setTimeout(function(){ov.remove()},T*1000+2100)}
 function reco(){
