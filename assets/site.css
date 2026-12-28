@@ -1005,3 +1005,6 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .advovw.ovf{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .advovw p{margin:0;font-size:clamp(17px,4.2vw,21px);line-height:2;white-space:pre-line;font-style:italic;will-change:transform}
 html.advlock,html.advlock body{overflow:hidden}
+.advx{margin-top:14px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25)}
+.advx>small{display:block;margin:0 0 8px;color:var(--adv,#c9e07a);font-weight:700}
+.advxr{font-size:.8em;opacity:.8;margin-left:6px;white-space:nowrap}

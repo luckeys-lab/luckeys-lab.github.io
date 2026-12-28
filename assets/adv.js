@@ -49,8 +49,11 @@ function reco(){
  var c0=bx.dataset.c0,free=function(li){var d=li.dataset;return !d.st&&(!d.ch||(d.ch==c0&&!d.min))};
  var any=ok.filter(free),bySt={},byCh={};
  ok.forEach(function(li){var d=li.dataset;if(free(li))return;if(d.ch)(byCh[d.ch]=byCh[d.ch]||[]).push(li);else if(d.st)(bySt[d.st]=bySt[d.st]||[]).push(li)});
- if(STORY){var jl=ok.filter(function(li){return free(li)||li.dataset.ch&&li.dataset.ch!=c0});
-  bx.querySelector('.advrl').innerHTML=jl.length?'<div>'+jl.map(lk).join('')+'</div>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>';
+ if(STORY){var jl=ok.filter(function(li){var d=li.dataset;return (free(li)||d.ch&&d.ch!=c0)&&(!d.af||st[d.af])});
+  // 12/28 제이: 열외 칸 = 아직 안 열린 장의 해금인데 랜덤 이벤트로 먼저 풀릴 수 있는 것
+  var rx=L.filter(function(li){var d=li.dataset;return d.rnd&&!li.querySelector('input').checked&&d.st&&!st[d.st]});
+  bx.querySelector('.advrl').innerHTML=(jl.length?'<div>'+jl.map(lk).join('')+'</div>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>')
+   +(rx.length?'<div class="advx"><small>🎲 열외 · 랜덤 이벤트 나오면 해금 가능</small>'+rx.map(function(li){return lk(li).replace('<span class="k">','<span class="advxr">🎲 '+li.dataset.rnd+'</span><span class="k">')}).join('')+'</div>':'');
   [].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]'),row=r.closest('details');r.checked=o.checked;row.classList.toggle('done',r.checked);row.classList.remove('lock','now');
    r.addEventListener('click',function(e){e.stopPropagation()});r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));row.classList.toggle('done',r.checked)})});return}
  var order=Object.keys(SEC).filter(function(k){return bySt[k]}),h='';

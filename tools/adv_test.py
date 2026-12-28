@@ -17,6 +17,11 @@ WI={'ADV_POES_001':('🧄','마늘 천국'),'ADV_IMEL_001':('🌗','빛과 어�
     'ADV_EMER_001':('🚀','긴급회의'),'ADV_FBLOOD_001':('🔫','작전 총기'),'ADV_OTC_001':('🦇','캐슬바니아'),'ADV_BMN_001':('🌕','블러드문')}
 # 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
 WALIAS={'KNIFE':['칼'],'VENTO2':['붉은장비 덩굴']}   # 게임 원문 이름이 무기 이름이랑 다른 것 (붉은장비 덩굴 = 붉은 장미 덩쿨 오타)
+# 12/28 제이: 원정 일지 조건
+#  AFTER = 이 장이 열려야 일지에 나옴 (마늘 진화 = 붉은 심장 → 2장 젠나로 상인에서 삼 · 첫판엔 해금 안 됨)
+#  RND = 열외 칸: 랜덤 이벤트로 먼저 풀릴 수 있음 (제이가 1장 첫판에서 몰리사니 떼로 해금)
+AFTER={'POES_ACH012':'ADV_POE_2_Forest'}
+RND={'POES_ACH006':'몰리사니 떼'}
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -137,7 +142,7 @@ def page(key,slug,color,tyo):
                             t2=t2[:m.start()]+(f'<span class="pop" data-pop="{wk}">' if wk else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+m.group(0)+'</span>'+t2[m.end():];break
             pl=f'<span class="bd">{hi} {esc(ht)}</span>' if ht else ''
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
-                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
+                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER[t]}"' if t in AFTER else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
                 f'<div class="bdy">'+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+(f'<p>{pl}</p>' if pl else '')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
