@@ -24,7 +24,7 @@ ENDING=set()   # 12/28 은퇴를 엔딩으로 했다가 되돌림 → 제이: �
 AFTER={'POES_ACH012':'ADV_POE_2_Forest'}
 RND={'POES_ACH006':'몰리사니 떼'}
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
-NOTE={}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
+NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵이에요. 반지 4개 위치는 럭키 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멀어요) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노예요. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩이에요.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 AM=json.load(open(D/'adv/maps.json')) if (D/'adv/maps.json').exists() else {}
 BM={m['k']:m for m in json.load(open(D/'base_map.json'))}

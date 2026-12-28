@@ -98,6 +98,18 @@ for sk in MULT:
         for i,q in enumerate(g):q['x']=round(q['x']+(i-(len(g)-1)/2)*1.6,1)
     M[sk].update({'img':f'/assets/vs/map/a/{out}','w':big.width,'h':big.height,'tile':False,'mult':N,'pins':P})
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
+# 12/28 일 몰리제(은퇴) = 타일 맵이 아니라 배경 그림 한 장 (vs_local_assets_bg_molise) · 오브젝트 데이터 없음
+#  → 배경 9×9 이어 붙이고 반지 4개는 제이 스샷 기준 십자가 (🟡 거리 축소: 실제론 훨씬 멀리) · 큰 식물들 = 몰리사노(적)라 핀 X
+MO=R/'tools/proto/map/src/bg_molise.png'
+if MO.exists():
+    N=9;t=Image.open(MO).convert('RGB');tw=1400//N;t=t.resize((tw,tw),Image.LANCZOS);big=Image.new('RGB',(tw*N,tw*N))
+    for i in range(N):
+        for j in range(N):big.paste(t,(i*tw,j*tw))
+    big.quantize(colors=256,method=Image.FASTOCTREE).save(R/'assets/vs/map/a/adv_poe_6_molise.png')
+    c=50.0;dd=round(4/N*100,1)
+    M['ADV_POE_6_Molise']={'img':'/assets/vs/map/a/adv_poe_6_molise.png','w':big.width,'h':big.height,'tile':False,'pins':[
+        {'k':'st','t':'','x':c,'y':c},{'k':'it','t':'SILVER','x':c,'y':c-dd},{'k':'it','t':'GOLD','x':c,'y':c+dd},{'k':'it','t':'LEFT','x':c-dd,'y':c},{'k':'it','t':'RIGHT','x':c+dd,'y':c}]}
+    json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/28 제이: 숨은 값이 없는(전부 0) 맵도 같은 장비 여러 자리면 하나만 · 시작에서 가까운 자리
 DEDUP={'ADV_POE_4_Orchard'}   # 썩은 과수원 = 제이 스샷 일치 (시작 위 꽃 · 클로버 · 시금치 · 월계수 무더기 + 멀리 북쪽 붉은 장미 덩쿨)
 for sk in DEDUP:
