@@ -22,17 +22,20 @@ function typeOnce(sec){
  // 12/28 제이: 공백 줄이기 → 가운데 박스 · 박스 높이 = 글 길이 (최대 화면 60%) · 짧으면 나타나서 머물기 · 길면 넘치는 만큼만 올라감
  ov.innerHTML='<div class="advovb"><small>'+(no?no.textContent.split(' · ')[0]:'')+'</small><h2>'+(h?h.textContent:'')+'</h2><div class="advovw"><p></p></div></div>';
  var q=ov.querySelector('p'),w=ov.querySelector('.advovw');
- // 12/28 제이: 3번 = 배경 그림 천천히 확대 + 글이 한 구절씩 스르륵 (쉼표 · 마침표 단위)
- var parts=p.textContent.trim().split(/(?<=[,.?!…])\s+/).filter(Boolean);
- parts.forEach(function(t,i){var sp=document.createElement('span');sp.className='advph';sp.textContent=t+(i<parts.length-1?' ':'');q.appendChild(sp)});
+ // 12/29 제이: 말하듯이 2~3단어씩 한 줄 · 전체 최대 10초 · 넘치면 새 줄 나올 때마다 위로 밀림
+ var ws=p.textContent.trim().split(/\s+/),lines=[],cur=[];
+ ws.forEach(function(x,i){cur.push(x);var t=cur.join(' '),end=/[,.?!…]$/.test(x),pt=/(이|가|을|를|은|는|의|로|에서|에게|고|며|서|면|지만|와|과|도)$/.test(x.replace(/["'”’)]+$/,''));
+  var nx=ws[i+1]||'',nshort=nx&&nx.length<=3&&/[,.?!…]$/.test(nx),vb=/(고|며|서|면|지만|하여|해서)$/.test(x.replace(/[,.]+$/,''));
+  if(!nshort&&(end||vb||(cur.length>=2&&pt)||t.length>=12)||i==ws.length-1){lines.push(t);cur=[]}});
+ lines.forEach(function(t){var sp=document.createElement('span');sp.className='advph';sp.textContent=t;q.appendChild(sp)});
  document.body.appendChild(ov);document.documentElement.classList.add('advlock');
- var ph=q.offsetHeight,wh=Math.min(ph,Math.round(innerHeight*0.6)),over=ph-wh,L=p.textContent.length;
- w.style.height=wh+'px';if(over>0)w.classList.add('ovf');
- var step=Math.max(1.2,Math.min(2.4,L/parts.length/12)),show=1.2+parts.length*step,hold=2.5,scr=over>0?over/30:0,T=show+hold+scr;   // 구절마다 글자 수만큼(1초에 약 12자) · 다 나오고 2.5초 머묾 · 넘친 만큼 스크롤
+ var ph=q.offsetHeight,wh=Math.min(ph,Math.round(innerHeight*0.6)),n=lines.length;
+ w.style.height=wh+'px';if(ph>wh)w.classList.add('ovf');
+ var fi=1,hold=2,step=Math.max(0.4,Math.min(1,(10-fi-hold)/n)),T=fi+n*step+hold;   // 줄당 최대 1초 · 많으면 빨리 · 합계 10초 이하
  ov.style.setProperty('--T',(T+2)+'s');
- [].forEach.call(q.querySelectorAll('.advph'),function(sp,i){sp.style.transitionDelay=(1.2+i*step)+'s'});
+ var sps=q.querySelectorAll('.advph');
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
-  if(over>0)setTimeout(function(){q.style.transition='transform '+scr+'s linear';q.style.transform='translateY('+(-over)+'px)'},(show-step)*1000)})});
+  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on');var bt=sp.offsetTop+sp.offsetHeight;if(bt>wh){q.style.transition='transform .5s ease';q.style.transform='translateY('+(wh-bt)+'px)'}},(fi+i*step)*1000)})})});
  setTimeout(function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');sec.scrollIntoView({block:'start'})},T*1000);
  setTimeout(function(){ov.remove()},T*1000+2100)}
 function reco(){
