@@ -16,6 +16,7 @@ W=[('ADV_POES_001','adv-garlic','#c9e07a',None),('ADV_IMEL_001','adv-lightdark',
 WI={'ADV_POES_001':('🧄','마늘 천국'),'ADV_IMEL_001':('🌗','빛과 어둠'),'ADV_SHEMOON_001':('❄️','빙하기'),'ADV_LMS_001':('🌙','문스펠'),'ADV_TIDES_001':('🌊','포스카리'),
     'ADV_EMER_001':('🚀','긴급회의'),'ADV_FBLOOD_001':('🔫','작전 총기'),'ADV_OTC_001':('🦇','캐슬바니아'),'ADV_BMN_001':('🌕','블러드문')}
 # 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
+WALIAS={'KNIFE':['칼'],'VENTO2':['붉은장비 덩굴']}   # 게임 원문 이름이 무기 이름이랑 다른 것 (붉은장비 덩굴 = 붉은 장미 덩쿨 오타)
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -124,9 +125,16 @@ def page(key,slug,color,tyo):
                 if nm_ and nm_ in t2:t2=t2.replace(nm_,'\x00'+cc+'\x00',1)
             t2=re.sub('\x00([^\x00]+)\x00',lambda m:cchip(m.group(1)),t2)
             fw=u.get('foundWeaponType')
-            if fw:
-                ic,wn,wk,_=wico(fw)
-                if wn and esc(wn) in t2:t2=t2.replace(esc(wn),chip(wk,ic,wn),1)
+            if fw:   # 12/28 제이: 문장 속 이름 = 진화 전 무기 · 띄어쓰기 다름 · 게임 원문 다른 이름(칼) → 문장은 그대로 두고 아이콘 · 카드만 연결
+                cand=[fw]+[b for e in IT.get(wkey(fw),{}).get('ev',[]) if e[1]==fw for b in e[0] if IT.get(wkey(b),{}).get('t')=='스킬']
+                for w in cand:
+                    ic,wn,wk,_=wico(w)
+                    for nm_ in [wn]+WALIAS.get(w,[]):
+                        if not nm_:continue
+                        rx=re.compile(r'\s*'.join(map(re.escape,esc(nm_).replace(' ',''))))
+                        m=rx.search(t2)
+                        if m:
+                            t2=t2[:m.start()]+(f'<span class="pop" data-pop="{wk}">' if wk else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+m.group(0)+'</span>'+t2[m.end():];break
             pl=f'<span class="bd">{hi} {esc(ht)}</span>' if ht else ''
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
