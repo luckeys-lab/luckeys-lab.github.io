@@ -131,7 +131,7 @@ def page(key,slug,color,tyo):
         for e in it_.get('ev',[]) or []:
             if len(e)<3:REV.setdefault(e[1],e)
     def guide(u,en,sk):
-        G=[];w=u.get('foundWeaponType')
+        G=[];w=None if u.get('requiredEnemyKillType') else u.get('foundWeaponType')
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):
             evs=IT.get(wkey(w),{}).get('ev',[]);ev=next((e for e in evs if e[1]==w),None)
             to=''
@@ -160,6 +160,7 @@ def page(key,slug,color,tyo):
     GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
         w=u.get('foundWeaponType')
+        if u.get('requiredEnemyKillType') and w:return '💀','처치'   # 12/28 처치하면 무기가 생기는 과제
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):return '✨','진화'
         if w:
             t=wico(w)[3]
@@ -199,12 +200,12 @@ def page(key,slug,color,tyo):
             fw=u.get('foundWeaponType')
             if fw:   # 12/28 제이: 문장 속 이름 = 진화 전 무기 · 띄어쓰기 다름 · 게임 원문 다른 이름(칼) → 문장은 그대로 두고 아이콘 · 카드만 연결
                 cand=[fw]+[b for e in IT.get(wkey(fw),{}).get('ev',[]) if wkey(e[1])==wkey(fw) for b in e[0] if IT.get(wkey(b),{}).get('t','').startswith('스킬')]+[b for b in (REV.get(fw) or REV.get(wkey(fw)) or [[]])[0] if IT.get(wkey(b),{}).get('t','').startswith('스킬')]   # 12/28 DW_ 키 · '스킬 · 🦇 캐슬바니아'도
-                for w in cand:
+                for w in dict.fromkeys(cand):
                     ic,wn,wk,_=wico(w)
                     for nm_ in [wn]+WALIAS.get(w,[]):
                         if not nm_:continue
                         rx=re.compile(r'\s*'.join(map(re.escape,esc(nm_).replace(' ',''))))
-                        m=rx.search(t2)
+                        m=rx.search(re.sub(r'<span class="pop.*?</span>',lambda z:'\x02'*len(z.group(0)),t2))   # 12/28 이미 칩인 이름은 다시 안 감쌈
                         if m:
                             t2=t2[:m.start()]+(f'<span class="pop" data-pop="{wk}">' if wk else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+m.group(0)+'</span>'+t2[m.end():];break
             if not re.search('처치|물리치',txt):   # 12/28 제이: 해금 목록 속 스킬 · 패시브 이름에도 아이콘 + 카드
