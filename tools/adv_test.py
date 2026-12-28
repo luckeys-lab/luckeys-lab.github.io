@@ -20,6 +20,7 @@ WALIAS={'KNIFE':['칼'],'VENTO2':['붉은장비 덩굴']}   # 게임 원문 이�
 # 12/28 제이: 원정 일지 조건
 #  AFTER = 이 장이 열려야 일지에 나옴 (마늘 진화 = 붉은 심장 → 2장 젠나로 상인에서 삼 · 첫판엔 해금 안 됨)
 #  RND = 열외 칸: 랜덤 이벤트로 먼저 풀릴 수 있음 (제이가 1장 첫판에서 몰리사니 떼로 해금)
+ENDING={'ADV_POE_6_Molise'}   # 12/28 제이: 은퇴 = 플레이하는 장이 아니라 엔딩 (가는 곳 없음) → 지도 X · #6은 랜덤 이벤트로만
 AFTER={'POES_ACH012':'ADV_POE_2_Forest'}
 RND={'POES_ACH006':'몰리사니 떼'}
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
@@ -166,10 +167,10 @@ def page(key,slug,color,tyo):
         jh=''.join(f'<div class="advjoin"><img src="{cimg(j)}" alt=""><div><small>합류</small><b>{esc(cname(j))}</b><span>{esc(ko(f"characterLang/{{{j}}}description"))}</span></div></div>' for j in join)
         nt=''.join(f'<p class="advnote">{esc(x)}</p>' for x in NOTE.get(sk,[]))
         ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}"{(' data-bg="/assets/vs/adv/story/'+sk+'.svg" style="--sbg:url(/assets/vs/adv/story/'+sk+'.svg)"') if (R/'assets/vs/adv/story'/(sk+'.svg')).exists() else ''}>
-{(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} ✅<span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
+{(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} ✅<span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · 🏁 엔딩') if sk in ENDING else ((' · ⏱️ '+str(tlm)+'분') if tlm else '')}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
-<details class="advmapw"><summary>🗺️ 지도</summary>{mph}</details>
-'''+(f'<div class="advtodo"><b>🎯 이 장에서{(" · "+esc(tip)) if tip else ""}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
+{'' if sk in ENDING else '<details class="advmapw"><summary>🗺️ 지도</summary>'+mph+'</details>'}
+'''+(f'<div class="advtodo"><b>{('🏁 엔딩 · 가는 곳이 없어서 🎲 랜덤 이벤트로만 해금 가능') if sk in ENDING else ('🎯 이 장에서'+((" · "+esc(tip)) if tip else ""))}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
     rest=[(i,p) for i,p in enumerate(P,1) if i not in used]
     sc=c.get('startingCharacter');sk0=(c.get('completionSkinsReward') or [{}])[0].get('skin','')
     skin=' '.join(x for x in (ko(f'skinLang/{{{sk0}}}prefix'),cname(sc)) if x)
