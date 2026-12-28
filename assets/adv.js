@@ -8,6 +8,18 @@ IN.forEach(function(i){i.checked=!!S[i.dataset.k];i.closest('[data-n]').classLis
 var SEC={};[].forEach.call(bk.querySelectorAll('.advch[data-sk]'),function(s){SEC[s.dataset.sk]=s});
 function lab(li){return (li.querySelector('label')||li.querySelector('.rt')).innerHTML.replace(/<input[^>]*>/,'')}
 function lk(li){var s=li.closest('.advch'),k=li.querySelector('input').dataset.k;if(STORY)return li.outerHTML.replace(' data-n=',' data-jn=').replace('data-k=','data-rk=').replace(' open=""','');return '<li><a href="#'+(s&&s.id||'')+'">'+lab(li)+'</a></li>'}
+// 12/28 제이: 에피소드가 처음 열릴 때 1번만 이야기 글이 타이핑 + 천천히 따라 내려가기 (건너뛰기 X · 1초 30글자)
+var SEEN={};try{SEEN=JSON.parse(localStorage.getItem('ll_adv_seen')||'{}')}catch(e){}
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function typeOnce(sec){
+ var k=sec.dataset.sk;if(!k||SEEN[k])return;
+ Object.keys(SEC).forEach(function(x){if(!SEC[x].hidden)SEEN[x]=1});try{localStorage.setItem('ll_adv_seen',JSON.stringify(SEEN))}catch(e){}   // 앞 에피소드는 본 걸로
+ var p=sec.querySelector('.advstory');if(!p||RM)return;
+ var full=p.textContent,i=0,CPS=30;p.textContent='';p.classList.add('typing');
+ var t0=null;function step(ts){if(t0===null)t0=ts;var n=Math.min(full.length,Math.floor((ts-t0)/1000*CPS));
+  if(n>i){i=n;p.textContent=full.slice(0,i);var r=p.getBoundingClientRect(),over=r.bottom-(innerHeight*0.75);if(over>0)scrollBy(0,Math.min(over,6))}
+  if(i<full.length)requestAnimationFrame(step);else p.classList.remove('typing')}
+ setTimeout(function(){sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});requestAnimationFrame(step)},300)}
 function reco(){
  var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
  var L=[].slice.call(bk.querySelectorAll('.advch [data-n]'));
@@ -17,6 +29,7 @@ function reco(){
  if(STORY){var last=null;Object.keys(SEC).forEach(function(k){var on=!!st[k];SEC[k].hidden=!on;if(on)last=SEC[k]});
   var any0=bk.querySelector('.advany'),end=bk.querySelector('.advend');if(end)end.hidden=!!ok.length||L.some(function(li){return !li.querySelector('input').checked});
   if(last)last.after(bx);
+  if(last)typeOnce(last);
   Object.keys(SEC).forEach(function(k){var sc=SEC[k],past=!!st[k]&&sc!==last;sc.classList.toggle('past',past);if(!past)sc.classList.remove('open');
    var left=[].filter.call(sc.querySelectorAll('[data-n] input[data-k]'),function(i){return !i.checked}).length,fr=sc.querySelector('.advfold .fr');if(fr)fr.textContent=left?' · 남은 '+left:''});
   var ks=Object.keys(SEC),ep=bk.querySelector('.advep span');if(ep&&last)ep.textContent=ks.indexOf(last.dataset.sk)+1;

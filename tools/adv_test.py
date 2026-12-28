@@ -14,7 +14,7 @@ W=[('ADV_POES_001','adv-garlic','#c9e07a',None),('ADV_IMEL_001','adv-lightdark',
    ('ADV_LMS_001','adv-moonspell','#ff9fb6',None),('ADV_TIDES_001','adv-foscari','#7fb6ff',('Foscari','포스카리')),('ADV_EMER_001','adv-emergency','#ff8a7a',None),
    ('ADV_FBLOOD_001','adv-guns','#ffc26b',('작전 총기','오퍼레이션 건즈')),('ADV_OTC_001','adv-otc','#d9a7ff',None),('ADV_BMN_001','adv-bloodmoon','#ff6b6b',None)]
 # 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
-STORY={'ADV_SHEMOON_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용
+STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 AM=json.load(open(D/'adv/maps.json')) if (D/'adv/maps.json').exists() else {}
