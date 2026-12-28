@@ -44,8 +44,8 @@ def mapbox(sk,st,nm,cofc=''):
             if q['k']=='st':ps.append(pin('bst',x,y,'⭐','','시작'))
             elif q['k']=='cof':
                 c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
-            elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','DC_TP_LIBRARIAN','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
-            elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>🛒</b>',ckey(q['t']),'상인 · '+cname(q['t'])))
+            elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
+            elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>🛒</b>','MER_'+q['t'],'상인 · '+cname(q['t'])))
             else:
                 ic,wn,wk,_=wico(q['t'])
                 if ic:ps.append(pin('brel' if q['k']=='rel' else '',x,y,f'<img src="{ic}" alt="">',wk,wn+(' · 이미 가진 유물이면 안 나옴' if q['k']=='rel' else '')))
@@ -156,6 +156,8 @@ def page(key,slug,color,tyo):
                 +(f' <small class="advht">{hi} {esc(ht)}</small>' if ht else '')+'</span></li>')
     used=set();ch_html=[]
     for n,sk in enumerate(stages,1):
+        for q_ in AM.get(sk,{}).get('pins',[]):
+            if q_['k']=='mer':MST.setdefault(q_['t'],[]).append((key,n,ko(f'stageLang/{{{sk}}}stageName',S[sk][0].get('stageName'))))
         st=S[sk][0];nm=ko(f'stageLang/{{{sk}}}stageName',st.get('stageName'));ds=ko(f'stageLang/{{{sk}}}description',st.get('description'))
         tip=ko(f'stageLang/{{{sk}}}tips');mp=MAPS.get(st.get('tilesetStageType',''))
         tl=(st.get('mods') or {}).get('TimeLimit');tlm=int(tl)//60 if tl else 0
@@ -252,7 +254,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
     MAPP.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(mps)}</section>'))
     COL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(cs)}</section>'))
     return f'<a class="advtile" href="/vs/test/{slug}.html" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><b>{esc(title)}</b><small>📜 {len(stages)}장 · 🔓 {len(P)} · 🧛 {len(a["CHARACTER_DATA"])}</small></a>'
-UNL=[];CHR=[];COL=[];MAPP=[];MER={}
+UNL=[];CHR=[];COL=[];MAPP=[];MER={};MST={}
 tiles=[page(*w) for w in W]
 (R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
@@ -273,7 +275,16 @@ def _gi(w):
     return f'<span class="pop agi{" agevo" if ev else ""}" data-pop="{k_}" title="{esc(wn)}">'+(f'<img src="{ic}" alt="">' if ic else '')+f'<small>{esc(wn)}</small></span>'
 def _wk(w):
     t_=IT.get(wico(w)[2],{}).get('t','');return 2 if '진화' in t_ else 0 if t_.startswith('스킬') else 1 if t_=='패시브' else 3
-_mk=''.join(f'<div class="advmer">{cchip(m)} <span class="mkw">'+''.join(f'<i title="{esc(WI[k][1])}">{WI[k][0]}</i>' for k in v['w'])+'</span></div><div class="agrid">'+''.join(_gi(w) for w in sorted(v['inv'],key=_wk) if wico(w)[2])+'</div>' for m,v in MER.items())
+_mk=''.join(f'<div class="mkn"><span class="pop" data-pop="MER_{m}"><img src="{cimg(m)}" alt=""><b>{esc(cname(m))}</b></span></div><div class="agrid">'+''.join(_gi(w) for w in sorted(v['inv'],key=_wk) if wico(w)[2])+'</div>' for m,v in MER.items())
+# 12/28 제이: 🛒 상인 카드 (능력치 X) · 꼬리표(어드벤처 / 클래식) · 있는 세계 · 맵에서 나오는 장 · 대사
+_IT=json.load(open(D/'items.json',encoding='utf-8'))
+for k_ in [k for k in _IT if k.startswith('MER_')]:del _IT[k_]
+for m,v in MER.items():
+    x=['🏪 시장: '+' · '.join(WI[k][0]+' '+WI[k][1] for k in v['w'])]
+    if m in MST:x.append('🗺️ 맵에서 만남: '+' · '.join(f'{WI[k][0]} {n}장 {nm}' for k,n,nm in MST[m]))
+    _IT['MER_'+m]={'n':cname(m),'t':'🧭 어드벤처 상인','i':cimg(m),'d':'💬 '+ko(f'adventureLang/adv_merc_{m}',''),'x':x,'nl':1}
+_IT['MER_COMMON']={'n':'마스터 사서 · 트라우저','t':'🏰 클래식 상인 · 어드벤처에도 나옴','i':'/assets/vs/cv/c/tp_librarian.png','d':'어드벤처 맵에선 시작 근처 같은 자리에 나오는 공통 상인 (지도 📚 핀)','x':['📚 마스터 사서 = 캐슬바니아(OTC) 해금 · 트라우저 = 본편 해금 · 둘이 같은 자리','🏰 클래식에선 판 안에서 만나는 상인'],'nl':1}
+json.dump(_IT,open(D/'items.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 COL.append(('MARKET','시장','#e8c25a',f'<section class="aw sec cpt" id="t-market" data-tab="market" data-lb="🏪 시장" style="--tc:#e8c25a"><div class="sec"><h3>🏪 시장 <small>상인 {len(MER)}명</small></h3><p class="advsm">모든 상인은 세계별 시장에 있고, 판매 목록은 어디서 만나도 같아요. 이름 옆 아이콘 = 그 상인이 있는 세계 · 맵에서 만나는 상인은 🗺️ 지도에서 확인하세요.</p>{_mk}</div></section>'))
 def tabs(L):   # 12/28 제이: 클래식 해금 페이지 DLC 탭과 같은 모양(.cp · .cpside · .cpt-b) · 탭 기억 = ll_tabadv
     return '<nav class="cpside" aria-label="어드벤처">'+''.join(f'<a class="cpt-b" href="#{SLUG[k]}" data-tab="{SLUG[k]}" style="--tc:{co}"><i>{WI[k][0]}</i><b>{WI[k][1]}</b><small class="acn"></small></a>' for k,t,co,_ in L)+'</nav>'

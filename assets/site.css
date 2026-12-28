@@ -1023,3 +1023,4 @@ html.advlock,html.advlock body{overflow:hidden}
 .agi.agevo{border:2px solid #e8c25a;background:linear-gradient(160deg,rgba(232,194,90,.22),rgba(232,194,90,.06));box-shadow:0 0 8px rgba(232,194,90,.25)}
 .agevobox{border:2px solid #e8c25a;border-radius:14px;padding:4px 12px 12px;background:linear-gradient(160deg,rgba(232,194,90,.14),rgba(232,194,90,.03))}
 .mkw i{font-style:normal;margin-left:3px}
+.mkn{margin:22px 0 8px}.mkn:first-of-type{margin-top:10px}.mkn .pop{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1.5px solid #e8c25a;border-radius:12px;background:rgba(232,194,90,.1)}.mkn img{width:34px;height:34px;object-fit:contain}.mkn b{font-size:1.05em}
