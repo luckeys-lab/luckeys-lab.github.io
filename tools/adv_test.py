@@ -24,6 +24,7 @@ ENDING=set()   # 12/28 은퇴를 엔딩으로 했다가 되돌림 → 제이: �
 GUIDE={w[0] for w in W}   # 12/28 제이: 해금 공략 줄 규칙 전체 적용 (마늘 검수 후)
 AFTER={'POES_ACH012':'ADV_POE_2_Forest'}
 RND={'POES_ACH006':'몰리사니 떼'}
+NMS=sorted(((k,v['n']) for k,v in IT.items() if not k.startswith('MER_') and v.get('n') and len(v['n'])>=3 and v.get('t','').split(' ')[0] in('스킬','패시브','진화')),key=lambda x:-len(x[1]))
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵이에요. 반지 4개 위치는 럭키 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멀어요) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노예요. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩이에요.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -170,6 +171,7 @@ def page(key,slug,color,tyo):
         if u.get('requiredLevel'):return '⬆️','레벨'
         return '🎯',''
     SNM=sorted(((ko(f'stageLang/{{{k}}}stageName',S[k][0].get('stageName')),k) for k in stages),key=lambda x:-len(x[0]))
+    SNMS={ko(f'stageLang/{{{k}}}stageName',S[k][0].get('stageName')) for k in S}|{'시계탑','무한 회랑'}
     def rst(p):
         u=p['adventureUnlockData'];r=u.get('requiredStage','')
         if r:return r
@@ -196,7 +198,7 @@ def page(key,slug,color,tyo):
             t2=re.sub('\x00([^\x00]+)\x00',lambda m:cchip(m.group(1)),t2)
             fw=u.get('foundWeaponType')
             if fw:   # 12/28 제이: 문장 속 이름 = 진화 전 무기 · 띄어쓰기 다름 · 게임 원문 다른 이름(칼) → 문장은 그대로 두고 아이콘 · 카드만 연결
-                cand=[fw]+[b for e in IT.get(wkey(fw),{}).get('ev',[]) if e[1]==fw for b in e[0] if IT.get(wkey(b),{}).get('t')=='스킬']
+                cand=[fw]+[b for e in IT.get(wkey(fw),{}).get('ev',[]) if wkey(e[1])==wkey(fw) for b in e[0] if IT.get(wkey(b),{}).get('t','').startswith('스킬')]+[b for b in (REV.get(fw) or REV.get(wkey(fw)) or [[]])[0] if IT.get(wkey(b),{}).get('t','').startswith('스킬')]   # 12/28 DW_ 키 · '스킬 · 🦇 캐슬바니아'도
                 for w in cand:
                     ic,wn,wk,_=wico(w)
                     for nm_ in [wn]+WALIAS.get(w,[]):
@@ -205,6 +207,13 @@ def page(key,slug,color,tyo):
                         m=rx.search(t2)
                         if m:
                             t2=t2[:m.start()]+(f'<span class="pop" data-pop="{wk}">' if wk else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+m.group(0)+'</span>'+t2[m.end():];break
+            if not re.search('처치|물리치',txt):   # 12/28 제이: 해금 목록 속 스킬 · 패시브 이름에도 아이콘 + 카드
+                for k_,nm2 in NMS:
+                    if nm2 in SNMS:continue
+                    rx2=re.compile(re.escape(esc(nm2)))
+                    m2=rx2.search(re.sub(r'<span class="pop.*?</span>',lambda z:'\x02'*len(z.group(0)),t2))
+                    if m2:
+                        ic2=IT[k_].get('i');t2=t2[:m2.start()]+f'<span class="pop" data-pop="{k_}">'+(f'<img class="ic" src="{ic2}" alt="">' if ic2 else '')+m2.group(0)+'</span>'+t2[m2.end():]
             pl=f'<span class="bd">{hi} {esc(ht)}</span>' if ht else ''
             fw_=u.get('foundWeaponType')
             if hi=='🛒' and fw_ in sold:   # 12/28 제이: "상인 ○○에게서 구매 가능" · 이름 = 상인 카드
