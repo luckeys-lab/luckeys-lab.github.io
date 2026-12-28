@@ -121,8 +121,7 @@ def page(key,slug,color,tyo):
     def where(w):   # 상인 · 맵 드랍
         L=[]
         if w in sold:L.append('🛒 상인 '+' · '.join(mchip(m) for m in sold[w])+'에게서 구매 가능')
-        lc=LOC.get(wkey(w) or w)
-        if lc:L.append('🗺️ 맵에서 드랍 가능: '+' / '.join(esc(x) for x in lc[:3])+('' if wkey(w) in BASEW else ' <small>(🟡 아직 해금 안 됐으면 안 나와요)</small>'))
+        # 12/28 제이: 맵 드랍은 안 알려 줌 · 상인만 (상인 카드에 어디서 나오는지 있음)
         return L
     REV={}
     for it_ in IT.values():
