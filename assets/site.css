@@ -1012,3 +1012,5 @@ html.advlock,html.advlock body{overflow:hidden}
 .advov.hasbg::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover no-repeat;opacity:.85}
 .advov.hasbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(5,6,12,.72),rgba(5,6,12,.35) 70%)}
 .advov.hasbg .advovb{z-index:1;text-shadow:0 2px 6px #000}
+/* 12/28 제이: PC에서도(인트로 안 나와도) 이야기 글 뒤에 동화책 그림 · 글 잘 읽히게 어둡게 */
+.advch[data-bg] .advstory{background:linear-gradient(rgba(8,10,20,.78),rgba(8,10,20,.62) 50%,rgba(8,10,20,.78)),var(--sbg) center/cover no-repeat;color:#f6efdc;padding:22px 20px;border-radius:14px;text-shadow:0 1px 4px #000;min-height:150px;display:flex;align-items:center;border-left:0;opacity:1}

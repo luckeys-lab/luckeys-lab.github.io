@@ -165,7 +165,7 @@ def page(key,slug,color,tyo):
         join=[p['characterToUnlock'] for _,p in todo if p.get('characterToUnlock')]
         jh=''.join(f'<div class="advjoin"><img src="{cimg(j)}" alt=""><div><small>합류</small><b>{esc(cname(j))}</b><span>{esc(ko(f"characterLang/{{{j}}}description"))}</span></div></div>' for j in join)
         nt=''.join(f'<p class="advnote">{esc(x)}</p>' for x in NOTE.get(sk,[]))
-        ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}"{(' data-bg="/assets/vs/adv/story/'+sk+'.svg"') if (R/'assets/vs/adv/story'/(sk+'.svg')).exists() else ''}>
+        ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}"{(' data-bg="/assets/vs/adv/story/'+sk+'.svg" style="--sbg:url(/assets/vs/adv/story/'+sk+'.svg)"') if (R/'assets/vs/adv/story'/(sk+'.svg')).exists() else ''}>
 {(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} ✅<span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · ⏱️ '+str(tlm)+'분') if tlm else ''}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
 <details class="advmapw"><summary>🗺️ 지도</summary>{mph}</details>
