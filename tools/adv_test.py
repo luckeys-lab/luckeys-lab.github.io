@@ -13,6 +13,8 @@ def ko(k,d=''):return KO.get(k) or d
 W=[('ADV_POES_001','adv-garlic','#c9e07a',None),('ADV_IMEL_001','adv-lightdark','#e0c6ff',None),('ADV_SHEMOON_001','adv-iceage','#7fd8d0',None),
    ('ADV_LMS_001','adv-moonspell','#ff9fb6',None),('ADV_TIDES_001','adv-foscari','#7fb6ff',('Foscari','포스카리')),('ADV_EMER_001','adv-emergency','#ff8a7a',None),
    ('ADV_FBLOOD_001','adv-guns','#ffc26b',('작전 총기','오퍼레이션 건즈')),('ADV_OTC_001','adv-otc','#d9a7ff',None),('ADV_BMN_001','adv-bloodmoon','#ff6b6b',None)]
+WI={'ADV_POES_001':('🧄','마늘 천국'),'ADV_IMEL_001':('🌗','빛과 어둠'),'ADV_SHEMOON_001':('❄️','빙하기'),'ADV_LMS_001':('🌙','문스펠'),'ADV_TIDES_001':('🌊','포스카리'),
+    'ADV_EMER_001':('🚀','긴급회의'),'ADV_FBLOOD_001':('🔫','작전 총기'),'ADV_OTC_001':('🦇','캐슬바니아'),'ADV_BMN_001':('🌕','블러드문')}
 # 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
@@ -193,7 +195,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
     if rest:ug.append('<div class="sec"><h3>🎯 언제든 <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rest)+'</div>')
     hdr=(f'<div class="awh" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><div><h2>{esc(title)}</h2>{oy}'
          f'<p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,} · <a href="/vs/test/{slug}.html">📖 이야기로 보기</a></p></div><b class="awc"></b></div>')
-    UNL.append((slug,title,color,f'<section class="aw" id="{slug[4:]}" data-adv="{key}">{hdr}{"".join(ug)}</section>'))
+    UNL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}" data-adv="{key}">{hdr}{"".join(ug)}</section>'))
     how_={}
     for i,p in enumerate(P,1):
         if p.get('characterToUnlock'):how_.setdefault(p['characterToUnlock'],[]).append((i,p))
@@ -206,7 +208,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
         mer=('<p class="acm">🛒 상인 · '+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in merch[x])+'</p>') if x in merch else ''
         cards.append(f'<div class="acard"><span class="pop" data-pop="{ckey(x)}"><img src="{cimg(x)}" alt=""></span><div><b class="pop" data-pop="{ckey(x)}">{esc(cname(x))}</b>'
                      f'<p class="acd">{esc(ko(f"characterLang/{{{x}}}description"))}</p><p>{hw}</p>{mer}</div></div>')
-    CHR.append((slug,title,color,f'<section class="aw" id="{slug[4:]}">{hdr}<div class="acards">{"".join(cards)}</div></section>'))
+    CHR.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}<div class="acards">{"".join(cards)}</div></section>'))
     # 📦 컬렉션: 처음부터 · 해금 · 상인 · 판에서 찾기
     def grid(ws):
         return '<div class="agrid">'+''.join(f'<span class="pop agi" data-pop="{wico(w)[2]}" title="{esc(wico(w)[1])}">'+(f'<img src="{wico(w)[0]}" alt="">' if wico(w)[0] else '')+f'<small>{esc(wico(w)[1])}</small></span>' for w in ws if wico(w)[2])+'</div>'
@@ -226,8 +228,8 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
         cofc_=next((p.get('characterToUnlock','') for p in P if p['adventureUnlockData'].get('foundCoffin') and rst(p)==sk),'')
         tl_=(st_.get('mods') or {}).get('TimeLimit')
         mps.append(f'<div class="sec amap"><h3>{esc(slabel(st_))} · {esc(nm_)}{(" · ⏱️ "+str(int(tl_)//60)+"분") if tl_ else ""}</h3>{mapbox(sk,st_,nm_,cofc_)}</div>')
-    MAPP.append((slug,title,color,f'<section class="aw" id="{slug[4:]}">{hdr}{"".join(mps)}</section>'))
-    COL.append((slug,title,color,f'<section class="aw" id="{slug[4:]}">{hdr}{"".join(cs)}</section>'))
+    MAPP.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(mps)}</section>'))
+    COL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(cs)}</section>'))
     return f'<a class="advtile" href="/vs/test/{slug}.html" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><b>{esc(title)}</b><small>📜 {len(stages)}장 · 🔓 {len(P)} · 🧛 {len(a["CHARACTER_DATA"])}</small></a>'
 UNL=[];CHR=[];COL=[];MAPP=[]
 tiles=[page(*w) for w in W]
@@ -242,21 +244,20 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
 ''',encoding='utf-8')
 print('ok',len(tiles))
 
-def tabs(L):return '<nav class="awtabs">'+''.join(f'<a href="#{sl[4:]}" style="--adv:{co}">{esc(t)}</a>' for sl,t,co,_ in L)+'</nav>'
+SLUG={w[0]:w[1][4:] for w in W}
+def tabs(L):   # 12/28 제이: 클래식 해금 페이지 DLC 탭과 같은 모양(.cp · .cpside · .cpt-b) · 탭 기억 = ll_tabadv
+    return '<nav class="cpside" aria-label="어드벤처">'+''.join(f'<a class="cpt-b" href="#{SLUG[k]}" data-tab="{SLUG[k]}" style="--tc:{co}"><i>{WI[k][0]}</i><b>{WI[k][1]}</b><small class="acn"></small></a>' for k,t,co,_ in L)+'</nav>'
+def cp(ic,h1,sub,L):return f'<div class="cp" data-tk="adv"><div class="cphead"><span class="cpi">{ic}</span><h1>{h1}</h1><span class="cpn"></span><span class="cpc"></span></div><p class="sub cpsub">{sub}</p><div class="cpw">{tabs(L)}<div class="cpbody">{"".join(h for *_,h in L)}</div></div></div>'
 (R/'_src/vs/test/adv-unlocks.html').write_text(f'''title: 🧪 테스트 · 어드벤처 해금
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 해금 224개.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 해금</div>
-<h1>🔓 어드벤처 해금</h1>
-<p class="advsm">9개 어드벤처 · 해금 224개 · 체크는 📖 이야기 페이지와 같이 저장돼요. 줄을 누르면 보상 · 방법이 펼쳐집니다.</p>
-{tabs(UNL)}<div class="awall">{"".join(h for *_,h in UNL)}</div>
+{cp("🔓","어드벤처 해금","9개 어드벤처 · 해금 224개 · 체크는 📖 이야기 페이지와 같이 저장돼요. 줄을 누르면 보상 · 방법이 펼쳐집니다.",UNL)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
 (R/'_src/vs/test/adv-chars.html').write_text(f'''title: 🧪 테스트 · 어드벤처 캐릭터
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 캐릭터와 합류 조건.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 캐릭터</div>
-<h1>🧛 어드벤처 캐릭터</h1>
-<p class="advsm">어드벤처마다 따로 모으는 캐릭터와 합류 조건 · 🛒 상인으로 나오는 캐릭터는 파는 물건까지.</p>
-{tabs(CHR)}<div class="awall">{"".join(h for *_,h in CHR)}</div>
+{cp("🧛","어드벤처 캐릭터","어드벤처마다 따로 모으는 캐릭터와 합류 조건 · 🛒 상인으로 나오는 캐릭터는 파는 물건까지.",CHR)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
 print('base pages ok')
@@ -264,17 +265,13 @@ print('base pages ok')
 (R/'_src/vs/test/adv-collection.html').write_text(f'''title: 🧪 테스트 · 어드벤처 컬렉션
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처별 사용 가능 무기 · 상인 구매.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 컬렉션</div>
-<h1>📦 어드벤처 컬렉션</h1>
-<p class="advsm">어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있어요. 처음부터 · 해금 · 상인 · 판에서 찾기로 나눴습니다.</p>
-{tabs(COL)}<div class="awall">{"".join(h for *_,h in COL)}</div>
+{cp("📦","어드벤처 컬렉션","어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있어요. 처음부터 · 해금 · 상인 · 판에서 찾기로 나눴습니다.",COL)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
 
 (R/'_src/vs/test/adv-maps.html').write_text(f'''title: 🧪 테스트 · 어드벤처 지도
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 스테이지 지도.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 지도</div>
-<h1>🗺️ 어드벤처 지도</h1>
-<p class="advsm">어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).</p>
-{tabs(MAPP)}<div class="awall">{"".join(h for *_,h in MAPP)}</div>
+{cp("🗺️","어드벤처 지도","어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).",MAPP)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')

@@ -993,3 +993,13 @@ details.ul:has(>summary>input:checked) .buyck{display:inline-flex}.buyck input{m
 .bpin.bmrc img{width:22px;height:22px}
 .advstory.typing::after{content:'▌';animation:advblink .8s steps(1) infinite;margin-left:1px;color:var(--adv)}
 @keyframes advblink{50%{opacity:0}}
+.cpt-b .acn{font-size:10px;color:var(--sub);min-height:12px}
+/* 12/28 이야기 전용 화면 (크레딧처럼 올라감 → 페이드 아웃) */
+.advov{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--adv,#7fd8d0) 22%,#0b0e1c),#05060c 75%);overflow:hidden;transition:opacity 2s ease,filter 2s ease}
+.advov.out{opacity:0;filter:blur(6px)}
+.advovr{position:absolute;inset:0;display:flex;justify-content:center}
+.advovt{position:absolute;top:0;width:min(620px,86vw);text-align:center;color:#f3ead2;will-change:transform}
+.advovt small{display:block;letter-spacing:.35em;color:var(--adv,#7fd8d0);font-weight:700}
+.advovt h2{margin:.3em 0 1em;font-size:clamp(26px,6vw,40px);color:#fff}
+.advovt p{font-size:clamp(17px,4.2vw,21px);line-height:2;white-space:pre-line;font-style:italic}
+html.advlock,html.advlock body{overflow:hidden}
