@@ -21,6 +21,7 @@ WALIAS={'KNIFE':['칼'],'VENTO2':['붉은장비 덩굴']}   # 게임 원문 이�
 #  AFTER = 이 장이 열려야 일지에 나옴 (마늘 진화 = 붉은 심장 → 2장 젠나로 상인에서 삼 · 첫판엔 해금 안 됨)
 #  RND = 열외 칸: 랜덤 이벤트로 먼저 풀릴 수 있음 (제이가 1장 첫판에서 몰리사니 떼로 해금)
 ENDING=set()   # 12/28 은퇴를 엔딩으로 했다가 되돌림 → 제이: 은퇴 = 일 몰리제 (식물 많은 맵 · 플레이함)
+GUIDE={'ADV_POES_001'}   # 12/28 해금 공략 줄 (마늘 먼저 → 검수 후 전체)
 AFTER={'POES_ACH012':'ADV_POE_2_Forest'}
 RND={'POES_ACH006':'몰리사니 떼'}
 STORY={'ADV_SHEMOON_001','ADV_POES_001'}   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
@@ -93,6 +94,69 @@ def page(key,slug,color,tyo):
     sold={}
     for m,inv in merch.items():
         for w in inv:sold.setdefault(w,[]).append(m)
+    # 12/28 제이: 해금 종류별 공략 줄 (마늘 천국 먼저 → 검수 후 전체) · 위치 = 숨은 값 지도 기준 (고친 맵만 칸 수 · 나머지 🟡 방향만)
+    import math
+    def clk(dx,dy):
+        if not dx and not dy:return '시작 근처'
+        h=round(math.degrees(math.atan2(dx,-dy))/30)%12;return f'{h or 12}시'
+    def dist(q,stq):
+        if 'xm' in q and (q['xm'] or q['ym']):
+            xm,ym=q['xm'],q['ym'];c=clk(xm,ym)
+            if not xm or not ym:return f'{c} · {abs(xm) or abs(ym)}칸'
+            return f'{c} · {"오른쪽" if xm>0 else "왼쪽"} {abs(xm)} · {"아래" if ym>0 else "위"} {abs(ym)}칸'
+        if 'xm' in q:return '시작 근처'
+        return (clk(q['x']-stq['x'],q['y']-stq['y'])+' 🟡') if stq else '🟡'
+    LOC={}
+    for n_,sk_ in enumerate(stages,1):
+        m_=AM.get(sk_);
+        if not m_:continue
+        stq=next((q for q in m_['pins'] if q['k']=='st'),None);nm_=ko(f'stageLang/{{{sk_}}}stageName',S[sk_][0].get('stageName'))
+        for q in m_['pins']:
+            if q['k']=='it':LOC.setdefault(wkey(q['t']) or q['t'],[]).append(f'{n_}장 {nm_} · {dist(q,stq)}')
+            if q['k']=='cof':LOC.setdefault('@cof:'+sk_,[]).append(dist(q,stq))
+    BASEW={wkey(w) for w in a.get('WEAPON_DATA',[])}
+    def mchip(m):return f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>'
+    def wchip(w):
+        ic,wn,k_,_=wico(w);return f'<span class="pop" data-pop="{k_}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+f'{esc(wn)}</span>'
+    def where(w):   # 상인 · 맵 드랍
+        L=[]
+        if w in sold:L.append('🛒 상인 '+' · '.join(mchip(m) for m in sold[w])+'에게서 구매 가능')
+        lc=LOC.get(wkey(w) or w)
+        if lc:L.append('🗺️ 맵에서 드랍 가능: '+' / '.join(esc(x) for x in lc[:3])+('' if wkey(w) in BASEW else ' <small>(🟡 아직 해금 안 됐으면 안 나와요)</small>'))
+        return L
+    REV={}
+    for it_ in IT.values():
+        for e in it_.get('ev',[]) or []:
+            if len(e)<3:REV.setdefault(e[1],e)
+    def guide(u,en,sk):
+        G=[];w=u.get('foundWeaponType')
+        if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):
+            evs=IT.get(wkey(w),{}).get('ev',[]);ev=next((e for e in evs if e[1]==w),None)
+            to=''
+            if not ev:   # "○○을 진화시키세요" = ○○이 재료 쪽 (마법 지팡이 → 신성한 지팡이)
+                ev=next((e for e in evs if w in e[0] and len(e)<3),None);to=(' → '+wchip(ev[1])) if ev else ''
+            if ev:
+                G.append('✨ 진화: '+' + '.join(wchip(x) for x in ev[0])+to)
+                for x in ev[0]:
+                    if wkey(x) in BASEW or x==w:continue
+                    sub=REV.get(x)
+                    if sub and '진화' in IT.get(wkey(x),{}).get('t',''):   # 재료가 진화 무기면 한 번 더 (피눈물 = 채찍 + 검은 심장)
+                        G.append(wchip(x)+' = '+' + '.join(wchip(y) for y in sub[0]))
+                        for y in sub[0]:
+                            if wkey(y) in BASEW:continue
+                            for l in where(y):G.append(wchip(y)+' → '+l)
+                        continue
+                    for l in where(x):G.append(wchip(x)+' → '+l)
+        elif w:G+=where(w)
+        if u.get('foundCoffin') and sk:
+            lc=LOC.get('@cof:'+sk)
+            if lc:G.append('⚰️ 관 위치: '+esc(lc[0])+' (🗺️ 지도)')
+        kt=u.get('requiredEnemyKillType')
+        if kt and sk in S:
+            mins=[m.get('minute') for m in S[sk] if kt in (m.get('bosses') or [])]
+            if mins:G.append('💀 나오는 시간: '+' · '.join(f'{x}분' for x in mins))
+        return G
+    GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
         w=u.get('foundWeaponType')
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):return '✨','진화'
@@ -145,6 +209,9 @@ def page(key,slug,color,tyo):
             fw_=u.get('foundWeaponType')
             if hi=='🛒' and fw_ in sold:   # 12/28 제이: "상인 ○○에게서 구매 가능" · 이름 = 상인 카드
                 pl='<span class="bd">🛒 상인 '+' · '.join(f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>' for m in sold[fw_])+'에게서 구매 가능</span>'
+            if key in GUIDE:
+                gl=guide(u,p.get('description','')+txt,rst(p))+([GRND[t]] if t in GRND else [])
+                if gl:pl='<br>'.join(f'<span class="bd">{g}</span>' for g in gl)
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER[t]}"' if t in AFTER else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
