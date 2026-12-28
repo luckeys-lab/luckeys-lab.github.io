@@ -98,6 +98,23 @@ for sk in MULT:
         for i,q in enumerate(g):q['x']=round(q['x']+(i-(len(g)-1)/2)*1.6,1)
     M[sk].update({'img':f'/assets/vs/map/a/{out}','w':big.width,'h':big.height,'tile':False,'mult':N,'pins':P})
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
+# 12/29 제이: 반복 패턴 없이 한 번으로 끝나는 맵 (빛과 어둠 1장 심오한 전통 = 게임 스샷: 성경 · 촛대 위 · 관 7~8시) → 이어 붙이지 않고 hardBounds만 · 겉 위치 그대로 (숨은 값 없음)
+ONE={'ADV_IME_1_Chapel'}
+for sk in ONE:
+    f=T/f'{sk}.json'
+    if not f.exists():continue
+    d=json.load(open(f));im=Image.open(T/f'{sk}.png').convert('RGB')
+    hb=((S.get(sk) or [{}])[0].get('tileset') or {}).get('hardBounds')
+    l,t,r,b=(hb['x'],hb['y'],hb['x']+hb['width'],hb['y']+hb['height']) if hb else (0,0,im.width,im.height)
+    im=im.crop((l,t,r,b));sc=min(1,1400/max(im.size));im=im.resize((round(im.width*sc),round(im.height*sc)),Image.LANCZOS)
+    out=f'{sk.lower()}.png';im.quantize(colors=256,method=Image.FASTOCTREE).save(R/f'assets/vs/map/a/{out}')
+    P=[]
+    for o in d['objs']:
+        kd=KEEP.get(o['name'])
+        if o['go'].count('/')<3 or not kd or kd=='rel':continue
+        P.append({'k':kd,'t':o['type'],'x':round((o['x']-l)/(r-l)*100,1),'y':round((o['y']-t)/(b-t)*100,1)})
+    M[sk]={'img':f'/assets/vs/map/a/{out}','w':im.width,'h':im.height,'tile':False,'pins':P}
+    json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/28 일 몰리제(은퇴) = 타일 맵이 아니라 배경 그림 한 장 (vs_local_assets_bg_molise) · 오브젝트 데이터 없음
 #  → 배경 9×9 이어 붙이고 반지 4개는 제이 스샷 기준 십자가 (🟡 거리 축소: 실제론 훨씬 멀리) · 큰 식물들 = 몰리사노(적)라 핀 X
 MO=R/'tools/proto/map/src/bg_molise.png'
