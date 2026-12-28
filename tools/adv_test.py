@@ -120,7 +120,7 @@ def page(key,slug,color,tyo):
         ic,wn,k_,_=wico(w);return f'<span class="pop" data-pop="{k_}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+f'{esc(wn)}</span>'
     def where(w):   # 상인 · 맵 드랍
         L=[]
-        if w in sold:L.append('🛒 상인 '+' · '.join(mchip(m) for m in sold[w])+'에게서 구매 가능')
+        if w in sold:L.append('🛒 상인 '+' · '.join(mchip(m) for m in sold[w]))
         # 12/28 제이: 맵 드랍은 안 알려 줌 · 상인만 (상인 카드에 어디서 나오는지 있음)
         return L
     REV={}
@@ -160,7 +160,7 @@ def page(key,slug,color,tyo):
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):return '✨','진화'
         if w:
             t=wico(w)[3]
-            if w in sold:return '🛒','상인 '+' · '.join(cname(m) for m in sold[w])+'에게서 구매 가능'
+            if w in sold:return '🛒','상인 '+' · '.join(cname(m) for m in sold[w])
             return ('🍬','사탕 상자 · 레벨업') if t=='스킬' else ('⬆️','레벨업 · 상인')
         if u.get('foundCoffin'):return '⚰️','관'
         if u.get('requiredEnemyKillType'):return '💀','처치'
@@ -206,7 +206,7 @@ def page(key,slug,color,tyo):
             pl=f'<span class="bd">{hi} {esc(ht)}</span>' if ht else ''
             fw_=u.get('foundWeaponType')
             if hi=='🛒' and fw_ in sold:   # 12/28 제이: "상인 ○○에게서 구매 가능" · 이름 = 상인 카드
-                pl='<span class="bd">🛒 상인 '+' · '.join(f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>' for m in sold[fw_])+'에게서 구매 가능</span>'
+                pl='<span class="bd">🛒 상인 '+' · '.join(f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>' for m in sold[fw_])+'</span>'
             if key in GUIDE:
                 gl=guide(u,p.get('description','')+txt,rst(p))+([GRND[t]] if t in GRND else [])
                 if gl:pl='<br>'.join(f'<span class="bd">{g}</span>' for g in gl)
