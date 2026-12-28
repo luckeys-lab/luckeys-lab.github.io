@@ -29,13 +29,12 @@ function typeOnce(sec){
   if(!nshort&&(end||vb||(cur.length>=2&&pt)||t.length>=12)||i==ws.length-1){lines.push(t);cur=[]}});
  lines.forEach(function(t){var sp=document.createElement('span');sp.className='advph';sp.textContent=t;q.appendChild(sp)});
  document.body.appendChild(ov);document.documentElement.classList.add('advlock');
- var ph=q.offsetHeight,wh=Math.min(ph,Math.round(innerHeight*0.6)),n=lines.length;
+ var n=lines.length,sps=q.querySelectorAll('.advph'),lh=sps[0]?sps[0].offsetHeight:36,ph=q.offsetHeight,wh=Math.min(ph,lh*5,Math.round(innerHeight*0.6));   // 12/29 제이: 스크롤 보이게 = 최대 5줄 창 · 새 줄은 아래에서 나오고 위로 밀림
  w.style.height=wh+'px';if(ph>wh)w.classList.add('ovf');
  var fi=1,hold=2,step=Math.max(0.4,Math.min(1,(10-fi-hold)/n)),T=fi+n*step+hold;   // 줄당 최대 1초 · 많으면 빨리 · 합계 10초 이하
  ov.style.setProperty('--T',(T+2)+'s');
- var sps=q.querySelectorAll('.advph');
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
-  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on');var bt=sp.offsetTop+sp.offsetHeight;if(bt>wh){q.style.transition='transform .5s ease';q.style.transform='translateY('+(wh-bt)+'px)'}},(fi+i*step)*1000)})})});
+  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on');var bt=sp.offsetTop-sps[0].offsetTop+sp.offsetHeight;if(bt>wh){q.style.transition='transform .5s ease';q.style.transform='translateY('+(wh-bt)+'px)'}},(fi+i*step)*1000)})})});
  setTimeout(function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');sec.scrollIntoView({block:'start'})},T*1000);
  setTimeout(function(){ov.remove()},T*1000+2100)}
 function reco(){
