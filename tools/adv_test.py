@@ -16,7 +16,7 @@ W=[('ADV_POES_001','adv-garlic','#c9e07a',None),('ADV_IMEL_001','adv-lightdark',
 WI={'ADV_POES_001':('🧄','마늘 천국'),'ADV_IMEL_001':('🌗','빛과 어둠'),'ADV_SHEMOON_001':('❄️','빙하기'),'ADV_LMS_001':('🌙','문스펠'),'ADV_TIDES_001':('🌊','포스카리'),
     'ADV_EMER_001':('🚀','긴급회의'),'ADV_FBLOOD_001':('🔫','작전 총기'),'ADV_OTC_001':('🦇','캐슬바니아'),'ADV_BMN_001':('🌕','블러드문')}
 # 제이가 직접 플레이로 확인한 것만 (스테이지 키 → 줄)
-WALIAS={'KNIFE':['칼'],'VENTO2':['붉은장비 덩굴']}   # 게임 원문 이름이 무기 이름이랑 다른 것 (붉은장비 덩굴 = 붉은 장미 덩쿨 오타)
+WALIAS={'KNIFE':['칼'],'VENTO2':['붉은장비 덩굴'],'BMN010_FIRE1_FALL':['파이어폴'],'DW_BMN010_FIRE1_FALL':['파이어폴']}   # 12/29 블러드문 #13: 문장 '파이어폴' = 무기 '화염 낙하'   # 게임 원문 이름이 무기 이름이랑 다른 것 (붉은장비 덩굴 = 붉은 장미 덩쿨 오타)
 # 12/28 제이: 원정 일지 조건
 #  AFTER = 이 장이 열려야 일지에 나옴 (마늘 진화 = 붉은 심장 → 2장 젠나로 상인에서 삼 · 첫판엔 해금 안 됨)
 #  RND = 열외 칸: 랜덤 이벤트로 먼저 풀릴 수 있음 (제이가 1장 첫판에서 몰리사니 떼로 해금)
@@ -123,7 +123,8 @@ def page(key,slug,color,tyo):
     BASEW={wkey(w) for w in a.get('WEAPON_DATA',[])}
     def mchip(m):return f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>'
     def wchip(w):
-        ic,wn,k_,_=wico(w);return f'<span class="pop" data-pop="{k_}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+f'{esc(wn)}</span>'
+        ic,wn,k_,_=wico(w);al=WALIAS.get(w) or WALIAS.get(k_) or []
+        return f'<span class="pop" data-pop="{k_}">'+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+f'{esc(wn)}</span>'+(f' (= {esc(al[0])})' if al else '')
     def where(w):   # 상인 · 맵 드랍
         L=[]
         if w in sold:L.append('🛒 상인 '+' · '.join(mchip(m) for m in sold[w]))
