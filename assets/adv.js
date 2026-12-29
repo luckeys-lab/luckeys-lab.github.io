@@ -42,6 +42,32 @@ function typeOnce(sec){
   if(tot>0)setTimeout(function(){q.style.transition='transform '+(t1-t0)+'s linear';q.style.transform='translateY('+(-tot)+'px)'},t0*1000)})});
  setTimeout(function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');sec.scrollIntoView({block:'start'})},T*1000);
  setTimeout(function(){ov.remove()},T*1000+2100)}
+var ENDGO=/[?&]end=1/.test(location.search);   // ?end=1 = 테스트용 강제 재생
+function ending(bx){
+ var tt=(document.querySelector('.advbook h1')||document.querySelector('h1')||{}).textContent||'',ov=document.createElement('div');ov.className='advov advfx';
+ ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));
+ ov.innerHTML='<div class="advovb"><small>THE END</small><h2>'+tt.replace(/[<>&]/g,'')+'</h2><div class="advovw"><p></p></div></div>';
+ var q=ov.querySelector('p'),w=ov.querySelector('.advovw'),ws=bx.dataset.end.split(/\s+/),lines=[],cur=[];
+ ws.forEach(function(x,i){cur.push(x);var t=cur.join(' '),end=/[,.?!…"]$/.test(x),pt=/(이|가|을|를|은|는|의|로|에서|에게|고|며|서|면|지만|와|과|도)$/.test(x.replace(/["'”’)]+$/,''));
+  if(end||(cur.length>=2&&pt)||t.length>=12||i==ws.length-1){lines.push(t);cur=[]}});
+ lines.forEach(function(t){var sp=document.createElement('span');sp.className='advph';sp.textContent=t;q.appendChild(sp)});
+ document.body.appendChild(ov);document.documentElement.classList.add('advlock');
+ var n=lines.length,sps=q.querySelectorAll('.advph'),lh=sps[0]?sps[0].offsetHeight:36,ph=q.offsetHeight,wh=Math.min(ph+lh*2,lh*7,Math.round(innerHeight*0.62));
+ q.style.paddingTop=lh+'px';w.style.height=wh+'px';w.classList.add('ovf');
+ var fi=1,step=RM?0:Math.max(0.5,Math.min(1.1,10/n)),vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
+ var tot=k<0?0:(ph-vis),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6,T=fi+n*step+2.5;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
+  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on')},(fi+i*step)*1000)});
+  if(tot>0&&!RM)setTimeout(function(){q.style.transition='transform '+(t1-t0)+'s linear';q.style.transform='translateY('+(-tot)+'px)'},t0*1000)})});
+ var done=0;function card(){if(done)return;done=1;   // 2) 완주 카드
+  var fs=[].map.call(bk.querySelectorAll('.advparty .advc img'),function(im,i){return '<img src="'+im.getAttribute('src')+'" alt="" style="--i:'+i+'">'}).join('');
+  ov.querySelector('.advovb').innerHTML='<small>COMPLETE</small><h2>'+tt.replace(/[<>&]/g,'')+'</h2><div class="advfaces">'+fs+'</div><div class="advstamp">🏆 완주!</div><p class="advsm">화면을 누르면 닫혀요</p>';
+  setTimeout(function(){ov.classList.add('stamp');if(!RM)confetti(ov)},400+bk.querySelectorAll('.advparty .advc').length*90);
+  ov.addEventListener('click',function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');setTimeout(function(){ov.remove()},2100)})}
+ setTimeout(card,T*1000);ov.addEventListener('click',card,{once:true})}
+function confetti(ov){   // 3) 금화 · 폭죽 2~3초
+ var em=['🪙','🪙','🪙','✨','🎉','💰'];for(var i=0;i<46;i++){var c=document.createElement('i');c.className='advcf';c.textContent=em[i%em.length];
+  c.style.left=Math.random()*100+'%';c.style.animationDelay=(Math.random()*0.9)+'s';c.style.animationDuration=(1.6+Math.random()*1.2)+'s';c.style.fontSize=(16+Math.random()*16)+'px';ov.appendChild(c)}}
 function reco(){
  var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
  var L=[].slice.call(bk.querySelectorAll('.advch [data-n]'));
@@ -59,6 +85,11 @@ function reco(){
   mem.forEach(function(m){var on=!!ch[m.dataset.c],b=m.querySelector('b');if(!m.dataset.nm)m.dataset.nm=b.textContent;if(!m.dataset.pk)m.dataset.pk=m.dataset.pop||'';
    m.classList.toggle('unk',!on);b.textContent=on?m.dataset.nm:'???';if(on){m.setAttribute('data-pop',m.dataset.pk);got++}else m.removeAttribute('data-pop')});
   var cn=bk.querySelector('.advcnt');if(cn)cn.textContent=got+' / '+mem.length}
+ if(L.length&&L.every(function(li){return li.querySelector('input').checked})){   // 12/29 제이: 완주 → 엔딩 글 → 완주 카드 → 축하
+  bx.querySelector('.advrl').innerHTML='<p>🏆 다 끝났습니다!</p>'+(bx.dataset.end?'<button type="button" class="advendb">📖 엔딩 다시 보기</button>':'');
+  var eb=bx.querySelector('.advendb');if(eb)eb.addEventListener('click',function(){ending(bx)});
+  var EK='ll_adv_end_'+(bk.dataset.adv||location.pathname);if(bx.dataset.end&&(ENDGO||!localStorage.getItem(EK))){ENDGO=0;try{localStorage.setItem(EK,1)}catch(e){}ending(bx)}
+  return}
  if(!ok.length){bx.querySelector('.advrl').innerHTML='<p>🏆 다 끝났습니다!</p>';return}
  var c0=bx.dataset.c0,free=function(li){var d=li.dataset;return !d.st&&(!d.ch||(d.ch==c0&&!d.min))};
  var any=ok.filter(free),bySt={},byCh={};

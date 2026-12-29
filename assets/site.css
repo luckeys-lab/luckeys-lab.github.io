@@ -1025,3 +1025,12 @@ html.advlock,html.advlock body{overflow:hidden}
 .mkw i{font-style:normal;margin-left:3px}
 .mkn{margin:22px 0 8px}.mkn:first-of-type{margin-top:10px}.mkn .pop{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1.5px solid #e8c25a;border-radius:12px;background:rgba(232,194,90,.1)}.mkn img{width:34px;height:34px;object-fit:contain}.mkn b{font-size:1.05em}
 .bboss{font-size:22px;filter:drop-shadow(0 0 4px #f33)}.btel{font-size:18px;opacity:.9}
+.advendb{margin-top:.4em;padding:.45em 1em;border-radius:10px;border:1px solid var(--adv,#ff6b6b);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.advfx .advfaces{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:.6em 0 1em}
+.advfx .advfaces img{width:52px;height:52px;object-fit:contain;image-rendering:pixelated;opacity:0;transform:translateY(12px);animation:advfin .5s ease forwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes advfin{to{opacity:1;transform:none}}
+.advstamp{display:inline-block;font-size:clamp(26px,7vw,40px);font-weight:900;color:#ffd76b;border:4px solid #ffd76b;border-radius:14px;padding:.1em .5em;transform:rotate(-8deg) scale(3);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.advfx.stamp .advstamp{transform:rotate(-8deg) scale(1);opacity:1}
+.advfx .advsm{margin-top:1.2em;opacity:.6;font-size:13px}
+.advcf{position:absolute;top:-40px;font-style:normal;pointer-events:none;animation:advcf linear forwards}
+@keyframes advcf{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
