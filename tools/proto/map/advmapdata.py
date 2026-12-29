@@ -37,6 +37,7 @@ def pins(d,n,grp=None,bb=None):
     for o in d['objs']:
         kd=KEEP.get(o['name']);p=o['go'].split('/')
         if not kd or len(p)<4:continue
+        if float((o.get('props') or {}).get('chance',1) or 1)<1:continue   # 12/30 제이: 100% 나오는 것만 지도에 (확률 템은 뺌)
         if p[2].startswith('ADV') and p[2]!=grp:continue          # 다른 어드벤처 묶음은 뺌
         if n==3:
             l,t,r,b=bb;x=((o['x']-l)/(r-l)+1)/3*100;y=((o['y']-t)/(b-t)+1)/3*100
@@ -91,6 +92,7 @@ for sk in MULT:
         xm=int(float(o['props'].get('xMultiplier',0)));ym=int(float(o['props'].get('yMultiplier',0)))
         if xm or ym:x=(cx+fx(st)+xm)/N;y=(cy+fy(st)+ym)/N
         else:x=(cx+fx(o))/N;y=(cy+fy(o))/N
+        if float(o['props'].get('chance',1) or 1)<1:continue   # 12/30 100%만
         P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
     # 12/28 제이: 같은 장비가 여러 자리(클로버 4 · 시금치 4)면 하나만 → 나올 확률 제일 높은 자리(같으면 시작에서 가까운 쪽)
     best={}
