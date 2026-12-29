@@ -33,6 +33,7 @@ EN={e['id']:e['n'] for g in json.load(open(D/'dlc/bestiary.json',encoding='utf-8
 ENDTXT={'ADV_SHEMOON_001': '불새의 불꽃이 얼음 위로 번지자, 얼어붙은 세상이 천천히 숨을 내쉬었습니다. 모르타치오의 뼈는 여전히 덜그럭거렸지만, 이번엔 웃음소리처럼 들렸죠. 그리고 그날 저녁, 오래도록 비어 있던 식탁 위에 따끈한 로스트 치킨이 올랐습니다.', 'ADV_POES_001': '포는 결국 은퇴 생활 사흘 만에 의자에서 일어났습니다. "쉬는 것도 일이네." 그는 투덜대며 마늘 한 자루를 어깨에 멨죠. 세상은 여전히 악취가 났고, 우리의 영웅도 여전히 악취가 났습니다. 그래서 딱 좋았습니다.', 'ADV_IMEL_001': '마그나 예배당의 종이 멈추었을 때, 이멜다는 비로소 알았습니다. 진짜 적은 천국도 지옥도 아닌, 한쪽만 옳다고 믿는 마음이었다는 걸. 푸냘라가 총을 내려놓았고, 두 자매는 처음으로 아무것도 쏘지 않은 밤을 보냈습니다.', 'ADV_LMS_001': '여덟 개의 머리가 모두 쓰러지고, 문스펠 산 위로 다시 달이 떠올랐습니다. 슈토는 여전히 가끔 오니로 변했고, 타누키들은 여전히 꼬리를 흔들었죠. 미앙은 그걸로 됐다고 생각했습니다. 고향이란, 원래 좀 시끄러운 곳이니까요.', 'ADV_EMER_001': '표본실의 콩 생물은 무사히 우주로 방출되었습니다. 실종된 크루원들도 하나둘 돌아왔지만, 누가 처음부터 거짓말을 했는지는 끝내 아무도 몰랐죠. 레드는 보고서 맨 아래에 한 줄을 적었습니다. "다음 회의는 메신저로."', 'ADV_FBLOOD_001': '알 산란지가 불길에 휩싸이고, 본부에서 마침내 무전이 들어왔습니다. "수고했다, 콘트라 유닛. 그런데… 대통령의 사촌의 조카의 개는?" 그 순간, 헬기 문틈으로 꼬리 하나가 신나게 흔들리고 있었습니다.', 'ADV_TIDES_001': '그리고 그들은 모두 살았습니다. 행복하게. 오래도록. 영원히. …라고 적힌 책장을, 누군가 조용히 넘겼습니다. 호수는 오늘도 잔잔했고, 다음 장은 아직 아무도 읽지 않았습니다.', 'ADV_OTC_001': '무한 회랑의 끝에서, 시간과 죽음이 동시에 멈춰 섰습니다. 채찍을 든 손이 떨렸지만, 벨몬트의 후손은 끝내 놓지 않았죠. 성은 다시 무너졌습니다. 언젠가 또 일어나겠지만, 그때도 누군가는 채찍을 들 겁니다.', 'ADV_BMN_001': '붉은 달이 저물고, 저택의 뒤틀린 복도에도 고요가 찾아왔습니다. 신과 마주하고도 살아남은 블러드문 일족은 깨달았습니다. 그들이 찾던 유산은 성배도, 왕관도 아닌, 끝까지 함께 걸어온 서로였다는 것을.'}
 HIDE1={'ADV_LMS_001'}   # 12/29 제이: 문스펠 에피1 = 오로치마리오 1분 전투판 → 에피1만 열려 있을 땐 원정일지 숨김
 PUB=['ADV_SHEMOON_001','ADV_POES_001','ADV_IMEL_001','ADV_BMN_001'];PUBT=[]   # 12/29 공개 (지도 검증 끝)
+STARTW={'PEARLMAGATAMA':'GEKKOJIN'}   # 12/30 제이: 문스펠 #8 펄 마가타마 = 게코진 시작 템 → 게코진 해금 뒤에 원정일지
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵이에요. 반지 4개 위치는 럭키 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멀어요) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노예요. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩이에요.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -247,11 +248,13 @@ def page(key,slug,color,tyo):
             fw_=u.get('foundWeaponType')
             if hi=='🛒' and fw_ in sold:   # 12/28 제이: "상인 ○○에게서 구매 가능" · 이름 = 상인 카드
                 pl='<span class="bd">🛒 상인 '+' · '.join(f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>' for m in sold[fw_])+'</span>'
-            if key in GUIDE:
+            if fw_ in STARTW:   # 12/30 제이: 시작 템으로 가진 캐릭터 → 맨 위 · 상인 줄은 그대로
+                pl='<span class="bd">🧛 '+cchip(STARTW[fw_])+('으로' if (ord(cname(STARTW[fw_])[-1])-0xAC00)%28 not in (0,8) else '로')+' 시작하면 바로 해금</span>'+('<br>' if pl else '')+pl
+            if key in GUIDE and fw_ not in STARTW:
                 gl=guide(u,p.get('description','')+txt,rst(p))+([GRND[t]] if t in GRND else [])
                 if gl:pl='<br>'.join(f'<span class="bd">{g}</span>' for g in gl)
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
-                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
+                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
                 f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
