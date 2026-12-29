@@ -1168,58 +1168,76 @@
 "ADV_M002SHRINESVALLEY": {
 "img": "/assets/vs/map/a/adv_m002shrinesvalley.png",
 "w": 1400,
-"h": 1400,
-"tile": true,
+"h": 525,
+"tile": false,
 "pins": [
 {
 "k": "it",
 "t": "REGEN",
-"x": 41.1,
-"y": 39.2
+"x": 38.2,
+"y": 49.6,
+"xm": 2,
+"ym": 0
 },
 {
 "k": "st",
 "t": "",
-"x": 35.5,
-"y": 49.7
+"x": 13.4,
+"y": 49.6,
+"xm": 0,
+"ym": 0
 },
 {
 "k": "it",
 "t": "REGEN",
-"x": 41.1,
-"y": 39.2
+"x": 50.8,
+"y": 49.6,
+"xm": 3,
+"ym": 0
 },
 {
 "k": "cof",
 "t": "",
-"x": 58.3,
-"y": 59.0
+"x": 75.8,
+"y": 82.9,
+"xm": 5,
+"ym": 1
 },
 {
 "k": "it",
 "t": "REGEN",
-"x": 41.1,
-"y": 39.2
+"x": 25.9,
+"y": 49.6,
+"xm": 1,
+"ym": 0
 },
 {
 "k": "it",
 "t": "REGEN",
-"x": 41.1,
-"y": 39.2
+"x": 63.3,
+"y": 49.6,
+"xm": 4,
+"ym": 0
 },
 {
 "k": "it",
 "t": "BUBBLES",
-"x": 49.7,
-"y": 64.4
+"x": 50.8,
+"y": 82.9,
+"xm": 3,
+"ym": 1
 },
 {
 "k": "it",
 "t": "REGEN",
-"x": 41.1,
-"y": 39.2
+"x": 15.5,
+"y": 39.2,
+"xm": 0,
+"ym": 0
 }
-]
+],
+"strip": "8×3",
+"mult": 13
 },
 "ADV_M003FORBIDDENPEAK": {
 "img": "/assets/vs/map/a/adv_m003forbiddenpeak.png",

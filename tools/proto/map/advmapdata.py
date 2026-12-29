@@ -57,8 +57,11 @@ json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/27 반복 맵 숨은 값(xMultiplier · yMultiplier): 클래식 유제품 공장처럼 "시작에서 몇 칸(맵 한 장) 떨어졌나"
 #  → 맵 N×N 이어 붙이고 시작은 가운데 칸 · 배수 있는 아이템 = 시작 + 배수 칸 · 배수 0 = 가운데 칸 안 제자리
 #  ⚠️ 시험: 아이스크림만 (제이 스샷 일치 확인 후 다른 반복 맵) · 어드벤처는 유물 안 나옴 → 유물 핀 뺌 (verify_list)
-MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres','ADV_SHEMOON_003','ADV_SHEMOON_004','ADV_SHEMOON_005','ADV_POE_2_Forest','ADV_POE_3_Woods','ADV_IME_2_Library','ADV_IME_3_Forest','ADV_IME_4_Tower','ADV_IME_6_Magna'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
+MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres','ADV_SHEMOON_003','ADV_SHEMOON_004','ADV_SHEMOON_005','ADV_POE_2_Forest','ADV_POE_3_Woods','ADV_IME_2_Library','ADV_IME_3_Forest','ADV_IME_4_Tower','ADV_IME_6_Magna','ADV_M002SHRINESVALLEY'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
 from PIL import ImageChops
+# 12/29 제이: 문스펠 2장 신전의 계곡 = 하트 5개가 오른쪽으로 0~4칸 (집 블록마다 신사 아래) · 버블 오른쪽 3 · 아래 1 · 관 오른쪽 5 · 아래 1 → 가로 띠로 잘라서 · 같은 템도 다 찍음
+STRIP={'ADV_M002SHRINESVALLEY':(-1,7,-1,2)}   # 칸 범위 (시작 칸 기준 왼 · 오른쪽 끝+1 · 위 · 아래 끝+1)
+KEEPALL={'ADV_M002SHRINESVALLEY'}
 HROW={'ADV_IME_2_Library'}
 VROW={'ADV_IME_4_Tower'}   # 12/29 위아래만 반복 (빛과 어둠 4장 갈로의 탑)   # 12/29 제이: 좌우만 반복 · 위아래는 한 번 (빛과 어둠 2장 화려한 도서관)
 NOYEL={'ADV_SHEMOON_003','ADV_IME_6_Magna'}   # 12/28 제이: 빙하기 3장은 금 · 은 · 메탈 반지 안 나옴 (🟡 앞 장에서 이미 주워서?)
@@ -71,7 +74,7 @@ for sk in MULT:
     ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name']) and not (o['go'].split('/')[2].startswith('ADV') and o['go'].split('/')[2]!=sk)]
     mx=max([abs(int(float(o['props'].get(k,0)))) for o in ob for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2
     NR=1 if sk in HROW else N;NC=1 if sk in VROW else N
-    tw=max(40,1400//N);th=round(tw*im.height/im.width);im=im.resize((tw,th),Image.LANCZOS)   # 칸 먼저 줄이고 이어 붙임(메모리)
+    tw=max(40,1400//N) if sk not in STRIP else 1400//(STRIP[sk][1]-STRIP[sk][0]);th=round(tw*im.height/im.width);im=im.resize((tw,th),Image.LANCZOS)   # 칸 먼저 줄이고 이어 붙임(메모리)
     # 12/29 제이: 한 방향만 반복하는 맵도 기존처럼 정사각형 틀 · 가운데 한 줄 + 나머지는 어두운 빈칸 (게임 가이드 지도 모양)
     big=Image.new('RGB',(tw*N,th*N),(12,16,30));ox=(N-NC)//2*tw;oy=(N-NR)//2*th
     for i in range(NC):
@@ -95,13 +98,18 @@ for sk in MULT:
         if q['k']!='it':continue
         r=(-q['ch'],abs(q['xm'])+abs(q['ym']));
         if q['t'] not in best or r<best[q['t']][0]:best[q['t']]=(r,q)
-    P=[q for q in P if q['k']!='it' or best[q['t']][1] is q]
+    P=[q for q in P if q['k']!='it' or best[q['t']][1] is q or sk in KEEPALL]
     for q in P:q.pop('ch',None)
     from collections import defaultdict   # 12/28 같은 칸에 겹친 핀(왕관 · 티라미수)은 좌우로 살짝 벌림 · 게임에서도 그 근처에 같이 있음
     G=defaultdict(list)
     for q in P:G[(q['x'],q['y'])].append(q)
     for g in G.values():
         for i,q in enumerate(g):q['x']=round(q['x']+(i-(len(g)-1)/2)*1.6,1)
+    if sk in STRIP:
+        a0,a1,b0,b1=STRIP[sk];box=((c+a0)*tw,(c+b0)*th,(c+a1)*tw,(c+b1)*th);big=big.crop(box)
+        big.quantize(colors=256,method=Image.FASTOCTREE).save(R/f'assets/vs/map/a/{out}')
+        for q in P:q['x']=round((q['x']/100*N*tw-box[0])/big.width*100,1);q['y']=round((q['y']/100*N*th-box[1])/big.height*100,1)
+        M[sk]['strip']=f'{a1-a0}×{b1-b0}'
     M[sk].update({'img':f'/assets/vs/map/a/{out}','w':big.width,'h':big.height,'tile':False,'mult':N,'pins':P})
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/29 제이: 반복 패턴 없이 한 번으로 끝나는 맵 (빛과 어둠 1장 심오한 전통 = 게임 스샷: 성경 · 촛대 위 · 관 7~8시) → 이어 붙이지 않고 hardBounds만 · 겉 위치 그대로 (숨은 값 없음)

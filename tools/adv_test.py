@@ -71,7 +71,7 @@ def mapbox(sk,st,nm,cofc=''):
             if it.get('t')=='소모품' or not o_.get('i'):continue
             x,y=o_['pos'];ps.append(pin('brel' if o_['t'].startswith('RELIC') else '',x,y,f'<img src="{o_["i"]}" alt="">',o_['t'],o_['n']))
     return (f'<div class="bmw"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
-            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else (f' · 🔁 반복 맵 {AM[sk]["mult"]}×{AM[sk]["mult"]}장 이어 붙임 · 시작 = 가운데 · 게임 가이드 지도 기준' if sk in AM and AM[sk].get('mult') else ''))+'</p>'))
+            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else (f' · 🔁 반복 맵 {AM[sk]["strip"]}장 가로로 이어 붙임 · 시작 = 왼쪽 · 오른쪽으로 갈수록 템' if sk in AM and AM[sk].get('strip') else f' · 🔁 반복 맵 {AM[sk]["mult"]}×{AM[sk]["mult"]}장 이어 붙임 · 시작 = 가운데 · 게임 가이드 지도 기준' if sk in AM and AM[sk].get('mult') else ''))+'</p>'))
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
 def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):
