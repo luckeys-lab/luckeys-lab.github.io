@@ -10,7 +10,7 @@ function lab(li){return (li.querySelector('label')||li.querySelector('.rt')).inn
 function lk(li){var s=li.closest('.advch'),k=li.querySelector('input').dataset.k;if(STORY)return li.outerHTML.replace(' data-n=',' data-jn=').replace('data-k=','data-rk=').replace(' open=""','');return '<li><a href="#'+(s&&s.id||'')+'">'+lab(li)+'</a></li>'}
 // 12/28 제이: 에피소드가 열릴 때 이야기 전용 화면 → 글이 아래에서 위로 천천히(크레딧처럼) → 다 올라가면 점점 흐려지며 책 페이지
 // ONCE=false = 테스트 중엔 페이지 열 때마다 · 공개할 때 true (에피소드마다 1번)
-var ONCE=false,SEEN={};try{SEEN=JSON.parse(localStorage.getItem('ll_adv_seen')||'{}')}catch(e){}
+var ONCE=!/^\/vs\/test\//.test(location.pathname),SEEN={};try{SEEN=JSON.parse(localStorage.getItem('ll_adv_seen')||'{}')}catch(e){}
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,PLAYED={};
 function typeOnce(sec){
  var k=sec.dataset.sk;if(!k||PLAYED[k]||(ONCE&&SEEN[k]))return;PLAYED[k]=1;
