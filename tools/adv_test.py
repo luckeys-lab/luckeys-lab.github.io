@@ -134,6 +134,20 @@ def page(key,slug,color,tyo):
     for it_ in IT.values():
         for e in it_.get('ev',[]) or []:
             if len(e)<3:REV.setdefault(e[1],e);REV.setdefault(wkey(e[1]) or e[1],e)
+    # 12/29 제이: 장 조건 없는 "○○ 처치" = 그 적이 처음 나오는 장이 열린 뒤에 원정 일지에 (1장에선 못 만나는 보스)
+    KST={}
+    for sk_ in stages:
+        js=json.dumps(S.get(sk_,[]))
+        for p_ in P:
+            kt_=p_['adventureUnlockData'].get('requiredEnemyKillType')
+            if kt_ and kt_ not in KST and kt_ in js:KST[kt_]=sk_
+    for p_ in P:   # 스테이지 데이터에 없는 보스(이벤트로 나옴) = 같은 보스를 장 조건으로 잡는 과제의 그 장 (블러드문 사르곤 = 3장 · 바알타사르 = 5장)
+        u_=p_['adventureUnlockData'];kt_=u_.get('requiredEnemyKillType')
+        if kt_ and u_.get('requiredStage') and kt_ not in KST:KST[kt_]=u_['requiredStage']
+    def KAF(u,p):
+        kt_=u.get('requiredEnemyKillType')
+        if not kt_ or rst(p):return ''
+        return KST.get(kt_,'')
     def guide(u,en,sk):
         G=[];w=None if u.get('requiredEnemyKillType') else u.get('foundWeaponType')
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):
@@ -161,6 +175,8 @@ def page(key,slug,color,tyo):
         if kt and sk in S:
             mins=[m.get('minute') for m in S[sk] if kt in (m.get('bosses') or [])]
             if mins:G.append('💀 나오는 시간: '+' · '.join(f'{x}분' for x in mins))
+        if kt and not sk and not KST.get(kt):G.append('🟡 이 적이 나오는 장 확인 필요 (플레이하면서 알려 주세요)')
+        elif kt and not sk and KST.get(kt):G.append('💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음')
         return G
     GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
@@ -228,7 +244,7 @@ def page(key,slug,color,tyo):
                 gl=guide(u,p.get('description','')+txt,rst(p))+([GRND[t]] if t in GRND else [])
                 if gl:pl='<br>'.join(f'<span class="bd">{g}</span>' for g in gl)
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
-                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER[t]}"' if t in AFTER else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
+                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
                 f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
