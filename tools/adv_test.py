@@ -28,6 +28,7 @@ NMS=sorted(((k,v['n']) for k,v in IT.items() if not k.startswith('MER_') and v.g
 import hashlib
 def imv(u):   # 12/29 지도 그림 바뀌면 폰이 예전 그림 기억 안 하게 (?v=)
     f=R/u.lstrip('/');return u+('?v='+hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else '')
+EN={e['id']:e['n'] for g in json.load(open(D/'dlc/bestiary.json',encoding='utf-8')).values() for e in g if isinstance(e,dict) and e.get('id')}   # 12/29 적 한글 이름 (우화집)
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵이에요. 반지 4개 위치는 럭키 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멀어요) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노예요. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩이에요.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -50,6 +51,8 @@ def mapbox(sk,st,nm,cofc=''):
             elif q['k']=='cof':
                 c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
             elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
+            elif q['k']=='boss':ps.append(pin('bboss',x,y,'💀',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 제단 발판을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
+            elif q['k']=='tel':ps.append(pin('btel',x,y,'🌀','','보스 순간이동 자리 · '+esc(EN.get(q['t'],q['t']))))
             elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>🛒</b>','MER_'+q['t'],'상인 · '+cname(q['t'])))
             else:
                 ic,wn,wk,_=wico(q['t'])

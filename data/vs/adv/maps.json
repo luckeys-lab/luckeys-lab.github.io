@@ -110,6 +110,48 @@
 "t": "DESCENT_MISERY",
 "x": 48.3,
 "y": 60.0
+},
+{
+"k": "tel",
+"t": "BMN_BOSS_SARGON",
+"x": 95.1,
+"y": 55.5
+},
+{
+"k": "tel",
+"t": "BMN_BOSS_SARGON",
+"x": 9.1,
+"y": 55.1
+},
+{
+"k": "tel",
+"t": "BMN_BOSS_SARGON",
+"x": 99.2,
+"y": 30.9
+},
+{
+"k": "tel",
+"t": "BMN_BOSS_SARGON",
+"x": 50.6,
+"y": 9.7
+},
+{
+"k": "tel",
+"t": "BMN_BOSS_SARGON",
+"x": 51.5,
+"y": 62.9
+},
+{
+"k": "tel",
+"t": "BMN_BOSS_SARGON",
+"x": 8.4,
+"y": 30.6
+},
+{
+"k": "boss",
+"t": "BMN_BOSS_SARGON",
+"x": 51.2,
+"y": 26.5
 }
 ]
 },

@@ -121,6 +121,29 @@ for sk in ONE:
         P.append({'k':kd,'t':o['type'],'x':round((o['x']-l)/(r-l)*100,1),'y':round((o['y']-t)/(b-t)*100,1)})
     M[sk]={'img':f'/assets/vs/map/a/{out}','w':im.width,'h':im.height,'tile':False,'pins':P}
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
+# 12/29 제이: 지역 보스 자리 💀 (블러드문 3장 = 가운데 제단 발판 밟으면 사르곤 소환 · 제이 확인) + 🌀 순간이동 자리
+BOSSPIN={'ADV_BMN_003'}
+import numpy as np
+for sk in BOSSPIN:
+    f=T/f'{sk}.json'
+    if not f.exists() or sk not in M:continue
+    d=json.load(open(f));pins=M[sk]['pins']
+    raw=[(o['x'],o['y'],o['type'] or o['go'].split('/')[-1]) for o in d['objs'] if o['go'].count('/')>=3]
+    A=[];B=[]
+    for q in pins:
+        for x,y,t in raw:
+            if (q['t'] and t==q['t']) or (q['k']=='st' and t=='PlayerStart'):A.append((x,y));B.append((q['x'],q['y']));break
+    if len(A)<2:continue
+    A=np.array(A,float);B=np.array(B,float)
+    ax=np.polyfit(A[:,0],B[:,0],1) if np.ptp(A[:,0])>0 else None;ay=np.polyfit(A[:,1],B[:,1],1) if np.ptp(A[:,1])>0 else None
+    if ax is None or ay is None:continue
+    pins=[q for q in pins if q['k'] not in('boss','tel')]
+    for o in d['objs']:
+        n=o['go'].split('/')[-1]
+        if n.startswith('BossSpawn') or 'BossTeleport' in n:
+            pins.append({'k':'boss' if n.startswith('BossSpawn') else 'tel','t':o['type'],'x':round(float(np.polyval(ax,o['x'])),1),'y':round(float(np.polyval(ay,o['y'])),1)})
+    M[sk]['pins']=pins
+    json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/28 일 몰리제(은퇴) = 타일 맵이 아니라 배경 그림 한 장 (vs_local_assets_bg_molise) · 오브젝트 데이터 없음
 #  → 배경 9×9 이어 붙이고 반지 4개는 제이 스샷 기준 십자가 (🟡 거리 축소: 실제론 훨씬 멀리) · 큰 식물들 = 몰리사노(적)라 핀 X
 MO=R/'tools/proto/map/src/bg_molise.png'
