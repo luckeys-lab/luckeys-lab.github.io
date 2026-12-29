@@ -57,11 +57,11 @@ json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/27 반복 맵 숨은 값(xMultiplier · yMultiplier): 클래식 유제품 공장처럼 "시작에서 몇 칸(맵 한 장) 떨어졌나"
 #  → 맵 N×N 이어 붙이고 시작은 가운데 칸 · 배수 있는 아이템 = 시작 + 배수 칸 · 배수 0 = 가운데 칸 안 제자리
 #  ⚠️ 시험: 아이스크림만 (제이 스샷 일치 확인 후 다른 반복 맵) · 어드벤처는 유물 안 나옴 → 유물 핀 뺌 (verify_list)
-MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres','ADV_SHEMOON_003','ADV_SHEMOON_004','ADV_SHEMOON_005','ADV_POE_2_Forest','ADV_POE_3_Woods','ADV_IME_2_Library','ADV_IME_3_Forest','ADV_IME_4_Tower'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
+MULT={'ADV_SHEMOON_002','ADV_SHEMOON_001','ADV_POE_1_Acres','ADV_SHEMOON_003','ADV_SHEMOON_004','ADV_SHEMOON_005','ADV_POE_2_Forest','ADV_POE_3_Woods','ADV_IME_2_Library','ADV_IME_3_Forest','ADV_IME_4_Tower','ADV_IME_6_Magna'}   # 12/27 1장 = 제이 스샷 일치 · 12/28 마늘 1장 광기의 숲 = 제이 스샷 일치(은 북 · 금 남 · 메탈 좌우 7칸)
 from PIL import ImageChops
 HROW={'ADV_IME_2_Library'}
 VROW={'ADV_IME_4_Tower'}   # 12/29 위아래만 반복 (빛과 어둠 4장 갈로의 탑)   # 12/29 제이: 좌우만 반복 · 위아래는 한 번 (빛과 어둠 2장 화려한 도서관)
-NOYEL={'ADV_SHEMOON_003'}   # 12/28 제이: 빙하기 3장은 금 · 은 · 메탈 반지 안 나옴 (🟡 앞 장에서 이미 주워서?)
+NOYEL={'ADV_SHEMOON_003','ADV_IME_6_Magna'}   # 12/28 제이: 빙하기 3장은 금 · 은 · 메탈 반지 안 나옴 (🟡 앞 장에서 이미 주워서?)
 for sk in MULT:
     bk=next((b for b,v in BASE.items() if sk in v),None);src=T/(f'base_{bk}' if bk else sk)   # 본편 맵 쓰는 장은 base_ 렌더 + 그 장 묶음
     f=T/f'{src.name}.json'
