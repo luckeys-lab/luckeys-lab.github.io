@@ -94,7 +94,8 @@ function reco(){
  var c0=bx.dataset.c0,free=function(li){var d=li.dataset;return !d.st&&(!d.ch||(d.ch==c0&&!d.min))};
  var any=ok.filter(free),bySt={},byCh={};
  ok.forEach(function(li){var d=li.dataset;if(free(li))return;if(d.ch)(byCh[d.ch]=byCh[d.ch]||[]).push(li);else if(d.st)(bySt[d.st]=bySt[d.st]||[]).push(li)});
- if(STORY){var jl=ok.filter(function(li){var d=li.dataset;return (free(li)||d.ch&&d.ch!=c0)&&(!d.af||st[d.af])});
+ if(STORY){bx.hidden=!!bx.dataset.hide1&&Object.keys(SEC).filter(function(k){return st[k]}).length<2;
+  var jl=ok.filter(function(li){var d=li.dataset;return (free(li)||d.ch&&d.ch!=c0)&&(!d.af||st[d.af])});
   // 12/28 제이: 열외 칸 = 아직 안 열린 장의 해금인데 랜덤 이벤트로 먼저 풀릴 수 있는 것
   var rx=L.filter(function(li){var d=li.dataset;return d.rnd&&!li.querySelector('input').checked&&d.st&&!st[d.st]});
   bx.querySelector('.advrl').innerHTML=(jl.length?'<div>'+jl.map(lk).join('')+'</div>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>')
