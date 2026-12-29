@@ -167,5 +167,11 @@ for sk in DEDUP:
             seen[q['t']]=1
         out.append(q)
     M[sk]['pins']=out
+# 12/29 제이: 1665호실은 게임에서 위아래 반대 (위층 시작 → 맨 아래 관) · 상인 금지(isMerchantBanned) · 관은 데이터 없음 → 제이 확인으로 맨 아래 빨간 방
+FLIPV={'ADV_BMN_006':[{'k':'cof','t':'','x':50.0,'y':98.0}]}
+for sk,add in FLIPV.items():
+    if sk not in M:continue
+    f=R/M[sk]['img'].lstrip('/');im=Image.open(f);im.transpose(Image.FLIP_TOP_BOTTOM).save(f)
+    M[sk]['pins']=[dict(q,y=round(100-q['y'],1)) for q in M[sk]['pins'] if q['k']!='mrc']+add
 json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 for k,v in M.items():print(k,v['w'],v['h'],'3x3' if v['tile'] else '',len(v['pins']),'mer:'+','.join(q['t'] for q in v['pins'] if q['k']=='mer'))

@@ -51,7 +51,7 @@ def mapbox(sk,st,nm,cofc=''):
             elif q['k']=='cof':
                 c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
             elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
-            elif q['k']=='boss':ps.append(pin('bboss',x,y,'💀',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 제단 발판을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
+            elif q['k']=='boss':ps.append(pin('bboss',x,y,'💀',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 회색 제단 왼쪽의 작은 빨간 써클을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
             elif q['k']=='tel':ps.append(pin('btel',x,y,'🌀','','보스 순간이동 자리 · '+esc(EN.get(q['t'],q['t']))))
             elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>🛒</b>','MER_'+q['t'],'상인 · '+cname(q['t'])))
             else:
