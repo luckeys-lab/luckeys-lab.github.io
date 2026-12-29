@@ -94,7 +94,7 @@ function reco(){
  var c0=bx.dataset.c0,free=function(li){var d=li.dataset;return !d.st&&(!d.ch||(d.ch==c0&&!d.min))};
  var any=ok.filter(free),bySt={},byCh={};
  ok.forEach(function(li){var d=li.dataset;if(free(li))return;if(d.ch)(byCh[d.ch]=byCh[d.ch]||[]).push(li);else if(d.st)(bySt[d.st]=bySt[d.st]||[]).push(li)});
- if(STORY){bx.hidden=!!bx.dataset.hide1&&Object.keys(SEC).filter(function(k){return st[k]}).length<2;
+ if(STORY){var h1=!!bx.dataset.hide1&&Object.keys(SEC).filter(function(k){return st[k]}).length<2;[].forEach.call(bx.querySelectorAll('.advrl,.advlg'),function(e){e.hidden=h1});   // 목록만 숨김 · 🔄 갱신 버튼은 남김
   var jl=ok.filter(function(li){var d=li.dataset;return (free(li)||d.ch&&d.ch!=c0)&&(!d.af||st[d.af])});
   // 12/28 제이: 열외 칸 = 아직 안 열린 장의 해금인데 랜덤 이벤트로 먼저 풀릴 수 있는 것
   var rx=L.filter(function(li){var d=li.dataset;return d.rnd&&!li.querySelector('input').checked&&d.st&&!st[d.st]});
