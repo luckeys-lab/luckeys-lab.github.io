@@ -14,6 +14,9 @@ KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Ye
 BASE={'whiteout':['ADV_SHEMOON_001'],'chapel':['ADV_IME_6_Magna','ADV_SHEMOON_003'],'coop':['ADV_SHEMOON_005'],'forest':['ADV_POE_2_Forest','ADV_IME_3_Forest'],
       'library':['ADV_IME_2_Library'],'tower':['ADV_IME_4_Tower'],'astralstair':['ADV_IME_5_Stair'],'moonspell':['ADV_M007MOONSPELL'],
       'foscari':['ADV_FOSCARI_006'],'foscari2':['ADV_FOSCARI_007'],'polus':['ADV_CHAL_006_Trouble']}
+def _ch(o):   # 12/31 제이: chance 0 = 값 없음 → 100% (긴급회의 2장 크기 줄이기 · 1장 묵주 게임에 나옴)
+    c=float((o.get('props') or {}).get('chance',1) or 1)
+    return 1 if c<=0 else c
 def tiling(sk):return bool(((S.get(sk) or [{}])[0].get('tileset') or {}).get('isTiling'))
 IMC={};BB={}
 def image(src,out,til):
@@ -37,7 +40,7 @@ def pins(d,n,grp=None,bb=None):
     for o in d['objs']:
         kd=KEEP.get(o['name']);p=o['go'].split('/')
         if not kd or len(p)<4:continue
-        if float((o.get('props') or {}).get('chance',1) or 1)<1:continue   # 12/30 제이: 100% 나오는 것만 지도에 (확률 템은 뺌)
+        if _ch(o)<1:continue   # 12/30 제이: 100% 나오는 것만 지도에 (확률 템은 뺌)
         if p[2].startswith('ADV') and p[2]!=grp:continue          # 다른 어드벤처 묶음은 뺌
         if n==3:
             l,t,r,b=bb;x=((o['x']-l)/(r-l)+1)/3*100;y=((o['y']-t)/(b-t)+1)/3*100
@@ -77,7 +80,7 @@ for sk in MULT:
     d=json.load(open(f));im=Image.open(str(src)+'.png').convert('RGB')
     bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox();l,t,r,b=bb;im=im.crop(bb)
     ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name']) and not (o['go'].split('/')[2].startswith('ADV') and o['go'].split('/')[2]!=sk)]
-    if sk in NEWM:ob=[o for o in ob if not o['type'] in ('LEFT','RIGHT','GOLD','SILVER') and float(o['props'].get('chance',1) or 1)>=1]   # 검증 끝난 맵은 그대로
+    if sk in NEWM:ob=[o for o in ob if not o['type'] in ('LEFT','RIGHT','GOLD','SILVER') and _ch(o)>=1]   # 검증 끝난 맵은 그대로
     mx=max([abs(_mv(o,k)) for o in ob for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2
     _h=sk in HROW or (sk in NEWM and not any(_mv(o,'yMultiplier') for o in ob));_v=sk in VROW or (sk in NEWM and not any(_mv(o,'xMultiplier') for o in ob))
     NR=1 if _h else N;NC=1 if _v else N
@@ -98,7 +101,7 @@ for sk in MULT:
         xm=_mv(o,'xMultiplier');ym=_mv(o,'yMultiplier')
         if xm or ym:x=(cx+fx(st)+xm)/N;y=(cy+fy(st)+ym)/N
         else:x=(cx+fx(o))/N;y=(cy+fy(o))/N
-        if float(o['props'].get('chance',1) or 1)<1:continue   # 12/30 100%만
+        if _ch(o)<1:continue   # 12/30 100%만
         P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
     # 12/28 제이: 같은 장비가 여러 자리(클로버 4 · 시금치 4)면 하나만 → 나올 확률 제일 높은 자리(같으면 시작에서 가까운 쪽)
     best={}
