@@ -64,7 +64,8 @@ def mapbox(sk,st,nm,cofc=''):
             elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>{"⬇️" if q.get("far")=="남쪽" else "⬆️" if q.get("far")=="북쪽" else "🛒"}</b>','MER_'+q['t'],'상인 · '+cname(q['t'])+(f' ({q["far"]}으로 지도 밖 멀리 · 시작에서 쭉 내려가기)' if q.get('far')=='남쪽' else f' ({q["far"]}으로 지도 밖 멀리)' if q.get('far') else '')))
             else:
                 ic,wn,wk,_=wico(q['t'])
-                if ic:ps.append(pin('brel' if q['k']=='rel' else '',x,y,f'<img src="{ic}" alt="">',wk,wn+(' · 이미 가진 유물이면 안 나옴' if q['k']=='rel' else '')))
+                shr=q['t'].startswith('C1_SHRINK')   # 12/31 제이: 긴급회의 미니 ○○ = 상인 (가까이 가면 그 스킬을 팜)
+                if ic:ps.append(pin('brel' if q['k']=='rel' else 'bmer' if shr else '',x,y,f'<img src="{ic}" alt="">'+('<b>🛒</b>' if shr else ''),wk,('🛒 '+wn+' 상인 (가까이 가면 상점)' if shr else wn)+(' · 이미 가진 유물이면 안 나옴' if q['k']=='rel' else '')))
     else:
         tst=st.get('tilesetStageType','');bm=BM.get(BMA.get(sk,tst))
         if tst in NOMAP:return '<div class="advmap ph">🗺️ 맵 데이터 없음 (본편에서도 지도 파일이 없는 맵)</div>'
