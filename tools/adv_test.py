@@ -65,7 +65,7 @@ def mapbox(sk,st,nm,cofc=''):
             else:
                 ic,wn,wk,_=wico(q['t'])
                 shr=q['t'].startswith('C1_SHRINK')   # 12/31 제이: 긴급회의 미니 ○○ = 상인 (가까이 가면 그 스킬을 팜)
-                if ic:ps.append(pin('brel' if q['k']=='rel' else 'bmer' if shr else '',x,y,f'<img src="{ic}" alt="">'+('<b>🛒</b>' if shr else ''),wk,('🛒 '+wn+' 상인 (가까이 가면 상점)' if shr else wn)+(' · 이미 가진 유물이면 안 나옴' if q['k']=='rel' else '')))
+                if ic:ps.append(pin('brel' if q['k']=='rel' else 'bmer' if shr else '',x,y,f'<img src="{ic}" alt="">'+('<b>🛒</b>' if shr else ''),wk,('🛒 어드벤처 상인 · 아이콘은 '+wn if shr else wn)+(' · 이미 가진 유물이면 안 나옴' if q['k']=='rel' else '')))
     else:
         tst=st.get('tilesetStageType','');bm=BM.get(BMA.get(sk,tst))
         if tst in NOMAP:return '<div class="advmap ph">🗺️ 맵 데이터 없음 (본편에서도 지도 파일이 없는 맵)</div>'
