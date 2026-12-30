@@ -184,6 +184,10 @@ for sk in DEDUP:
         out.append(q)
     M[sk]['pins']=out
 # 12/29 제이: 1665호실은 게임에서 위아래 반대 (위층 시작 → 맨 아래 관) · 상인 금지(isMerchantBanned) · 관은 데이터 없음 → 제이 확인으로 맨 아래 빨간 방
+# 12/30 제이: 문스펠 7장 = 벨벳 십이면체 · 기도문은 게임 지도에 안 나옴 (다른 DLC 템 조건 🟡) → 뺌
+DROP={'ADV_M007MOONSPELL':{'BMN_DODECAHEDRON','PRAYERS'}}
+for sk,ts in DROP.items():
+    if sk in M:M[sk]['pins']=[q for q in M[sk]['pins'] if q['t'] not in ts]
 FLIPV={'ADV_BMN_006':[{'k':'cof','t':'','x':50.0,'y':98.0}]}
 for sk,add in FLIPV.items():
     if sk not in M:continue
