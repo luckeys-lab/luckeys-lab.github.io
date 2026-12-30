@@ -390,6 +390,7 @@ desc: 뱀파이어 서바이벌 어드벤처 공략 · 에피소드별 이야기
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 🧭 어드벤처</div>
 <h1>🧭 어드벤처</h1>
 <p class="advsm">동화책처럼 에피소드를 하나씩 넘기며 해금하는 공략이에요. 해금을 체크하고 🔄 갱신하면 다음 에피소드가 열립니다. 지도는 게임 화면과 맞춰 본 것만 올렸어요.</p>
+<p class="awnav"><a href="/vs/adv/unlocks.html">🔓 해금</a> <a href="/vs/adv/chars.html">🧛 캐릭터</a> <a href="/vs/adv/collection.html">📦 컬렉션</a> <a href="/vs/adv/maps.html">🗺️ 지도</a></p>
 <div class="advtiles">{''.join(PUBT)}</div>
 <p class="advsm">🛠️ 다른 어드벤처는 지도 확인이 끝나는 대로 하나씩 추가됩니다.</p>
 ''',encoding='utf-8')
@@ -453,3 +454,20 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 스테이지
 {cp("🗺️","어드벤처 지도","어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).",MAPP)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
+# 12/30 제이: 메뉴 🧭 Adv = 이야기 · 해금 · 캐릭터 · 컬렉션 · 지도 (공개된 세계만 탭)
+import re as _re
+def _pf(x):
+    for k in PUB:x=x.replace(f'/vs/test/adv-{SLUG[k]}.html',f'/vs/adv/{SLUG[k]}.html')
+    return x
+def _pl(L):return [e for e in L if e[0] in PUB or e[0]=='MARKET']
+for fn,ic,h1,sub,L,ds in [('unlocks','🔓','어드벤처 해금','공개된 어드벤처 해금 · 체크는 📖 이야기 페이지와 같이 저장돼요. 줄을 누르면 보상 · 방법이 펼쳐집니다.',UNL,'뱀파이어 서바이벌 어드벤처 해금 목록 · 보상 · 공략.'),
+    ('chars','🧛','어드벤처 캐릭터','어드벤처마다 따로 모으는 캐릭터와 합류 조건 · 🛒 상인으로 나오는 캐릭터는 파는 물건까지.',CHR,'뱀파이어 서바이벌 어드벤처 캐릭터와 합류 조건.'),
+    ('collection','📦','어드벤처 컬렉션','어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있어요. 🏪 시장 탭엔 상인별 파는 물건.',COL,'뱀파이어 서바이벌 어드벤처별 무기 · 패시브 · 시장 상인.'),
+    ('maps','🗺️','어드벤처 지도','게임 화면과 맞춰 본 지도만 올렸어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 🟪 아르카나 상자 · 장비 (100% 나오는 것만).',MAPP,'뱀파이어 서바이벌 어드벤처 스테이지 지도 · 관 · 상인 · 장비 위치.')]:
+    (R/f'_src/vs/adv/{fn}.html').write_text(_pf(f'''title: 🧭 {h1}
+desc: {ds}
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/adv/">🧭 어드벤처</a> › {h1[5:]}</div>
+{cp(ic,h1,sub,_pl(L))}
+<script src="/assets/advbase.js"></script>
+'''),encoding='utf-8')
+
