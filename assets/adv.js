@@ -17,7 +17,7 @@ function typeOnce(sec){
  Object.keys(SEC).forEach(function(x){if(!SEC[x].hidden)SEEN[x]=1});try{localStorage.setItem('ll_adv_seen',JSON.stringify(SEEN))}catch(e){}
  var p=sec.querySelector('.advstory');if(!p||RM)return;
  var no=sec.querySelector('.advno'),h=sec.querySelector('h2'),ov=document.createElement('div');ov.className='advov';
- ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));if(bx.dataset.endbg){ov.classList.add('hasbg');ov.style.setProperty('--bg','url("'+bx.dataset.endbg+'")')}   // 12/30 제이: 엔딩 동화책 그림
+ ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));
  if(sec.dataset.bg){ov.classList.add('hasbg');ov.style.setProperty('--bg','url("'+sec.dataset.bg+'")')}   // 12/28 제이: 이야기에 맞는 동화책 그림 배경
  // 12/28 제이: 공백 줄이기 → 가운데 박스 · 박스 높이 = 글 길이 (최대 화면 60%) · 짧으면 나타나서 머물기 · 길면 넘치는 만큼만 올라감
  ov.innerHTML='<div class="advovb"><small>'+(no?no.textContent.split(' · ')[0]:'')+'</small><h2>'+(h?h.textContent:'')+'</h2><div class="advovw"><p></p></div></div>';
@@ -45,7 +45,7 @@ function typeOnce(sec){
 var ENDGO=/[?&]end=1/.test(location.search);   // ?end=1 = 테스트용 강제 재생
 function ending(bx){
  var tt=(document.querySelector('.advbook h1')||document.querySelector('h1')||{}).textContent||'',ov=document.createElement('div');ov.className='advov advfx';
- ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));
+ ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));if(bx.dataset.endbg){ov.classList.add('hasbg');ov.style.setProperty('--bg','url("'+bx.dataset.endbg+'")')}   // 12/30 제이: 엔딩 동화책 그림
  ov.innerHTML='<div class="advovb"><small>THE END</small><h2>'+tt.replace(/[<>&]/g,'')+'</h2><div class="advovw"><p></p></div></div>';
  var q=ov.querySelector('p'),w=ov.querySelector('.advovw'),ws=bx.dataset.end.split(/\s+/),lines=[],cur=[];
  ws.forEach(function(x,i){cur.push(x);var t=cur.join(' '),end=/[,.?!…"]$/.test(x),pt=/(이|가|을|를|은|는|의|로|에서|에게|고|며|서|면|지만|와|과|도)$/.test(x.replace(/["'”’)]+$/,''));
