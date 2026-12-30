@@ -10,7 +10,7 @@ Image.MAX_IMAGE_PIXELS=None
 R=pathlib.Path(__file__).resolve().parents[3];J=R/'data/vs/adv/maps.json';T=pathlib.Path('/tmp/advb')
 S=json.load(open(R/'data/vs/adv/AdventureStages.json',encoding='utf-8-sig'))
 M={}
-KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Yellow':'it','RELIC':'rel','MRC':'mrc'}
+KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Yellow':'it','RELIC':'rel','MRC':'mrc','ARCANACHEST':'arc'}   # 12/30 제이: 아르카나 상자 = 게임 보라 상자 그림
 BASE={'whiteout':['ADV_SHEMOON_001'],'chapel':['ADV_IME_6_Magna','ADV_SHEMOON_003'],'coop':['ADV_SHEMOON_005'],'forest':['ADV_POE_2_Forest','ADV_IME_3_Forest'],
       'library':['ADV_IME_2_Library'],'tower':['ADV_IME_4_Tower'],'astralstair':['ADV_IME_5_Stair'],'moonspell':['ADV_M007MOONSPELL'],
       'foscari':['ADV_FOSCARI_006'],'foscari2':['ADV_FOSCARI_007'],'polus':['ADV_CHAL_006_Trouble']}

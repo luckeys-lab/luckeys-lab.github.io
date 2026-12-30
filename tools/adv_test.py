@@ -55,6 +55,7 @@ def mapbox(sk,st,nm,cofc=''):
             x,y=q['x'],q['y'];kk=(x,y);n_=seen.get(kk,0);seen[kk]=n_+1;x=round(x+n_*2.2,1)   # 같은 자리 겹침 → 옆으로
             if q['k']=='rel':continue   # 12/27 어드벤처에선 유물 안 나옴 (verify_list)
             if q['k']=='st':ps.append(pin('bst',x,y,'⭐','','시작'))
+            elif q['k']=='arc':ps.append(pin('barc',x,y,'<img src="/assets/vs/adv/arcanachest.png" alt="">','','🃏 아르카나 상자 (열면 아르카나 고르기)'))
             elif q['k']=='cof':
                 c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
             elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
@@ -315,7 +316,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
 {'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
 <section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}" data-end="{esc(ENDTXT.get(key,''))}"{' data-hide1="1"' if key in HIDE1 else ''}><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2><div class="advrl"></div>
-<p class="advlg">🗺️ 맵에 있음 · 🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
+<p class="advlg">🗺️ 맵에 있음 · 🟪 아르카나 상자 · 🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
 <details class="advcast advparty"><summary>{(f'🛡️ 원정대 <span class="advcnt">1 / {len(a["CHARACTER_DATA"])}</span>') if key in STORY else (f'🧛 등장인물 {len(a["CHARACTER_DATA"])}명')}</summary><div class="advcl">{chars}</div></details>{mh}
 {"".join(ch_html)}
 '''+(f'<section class="advch advany" id="any"{" hidden" if key in STORY else ""}><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>' if rest else '')+f'''

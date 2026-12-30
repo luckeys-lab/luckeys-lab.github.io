@@ -1034,3 +1034,4 @@ html.advlock,html.advlock body{overflow:hidden}
 .advfx .advsm{margin-top:1.2em;opacity:.6;font-size:13px}
 .advcf{position:absolute;top:-40px;font-style:normal;pointer-events:none;animation:advcf linear forwards}
 @keyframes advcf{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+.barc img{width:26px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px #b07bff)}
