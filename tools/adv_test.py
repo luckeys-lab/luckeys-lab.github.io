@@ -83,7 +83,8 @@ def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else 
 def cname(c):
     p,n,s=ko(f'characterLang/{{{c}}}prefix'),ko(f'characterLang/{{{c}}}charName'),ko(f'characterLang/{{{c}}}surname')
     n=' '.join(x for x in (p,n,s) if x);return n or citem(c).get('n') or c
-def cimg(c):return citem(c).get('i') or f'/assets/vs/c/{c.lower()}.png'
+CIMGX={'C1_GHOST':'/assets/vs/dlc/em/w_c1_shrink_ghostt.png','C1_IMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png','C1_MEGAIMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png'}   # 12/31 제이: 그림 깨짐 → 미니 그림으로 (🟡 원래 캐릭터 그림은 PC에서)
+def cimg(c):return citem(c).get('i') or CIMGX.get(c) or f'/assets/vs/c/{c.lower()}.png'
 def wkey(w):
     for k in (w,'DW_'+w,'ED_'+w):
         if k in IT:return k
