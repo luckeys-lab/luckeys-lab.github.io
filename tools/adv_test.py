@@ -59,7 +59,7 @@ def mapbox(sk,st,nm,cofc=''):
             elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
             elif q['k']=='boss':ps.append(pin('bboss',x,y,'💀',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 회색 제단 왼쪽의 작은 빨간 써클을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
             elif q['k']=='tel':ps.append(pin('btel',x,y,'🌀','','보스 순간이동 자리 · '+esc(EN.get(q['t'],q['t']))))
-            elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>🛒</b>','MER_'+q['t'],'상인 · '+cname(q['t'])))
+            elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>{"⬇️" if q.get("far")=="남쪽" else "⬆️" if q.get("far")=="북쪽" else "🛒"}</b>','MER_'+q['t'],'상인 · '+cname(q['t'])+(f' ({q["far"]}으로 지도 밖 멀리 · 시작에서 쭉 내려가기)' if q.get('far')=='남쪽' else f' ({q["far"]}으로 지도 밖 멀리)' if q.get('far') else '')))
             else:
                 ic,wn,wk,_=wico(q['t'])
                 if ic:ps.append(pin('brel' if q['k']=='rel' else '',x,y,f'<img src="{ic}" alt="">',wk,wn+(' · 이미 가진 유물이면 안 나옴' if q['k']=='rel' else '')))
@@ -185,7 +185,10 @@ def page(key,slug,color,tyo):
             mins=[m.get('minute') for m in S[sk] if kt in (m.get('bosses') or [])]
             if mins:G.append('💀 나오는 시간: '+' · '.join(f'{x}분' for x in mins))
         if kt and not sk and not KST.get(kt):G.append('🟡 이 적이 나오는 장 확인 필요 (플레이하면서 알려 주세요)')
-        elif kt and not sk and KST.get(kt):G.append('💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음')
+        elif kt and not sk and KST.get(kt):
+            wh=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if kt in (m.get('bosses') or [])]) for i_,s_ in enumerate(stages)]
+            wh=[(n_,ms) for n_,ms in wh if ms]   # 12/30 제이: 장 안 정해진 처치 = 나오는 에피 · 분
+            G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음')
         return G
     GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):

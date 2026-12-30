@@ -184,6 +184,14 @@ for sk in DEDUP:
         out.append(q)
     M[sk]['pins']=out
 # 12/29 제이: 1665호실은 게임에서 위아래 반대 (위층 시작 → 맨 아래 관) · 상인 금지(isMerchantBanned) · 관은 데이터 없음 → 제이 확인으로 맨 아래 빨간 방
+# 12/30 제이: 포스카리 3장 = 상인(사미 · 지렁이)이 맵 밖 남쪽에 있음 → 스테이지 데이터 merchantXPos/YPos 로 (지도 밖이면 가장자리에 붙이고 표시)
+MERPOS={'ADV_FOSCARI_003'}
+for sk in MERPOS:
+    d=json.load(open(T/f'{sk}.json'));W_,H_=d['w'],d['h']
+    for a in S[sk][0].get('adventureMerchants') or []:
+        x=a['merchantXPos']-d['x0']*32;y=-a['merchantYPos']+d['y0']*32+H_
+        far=not(0<=x<=W_ and 0<=y<=H_)
+        M[sk]['pins'].append({'k':'mer','t':a['merchantCharacter'],'x':round(min(97,max(3,x/W_*100)),1),'y':round(min(96,max(4,y/H_*100)),1),'far':'남쪽' if far and y>H_ else ('북쪽' if far and y<0 else '') })
 # 12/30 제이: 문스펠 7장 = 벨벳 십이면체 · 기도문은 게임 지도에 안 나옴 (다른 DLC 템 조건 🟡) → 뺌
 DROP={'ADV_M007MOONSPELL':{'BMN_DODECAHEDRON','PRAYERS'}}
 for sk,ts in DROP.items():
