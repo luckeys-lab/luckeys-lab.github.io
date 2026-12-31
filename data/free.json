@@ -1,16 +1,17 @@
 {
  "_about": "🎁 이번주 무료게임 카드 · 시간은 UTC(Z) · 페이지 JS가 지금 시각으로 '지금 무료 / 곧 무료 / 지난 무료' 자동 분류 · 매주 금요일 아침 예약 작업이 갱신 · 출처 = 각 스토어 공식(에픽 freeGamesPromotions API)",
- "updated": "2026-12-30T22:56:24Z",
+ "updated": "2026-12-31T22:24:43Z",
  "games": [
   {
    "store": "epic",
-   "title": "미스터리 게임 16 (홀리데이 세일)",
+   "title": "PAYDAY 3",
    "start": "2026-12-31T16:00:00Z",
    "end": "2027-01-07T16:00:00Z",
-   "img": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "url": "https://store.epicgames.com/ko/free-games",
-   "genre": "공개 전",
-   "desc": "에픽 홀리데이 세일 미스터리 게임입니다. 어떤 게임인지는 무료가 시작될 때 공개됩니다."
+   "img": "https://cdn1.epicgames.com/spt-assets/9e95cc2275034ed6b2e3786f8d50110e/payday-3-xcwwt.jpg",
+   "url": "https://store.epicgames.com/ko/p/payday-3",
+   "genre": "협동 FPS · 하이스트",
+   "desc": "뉴욕을 무대로 최대 4명이 함께 은행을 털고 돈을 챙겨 달아나는 협동 1인칭 슈팅 게임입니다. 들키지 않게 잠입할지, 총격전으로 밀어붙일지 매 작전마다 고를 수 있습니다.",
+   "fit": "친구들과 역할을 나눠 계획대로 한탕 하는 재미를 즐기는 사람"
   },
   {
    "store": "epic",
