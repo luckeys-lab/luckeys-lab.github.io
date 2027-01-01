@@ -83,6 +83,42 @@ def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else 
 def cname(c):
     p,n,s=ko(f'characterLang/{{{c}}}prefix'),ko(f'characterLang/{{{c}}}charName'),ko(f'characterLang/{{{c}}}surname')
     n=' '.join(x for x in (p,n,s) if x);return n or citem(c).get('n') or c
+
+# 1/1 제이: 찾기 해금 = 클래식처럼 글 + 🔍 확대 그림(노란 동그라미) + 🗺️ 미니 지도 (한 세계 먼저 → 확인 후 전체)
+ZOOMW={'ADV_IMEL_001'}
+from PIL import Image as _I, ImageDraw as _D
+def zoomviz(sk,q,lab,ico,icp=''):
+    m=AM.get(sk)
+    if not m:return ''
+    src=R/m['img'].split('?')[0].lstrip('/')
+    if not src.exists():return ''
+    Z=R/'assets/vs/adv/z';Z.mkdir(parents=True,exist_ok=True)
+    tag=f"{sk}_{q['k']}_{q.get('t') or 'x'}_{int(q['x']*10)}_{int(q['y']*10)}".lower()
+    zf=Z/f'{tag}.png';mf=Z/f'{sk.lower()}_mini.png'
+    if not zf.exists() or zf.stat().st_mtime<src.stat().st_mtime:
+        im=_I.open(src).convert('RGB');W_,H_=im.size
+        cx,cy=q['x']/100*W_,q['y']/100*H_;bw=max(160,min(560,int(W_*.3)));bh=int(bw*.62)
+        x0=int(min(max(0,cx-bw/2),max(0,W_-bw)));y0=int(min(max(0,cy-bh/2),max(0,H_-bh)))
+        cr=im.crop((x0,y0,x0+bw,y0+bh));sc=max(1,480//bw) if bw<480 else 1
+        cr=cr.resize((bw*sc if sc>1 else 480,int((bh*sc) if sc>1 else 480*bh/bw)),_I.NEAREST)
+        f_=cr.width/bw;d=_D.Draw(cr);px,py=(cx-x0)*f_,(cy-y0)*f_;r_=26
+        if icp and (R/icp.lstrip('/')).exists():   # 게임 그림을 그 자리에 (우리 지도엔 템 그림이 없어서)
+            ic_=_I.open(R/icp.lstrip('/')).convert('RGBA');k3=max(1,40//max(ic_.size));ic_=ic_.resize((ic_.width*k3,ic_.height*k3),_I.NEAREST)
+            cr.paste(ic_,(int(px-ic_.width/2),int(py-ic_.height/2)),ic_)
+        if st_xy:=next(((x_['x'],x_['y']) for x_ in m['pins'] if x_['k']=='st'),None):
+            sx,sy=(st_xy[0]/100*W_-x0)*f_,(st_xy[1]/100*H_-y0)*f_
+            if 0<sx<cr.width and 0<sy<cr.height:d.regular_polygon((sx,sy,12),5,fill=(255,214,74),outline=(90,60,0))
+        r_=max(r_,30)
+        for k_ in range(4):d.ellipse((px-r_-k_,py-r_-k_,px+r_+k_,py+r_+k_),outline=(255,214,74))
+        cr.save(zf,optimize=True)
+    if not mf.exists() or mf.stat().st_mtime<src.stat().st_mtime:
+        im=_I.open(src).convert('RGB');im.thumbnail((280,280));im.save(mf,optimize=True)
+    st_=next((x for x in m['pins'] if x['k']=='st'),None)
+    nm=esc(ko(f'stageLang/{{{sk}}}stageName',S[sk][0].get('stageName')))
+    return (f'<a class="ucrop" href="{m["img"]}"><img src="/assets/vs/adv/z/{tag}.png" alt="{nm} {lab} 위치" loading="lazy"></a>'
+            f'<a class="mmap" href="/vs/test/adv-maps.html" title="지도"><img src="/assets/vs/adv/z/{sk.lower()}_mini.png" alt="{nm} 지도" loading="lazy">'
+            +(f'<span class="mp dim" style="left:{st_["x"]}%;top:{st_["y"]}%">⭐</span>' if st_ else '')
+            +f'<span class="mp hit" style="left:{q["x"]}%;top:{q["y"]}%">{ico}</span><i>📍 {nm}</i></a>')
 CIMGX={'C1_GHOST':'/assets/vs/dlc/em/w_c1_shrink_ghostt.png','C1_IMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png','C1_MEGAIMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png'}   # 12/31 제이: 그림 깨짐 → 미니 그림으로 (🟡 원래 캐릭터 그림은 PC에서)
 def cimg(c):return citem(c).get('i') or CIMGX.get(c) or f'/assets/vs/c/{c.lower()}.png'
 def wkey(w):
@@ -276,6 +312,19 @@ def page(key,slug,color,tyo):
                 pl=pl.replace(f'🛒 상인 <span class="pop" data-pop="MER_{uc_}"',f'맵엔 안 나옴 → 🏪 시장(평면 바자회) 🛒 <span class="pop" data-pop="MER_{uc_}"')
                 k_=pl.find(f'data-pop="MER_{uc_}"');e_=pl.find('</span>',k_)+7
                 pl=pl[:e_]+' <small>(어드벤처에서 레벨 80 찍으면 바자회 열림)</small>'+pl[e_:]
+            if key in ZOOMW:
+                vz=''
+                fc_=u.get('foundCoffin');fw_=u.get('foundWeaponType')
+                if fc_ or (hi=='⚰️'):
+                    for n__,k__ in enumerate(stages):
+                        q__=next((x for x in AM.get(k__,{}).get('pins',[]) if x['k']=='cof' and ((rst(p)==k__) or (fc_ and x.get('t')==fc_))),None)
+                        if q__:vz=zoomviz(k__,q__,'관','<i class="bcofi">⚰️</i>','/assets/vs/i/coffin.png');break
+                elif fw_ and hi=='🗺️':
+                    for k__ in stages:
+                        q__=next((x for x in AM.get(k__,{}).get('pins',[]) if x['k'] in ('it','rel') and x['t'] and (x['t']==fw_ or wkey(x['t'])==wkey(fw_))),None)
+                        if q__:
+                            ic__=wico(q__['t'])[0];vz=zoomviz(k__,q__,wico(q__['t'])[1],f'<img class="ic" src="{ic__}" alt="">' if ic__ else '📍',ic__ or '');break
+                if vz:pl+=f'<span class="bd advzv">{vz}</span>'
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{'' if t in EARLY else u.get("requiredCharacter","")}" data-min="{'' if t in EARLY else u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
