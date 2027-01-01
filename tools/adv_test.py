@@ -132,6 +132,7 @@ GRAPH={}
 EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시뇨라 로시 = 빨간 그림자 폭탄 이벤트 · 데이터 확인)
 GPRE={'FB_ACH028':lambda:'🏪 작전 총기는 여기서 레벨 80을 찍어야 평면 바자회가 열립니다 (다른 세계는 어느 장이든 처음 레벨 80) · 바자회 상인 물건이 필요한 해금은 맨 마지막에','FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
 CHARW={'ADV_OTC_001'}   # 1/1 제이: 무기 = 그 무기로 시작하는 캐릭터가 합류해야 나옴 (사탕 상자 짐작 X) · 캐슬 먼저 → 확인 후 전체
+PICKX={'TP_RICHTER':[31]}   # 그 캐릭터로 해야 하는 나머지 (왕좌의 방 25분 · 뱀파이어 킬러)
 NOWOK={'SILF3'}   # 파괴자 = 처음부터 됨 (1/1 제이)
 KOK={'FB_SIMONDO'}   # 1/1 럭키 확인: 에피3에서 해금됨 → 🟡 뗌
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
@@ -405,6 +406,34 @@ def page(key,slug,color,tyo):
         return N,cf,nt
     NEED={i:need(p_,i) for i,p_ in enumerate(P,1)}
     MAIN=set()
+    PICK=''
+    if key in CHARW:   # 1/2 제이: 👤 캐릭터 선택 v1 (캐슬) · ① 캐릭터 판 = 생존 + 시작 스킬 진화 ② 이 판에서 같이 ③ 🍬 사탕 = 생존 없는 스킬 · 패시브 되는 것만
+        def _own(fw):   # 진화 → (시작 캐릭터, 패시브들, 본편 스킬?)
+            ms=list((REV.get(fw) or REV.get(wkey(fw) or fw) or [[]])[0]);ps=[m for m in ms if wico(m)[3].startswith('패시브')];sk_=[m for m in ms if m not in ps]
+            for m in list(sk_):
+                if _nk(m) not in SWC:sk_+=[y for y in (REV.get(m) or REV.get(wkey(m) or m) or [[]])[0] if _nk(y) in SWC]
+            c_=next((SWC[_nk(m)] for m in sk_ if _nk(m) in SWC),'')
+            return c_,ps,not any(_nk(m).startswith('TP_') for m in sk_)
+        sv_={};ev_={};cd_=[]
+        for n_,p_ in enumerate(P,1):
+            u_=p_['adventureUnlockData']
+            if u_.get('requiredCharacter') and u_.get('requiredMinute'):sv_[u_['requiredCharacter']]=n_
+        for n_,p_ in enumerate(P,1):
+            u_=p_['adventureUnlockData'];fw_=u_.get('foundWeaponType')
+            if not fw_ or not re.search('evolve',p_.get('description',''),re.I) or u_.get('requiredStage'):continue
+            o_,ps_,base__=_own(fw_)
+            if base__:continue   # 본편 스킬 = 얻기 쉬움 → ②에 그대로
+            if o_:ev_[o_]=(n_,ps_)
+            if o_ not in sv_:
+                ME[0]=u_['Type'];cd_.append({'n':n_,'need':[t_ for x_ in ps_ for t_ in (avail(x_)[0] or [])],'p':[wico(x_)[1] for x_ in ps_]})
+        ch_=[]
+        for c_ in a['CHARACTER_DATA']:
+            if c_ not in sv_ and c_ not in ev_:continue
+            g_=P[sv_[c_]-1].get('weaponToUnlock') if c_ in sv_ else '';gi_=wico(g_) if g_ else None
+            ch_.append({'c':c_,'nm':cname(c_),'s':'드라큘라' if c_=='TP_DRACULA' else cname(c_).split(' ')[0],'i':cimg(c_),'n':[x_ for x_ in (sv_.get(c_),ev_.get(c_,(None,))[0]) if x_]+PICKX.get(c_,[]),'sv':sv_.get(c_,0),'g':[gi_[0],gi_[1]] if gi_ and gi_[3].startswith('패시브') else None,
+                        'p':{ev_[c_][0]:[wchip(x_) for x_ in ev_[c_][1]]} if c_ in ev_ else {}})
+        cd_.sort(key=lambda d_:(d_['p'],d_['n']))
+        PICK='<script type="application/json" class="advpick">'+json.dumps({'ch':ch_,'cd':cd_},ensure_ascii=False).replace('</','<\\/')+'</script>'
     MSEC={}   # 지도 아래 = 다음 맵 여는 해금만 (갈림길이면 여는 것 다 · 장 조건 없으면 바로 앞 장에)
     for n_,sk_ in enumerate(stages):
         for i,p_ in enumerate(P,1):
@@ -565,7 +594,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>{"" if key in STORY else "주인공 · "}<b>{esc(cname(sc))}</b></span></div>
 <p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
 {'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
-<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}" data-end="{esc(ENDTXT.get(key,''))}"{f' data-endbg="/assets/vs/adv/story/END_{key}.svg"' if (R/f'assets/vs/adv/story/END_{key}.svg').exists() else ''}{' data-hide1="1"' if key in HIDE1 else ''}><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2><div class="advrl"></div>
+<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}" data-end="{esc(ENDTXT.get(key,''))}"{f' data-endbg="/assets/vs/adv/story/END_{key}.svg"' if (R/f'assets/vs/adv/story/END_{key}.svg').exists() else ''}{' data-hide1="1"' if key in HIDE1 else ''}><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2>{PICK}<div class="advrl"></div>
 <p class="advlg">🗺️ 맵에 있음 · 🟪 아르카나 상자 · 🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<p class="advlg advnt">💡 게임 알림 중 <b>「어드벤처 진행 상황입니다!」</b>만 체크합니다 · 「신규 업적!」은 클래식 해금입니다</p>' if key in STORY else ''}{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
 <details class="advcast advparty"><summary>{(f'🛡️ 원정대 <span class="advcnt">1 / {len(a["CHARACTER_DATA"])}</span>') if key in STORY else (f'🧛 등장인물 {len(a["CHARACTER_DATA"])}명')}</summary><div class="advcl">{chars}</div></details>{pasv}{mh}
 {"".join(ch_html)}

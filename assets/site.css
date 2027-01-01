@@ -1063,3 +1063,13 @@ html.advlock,html.advlock body{overflow:hidden}
 /* 1/1 작은 지도 ⭐ · ⚰️ 자리 밀림: .dim(덮개) · .mmap i(장 이름표) 모양이 섞이던 것 */
 .mmap .mp.dim{inset:auto;width:auto;height:auto;background:none;border-radius:0;opacity:.6}
 .mmap .mp i{position:static;background:none;padding:0;border-radius:0;font-size:inherit}
+/* 1/2 제이: 👤 ADV 캐릭터 선택 v1 (캐슬) */
+.advpk small{display:block;margin:2px 0 6px;opacity:.85}.advpk small i{font-style:normal;opacity:.75;margin-left:6px}
+.advpks{display:flex;flex-wrap:wrap;gap:6px}
+.advpb{position:relative;display:flex;flex-direction:column;align-items:center;width:68px;padding:6px 2px 5px;border:1.5px solid #ffffff26;border-radius:10px;background:#ffffff0d;color:inherit;font:inherit;cursor:pointer}
+.advpb img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}.advpb b{font-size:11.5px;line-height:1.3;margin-top:2px}
+.advpb.on{border-color:var(--adv);background:color-mix(in srgb,var(--adv) 24%,transparent)}
+.advpb em{position:absolute;top:2px;right:2px;display:flex;align-items:center;font-style:normal;font-size:10px}.advpb em img{width:14px;height:14px}
+.advg{margin-top:14px}.advg h3{margin:0 0 4px;font-size:1em;color:var(--adv)}
+.advg>summary,.advcm>summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--adv)}.advcm{margin-top:6px}
+.advlk{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px dashed #ffffff33;opacity:.85;font-size:14px}

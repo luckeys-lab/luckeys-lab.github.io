@@ -72,6 +72,27 @@ function ending(bx){
 function confetti(ov){   // 3) 금화 · 폭죽 2~3초
  var em=['🪙','🪙','🪙','✨','🎉','💰'];for(var i=0;i<46;i++){var c=document.createElement('i');c.className='advcf';c.textContent=em[i%em.length];
   c.style.left=Math.random()*100+'%';c.style.animationDelay=(Math.random()*0.9)+'s';c.style.animationDuration=(1.6+Math.random()*1.2)+'s';c.style.fontSize=(16+Math.random()*16)+'px';ov.appendChild(c)}}
+// 1/2 제이: 👤 캐릭터 선택 v1 (캐슬) · 고른 캐릭터 = ll_adv_pick
+var PKC='';try{PKC=localStorage.getItem('ll_adv_pick')||''}catch(e){}
+function pick(D,L,jl,ch,has){
+ var by={};L.forEach(function(li){by[li.dataset.n]=li});
+ var left=function(n){return by[n]&&!by[n].querySelector('input').checked},can=function(n){var d=by[n].dataset;return (!d.need||d.need.split(' ').every(has))};
+ var own={};D.ch.forEach(function(c){c.n.forEach(function(n){own[n]=1})});
+ var cs=D.ch.filter(function(c){return ch[c.c]&&c.n.some(left)});
+ cs.forEach(function(c){c.r=(c.g&&left(c.sv)?0:c.sv&&left(c.sv)?1:2)});cs.sort(function(a,b){return a.r-b.r});
+ var cur=cs.filter(function(c){return c.c==PKC})[0]||cs[0],h='';
+ if(cur){
+  h+='<div class="advpk"><small>👤 누구로 할까요 <i>🎁 = 패시브 보상</i></small><div class="advpks">'+cs.map(function(c){return '<button type="button" class="advpb'+(c===cur?' on':'')+'" data-pk="'+c.c+'"><img src="'+c.i+'" alt=""><b>'+c.s+'</b>'+(c.g&&left(c.sv)?'<em>🎁<img src="'+c.g[0]+'" alt="'+c.g[1]+'" title="'+c.g[1]+'"></em>':'')+'</button>'}).join('')+'</div></div>';
+  h+='<div class="advg"><h3>🧛 '+cur.nm+' 판</h3>'+cur.n.filter(left).map(function(n){if(can(n))return lk(by[n]);
+   return '<p class="advlk">🔒 <b>#'+n+'</b> '+by[n].querySelector('.tt').innerHTML.replace(/<span class="tfix">.*$/,'')+(cur.p[n]&&cur.p[n].length?'<br><small>재료 먼저: '+cur.p[n].join(' · ')+'</small>':'<br><small>아직 그 에피가 안 열렸습니다</small>')+'</p>'}).join('')+'</div>'}
+ var w=jl.filter(function(li){return !own[li.dataset.n]}),cin={};
+ if(w.length)h+='<div class="advg"><h3>🗺️ 이 판에서 같이</h3>'+w.map(lk).join('')+'</div>';
+ var shown={};w.forEach(function(li){shown[li.dataset.n]=1});if(cur)cur.n.forEach(function(n){shown[n]=1});
+ var cd=D.cd.filter(function(d){return left(d.n)&&!shown[d.n]&&d.need.every(has)});
+ if(cd.length){var a=cd.slice(0,5),b=cd.slice(5),f=function(d){return lk(by[d.n])};
+  h+='<details class="advg advcd"><summary>🍬 사탕 상자가 나오면 <small>'+cd.length+'개</small></summary><p class="advsm">본편에서 캐슬 스킬을 해금해 둔 경우에만 사탕 상자에 나옵니다. 안 나오면 그 캐릭터가 합류한 뒤에 하면 됩니다.</p>'+a.map(f).join('')+(b.length?'<details class="advcm"><summary>➕ 더보기 '+b.length+'개</summary>'+b.map(f).join('')+'</details>':'')+'</details>'}
+ return h||'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.advpb');if(!b)return;PKC=b.dataset.pk;try{localStorage.setItem('ll_adv_pick',PKC)}catch(x){}var o=bk.querySelector('.advcd'),op=o&&o.open;reco();o=bk.querySelector('.advcd');if(o)o.open=!!op});
 function reco(){
  var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={},un={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
  var L=[].slice.call(bk.querySelectorAll('.advch [data-n]'));
@@ -104,7 +125,8 @@ function reco(){
   var jl=ok.filter(function(li){var d=li.dataset;if(d.main)return false;if(d.need!==undefined)return (d.need?d.need.split(' ').every(has):true)&&(!d.af||st[d.af])&&(!d.acx||ch[d.acx]);return (free(li)||d.ch&&d.ch!=c0&&!d.st)&&(!d.af||st[d.af])&&(!d.acx||ch[d.acx])}).sort(function(a,b){return a.dataset.n-b.dataset.n});
   // 12/28 제이: 열외 칸 = 아직 안 열린 장의 해금인데 랜덤 이벤트로 먼저 풀릴 수 있는 것
   var rx=L.filter(function(li){var d=li.dataset;return d.rnd&&!li.querySelector('input').checked&&d.st&&!st[d.st]});
-  bx.querySelector('.advrl').innerHTML=(jl.length?'<div>'+jl.map(lk).join('')+'</div>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>')
+  var PK=bx.querySelector('.advpick');
+  bx.querySelector('.advrl').innerHTML=PK?pick(JSON.parse(PK.textContent),L,jl,ch,has):(jl.length?'<div>'+jl.map(lk).join('')+'</div>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>')
    +(rx.length?'<div class="advx"><small>🎲 열외 · 랜덤 이벤트 나오면 해금 가능</small>'+rx.map(function(li){return lk(li).replace('<span class="k">','<span class="advxr">🎲 '+li.dataset.rnd+'</span><span class="k">')}).join('')+'</div>':'');
   [].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]'),row=r.closest('details');r.checked=o.checked;row.classList.toggle('done',r.checked);row.classList.remove('lock','now');
    r.addEventListener('click',function(e){e.stopPropagation()});r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));row.classList.toggle('done',r.checked)})});return}
