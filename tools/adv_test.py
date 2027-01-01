@@ -498,6 +498,7 @@ desc: 뱀파이어 서바이벌 어드벤처 공략 · 에피소드별 이야기
 <p class="advsm">동화책처럼 에피소드를 하나씩 넘기며 해금하는 공략이에요. 해금을 체크하고 🔄 갱신하면 다음 에피소드가 열립니다. 지도는 게임 화면과 맞춰 본 것만 올렸어요.</p>
 <p class="awnav"><a href="/vs/adv/unlocks.html">🔓 해금</a> <a href="/vs/adv/chars.html">🧛 캐릭터</a> <a href="/vs/adv/collection.html">📦 컬렉션</a> <a href="/vs/adv/maps.html">🗺️ 지도</a></p>
 <div class="advtiles">{''.join(PUBT)}</div>
+<p class="advtip">💡 <b>어드벤처도 할 생각이라면, DLC 처음에 먼저 해 보세요.</b> 어드벤처 하는 동안 진화 · 처치 수 · 생존 같은 <b>클래식 해금도 같이 풀려요</b> (럭키: 작전 총기 한 판에 29개 🤑). 관 찾기처럼 클래식 맵에서만 되는 해금은 따로 해야 해요 · 어드벤처는 플레이 시간이 꽤 길어서 안 해도 괜찮아요.</p>
 <p class="advsm">🛠️ 다른 어드벤처는 지도 확인이 끝나는 대로 하나씩 추가됩니다.</p>
 ''',encoding='utf-8')
 (R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
@@ -508,6 +509,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
 <h2>🧭 추천 해금 · 이야기로 보기</h2>
 <p class="advsm">{esc(ko('adventureLang/adv_adventurePopup')).replace(chr(10),' ')}</p>
 <div class="advtiles">{"".join(tiles)}</div>
+<p class="advtip">💡 <b>어드벤처도 할 생각이라면, DLC 처음에 먼저 해 보세요.</b> 어드벤처 하는 동안 진화 · 처치 수 · 생존 같은 <b>클래식 해금도 같이 풀려요</b> (럭키: 작전 총기 한 판에 29개 🤑). 관 찾기처럼 클래식 맵에서만 되는 해금은 따로 해야 해요 · 어드벤처는 플레이 시간이 꽤 길어서 안 해도 괜찮아요.</p>
 ''',encoding='utf-8')
 print('ok',len(tiles))
 

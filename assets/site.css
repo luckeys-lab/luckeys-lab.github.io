@@ -1039,3 +1039,4 @@ html.advlock,html.advlock body{overflow:hidden}
 .bboss img{width:24px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px #f33)}
 .tt .tfix{display:block;margin-top:3px;font-size:.88em;color:var(--mut,#9aa);font-weight:normal}
 .tt .tfix .pop{color:var(--gold2,#e6c36a)}
+.advtip{margin:14px 0;padding:10px 12px;border-left:3px solid var(--gold2,#e6c36a);background:var(--soft);border-radius:6px;font-size:13.5px;line-height:1.6}
