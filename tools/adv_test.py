@@ -122,6 +122,7 @@ def zoomviz(sk,q,lab,ico,icp=''):
             +(f'<span class="mp dim" style="left:{st_["x"]}%;top:{st_["y"]}%">⭐</span>' if st_ else '')
             +f'<span class="mp hit" style="left:{q["x"]}%;top:{q["y"]}%">{ico}</span><i>📍 {nm}</i></span>')
 MRCX={'ADV_FB_':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브로조 경도 나옴
+BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써클을 밟으면 나옴'}   # 1/1 보스 자리 한마디 (럭키 확인)
 CIMGX={'C1_GHOST':'/assets/vs/dlc/em/w_c1_shrink_ghostt.png','C1_IMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png','C1_MEGAIMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png'}   # 12/31 제이: 그림 깨짐 → 미니 그림으로 (🟡 원래 캐릭터 그림은 PC에서)
 def cimg(c):return citem(c).get('i') or CIMGX.get(c) or f'/assets/vs/c/{c.lower()}.png'
 def wkey(w):
@@ -321,7 +322,7 @@ def page(key,slug,color,tyo):
                     q__=next((x for x in AM.get(k__,{}).get('pins',[]) if x['k']=='boss' and x['t']==kt_),None)
                     if q__:
                         stq__=next((x for x in AM[k__]['pins'] if x['k']=='st'),None)
-                        pl+=f'<span class="bd">🗺️ 보스 자리: '+('' if rst(p) else f'에피{n__+1} · ')+dist(q__,stq__)+' (🗺️ 지도 💀)</span>'
+                        pl+=f'<span class="bd">🗺️ 보스 자리: '+('' if rst(p) else f'에피{n__+1} · ')+dist(q__,stq__)+BNOTE.get(kt_,'')+' (🗺️ 지도 💀)</span>'
                         if key in ZOOMW:
                             vb=zoomviz(k__,q__,'보스','<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">','/assets/vs/cv/boss_skull.png')
                             if vb:pl+=f'<span class="bd advzv">{vb}</span>'
