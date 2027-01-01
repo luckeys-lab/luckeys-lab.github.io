@@ -1,8 +1,6 @@
 /* 1/2 제이: 💬 댓글 — 세계마다 하나 (클래식 9 · 어드벤처 9) · 해금 페이지 탭을 따라감 · 저장 = 워커 luckeys-comments (tools/cf_comments.js) */
 (function(){
   var P=location.pathname,ADV=/^\/vs\/adv\/unlocks\.html/.test(P);if(!ADV&&!/^\/vs\/unlocks\.html/.test(P))return;
-  // 🧪 시험 중: ?cmt=1 로 한 번 들어온 브라우저에서만 보임 (?cmt=0 끄기) · 공개할 때 이 두 줄 지우기
-  try{var _c=new URLSearchParams(location.search).get('cmt');if(_c==='1')localStorage.setItem('ll_cmt','1');if(_c==='0')localStorage.removeItem('ll_cmt');if(!localStorage.getItem('ll_cmt'))return}catch(e){return}
   var W='https://luckeys-comments.puhahah.workers.dev',KEY='0x4AAAAAAHNCLCifoWNCF3OX',H=document.documentElement,D=document;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
   function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e}
