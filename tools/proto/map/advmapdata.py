@@ -58,6 +58,15 @@ for b,sks in BASE.items():
     for sk in sks:
         til=tiling(sk);img,w,h,n=image(T/f'base_{b}',f'base_{b}'+('_t' if til else ''),til)
         M[sk]={'img':img,'w':w,'h':h,'tile':n==3,'base':b,'pins':pins(d,n,sk,BB.get(str(T/f'base_{b}')))}
+# 1/2 제이: 위아래로만 이어지는 맵 = 옆 빈칸 자르고 위아래 두 칸 더 (관이 끝에 걸려 잘리던 것) · (남길 너비, 칸 높이)
+HCOL={'ADV_OTC_001_004_Clock':(1000,80)}
+for sk,(W_,t_) in HCOL.items():
+    m=M.get(sk)
+    if not m or m.get('vcol') and m['w']==W_:continue
+    f=R/m['img'].lstrip('/');im=Image.open(f).convert('RGB');x0=im.width//2-W_//2;H_=im.height;n=Image.new('RGB',(W_,H_+4*t_));c_=im.crop((x0,0,x0+W_,H_))
+    n.paste(c_.crop((0,0,W_,2*t_)),(0,0));n.paste(c_,(0,2*t_));n.paste(c_.crop((0,H_-2*t_,W_,H_)),(0,H_+2*t_));n.save(f)
+    for q in m['pins']:q['x']=round((q['x']/100*im.width-x0)/W_*100,1);q['y']=round((q['y']/100*H_+2*t_)/(H_+4*t_)*100,1)
+    m['w'],m['h']=W_,H_+4*t_;m['vcol']=True
 json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/27 반복 맵 숨은 값(xMultiplier · yMultiplier): 클래식 유제품 공장처럼 "시작에서 몇 칸(맵 한 장) 떨어졌나"
 #  → 맵 N×N 이어 붙이고 시작은 가운데 칸 · 배수 있는 아이템 = 시작 + 배수 칸 · 배수 0 = 가운데 칸 안 제자리

@@ -1074,3 +1074,17 @@ html.advlock,html.advlock body{overflow:hidden}
 .advg>summary,.advcm>summary{cursor:pointer;font-weight:700;padding:6px 0;color:var(--adv)}.advcm{margin-top:6px}
 .advlk{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px dashed #ffffff33;opacity:.85;font-size:14px}
 .advpb u{position:absolute;top:1px;left:3px;text-decoration:none;font-size:12px}
+
+/* 1/2 제이: ☑️ 먼저 할 것 · 🔄 갱신 · 로드맵 */
+.advpre{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px dashed #ffffff40}.advpre[hidden]{display:none}
+.advqh{font-weight:700;font-size:13px;margin-bottom:4px;opacity:.85}
+.advq{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14px;line-height:1.5}.advq input{width:20px;height:20px;flex:none;margin:1px 0 0}
+.advq.done span{opacity:.55;text-decoration:line-through}.advq img.ic{width:18px;height:18px;object-fit:contain;vertical-align:-4px}
+.advwhy{display:block;font-size:12.5px;font-weight:600;margin-top:2px;opacity:.9}
+.advneed>.aul{border:1px dashed #ffffff33;opacity:.85}.advbook.story .aul.lock[open]{opacity:.9}
+.advgap{display:block;width:100%;margin:12px 0;padding:12px;border-radius:12px;border:1px dashed var(--adv);background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}.advgap small{display:block;font-weight:400;opacity:.75}
+.aupd{margin:8px 0}.ulref{border:0;border-radius:99px;padding:6px 12px;background:var(--soft);color:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+.advbook .aul .n{opacity:.45}
+.mrt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.mrt polyline{fill:none;stroke:#5cd6ff;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.mrt .air{stroke-dasharray:2 7}
+.advclk{height:44px;vertical-align:middle;margin-right:6px;image-rendering:pixelated}
+@media (prefers-color-scheme:light){.advpre{border-color:#0003}.advneed>.aul{border-color:#0003}}

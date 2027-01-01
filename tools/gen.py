@@ -1090,6 +1090,9 @@ def _munl(n):
     return f'<p class="munl">🔓 해금 : <a href="/vs/unlocks.html#b-{u[1]}">{esc(u[2])}</a></p>'
 _MTIP={'WHITEOUT':'💬 무기는 룬 트레이서 하나면 끝. 방어력 + 복제 반지 같이 올리고, 아르카나는 진주의 왈츠 · 근원 추천. 동굴 안에서 버티다가 회중시계 먹고, 적이 얼어 있을 때 다음 동굴로 달리기',
  'MACHINE':'⚠ 들어가면 아르카나 · 유물 · 황금알을 뺏김 → 기본 무기가 센 캐릭터(레다 · 분 마라비오) 추천 · 디렉터는 알아서 거리를 두니 그냥 계속 때리기 · 가면이 다 깨지면 해골 → 해골까지 다 깨면 끝 · 중간에 강제로 죽어도 디렉터가 살려줌'}   # 12/3 럭키 플레이 팁 · 12/4 에우다이모니아(럭키가 준 공략 글)
+# 1/2 제이: 홀리 포비든 로드맵 (바닥 실선 · 안 보이는 길 점선 · 캐슬 에피8과 같은 복도)
+_X=[10,543,640,735,830,925,1020,1115,1210,1305,1400,1495,1592,1700];_Y=[168,97,168,97,168,97,168,238,168,97,26,97,168]
+_RTX='<svg class="mrt" viewBox="0 0 2000 252" preserveAspectRatio="none"><polyline points="'+' '.join(f'{_X[i]},{y} {_X[i+1]},{y}' for i,y in enumerate(_Y))+'"/><polyline class="air" points="1700,168 1855,175"/></svg>'
 def _mcard(m):
     ob=[o for o in m['o'] if o['t'] not in _MSKIP and not o['t'].startswith('PIZZA') and o['n']!='❓' and items.get(o['t'],{}).get('t')!='소모품' and o['t']!='ROSARYX']   # 11/29 럭키: 장비(스킬·패시브)·관·유물 전부 · 소모품만 뺌   # 규칙: 소모품·드랍은 지도에 안 넣음 (dlc_rules)
     _by={}
@@ -1100,7 +1103,7 @@ def _mcard(m):
     if m['k']=='FB_HIGHWAY':how='오른쪽으로만 자동 진행하는 고속도로 맵 · 뒤로 못 감 · 관은 오른쪽으로 2분쯤 달리면 나오고, 지나치면 다시 시작해야 합니다';ob=[o for o in ob if o['t']=='CFF'];m=dict(m,o=ob)
     elif m.get('road'):how='오른쪽으로만 자동 진행하는 고속도로 맵 · 고정 아이템 없음 · ⭐ = 시작';ob=[]
     else:how=('반복 맵 · ⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 방향은 시계 기준(12시 = 위)'+(' · 🔄 반전 = 반전 모드 지도(180도 회전 · 방향 +6시)' if m['k'] in _INVM else '') if m['tiled'] else '⭐ = 시작 · ⚰️ 관 · 🟢 유물 · 아이콘 = 실제 자리')
-    if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천'
+    if m['k']=='STAGEX':how+=' · 달빛 15분으로 처음 들어감 · 한 번 간 뒤엔 스테이지 선택의 Hidden Ground로 바로 · 이속 빠르고 잘 안 죽는 캐릭터 추천 · 🧭 복도 오른쪽 끝에서 멈추지 말고 점선(안 보이는 길)을 따라 계속 오른쪽 → 노란색 신호'
     # 12/25 제이: 윗줄 범례 뺌 (아래 아이콘 목록이 범례) · 맵 고유 안내만 남김
     _mspec=how if (m['k']=='FB_HIGHWAY' or m.get('road')) else (how.split(' · 달빛 15분',1)[1].join(['달빛 15분','']) if m['k']=='STAGEX' else '')
     _NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';_k=0   # 12/25 제이: 아이콘 없는 핀 = 번호 (뭐가 뭔지 구분) · 관 = 하이라이트만
@@ -1140,7 +1143,7 @@ def _mcard(m):
     for k in m.get('locks',[]):pins.append(f'<span class="wlock" title="{esc(k["d"])}" style="left:{k["pos"][0]}%;top:{k["pos"][1]}%">{esc(k["n"])}</span>')
     if m.get('zones'):how='⭐ = 시작 · ①②③ = 구역 · 🔒 룰렛 N승 = 상인 룰렛에 N번 당첨되면 열리는 다리 · 맵이 위아래로 반복됨 · 가장자리 ↑↓숫자 = 그 기둥에서 맵이 그만큼 위/아래로 반복된 곳에 있음 (일시정지 지도와 같음)'
     return f'''<section class="bmap" id="m-{m["k"].lower()}"><h2>{esc(m["n"])} <small>{len(ob)}</small></h2>{_munl(m["n"])}{('<p class="munl mzon">'+esc(m['zinfo'])+'</p>') if m.get('zinfo') else ''}{('<p class="mtip">'+link_names(_MTIP[m['k']])+'</p>') if m['k'] in _MTIP else ''}
-<div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
+<div class="bmw"><div class="bmin">{('<svg class="brt" viewBox="0 0 100 100" preserveAspectRatio="none">'+''.join(rts)+'</svg>') if rts else ''}<img class="bmbg{' tall' if m['h']>m['w']*1.2 else ''}" src="{m["img"]}?v={hashlib.md5((R/m["img"][1:]).read_bytes()).hexdigest()[:8]}" alt="{esc(m["n"])} 지도" loading="lazy" width="{m["w"]}" height="{m["h"]}">{_RTX if m["k"]=="STAGEX" else ""}{"".join(pins)}</div><button type="button" class="bmfull" aria-label="크게 보기">⛶</button>{'<button type="button" class="bminv">🔄 반전</button>' if m['k'] in _INVM else ''}</div>
 {_mins(m)}{(f'<p class="note">{_mspec}</p>') if _mspec else ""}<ul class="mlist"><li class="mst">⭐ 시작</li>{_mlist(ob,m["tiled"])}{far}</ul></section>'''
 def _mtab(ms,lb):
     nav=' '.join(f'<a href="#m-{m["k"].lower()}">{esc(m["n"])}</a>' for m in ms)

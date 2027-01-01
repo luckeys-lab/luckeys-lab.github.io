@@ -79,8 +79,8 @@ def mapbox(sk,st,nm,cofc=''):
             it=IT.get(o_['t'],{})
             if it.get('t')=='소모품' or not o_.get('i'):continue
             x,y=o_['pos'];ps.append(pin('brel' if o_['t'].startswith('RELIC') else '',x,y,f'<img src="{o_["i"]}" alt="">',o_['t'],o_['n']))
-    return (f'<div class="bmw{" wide" if sk in AM and AM[sk].get("hrow") else ""}"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
-            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else (f' · 🔁 반복 맵 {AM[sk]["strip"]}장 가로로 이어 붙임 · 시작 = 왼쪽 · 오른쪽으로 갈수록 템' if sk in AM and AM[sk].get('strip') else (f' · 🔁 좌우로만 반복되는 맵 ({AM[sk]["mult"]}장 이어 붙임) · 시작 = 가운데' if AM[sk].get('hrow') else f' · 🔁 반복 맵 {AM[sk]["mult"]}×{AM[sk]["mult"]}장 이어 붙임 · 시작 = 가운데 · 게임 가이드 지도 기준') if sk in AM and AM[sk].get('mult') else ''))+'</p>'))
+    return (f'<div class="bmw{" wide" if sk in AM and AM[sk].get("hrow") else ""}"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+rtsvg(sk,w,h)+''.join(ps)+'</div></div>'+(f'<p class="advnote">{ROUTE[sk][1]}</p>' if sk in ROUTE else '')
+            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else (f' · 🔁 반복 맵 {AM[sk]["strip"]}장 가로로 이어 붙임 · 시작 = 왼쪽 · 오른쪽으로 갈수록 템' if sk in AM and AM[sk].get('strip') else (f' · 🔁 좌우로만 반복되는 맵 ({AM[sk]["mult"]}장 이어 붙임) · 시작 = 가운데' if AM[sk].get('hrow') else ' · 🔁 위아래로만 반복되는 맵 · 시작 = 가운데' if AM[sk].get('vcol') else f' · 🔁 반복 맵 {AM[sk]["mult"]}×{AM[sk]["mult"]}장 이어 붙임 · 시작 = 가운데 · 게임 가이드 지도 기준') if sk in AM and AM[sk].get('mult') else ''))+'</p>'))
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
 def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):
@@ -133,6 +133,18 @@ EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시�
 GPRE={'FB_ACH028':lambda:'🏪 작전 총기는 여기서 레벨 80을 찍어야 평면 바자회가 열립니다 (다른 세계는 어느 장이든 처음 레벨 80) · 바자회 상인 물건이 필요한 해금은 맨 마지막에','FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
 CHARW={'ADV_OTC_001'}   # 1/1 제이: 무기 = 그 무기로 시작하는 캐릭터가 합류해야 나옴 (사탕 상자 짐작 X) · 캐슬 먼저 → 확인 후 전체
 PICKX={'TP_RICHTER':[31]}   # 그 캐릭터로 해야 하는 나머지 (왕좌의 방 25분 · 뱀파이어 킬러)
+NOTL={'ADV_OTC_001_008_Infinite'}   # 1/2 데이터엔 2분인데 게임에선 계속됨 (53분 플레이 확인) → ⏱️ 표시 안 함
+# 1/2 제이: 로드맵 = 출발 → 목적지 하나 · 바닥 실선 · 안 보이는 길 점선 (x,y = 지도 그림 픽셀)
+def _cor(x0,y0):   # 무한 회랑 복도 오른쪽 끝 → 왼쪽 끝 (한 칸 안 자리 · 봉우리 포함)
+    X=[348,400,409,419,428,439,448,457,467,476,486,495,504,516];Y=[247,240,247,240,247,240,247,254,247,240,232,240,247]
+    pt=[]
+    for a_,y_ in zip(range(len(Y)),Y):pt+=[(X[a_]+x0,y_+y0),(X[a_+1]+x0,y_+y0)]
+    return pt[::-1]
+ROUTE={'ADV_OTC_001_008_Infinite':([('air',[(628,247),(590,247)]),('',[(590,247),(590,451)]),('air',[(590,451),(516,451)]),('',_cor(0,204))],
+  '<img class="advclk" src="/assets/vs/adv/clock_guide.png" alt="괘종시계">🧭 제피르 가는 길: 시작에서 왼쪽 허공 → 갈색 길 → 아래로 두 칸 → 왼쪽 허공 → 복도 왼쪽 끝 · <b>점선 = 안 보이는 길 · 괘종시계를 따라 이동</b>')}
+def rtsvg(sk,w,h):
+    if sk not in ROUTE:return ''
+    return f'<svg class="mrt" viewBox="0 0 {w} {h}" preserveAspectRatio="none">'+''.join(f'<polyline{(chr(32)+"class="+chr(34)+c_+chr(34)) if c_ else ""} points="'+' '.join(f'{x_},{y_}' for x_,y_ in L_)+'"/>' for c_,L_ in ROUTE[sk][0])+'</svg>'
 HARDSK={'LANCET'}   # 1/2 본편 스킬이라도 맵 한 곳에서만 나오는 것 (시곗바늘 = 시계탑)
 NOWOK={'SILF3'}   # 파괴자 = 처음부터 됨 (1/1 제이)
 KOK={'FB_SIMONDO'}   # 1/1 럭키 확인: 에피3에서 해금됨 → 🟡 뗌
@@ -257,10 +269,9 @@ def page(key,slug,color,tyo):
         if k in SWC and not k.startswith('TP_'):return ''   # 본편 스킬 = 캐릭터 안내 X (얻기 쉬움)
         if k in SWC:
             c_=SWC[k];nm=cname(c_);ro='로' if (ord(nm[-1])-0xAC00)%28 in(0,8) else '으로'
-            return '🧛 '+chip(ckey(c_),cimg(c_),esc(nm))+ro+' 시작'+(f' (#{UCN[c_]}에서 합류)' if c_ in UCN else '')
+            return '🧛 '+chip(ckey(c_),cimg(c_),esc(nm))+ro+' 시작'
         if k in BSW:return ''
-        L=[n_ for n_,t_ in RWU.get(k,[]) if t_!=me]
-        return wchip(x)+' 🎁 '+' · '.join(f'#{n_}' for n_ in L)+' 보상' if L else ''
+        return ''   # 1/2 제이: 재료 얻는 법 = ☑️ 먼저 할 것 칸 (없는 것만)
     def guide(u,en,sk):
         G=[];w=None if u.get('requiredEnemyKillType') else u.get('foundWeaponType')
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):
@@ -282,7 +293,7 @@ def page(key,slug,color,tyo):
                         l_=srcline(x,u['Type'])
                         if l_:G.append(l_)
                 for x in dict.fromkeys(mats):
-                    if x not in sold:continue   # 12/28 제이: 기본 무기 · 패시브라도 파는 상인 있으면 표시 (#8 빈 책)
+                    if x not in sold or key in CHARW and (_nk(x) in BSW or any(t_!=u['Type'] for _,t_ in RWU.get(_nk(x),[]))):continue   # 1/2 캐슬 = 가진 재료 · 보상으로 얻는 재료는 상인 줄 안 씀 · 12/28 제이: 기본 무기 · 패시브라도 파는 상인 있으면 표시 (#8 빈 책)
                     G.append(wchip(x)+' 🛒 상인 '+' · '.join(mchip(m) for m in sold[x]))
         elif w:G+=where(w)
         if u.get('foundCoffin') and not sk and LOC.get('@cofc:'+u['foundCoffin']):G.append('⚰️ 관 위치: '+LOC['@cofc:'+u['foundCoffin']][0]+' (🗺️ 지도)')
@@ -304,7 +315,7 @@ def page(key,slug,color,tyo):
                 if we:G.append('💀 일반 몹 · '+' · '.join(f'에피{n_} {m_}분부터' for n_,m_ in we)+' (버티면 무기에 잡힘)'+(' · 보스 모양으로는 '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wb)+' 🟡' if wb else ''));return G
             G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 플레이 확인 필요)' if kt in KSTX and kt not in KOK else ''))
         return G
-    GRND={'OTC_001_ACH010':'⚠️ 이 맵엔 시곗바늘이 없습니다 → 에피4 시계탑에서 먼저 해금 (#34) → 레벨업에서 시곗바늘 선택 (스킬 칸 하나 비워 두기)','OTC_001_ACH079':'✨ 시곗바늘 (에피4 시계탑 6시) + 은 반지 + 금 반지 · #10을 하면 같이 해금됩니다','POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
+    GRND={'OTC_001_ACH010':'⚠️ 이 맵 바닥엔 시곗바늘이 없습니다 → 레벨업에서 시곗바늘 선택 (스킬 칸 하나 비워 두기)','OTC_001_ACH059':'💡 알루카드 검 다음 단계인 알루카드 쉴드는 장착한 다른 진화 무기를 모두 흡수합니다 (무기가 사라진 것 아님)','OTC_001_ACH079':'✨ 시곗바늘 (에피4 시계탑 6시) + 은 반지 + 금 반지 · 침몰한 도시에서 마리아로 진화시키면 같이 해금됩니다','POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
         w=u.get('foundWeaponType')
         if u.get('requiredEnemyKillType') and w:return '💀','처치'   # 12/28 처치하면 무기가 생기는 과제
@@ -443,6 +454,40 @@ def page(key,slug,color,tyo):
             else:star_+=[[n_,c_] for c_,e_ in ev_.items() if e_[0]==n_]
         for d_ in ch_:d_['n']+=[n_ for n_,c_ in on_.items() if c_==d_['c'] and n_ not in d_['n']]
         PICK='<script type="application/json" class="advpick">'+json.dumps({'ch':ch_,'cd':cd_,'on':on_,'st':star_},ensure_ascii=False).replace('</','<\\/')+'</script>'
+    PREJ=''
+    if key in CHARW:   # 1/2 제이: ☑️ 먼저 할 것 = 없는 재료 · 합류 전 · 안 열린 에피만 (assets/advchk.js fill)
+        def _lab(i_,p_):
+            t_=ko(f'progressLang/{{{p_["adventureUnlockData"]["Type"]}}}description',p_['description']).strip().rstrip('.')
+            if (key,i_) in TFIX:
+                a_,b_,_k=TFIX[(key,i_)];t_=t_.replace(a_,b_)
+            for a_,b_ in [(r'타이머가 (\d+)분일 때, (.+?)에서 (.+?) 뱀파이어 킬러를 휘두르세요',r'\2에서 \3 뱀파이어 킬러 휘두르기 (\1분)'),(r'(\d+)분 만에 (.+?)[을를] 처치하세요',r'\2 처치 (\1분)'),(r'^(\d+)분에 (.+?)에서 (.+?)[을를] 물리치세요',r'\2에서 \3 처치 (\1분)'),(r' 동안 생존하세요',' 생존'),(r'관을 찾아서? 여세요','관 열기'),(r'500의 적을 처치하세요','적 500마리 처치'),(r'[을를] 완전히 진화시키세요',' 끝까지 진화'),(r'[을를] 진화시키세요',' 진화'),(r'[을를] 처치하세요',' 처치'),(r'[을를] (?:찾으세요|획득하세요)',' 얻기'),(r'에 도달하세요',' 달성'),(r'^레벨 ','레벨 ')]:t_=re.sub(a_,b_,t_)
+            return t_
+        by_={};it_j={}
+        for i_,p_ in enumerate(P,1):
+            u_=p_['adventureUnlockData'];ME[0]=u_['Type'];by_.setdefault('u:'+u_['Type'],[]).append(i_)
+            if p_.get('stageToUnlock'):by_.setdefault('s:'+p_['stageToUnlock'],[]).append(i_)
+            if p_.get('characterToUnlock'):by_.setdefault('c:'+p_['characterToUnlock'],[]).append(i_)
+            fw=u_.get('foundWeaponType');mg=[];drop=set()
+            if fw and not u_.get('requiredEnemyKillType') and fw not in NOWOK:
+                W_=wkey(fw) or fw;ev=next((e for e in IT.get(W_,{}).get('ev',[]) or [] if (wkey(e[1]) or e[1])==W_),None) or REV.get(W_) or REV.get(fw)
+                evo=ev and re.search('evolve',p_.get('description',''),re.I)
+                for x in (ev[0] if evo else []):
+                    o_=avail(x)[0] or [];drop|=set(o_)
+                    for g_ in o_:
+                        T_=g_.split('|');own=[z for z in T_ if z[0]=='u' or z[0]=='c' and z[2:]==SWC.get(_nk(x))]
+                        if own and len(own)<len(T_):
+                            ms=sold.get(x,[])+([] if (wkey(x) or x)==x else sold.get(wkey(x),[]))
+                            mg.append([0 if wico(x)[3].startswith('스킬') else 1,{'t':own,'b':[z for z in T_ if z not in own and any(z=='c:'+m and m in rwd_ or z=='s:'+mstage.get(m,'-') for m in ms)],'m':'🛒 상인 '+' · '.join(mchip(m) for m in dict.fromkeys(ms)) if ms else ''}])
+                        else:mg.append([0 if wico(x)[3].startswith('스킬') else 1,{'t':T_}])
+            mg.sort(key=lambda z:z[0])
+            oth=[{'t':z.split('|')} for z in NEED[i_][0] if z not in drop]
+            rw_=(cchip(p_['characterToUnlock']) if p_.get('characterToUnlock') else '')
+            if p_.get('stageToUnlock'):rw_='📜 '+esc(ko(f'stageLang/{{{p_["stageToUnlock"]}}}stageName','평면 바자회' if 'BAZAAR' in p_['stageToUnlock'] else p_['stageToUnlock']))
+            if p_.get('weaponToUnlock') and not rw_:rw_=wchip(p_['weaponToUnlock'])
+            it_j[i_]={'k':u_['Type'],'l':esc(_lab(i_,p_)),'r':rw_,'g':oth+[z[1] for z in mg]}
+        rw_c={p_.get('characterToUnlock') for p_ in P}
+        free={'s:'+c['startingStage']:1,**{'c:'+x:1 for x in a['CHARACTER_DATA'] if x not in rw_c}}
+        PREJ=f'<script type="application/json" class="advprej" data-w="{key}">'+json.dumps({'it':it_j,'by':by_,'free':free},ensure_ascii=False).replace('</','<\\/')+'</script>'
     MSEC={}   # 지도 아래 = 다음 맵 여는 해금만 (갈림길이면 여는 것 다 · 장 조건 없으면 바로 앞 장에)
     for n_,sk_ in enumerate(stages):
         for i,p_ in enumerate(P,1):
@@ -464,11 +509,17 @@ def page(key,slug,color,tyo):
         hi,ht=how(u,p.get('description','')+txt)
         pk=','.join(x for x in (ckey(p['characterToUnlock']) if p.get('characterToUnlock') else '',wico(p['weaponToUnlock'])[2] if p.get('weaponToUnlock') else '') if x)
         if cl or key in STORY:
-            t2=esc(txt)
+            t2=esc(txt);WPM=[]
+            _f0=u.get('foundWeaponType')   # 1/2 제이: #60 알루카드 창 = 무기 (이름 속 캐릭터 얼굴 X)
+            if _f0:
+                for w_ in [_f0]+list((REV.get(_f0) or REV.get(wkey(_f0) or _f0) or [[]])[0]):
+                    ic_,wn_,wk_,_=wico(w_)
+                    if wk_ and any(esc(cname(x_)) in esc(wn_) for x_ in a['CHARACTER_DATA']) and esc(wn_) in t2:t2=t2.replace(esc(wn_),f'\x03{len(WPM)}\x03',1);WPM.append(chip(wk_,ic_,wn_))
             for cc in sorted(a['CHARACTER_DATA'],key=lambda x:-len(cname(x))):
                 nm_=esc(cname(cc))
                 if nm_ and nm_ in t2:t2=t2.replace(nm_,'\x00'+cc+'\x00',1)
             t2=re.sub('\x00([^\x00]+)\x00',lambda m:cchip(m.group(1)),t2)
+            t2=re.sub('\x03(\\d+)\x03',lambda m:WPM[int(m.group(1))],t2)
             fw=u.get('foundWeaponType')
             if fw:   # 12/28 제이: 문장 속 이름 = 진화 전 무기 · 띄어쓰기 다름 · 게임 원문 다른 이름(칼) → 문장은 그대로 두고 아이콘 · 카드만 연결
                 cand=[fw]+[b for e in IT.get(wkey(fw),{}).get('ev',[]) if wkey(e[1])==wkey(fw) for b in e[0] if IT.get(wkey(b),{}).get('t','').startswith('스킬')]+[b for b in (REV.get(fw) or REV.get(wkey(fw)) or [[]])[0] if IT.get(wkey(b),{}).get('t','').startswith('스킬')]   # 12/28 DW_ 키 · '스킬 · 🦇 캐슬바니아'도
@@ -547,7 +598,7 @@ def page(key,slug,color,tyo):
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{'' if t in EARLY else u.get("requiredCharacter","")}" data-min="{'' if t in EARLY else u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-need="{" ".join(NEED[i][0])}"'+(' data-main="1"' if i in MAIN else '')+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
-                f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
+                f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<div class="advpre" data-p="{key}:{i}" hidden></div>' if key in CHARW else '')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-pk="{pk}"><input type="checkbox" data-k="{key}:{t}"> '
                 f'<span class="rt"{(" data-pop=" + chr(34) + pk + chr(34)) if pk else ""}><b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</span><span class="arw">🎁 {" · ".join(rw)}'
@@ -562,7 +613,7 @@ def page(key,slug,color,tyo):
             if q_['k']=='mer':MST.setdefault(q_['t'],[]).append((key,n,ko(f'stageLang/{{{sk}}}stageName',S[sk][0].get('stageName'))))
         st=S[sk][0];nm=ko(f'stageLang/{{{sk}}}stageName',st.get('stageName'));ds=ko(f'stageLang/{{{sk}}}description',st.get('description'))
         tip=ko(f'stageLang/{{{sk}}}tips');mp=MAPS.get(st.get('tilesetStageType',''))
-        tl=(st.get('mods') or {}).get('TimeLimit');tlm=int(tl)//60 if tl else 0
+        tl=(st.get('mods') or {}).get('TimeLimit') if sk not in NOTL else 0;tlm=int(tl)//60 if tl else 0
         cofc=next((p.get('characterToUnlock','') for p in P if p['adventureUnlockData'].get('foundCoffin') and rst(p)==sk),'')
         mph=mapbox(sk,st,nm,cofc)
         todo=[(i,P[i-1]) for i in sorted(MSEC.get(sk,[]))] if key in STORY else [(i,p) for i,p in enumerate(P,1) if rst(p)==sk]   # 1/1 제이: 이야기 모드 = 지도 아래엔 다음 맵 해금만 · 나머지 원정 일지
@@ -598,12 +649,12 @@ def page(key,slug,color,tyo):
     body=f'''title: 🧪 테스트 · {title} · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a></div>
-<div class="advbook{" story" if key in STORY else ""}" style="--adv:{color}">
+<div class="advbook{" story" if key in STORY else ""}" data-adv="{key}" style="--adv:{color}">
 <header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small>{'<div class="advep">EPISODE <span>1</span></div>' if key in STORY else ''}<h1>{esc(title)}</h1>{oy}
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>{"" if key in STORY else "주인공 · "}<b>{esc(cname(sc))}</b></span></div>
 <p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
 {'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
-<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}" data-end="{esc(ENDTXT.get(key,''))}"{f' data-endbg="/assets/vs/adv/story/END_{key}.svg"' if (R/f'assets/vs/adv/story/END_{key}.svg').exists() else ''}{' data-hide1="1"' if key in HIDE1 else ''}><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2>{PICK}<div class="advrl"></div>
+<section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}" data-end="{esc(ENDTXT.get(key,''))}"{f' data-endbg="/assets/vs/adv/story/END_{key}.svg"' if (R/f'assets/vs/adv/story/END_{key}.svg').exists() else ''}{' data-hide1="1"' if key in HIDE1 else ''}><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2>{PICK}{PREJ}<div class="advrl"></div>
 <p class="advlg">🗺️ 맵에 있음 · 🟪 아르카나 상자 · 🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<p class="advlg advnt">💡 게임 알림 중 <b>「어드벤처 진행 상황입니다!」</b>만 체크합니다 · 「신규 업적!」은 클래식 해금입니다</p>' if key in STORY else ''}{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
 <details class="advcast advparty"><summary>{(f'🛡️ 원정대 <span class="advcnt">1 / {len(a["CHARACTER_DATA"])}</span>') if key in STORY else (f'🧛 등장인물 {len(a["CHARACTER_DATA"])}명')}</summary><div class="advcl">{chars}</div></details>{pasv}{mh}
 {"".join(ch_html)}
@@ -612,6 +663,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <p class="advstory">모든 해금을 마치면 이야기가 끝납니다.</p>
 <p>🎁 기본 게임 금화 <b>{c["completionCoinReward"]:,}</b>{(" · 스킨 <b>"+esc(skin)+"</b> ("+esc(ko(f"skinLang/{{{sk0}}}description"))+")") if sk0 else ""}</p></section>
 </div>
+<script src="{imv("/assets/advchk.js")}"></script>
 <script src="{imv("/assets/adv.js")}"></script>
 '''
     (R/'_src/vs/test').mkdir(parents=True,exist_ok=True);(R/f'_src/vs/test/{slug}.html').write_text(body,encoding='utf-8')
@@ -629,7 +681,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
     if rest_u:ug.append('<div class="sec"><h3>🎯 언제든 <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rest_u)+'</div>')
     hdr=(f'<div class="awh" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><div><h2>{esc(title)}</h2>{oy}'
          f'<p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,} · <a href="/vs/test/{slug}.html">📖 이야기로 보기</a></p></div><b class="awc"></b></div>')
-    UNL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}" data-adv="{key}">{hdr}{"".join(ug)}</section>'))
+    UNL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color};--adv:{color}" data-adv="{key}">{hdr}{PREJ}<button type="button" class="advupd aupd">🔄 갱신</button>{"".join(ug)}</section>'))
     how_={}
     for i,p in enumerate(P,1):
         if p.get('characterToUnlock'):how_.setdefault(p['characterToUnlock'],[]).append((i,p))
@@ -667,7 +719,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
     for n_,sk in enumerate(stages,1):
         st_=S[sk][0];nm_=ko(f'stageLang/{{{sk}}}stageName',st_.get('stageName'))
         cofc_=next((p.get('characterToUnlock','') for p in P if p['adventureUnlockData'].get('foundCoffin') and rst(p)==sk),'')
-        tl_=(st_.get('mods') or {}).get('TimeLimit')
+        tl_=(st_.get('mods') or {}).get('TimeLimit') if sk not in NOTL else 0
         mps.append(f'<div class="sec amap"><h3>{esc(slabel(st_))} · {esc(nm_)}{(" · ⏱️ "+str(int(tl_)//60)+"분") if tl_ else ""}</h3>{mapbox(sk,st_,nm_,cofc_)}</div>')
     MAPP.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(mps)}</section>'))
     COL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}">{hdr}{"".join(cs)}</section>'))
@@ -742,12 +794,14 @@ def cp(ic,h1,sub,L):return f'<div class="cp" data-tk="adv"><div class="cphead"><
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 해금 224개.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 해금</div>
 {cp("🔓","어드벤처 해금","9개 어드벤처 · 해금 224개 · 체크는 📖 이야기 페이지와 같이 저장됩니다. 줄을 누르면 보상 · 방법이 펼쳐집니다.",UNL)}
+<script src="{imv('/assets/advchk.js')}"></script>
 <script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 (R/'_src/vs/test/adv-chars.html').write_text(f'''title: 🧪 테스트 · 어드벤처 캐릭터
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 캐릭터와 합류 조건.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 캐릭터</div>
 {cp("🧛","어드벤처 캐릭터","어드벤처마다 따로 모으는 캐릭터와 합류 조건 · 🛒 상인으로 나오는 캐릭터는 파는 물건까지.",CHR)}
+<script src="{imv('/assets/advchk.js')}"></script>
 <script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 print('base pages ok')
@@ -756,6 +810,7 @@ print('base pages ok')
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처별 사용 가능 무기 · 상인 구매.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 컬렉션</div>
 {cp("📦","어드벤처 컬렉션","어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있습니다. 처음부터 · 해금 · 상인 · 판에서 찾기로 나눴습니다.",COL)}
+<script src="{imv('/assets/advchk.js')}"></script>
 <script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 
@@ -763,6 +818,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처별 사용 �
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 스테이지 지도.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 지도</div>
 {cp("🗺️","어드벤처 지도","어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었습니다. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).",MAPP)}
+<script src="{imv('/assets/advchk.js')}"></script>
 <script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 # 12/30 제이: 메뉴 🧭 Adv = 이야기 · 해금 · 캐릭터 · 컬렉션 · 지도 (공개된 세계만 탭)
@@ -779,6 +835,7 @@ for fn,ic,h1,sub,L,ds in [('unlocks','🔓','어드벤처 해금','공개된 어
 desc: {ds}
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/adv/">🧭 어드벤처</a> › {h1[5:]}</div>
 {cp(ic,h1,sub,_pl(L))}
+<script src="{imv('/assets/advchk.js')}"></script>
 <script src="{imv('/assets/advbase.js')}"></script>
 '''),encoding='utf-8')
 

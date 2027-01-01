@@ -193,13 +193,13 @@
       lb.addEventListener('click',function(){showL=!showL;apply()})}
     // 게임처럼: 먼저 필요한 해금(캐릭터·스테이지·유물)이 체크돼야 줄이 보임 · need = "a|b;c" (|는 또는, ;는 그리고)
     function locked(r){var nd=r.dataset.need;if(!LOCK||!nd)return false;return nd.split(';').some(function(g){return !g.split('|').some(function(k){return S[k]})})}
-    function apply(){var n=0,nl=0;rows.forEach(function(r){var d=!!S[r.dataset.id];if(d)n++;r.classList.toggle('done',d);
+    function apply(soft){var n=0,nl=0;/* 1/2 제이: soft = 체크만 (저장 · 숫자) · 숨기기 · 정리는 🔄 갱신 */rows.forEach(function(r){var d=!!S[r.dataset.id];if(d)n++;r.classList.toggle('done',d);if(soft===true)return;
         var lk=locked(r)&&!d;if(lk)nl++;r.classList.toggle('lock',lk);
         var h=(fT&&r.dataset.type!==fT)||(fG&&r.dataset.grp&&r.dataset.grp!==fG)||(fS&&r.dataset.scope!==fS)||(only&&d)||(lk&&!showL);r.classList.toggle('hide',h)});
       [].forEach.call(list.querySelectorAll('.sec'),function(sec){var a=0,b=0;[].forEach.call(sec.querySelectorAll('.ul'),function(r){if(!r.classList.contains('lock'))b++;if(r.classList.contains('done'))a++});
         var sc=sec.querySelector('.sc');if(sc)sc.textContent=a+' / '+b});cpCount();
-      try{document.dispatchEvent(new CustomEvent('llchk',{detail:'list'}))}catch(e){}
-      if(lb){lb.style.display=nl?'':'none';lb.textContent=showL?'🔓 숨은 해금 다시 접기':'🔒 아직 숨은 해금 '+nl+'개 · 게임처럼 먼저 필요한 해금을 체크하면 나타나요 (눌러서 미리 보기)'}
+      try{document.dispatchEvent(new CustomEvent('llchk',{detail:soft===true?'mark':'list'}))}catch(e){}
+      if(lb&&soft!==true){lb.style.display=nl?'':'none';lb.textContent=showL?'🔓 숨은 해금 다시 접기':'🔒 아직 숨은 해금 '+nl+'개 · 게임처럼 먼저 필요한 해금을 체크하면 나타나요 (눌러서 미리 보기)'}
       var pt=document.getElementById('ptxt'),pb=document.getElementById('pbar');window.LLALL=n+' / '+rows.length;
       if(pb&&pb.closest('.cp')){var cc=document.querySelector('.cp .cpc');if(cc){cc.classList.add('all');cc.textContent='전체 '+window.LLALL}}
       else{if(pt)pt.textContent=n+' / '+rows.length;if(pb)pb.style.width=(n/rows.length*100)+'%'}
@@ -207,7 +207,10 @@
       if(y)y.classList.toggle('show',rows.length>0&&n===rows.length)}
     rows.forEach(function(r){var c=r.querySelector('summary input');c.checked=!!S[r.dataset.id];
       c.addEventListener('click',function(e){e.stopPropagation()});
-      c.addEventListener('change',function(){if(c.checked&&window.LLBUY)LLBUY.ask(r.dataset.id,c);if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply()})});
+      c.addEventListener('change',function(){if(c.checked&&window.LLBUY)LLBUY.ask(r.dataset.id,c);try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}/* 1/2 창 여러 개: 최신 목록 다시 읽고 이 줄만 */if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply(true)})});
+    function reread(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]})}
+    addEventListener('storage',function(e){if(e.key===KEY){reread();apply(true)}});
+    [].forEach.call(document.querySelectorAll('.onlyLeft, #onlyLeft'),function(o){var l=o.closest('label');if(!l)return;var b=document.createElement('button');b.type='button';b.className='ulref';b.textContent='🔄 갱신';b.title='체크한 것 정리 · 다시 계산';l.after(b);b.addEventListener('click',function(e){e.stopPropagation();/* 거르기 칩으로 잡히지 않게 */reread();apply()})});
     function bar(id,attr,set){var b=document.getElementById(id);if(!b)return;b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
       [].forEach.call(b.querySelectorAll('button'),function(x){x.classList.toggle('on',x===t)});set(t.dataset[attr]);apply()})}
     bar('fType','f',function(v){fT=v});bar('fGrp','g',function(v){fG=v;[].forEach.call(list.querySelectorAll('.secblk'),function(x){x.style.display=(!v||v==='secret')?'':'none'});[].forEach.call(list.querySelectorAll('.lhd:not(.sh)'),function(x){x.classList.toggle('gh',v==='main'||v==='secret')});var sp=list.querySelector('.secblk details.spells');if(sp&&v==='secret')sp.open=true});bar('fScope','s',function(v){fS=v});
@@ -216,7 +219,7 @@
     document.addEventListener('click',function(e){var b=e.target.closest('.fgx button');if(!b)return;[].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});var sc=b.closest('.sec');if(sc)sc.setAttribute('data-gx',b.dataset.gx||'')});   // 12/9 🤫 비밀 칩
     apply();
     document.addEventListener('llchk',function(e){if(e.detail!=='bar'&&e.detail!=='save'&&e.detail!=='reco2')return;/* 12/22 제이: 추천 창 체크 → 목록에도 바로 */try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}
-      rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]});window.__r2q=e.detail==='reco2';try{apply()}finally{window.__r2q=false}});
+      rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]});window.__r2q=e.detail==='reco2';try{apply(e.detail==='reco2')}finally{window.__r2q=false}});
     // 🧭 추천 순서 ↔ 📜 게임 순서 (본편 줄만 · 번호는 게임 순서 그대로)
     // 정렬: 🎮 게임 순서(기본) / 🧭 추천 순서 · 칸마다 추천 스위치 바로 아래 (11/27 럭키)
     var om='game';try{om=localStorage.getItem('ll_order')||'game'}catch(e){}
@@ -341,7 +344,8 @@
       // 창 밖을 누르거나 ESC → 접기
       document.addEventListener('click',function(e){if(!e.target.isConnected)return;if(mode==='open'&&!bar.contains(e.target)&&!e.target.closest('#popbox')){setMode('min')}});
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mode==='open'){setMode('min')}});
-      document.addEventListener('llchk',function(e){if(window.__r2q)return;/* 12/22 제이: 추천 창에서 체크 → 목록만 바뀌고 추천 창은 그대로 (🔄 눌러야 다시 계산) */if(mode==='open'&&(e.detail==='list'||e.detail==='save'||e.detail==='grp'))draw()});   // 범위·세이브·목록 바뀌면 새로 계산
+      document.addEventListener('llchk',function(e){if(e.detail==='mark'&&mode==='open'&&!window.__r2q){var S1={};try{S1=JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(x){}[].forEach.call(bar.querySelectorAll('.rq'),function(t){if(!t.dataset.q)return;t.checked=t.dataset.q.split(',').every(function(q){return S1[q]});var li=t.closest('li');if(li)li.classList.toggle('done',t.checked)})}   /* 1/2 목록 체크 → 추천 창엔 ✅ 표시만 */
+        if(window.__r2q)return;/* 12/22 제이: 추천 창에서 체크 → 목록만 바뀌고 추천 창은 그대로 (🔄 눌러야 다시 계산) */if(mode==='open'&&(e.detail==='list'||e.detail==='save'||e.detail==='grp'))draw()});   // 범위·세이브·목록 바뀌면 새로 계산
       draw()};document.head.appendChild(rs2)}
   // 🔒 해금 표시 (11/26): ☑ 체크(모바일 OK) → 해금/미해금 · 💾 세이브 → 모음(금테)/아직(흐림) · 아무것도 없으면 전부 원래 색
   var LM=null,LMing=false;

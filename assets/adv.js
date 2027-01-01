@@ -1,10 +1,9 @@
 // 12/26 ADV 책 페이지: 체크 저장 · 🧭 이번 판 추천(묶음) · 공략만 보기
 (function(){
-var K='ll_adv_chk',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 var bk=document.querySelector('.advbook');if(!bk)return;var STORY=bk.classList.contains('story');
 var IN=[].slice.call(bk.querySelectorAll('input[data-k]'));
-IN.forEach(function(i){i.checked=!!S[i.dataset.k];i.closest('[data-n]').classList.toggle('done',i.checked);i.addEventListener('click',function(e){e.stopPropagation()});
- i.addEventListener('change',function(){if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];i.closest('[data-n]').classList.toggle('done',i.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(!STORY)reco()})});
+IN.forEach(function(i){i.addEventListener('click',function(e){e.stopPropagation()});
+ i.addEventListener('change',function(){ADVCHK.set(i.dataset.k,i.checked);if(!STORY)reco()})});ADVCHK.marks();   // 1/2 체크 = 저장만 (advchk.js) · 정리는 🔄 갱신
 var SEC={};[].forEach.call(bk.querySelectorAll('.advch[data-sk]'),function(s){SEC[s.dataset.sk]=s});
 function lab(li){return (li.querySelector('label')||li.querySelector('.rt')).innerHTML.replace(/<input[^>]*>/,'')}
 function lk(li){var s=li.closest('.advch'),k=li.querySelector('input').dataset.k;if(STORY)return li.outerHTML.replace(' data-n=',' data-jn=').replace('data-k=','data-rk=').replace(' open=""','');return '<li><a href="#'+(s&&s.id||'')+'">'+lab(li)+'</a></li>'}
@@ -86,11 +85,12 @@ function pick(D,L,jl,ch,has){
  if(cur){
   h+='<div class="advpk"><small>👤 누구로 할까요 <i>'+(cs.some(function(c){return star[c.c]})?'⭐ = 다음 에피 열기 좋음 · ':'')+'🎁 = 패시브 보상</i></small><div class="advpks">'+cs.map(function(c){return '<button type="button" class="advpb'+(c===cur?' on':'')+'" data-pk="'+c.c+'">'+(star[c.c]?'<u>⭐</u>':'')+'<img src="'+c.i+'" alt=""><b>'+c.s+'</b>'+(c.g&&left(c.sv)?'<em>🎁<img src="'+c.g[0]+'" alt="'+c.g[1]+'" title="'+c.g[1]+'"></em>':'')+'</button>'}).join('')+'</div></div>';
   h+='<div class="advg"><h3>🧛 '+cur.nm+' 판</h3>'+cur.n.filter(left).map(function(n){if(can(n))return lk(by[n]);
-   return '<p class="advlk">🔒 <b>#'+n+'</b> '+by[n].querySelector('.tt').innerHTML.replace(/<span class="tfix">.*$/,'')+(cur.p[n]&&cur.p[n].length?'<br><small>재료 먼저: '+cur.p[n].join(' · ')+'</small>':'<br><small>아직 그 에피가 안 열렸습니다</small>')+'</p>'}).join('')+'</div>'}
+   return '<div class="advneed">'+lk(by[n])+'</div>'}).join('')+'</div>'}
  var w=jl.filter(function(li){return !own[li.dataset.n]}),cin={};
  if(w.length)h+='<div class="advg"><h3>🗺️ 이 판에서 같이</h3>'+w.map(lk).join('')+'</div>';
  var shown={};w.forEach(function(li){shown[li.dataset.n]=1});if(cur)cur.n.forEach(function(n){shown[n]=1});
- var cd=D.cd.filter(function(d){return left(d.n)&&!shown[d.n]&&d.need.every(has)});
+ var hasOwn={};D.ch.forEach(function(c){if(ch[c.c])c.n.forEach(function(n){hasOwn[n]=1})});   // 1/2 그 캐릭터가 합류했으면 사탕 칸엔 안 나옴 (#60)
+ var cd=D.cd.filter(function(d){return left(d.n)&&!shown[d.n]&&!hasOwn[d.n]&&d.need.every(has)});
  if(cd.length){var a=cd.slice(0,5),b=cd.slice(5),f=function(d){return lk(by[d.n])};
   h+='<details class="advg advcd"><summary>🍬 사탕 상자가 나오면 <small>'+cd.length+'개</small></summary><p class="advsm">본편에서 캐슬 스킬을 해금해 둔 경우에만 사탕 상자에 나옵니다. 안 나오면 그 캐릭터가 합류한 뒤에 하면 됩니다.</p>'+a.map(f).join('')+(b.length?'<details class="advcm"><summary>➕ 더보기 '+b.length+'개</summary>'+b.map(f).join('')+'</details>':'')+'</details>'}
  Object.keys(D.on).forEach(function(n){if(by[n]&&left(n)&&ch[D.on[n]])by[n].style.display='none'});   // 그 캐릭터가 아니면 절대 안 되는 것 = 그 캐릭터 판에만 (중복 X · 합류 전이면 지도 아래에 보임)
@@ -108,6 +108,11 @@ function reco(){
   if(last)typeOnce(last);
   Object.keys(SEC).forEach(function(k){var sc=SEC[k],past=!!st[k]&&sc!==last;sc.classList.toggle('past',past);if(!past)sc.classList.remove('open');
    var left=[].filter.call(sc.querySelectorAll('[data-n] input[data-k]'),function(i){return !i.checked}).length,fr=sc.querySelector('.advfold .fr');if(fr)fr.textContent=left?' · 남은 '+left:''});
+  [].forEach.call(bk.querySelectorAll('.advgap'),function(x){x.remove()});   // 1/2 제이: 뒤 에피만 체크 → 가운데 에피가 사라져 보이던 것
+  if(ADVCHK.pre(bk.dataset.adv||''))Object.keys(SEC).forEach(function(k,i,A){if(st[k]||!A.slice(i+1).some(function(x){return st[x]}))return;
+   var o=L.filter(function(li){return li.dataset.us==k})[0];if(!o)return;var g=document.createElement('button');g.type='button';g.className='advgap';
+   g.innerHTML='📖 EPISODE '+(i+1)+' · '+SEC[k].dataset.nm+'<small>게임에서 이미 열려 있으면 누르세요</small>';
+   g.addEventListener('click',function(){ADVCHK.set(o.querySelector('input').dataset.k,true);reco()});SEC[k].before(g)});
   var ks=Object.keys(SEC),ep=bk.querySelector('.advep span');if(ep&&last)ep.textContent=ks.indexOf(last.dataset.sk)+1;
   var mem=[].slice.call(bk.querySelectorAll('.advparty .advc')),got=0;
   mem.forEach(function(m){var on=!!ch[m.dataset.c],b=m.querySelector('b');if(!m.dataset.nm)m.dataset.nm=b.textContent;if(!m.dataset.pk)m.dataset.pk=m.dataset.pop||'';
@@ -116,7 +121,7 @@ function reco(){
  if(L.length&&L.every(function(li){return li.querySelector('input').checked})){   // 12/29 제이: 완주 → 엔딩 글 → 완주 카드 → 축하
   bx.querySelector('.advrl').innerHTML='<p>🏆 다 끝났습니다!</p>'+(bx.dataset.end?'<button type="button" class="advendb">📖 엔딩 다시 보기</button>':'');
   var eb=bx.querySelector('.advendb');if(eb)eb.addEventListener('click',function(){ending(bx)});
-  var EK='ll_adv_end_'+(bk.dataset.adv||location.pathname);if(bx.dataset.end&&(ENDGO||!localStorage.getItem(EK))){ENDGO=0;try{localStorage.setItem(EK,1)}catch(e){}ending(bx)}
+  var EK='ll_adv_end_'+location.pathname;if(bx.dataset.end&&(ENDGO||!localStorage.getItem(EK))){ENDGO=0;try{localStorage.setItem(EK,1)}catch(e){}ending(bx)}
   return}
  if(!ok.length){bx.querySelector('.advrl').innerHTML='<p>🏆 다 끝났습니다!</p>';return}
  var c0=bx.dataset.c0,free=function(li){var d=li.dataset;return !d.st&&(!d.ch||(d.ch==c0&&!d.min))};
@@ -132,7 +137,7 @@ function reco(){
   bx.querySelector('.advrl').innerHTML=PK?pick(JSON.parse(PK.textContent),L,jl,ch,has):(jl.length?'<div>'+jl.map(lk).join('')+'</div>':'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>')
    +(rx.length?'<div class="advx"><small>🎲 열외 · 랜덤 이벤트 나오면 해금 가능</small>'+rx.map(function(li){return lk(li).replace('<span class="k">','<span class="advxr">🎲 '+li.dataset.rnd+'</span><span class="k">')}).join('')+'</div>':'');
   [].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]'),row=r.closest('details');r.checked=o.checked;row.classList.toggle('done',r.checked);row.classList.remove('lock','now');
-   r.addEventListener('click',function(e){e.stopPropagation()});r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));row.classList.toggle('done',r.checked)})});return}
+   r.addEventListener('click',function(e){e.stopPropagation()});r.addEventListener('change',function(){ADVCHK.set(r.dataset.rk,r.checked)})});ADVCHK.fill();return}
  var order=Object.keys(SEC).filter(function(k){return bySt[k]}),h='';
  if(order.length){var k0=order[0];
   h+='<div class="advb main"><b>⭐ 이번 판 · 📜 '+SEC[k0].dataset.nm+'</b><ul>'+bySt[k0].map(lk).join('')+'</ul>'
@@ -149,9 +154,8 @@ var t=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*\S*\s*/,'');
  if(STORY)[].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]');r.checked=o.checked;
   r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));r.closest('[data-n],[data-jn],li').classList.toggle('done',r.checked)})})}
 reco();
-document.addEventListener('llchk',function(e){if(e.detail!=='save')return;try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(x){}   // 1/1 세이브 로드 → 바로 반영
- IN.forEach(function(i){i.checked=!!S[i.dataset.k];i.closest('[data-n]').classList.toggle('done',i.checked)});reco()});
+document.addEventListener('llchk',function(e){if(e.detail!=='save')return;ADVCHK.marks();reco()});   // 1/1 세이브 로드 → 바로 반영
 [].forEach.call(bk.querySelectorAll('.advfold'),function(b){b.addEventListener('click',function(){b.closest('.advch').classList.toggle('open')})});
-var ub=bk.querySelector('.advupd');if(ub)ub.addEventListener('click',function(){reco();var bx=bk.querySelector('.advreco');if(bx)bx.scrollIntoView({behavior:'smooth',block:'start'})});
+var ub=bk.querySelector('.advupd');if(ub)ub.addEventListener('click',function(){ADVCHK.marks();reco();var bx=bk.querySelector('.advreco');if(bx)bx.scrollIntoView({behavior:'smooth',block:'start'})});
 var b=bk.querySelector('.advmode');if(b)b.addEventListener('click',function(){var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'});
 })();
