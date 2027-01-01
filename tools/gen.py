@@ -410,10 +410,12 @@ for _k,_t in {'cv-TP_Maria_unlock':'💡 무한 모드를 끄고 샤노아 · �
               'cv-TP_Richter_EvoBeasts':'💡 아이언 실드 + 파마산 보호구 → 수호 방패 · 리히터가 해금되면 다음은 <a href="#cv-TP_Relic_BlackDisk">27 데스 결투</a>',
               'cv-TP_Selector_FamiliarForge':'💡 블랙 디스크 전: 헥터로 레벨 10 (고유 능력 = 10레벨마다 사역마)'}.items():DTIP.setdefault(_k,[]).append(_t)
 _LT='🎁 촛대 · 화로 같은 <b>빛나는 물건</b>을 부수면 가끔 나옴 · 🍀 <b>행운</b>이 높을수록 잘 나옴 · 여러 판 합쳐서'
-# 1/2 06:31 제이: 작전 총기 소모품 = 하늘을 지나가는 비행선을 잡으면 떨어짐 (원본 FB_CAPSULE_EVENT · 갈루가 14번 · 하이웨이 1분마다) · 맵 파일의 자리는 판마다 바뀌어서 지도에 안 찍음 (11/18 게임 확인)
-_LTG='🛸 하늘로 <b>비행선</b>이 지나감 → 잡으면 소모품이 떨어짐 · <b>넓게 때리는 무기</b>가 좋음'
+# 1/2 06:31 제이: 작전 총기 소모품 = 하늘을 지나가는 캡슐을 잡으면 떨어짐 (원본 FB_CAPSULE_EVENT · 갈루가 14번 · 하이웨이 1분마다) · 맵 파일의 자리는 판마다 바뀌어서 지도에 안 찍음 (11/18 게임 확인)
+items['FB_CAPSULE']={'n':'캡슐','t':'하늘을 나는 물건 · 🔫 작전 총기','d':'하늘을 날아다님 · 맞히면 장벽 · 래피드파이어 · 수류탄 같은 소모품이 떨어짐 · 넓게 때리는 무기가 좋음','i':'/assets/vs/dlc/og/fb_capsule.png','g':'og'}   # 1/2 제이 스샷 · 그림 = resources.assets -04-fb_capsule1
+_LTG='<span class="pop" data-pop="FB_CAPSULE"><img class="ic" src="/assets/vs/dlc/og/fb_capsule.png" alt=""><b>캡슐</b></span>이 하늘을 날아다님 → 맞히면 소모품이 떨어짐 · <b>넓게 때리는 무기</b>가 좋음'
 _LTG2='🛣️ <b>빡빡한 하이웨이</b>는 1분마다 지나감 (네오 갈루가는 띄엄띄엄) · 바닥에도 가끔 있는데 자리는 판마다 바뀜 · 여러 판 합쳐서'
-for _k in ['cv-TP_Sonia_HeartRefresh','cv-TP_Hector_KarmaCoins','cv-TP_Charlotte_Mirrors']:DTIP.setdefault(_k,[]).append(_LT)
+for _k,_g in [('cv-TP_Sonia_HeartRefresh','TP_RELIC_TELEPORT1'),('cv-TP_Hector_KarmaCoins','TP_RELIC_TELEPORT2'),('cv-TP_Charlotte_Mirrors','TP_RELIC_TELEPORT3')]:
+    DTIP.setdefault(_k,[]).extend([f'🚪 <span class="pop" data-pop="{_g}"><img class="ic" src="{items[_g]["i"]}" alt=""><b>{items[_g]["n"]}</b></span>를 열면 그때부터 나옴',_LT])   # 원본 유물 설명
 for _k in ['og-FB_17_Find__Barrier','og-FB_20_Find__Rapid','og-FB_23_Find__Grenade']:DTIP.setdefault(_k,[]).extend([_LTG,_LTG2])
 DTIP['og-FB_17_Find__Barrier'].append('✏️ 게임 글에는 7개로 나오지만 실제로는 <b>14개</b>를 모아야 열림')
 DTIP['og-FB_20_Find__Rapid'].append('✏️ 게임 글에는 14개로 나오지만 실제로는 <b>21개</b>를 모아야 열림')
