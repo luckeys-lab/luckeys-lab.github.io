@@ -481,7 +481,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     function J(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
     function rows(){var c=document.querySelector('.cpt.on');if(!c)return [];var g=c.querySelector('#fGrp button.on,.fgx button.on,.agx button.on'),f=g?(g.dataset.g||g.dataset.gx||g.dataset.ag||''):'',nw=document.body.classList.contains('shownew');
       return [].filter.call(c.querySelectorAll('details.ul'),function(r){var sec=r.dataset.grp==='secret';if(r.classList.contains('qhide')||(nw&&!r.classList.contains('isnew')))return false;
-        if(!f)return true;if(ADV)return !!r.dataset.main;return f==='secret'||f==='s'?sec:f==='1'?!sec:r.dataset.grp===f})}
+        if(!f)return true;if(ADV)return !!r.dataset.main;if(f==='k'||f==='m')return r.dataset.type===(f==='k'?'주문':'모드');return f==='secret'||f==='s'?sec:f==='1'?!sec:r.dataset.grp===f})}
     function key(r){return ADV?(r.querySelector('input[data-k]')||{dataset:{}}).dataset.k:r.dataset.id}
     function save(S){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(ADV&&window.ADVCHK)ADVCHK.marks();document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}
     bt.addEventListener('click',function(){var o=document.createElement('div');o.className='gdov';var tb=document.querySelector('.cpt-b.on'),R=rows(),nm=tb?(tb.querySelector('i')||{}).textContent+' '+tb.querySelector('b').textContent:'';

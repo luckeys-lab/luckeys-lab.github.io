@@ -161,3 +161,24 @@ try{if(!c)c=q(localStorage.getItem('ll_tab'+(P.dataset.tk||'')))}catch(e){}if(!c
 var b=P.querySelector('.cpt-b[data-tab="'+k+'"]'),n=P.querySelector('.cpn');if(b){b.classList.add('on');P.style.setProperty('--tc',b.style.getPropertyValue('--tc'));var s=b.parentNode;if(s.scrollWidth>s.clientWidth)s.scrollLeft=b.offsetLeft-s.clientWidth/2+b.offsetWidth/2}if(n)n.textContent='· '+c.dataset.lb;
 try{var z=(sessionStorage.getItem('ll_sw')||'').split('|');if(z[1]&&Date.now()-z[1]<15000)scrollTo(0,+z[0])}catch(e){}})()</script><i id="pgend"></i>
 """
+
+# ── 1/2 08:27 제이 ㄱㄱ: 🔑 비밀 주문 = 해금 페이지와 같은 틀 · 왼쪽 탭 (보고 정하는 중 → 시험 /vs/test/spells.html)
+SPFIX={'s-StarPupil':'엘리노어 유지론 스킨 2개 해금','s-HardCorpsHighSpeed':'스테이지 빡빡한 하이웨이 · 하이퍼 빡빡한 하이웨이 해금','s-differenttypeofstake':'유물 조커 디스크 · 스테이지 안테 챔버 해금','s-MidaDelTu':'하이퍼 붉은 달 장원 해금','s-LiEControSole':'유물 붉은 달 장원 지도 해금'}
+def spells(t):
+    B=_bans();u=(R/'_src/vs/unlocks.html').read_text(encoding='utf-8');nav=re.search(r'<nav class="cpside".*?</nav>',u,re.S).group(0)
+    nav=re.sub(r'<a class="cpt-b cpt-x".*?</a>','<a class="cpt-b cpt-x" href="/vs/unlocks.html" style="--tc:#E8B23C"><i>🔓</i><b>해금으로</b><small class="cn"></small></a>',nav,flags=re.S);nav=re.sub(r'<em class="tst".*?</em>','',nav,flags=re.S)
+    TC=dict(re.findall(r'data-tab="(\w+)" style="--tc:([^"]+)"',nav));LB=dict(re.findall(r'id="t-(\w+)" data-tab="\w+" data-lb="([^"]*)"',u));S={k:b for k,b in re.findall(r'<section class="sec" id="sp-(\w+)">(.*?)</section>',t,re.S)}
+    for i,n in SPFIX.items():
+        for k in S:S[k]=re.sub(r'(data-id="%s".*?<span class="tt">).*?(</span><span class="k">)'%i,lambda m:m.group(1)+n+m.group(2),S[k],count=1,flags=re.S);S[k]=re.sub(r'(data-id="%s".*?)<p class="rw">.*?</p>'%i,lambda m:m.group(1)+'<p class="rw">🎁 보상 → '+n.replace(' 해금','')+'</p>' if 'data-id="' not in m.group(1)[9:] else m.group(0),S[k],count=1,flags=re.S)
+    o=''
+    for k in TC:
+        b=re.sub(r'^<h2>.*?</h2><input class="lfind"[^>]*>','',S[k],flags=re.S);a,m=b.count('data-type="주문"'),b.count('data-type="모드"')
+        o+=(f'<div class="sec cpt" id="t-{k}" data-tab="{k}" data-lb="{LB[k]}" style="--tc:{TC[k]}">'+bnr(B.get(k,BASEBAN),LB[k],f'<a class="bnb" href="/vs/unlocks.html#{k}">🔓 해금</a>')+f'<i id="sp-{k}"></i>'
+          +'<div class="lctl"><input class="lfind" type="search" placeholder="🔍 이름·주문으로 찾기" autocomplete="off"></div><div class="frow"><div class="fbar fgx"><button type="button" class="on" data-gx="">전체</button>'
+          +f'<button type="button" data-gx="k">🔑 해금 주문 {a}</button>'+(f'<button type="button" data-gx="m">🎛️ 모드 {m}</button>' if m else '')+'</div>'+ONLY('onlyLeft')+'</div>'+b+'</div>')
+    return ('<div class="crumb"><a href="/">홈</a> › '+VS+' › <a href="/vs/unlocks.html">해금</a> › 비밀 주문</div>\n<div class="cp"><div class="cphead"><span class="cpi">🔑</span><h1><span class="sd">Classic</span> 비밀 주문</h1><span class="cpn"></span></div>\n<p class="sub cpsub">⚠️ 스포일러 · 제목을 클릭하면 주문이 나옵니다</p>\n<div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>\n<div class="cpw">'+nav+'<div class="cpbody" id="ulist" data-group="secret">'+o+'</div></div></div>\n<p class="note">🔑 주문 쓰는 곳: 게임 첫 화면 → 비밀 메뉴 → 주문 칸</p>\n')
+def spells_page(head_frame,foot):
+    t=(R/'_src/vs/secret/spells.html').read_text(encoding='utf-8');t=t[t.index('<div class="crumb">'):];x=spells(t)
+    x=x.replace(VS+' ›',VS+' › <a href="/vs/unlocks.html">🏰 Classic</a> ›',1).replace(VS,VSN,1)
+    sw=f'<nav class="sdsw" aria-label="Classic · Adventure 바꾸기"><b>🏰 Classic</b><a href="/vs/adv/unlocks.html">⚔️ {AF}</a></nav>'
+    return TPROW(True)+re.sub(r'<div class="crumb">.*?</div>',lambda m:'<div class="crl">'+m.group(0)+sw+'</div>',x,count=1,flags=re.S)+EARLY
