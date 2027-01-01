@@ -409,15 +409,12 @@ def dgal(k):
 for _k,_t in {'cv-TP_Maria_unlock':'💡 무한 모드를 끄고 샤노아 · 쥬스트로 각각 30분 (사신에게 죽으면 완료)',
               'cv-TP_Richter_EvoBeasts':'💡 아이언 실드 + 파마산 보호구 → 수호 방패 · 리히터가 해금되면 다음은 <a href="#cv-TP_Relic_BlackDisk">27 데스 결투</a>',
               'cv-TP_Selector_FamiliarForge':'💡 블랙 디스크 전: 헥터로 레벨 10 (고유 능력 = 10레벨마다 사역마)'}.items():DTIP.setdefault(_k,[]).append(_t)
-_LT='🎁 맵 자리 말고도 촛대 · 화로 같은 <b>빛나는 물건</b>을 부수면 가끔 나옴 · 🍀 <b>행운</b>이 높을수록 잘 나옴 · 여러 판 합쳐서'
-for _k in ['cv-TP_Sonia_HeartRefresh','cv-TP_Hector_KarmaCoins','cv-TP_Charlotte_Mirrors','og-FB_17_Find__Barrier','og-FB_20_Find__Rapid','og-FB_23_Find__Grenade']:DTIP.setdefault(_k,[]).append(_LT)
-# 1/2 제이 DLC 최종 검수: 맵 원본에 자리가 있었음 (fb_galuga · tp_castledraculanew 번들) · 금색 = 바로 · 흐림 = 블랙 디스크 얻은 뒤
-_CPN=json.loads((D/'dlc/collect_pins.json').read_text(encoding='utf-8'))
-for _k,_w,_im,_mk,_mn,_lab in [('cv-TP_Sonia_HeartRefresh','TP_HEART_REFRESH','/assets/vs/cv/castle.jpg','m-castle','캐슬 전체 지도','하트 리프레시'),('cv-TP_Hector_KarmaCoins','TP_KARMA_COIN','/assets/vs/cv/castle.jpg','m-castle','캐슬 전체 지도','카르마 코인'),('cv-TP_Charlotte_Mirrors','TP_MIRROR_OF_TRUTH','/assets/vs/cv/castle.jpg','m-castle','캐슬 전체 지도','진실의 거울'),
-    ('og-FB_17_Find__Barrier','FB_BARRIER','/assets/vs/map/d/og1.png','m-fb_galuga','네오 갈루가','장벽'),('og-FB_20_Find__Rapid','FB_RAPIDFIRE','/assets/vs/map/d/og1.png','m-fb_galuga','네오 갈루가','래피드파이어'),('og-FB_23_Find__Grenade','FB_GRENADE','/assets/vs/map/d/og1.png','m-fb_galuga','네오 갈루가','수류탄')]:
-    _P0=_CPN[_w];_a=[x for x in _P0 if not x[2]];_b=[x for x in _P0 if x[2]]
-    DTIP[_k].insert(0,f'📍 맵 바닥에 <b>{len(_a)}개</b>'+(f' · 블랙 디스크를 얻으면 <b>{len(_b)}개</b> 더 (흐린 점)' if _b else '')+' · 여러 판 합쳐서'
-        +f'<a class="mmap mwide" href="/vs/map.html#{_mk}" title="지도"><img src="{_im}" alt="{_lab} 자리" loading="lazy">'+''.join(f'<span class="mp mdot{" mlate" if c else ""}" style="left:{x}%;top:{y}%"></span>' for x,y,c in _P0)+f'<i>📍 {_mn}</i></a>')
+_LT='🎁 촛대 · 화로 같은 <b>빛나는 물건</b>을 부수면 가끔 나옴 · 🍀 <b>행운</b>이 높을수록 잘 나옴 · 여러 판 합쳐서'
+# 1/2 06:31 제이: 작전 총기 소모품 = 하늘을 지나가는 비행선을 잡으면 떨어짐 (원본 FB_CAPSULE_EVENT · 갈루가 14번 · 하이웨이 1분마다) · 맵 파일의 자리는 판마다 바뀌어서 지도에 안 찍음 (11/18 게임 확인)
+_LTG='🛸 하늘로 <b>비행선</b>이 지나감 → 잡으면 소모품이 떨어짐 · <b>넓게 때리는 무기</b>가 좋음'
+_LTG2='🛣️ <b>빡빡한 하이웨이</b>는 1분마다 지나감 (네오 갈루가는 띄엄띄엄) · 바닥에도 가끔 있는데 자리는 판마다 바뀜 · 여러 판 합쳐서'
+for _k in ['cv-TP_Sonia_HeartRefresh','cv-TP_Hector_KarmaCoins','cv-TP_Charlotte_Mirrors']:DTIP.setdefault(_k,[]).append(_LT)
+for _k in ['og-FB_17_Find__Barrier','og-FB_20_Find__Rapid','og-FB_23_Find__Grenade']:DTIP.setdefault(_k,[]).extend([_LTG,_LTG2])
 DTIP['og-FB_17_Find__Barrier'].append('✏️ 게임 글에는 7개로 나오지만 실제로는 <b>14개</b>를 모아야 열림')
 DTIP['og-FB_20_Find__Rapid'].append('✏️ 게임 글에는 14개로 나오지만 실제로는 <b>21개</b>를 모아야 열림')
 DTIP.setdefault('ms-MOON13_Defeat6kWater',[]).append('📍 <b>11시 얼어붙은 호수</b>에 떼로 나옴 · 6시 늪에도 조금 · 여러 판 합쳐서')   # 11/11 제이 플레이 확인
