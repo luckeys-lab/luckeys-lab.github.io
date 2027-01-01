@@ -126,6 +126,7 @@ BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써�
 MISS=[]
 GRAPH={}
 EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시뇨라 로시 = 빨간 그림자 폭탄 이벤트 · 데이터 확인)
+KOK={'FB_SIMONDO'}   # 1/1 럭키 확인: 에피3에서 해금됨 → 🟡 뗌
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
 #  (세계, 번호): (원문 속 이름, 바른 이름, 아이콘 키 — 무기/아이템 키 or 'C:'캐릭터)
@@ -259,7 +260,7 @@ def page(key,slug,color,tyo):
         elif kt and not sk and KST.get(kt):
             wh=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if kt in (m.get('bosses') or [])] or EMIN(kt,s_)) for i_,s_ in enumerate(stages)]
             wh=[(n_,ms) for n_,ms in wh if ms]   # 12/30 제이: 장 안 정해진 처치 = 나오는 에피 · 분
-            G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 럭키 확인 필요)' if kt in KSTX else ''))
+            G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 럭키 확인 필요)' if kt in KSTX and kt not in KOK else ''))
         return G
     GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
@@ -332,7 +333,7 @@ def page(key,slug,color,tyo):
             else:add('',c='❓',why='❓ 관이 있는 장 못 찾음')
         kt=u.get('requiredEnemyKillType')
         if kt and not rst(p):
-            if KST.get(kt):add('s:'+KST[kt],c='🟡' if kt in KSTX else '✅',why='💀 '+EN.get(kt,kt)+' = '+ko(f'stageLang/{{{KST[kt]}}}stageName',KST[kt])+(' 🟡' if kt in KSTX else ''))
+            if KST.get(kt):add('s:'+KST[kt],c=('👀' if kt in KOK else '🟡') if kt in KSTX else '✅',why='💀 '+EN.get(kt,kt)+' = '+ko(f'stageLang/{{{KST[kt]}}}stageName',KST[kt])+(' 👀 럭키 확인' if kt in KOK else ' 🟡' if kt in KSTX else ''))
             else:add('',c='❓',why='❓ '+EN.get(kt,kt)+' 나오는 장 못 찾음')
         fw=u.get('foundWeaponType')
         if fw and not kt:
