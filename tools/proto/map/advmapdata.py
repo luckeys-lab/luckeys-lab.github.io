@@ -45,7 +45,7 @@ def pins(d,n,grp=None,bb=None):
         if n==3:
             l,t,r,b=bb;x=((o['x']-l)/(r-l)+1)/3*100;y=((o['y']-t)/(b-t)+1)/3*100
         else:x=o['x']/d['w']*100;y=o['y']/d['h']*100
-        out.append({'k':kd,'t':o['type'],'x':round(x,1),'y':round(y,1)})
+        out.append({'k':kd,'t':(o.get('props') or {}).get('cffCharacterType','') if kd=='cof' else o['type'],'x':round(x,1),'y':round(y,1)})
     return out
 for f in sorted(T.glob('ADV_*.json')):
     sk=f.stem;d=json.load(open(f));til=tiling(sk)
@@ -102,7 +102,7 @@ for sk in MULT:
         if xm or ym:x=(cx+fx(st)+xm)/N;y=(cy+fy(st)+ym)/N
         else:x=(cx+fx(o))/N;y=(cy+fy(o))/N
         if _ch(o)<1:continue   # 12/30 100%만
-        P.append({'k':kd,'t':o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
+        P.append({'k':kd,'t':o['props'].get('cffCharacterType','') if kd=='cof' else o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
     # 12/28 제이: 같은 장비가 여러 자리(클로버 4 · 시금치 4)면 하나만 → 나올 확률 제일 높은 자리(같으면 시작에서 가까운 쪽)
     best={}
     for q in P:
@@ -137,7 +137,7 @@ for sk in ONE:
     for o in d['objs']:
         kd=KEEP.get(o['name'])
         if o['go'].count('/')<3 or not kd or kd=='rel':continue
-        P.append({'k':kd,'t':o['type'],'x':round((o['x']-l)/(r-l)*100,1),'y':round((o['y']-t)/(b-t)*100,1)})
+        P.append({'k':kd,'t':(o.get('props') or {}).get('cffCharacterType','') if kd=='cof' else o['type'],'x':round((o['x']-l)/(r-l)*100,1),'y':round((o['y']-t)/(b-t)*100,1)})
     M[sk]={'img':f'/assets/vs/map/a/{out}','w':im.width,'h':im.height,'tile':False,'pins':P}
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/29 제이: 지역 보스 자리 💀 (블러드문 3장 = 가운데 제단 발판 밟으면 사르곤 소환 · 제이 확인) + 🌀 순간이동 자리

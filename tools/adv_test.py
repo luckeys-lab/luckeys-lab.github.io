@@ -57,7 +57,7 @@ def mapbox(sk,st,nm,cofc=''):
             if q['k']=='st':ps.append(pin('bst',x,y,'⭐','','시작'))
             elif q['k']=='arc':ps.append(pin('barc',x,y,'<img src="/assets/vs/adv/arcanachest.png" alt="">','','🃏 아르카나 상자 (열면 아르카나 고르기)'))
             elif q['k']=='cof':
-                c_=cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
+                c_=q.get('t') or cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
             elif q['k']=='mrc':ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))   # 12/27 제이: 사서 아이콘만
             elif q['k']=='boss':ps.append(pin('bboss',x,y,'💀',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 회색 제단 왼쪽의 작은 빨간 써클을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
             elif q['k']=='tel':ps.append(pin('btel',x,y,'🌀','','보스 순간이동 자리 · '+esc(EN.get(q['t'],q['t']))))
@@ -133,6 +133,7 @@ def page(key,slug,color,tyo):
         for q in m_['pins']:
             if q['k']=='it':LOC.setdefault(wkey(q['t']) or q['t'],[]).append(f'{n_}장 {nm_} · {dist(q,stq)}')
             if q['k']=='cof':LOC.setdefault('@cof:'+sk_,[]).append(dist(q,stq))
+            if q['k']=='cof' and q.get('t'):LOC.setdefault('@cofc:'+q['t'],[]).append(f'에피{n_} · '+dist(q,stq))   # 1/1 제이: 장 안 정해진 관 해금 → 관 캐릭터로 찾기
     BASEW={wkey(w) for w in a.get('WEAPON_DATA',[])}
     def mchip(m):return f'<span class="pop" data-pop="MER_{m}"><img class="ic" src="{cimg(m)}" alt="">{esc(cname(m))}</span>'
     def wchip(w):
@@ -181,6 +182,7 @@ def page(key,slug,color,tyo):
                     if x not in sold:continue   # 12/28 제이: 기본 무기 · 패시브라도 파는 상인 있으면 표시 (#8 빈 책)
                     G.append(wchip(x)+' 🛒 상인 '+' · '.join(mchip(m) for m in sold[x]))
         elif w:G+=where(w)
+        if u.get('foundCoffin') and not sk and LOC.get('@cofc:'+u['foundCoffin']):G.append('⚰️ 관 위치: '+LOC['@cofc:'+u['foundCoffin']][0]+' (🗺️ 지도)')
         if u.get('foundCoffin') and sk:
             lc=LOC.get('@cof:'+sk)
             if lc:G.append('⚰️ 관 위치: '+esc(lc[0])+' (🗺️ 지도)')
