@@ -532,7 +532,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <p class="advstory">모든 해금을 마치면 이야기가 끝납니다.</p>
 <p>🎁 기본 게임 금화 <b>{c["completionCoinReward"]:,}</b>{(" · 스킨 <b>"+esc(skin)+"</b> ("+esc(ko(f"skinLang/{{{sk0}}}description"))+")") if sk0 else ""}</p></section>
 </div>
-<script src="/assets/adv.js"></script>
+<script src="{imv("/assets/adv.js")}"></script>
 '''
     (R/'_src/vs/test').mkdir(parents=True,exist_ok=True);(R/f'_src/vs/test/{slug}.html').write_text(body,encoding='utf-8')
     if key in PUB:   # 12/29 제이: 지도 검증 끝난 세계만 공개 페이지 /vs/adv/ (테스트는 그대로 작업용)
