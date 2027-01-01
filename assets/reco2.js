@@ -81,7 +81,9 @@
         if(hint)x.hint=hint;pushIt(gcard(g),x)})});
     if(G.cv&&BR.dx&&BR.dx.cv&&!has('s-tp_clocktower')&&!(LS('ll_extra',{})||{cw:[]}).cw.some(function(k){return k==='TP_CLOCKTOWER_WEAPON'})){var cc=gcard('cv');cc.clk=1}   /* 12/15 제이: 시계탑 = 4종 합체 진화 하나 · 비밀 체크 또는 세이브에 시계탑 있으면 안 뜸 */   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
     // 3) 본편 누적
-    if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;var c=cards['any|base']||gcard('base');pushIt(c,{id:k,sc:3,tg:['🔁 여러 판']})});
+    var CUM=[],one={};   /* 1/2 제이: 누적 = 하다 보면 되는 것 → 맨 아래 접는 칸 · 컬렉션 N개는 바로 다음 것 하나만 */
+    if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;if(/^b-See\d+Items$/.test(k)){if(one.see)return;one.see=1}CUM.push({id:k,sc:3,tg:[]})});
+    corder.forEach(function(k){var c=cards[k],b=c.L.filter(function(x){return /^b-Banish\d+Items$/.test(x.id)}).sort(function(a,b){return RB[a.id].n-RB[b.id].n});if(b.length>1)c.L=c.L.filter(function(x){return b.indexOf(x)<1})});
     // 4) 🟣 비밀 (조건 되는 것만)
     if(BR.secs&&(G.base||G.extra))BR.secs.forEach(function(x0){if(has(x0.id)||!x0.need.every(function(g){return g.some(has)}))return;var s0=x0.st.filter(function(s){return stn[s]})[0];if(!s0)return;pushIt(card(s0,'📍 '+stn[s0],'base'),{id:x0.id,sec:1,t:x0.t,rw:x0.rw,tg:['🟣 비밀']})});
     var CHK={};BR.chars.forEach(function(c){CHK[c.c]=1});
@@ -104,22 +106,27 @@
       cs.forEach(function(c){c.L=c.L.filter(function(x){return !x.sec||x===keep})})});
     // 정렬 · 판 순서
     var L=corder.map(function(k){return cards[k]}).filter(function(c){return c.L.length||c.box||c.clk});
-    L.forEach(function(c){c.L.sort(function(a,b){return (cls(a)-cls(b))||(ord(a)-ord(b))});/* 12/24 제이: 레벨 줄은 짝인 진화 줄 바로 앞에 (생명 징후 Lv7 → 진화) */
+    /* 1/2 제이: 본편 = 다음 맵 여는 것 → 금방 되는 것(레벨 5 · 1분) → 캐릭터 보상 … 순 */
+    var opn=function(x){return /^b-/.test(x.id)&&/스테이지/.test(String((RB[x.id]||{}).rw||''))},quick=function(x){var q=BR.rows[x.id];return !!q&&/^b-/.test(x.id)&&!x.sec&&q.sc===1&&!q.w.length&&!q.it.length&&!q.ch.length&&!q.add},tier=function(x){return opn(x)?0:quick(x)?1:2};
+    L.forEach(function(c){c.L.sort(function(a,b){return (tier(a)-tier(b))||(tier(a)===1?(BR.rows[a.id].sec-BR.rows[b.id].sec)||(RB[a.id].n-RB[b.id].n):0)||(cls(a)-cls(b))||(ord(a)-ord(b))});
+      c.L.slice().forEach(function(x){if(!/^b-Get.*ToLevel/.test(x.id))return;var w=(BR.rows[x.id]||{w:[]}).w[0],y=c.L.filter(function(z){return /^b-Evolve/.test(z.id)&&BR.rows[z.id]&&BR.rows[z.id].w.indexOf(w)>=0})[0];if(!w||!y||c.L.indexOf(y)>c.L.indexOf(x))return;c.L.splice(c.L.indexOf(y),1);c.L.splice(c.L.indexOf(x)+1,0,y)});/* 레벨 → 진화 순서 *//* 12/24 제이: 레벨 줄은 짝인 진화 줄 바로 앞에 (생명 징후 Lv7 → 진화) */
       c.L.slice().forEach(function(x){if(!/ToLevel/i.test(x.id)||!RB[x.id])return;var g=x.id.split('-')[0],n=RB[x.id].n,y=c.L.filter(function(z){return z.id.split('-')[0]===g&&RB[z.id]&&RB[z.id].n===n+1&&/Evolve|Unite/.test(z.id)})[0];if(!y)return;
-        c.L.splice(c.L.indexOf(x),1);c.L.splice(c.L.indexOf(y),0,x)});c.nch=c.L.filter(function(x){return cls(x)===0}).length});
-    L.sort(function(a,b){return ((b.box||b.clk?1:0)-(a.box||a.clk?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
+        c.L.splice(c.L.indexOf(x),1);c.L.splice(c.L.indexOf(y),0,x)});c.nch=c.L.filter(function(x){return cls(x)===0||tier(x)<2}).length;c.op=c.L.some(opn)?1:0});
+    L.sort(function(a,b){return (b.op-a.op)||((b.box||b.clk?1:0)-(a.box||a.clk?1:0))||(b.nch-a.nch)||(b.L.length-a.L.length)});
     // 👤 추천 캐릭터
     var cnt={},mn={};L.forEach(function(c){c.L.forEach(function(x){var sn={},no=RB[x.id]?RB[x.id].n:999;(x.who||[]).forEach(function(w){w=cb(w);if(sn[w])return;sn[w]=1;cnt[w]=(cnt[w]||0)+1;mn[w]=Math.min(mn[w]==null?999:mn[w],no)})})});
     var chs=Object.keys(cnt).sort(function(a,b){return (mn[a]-mn[b])||(cnt[b]-cnt[a])})   /* 12/26 제이: 진행 순서 (그 캐릭터로 하는 줄 번호 빠른 순) · 끝판 캐릭터가 맨 앞에 안 오게 */.map(function(c){return {c:c,n:cnt[c],cn:(own[c]||{}).cn||c}});
-    return {L:L,chs:chs,own:own,nobuy:NOBUY}}
+    return {L:L,chs:chs,own:own,nobuy:NOBUY,cum:CUM}}
 
-  function infoLines(){var h='';if(R&&R.nobuy&&R.nobuy.length)h+='<p class="r2n">💰 해금됐지만 아직 안 산 캐릭터 '+R.nobuy.length+'명 · '+R.nobuy.map(function(c){return esc(c.cn)}).join(' · ')+' → 사고 💰 구입 체크하면 추천에 들어갑니다</p>';if(!(G.base||G.extra))return h;
+  function buyLine(){return R&&R.nobuy&&R.nobuy.length?'<p class="r2n">💰 해금됐지만 아직 안 산 캐릭터 '+R.nobuy.length+'명 · '+R.nobuy.map(function(c){return esc(c.cn)}).join(' · ')+' → 사고 💰 구입 체크하면 추천에 들어갑니다</p>':''}
+  /* 1/2 제이: 비밀 줄 = 지금 풀 수 있는 비밀일 때만 · 가리지 않고 이름으로 (누르면 그 줄로) */
+  function infoLines(){var h='';if(!(G.base||G.extra))return h;
     if(BR.bsec){var BS={},blk=0,need={};BR.bsec.forEach(function(k){BS[k]=1});
       var walk=function(k){if(need[k]||S[k]||!RB[k])return;need[k]=1;RB[k].need.forEach(function(g){if(!g.some(has)){var x=g.filter(function(y){return BS[y]})[0];if(x)walk(x)}})};
       Object.keys(BR.rows).forEach(function(k){if(BS[k]||!G[BR.rows[k].g]||S[k]||!RB[k])return;var un=RB[k].need.filter(function(g){return !g.some(has)});if(!un.length||!un.every(function(g){return g.some(function(y){return BS[y]})}))return;
         var sub=un.map(function(g){return g.filter(function(y){return BS[y]})[0]});if(!sub.every(function(x){return RB[x].need.every(function(g){return g.some(has)||g.some(function(y){return BS[y]})})}))return;blk++;sub.forEach(walk)});
       var nk=Object.keys(need).sort(function(a,b){return RB[a].n-RB[b].n});
-      if(blk&&nk.length)h+='<p class="r2n">🤫 비밀 '+nk.length+'개만 풀면 해금 '+blk+'개가 더 열립니다 · '+nk.map(function(k){return '<span class="spoil">#'+RB[k].n+' '+esc(RB[k].t)+'</span>'}).join(' → ')+'</p>'}
+      if(blk&&nk.length&&nk.some(needOK))h+='<p class="r2n">🤫 <b>먼저 풀 비밀 '+nk.length+'개</b> · 다 풀면 해금 '+blk+'개가 더 열립니다<br>'+nk.map(function(k){return '<a href="/vs/unlocks.html#'+k+'">#'+RB[k].n+' '+esc(RB[k].t)+'</a>'}).join(' → ')+'</p>'}
     return h}
   // 🔑 12/19 제이: 주문 줄은 맨 뒤로 (해금·비밀 먼저)
   function spellLine(){if(!(G.base||G.extra)||!S['b-FindForbiddenScroll']||!BR.spells)return '';var ns=BR.spells.filter(function(k){return !S[k]}).length;return ns?'<p class="r2n">🔑 주문만 넣으면 열리는 비밀 '+ns+'개 · <a href="/vs/secret/spells.html">주문 목록</a></p>':''}
@@ -164,7 +171,7 @@
       h+='<div class="r2ch">'+bt+(CHOPEN?'<div class="r2cl"><button type="button" class="r2c'+(sel?'':' on')+'" data-c="">📋 전체 보기'+(sel?'':' <em>✔</em>')+'</button>'+R.chs.map(function(c){var ci=cinfo(c),on=FOC===c.c;return '<button type="button" class="r2c'+(on?' on':'')+'" data-c="'+c.c+'">'+(ci.i?'<img src="'+ci.i+'" alt="">':'')+'<span>'+esc(ci.n)+'</span> <b>'+c.n+'</b>'+(on?' <em>✔</em>':'')+'</button>'}).join('')+'</div>':'')+'</div>'}
     if(FOC)h+=skinLine();
     h+=infoLines();
-    if(!R.L.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
+    if(!R.L.length&&!R.cum.length)h+='<p class="r2n">지금 체크 상태로는 추천할 해금이 없습니다 · 해금 페이지 각 탭 맨 위 🧭 스위치를 확인해 주세요</p>';
     R.L.forEach(function(c){var L=c.L.slice();if(FOC){L=L.filter(function(x){return !x.who||fm(x)});/* 12/13 제이: 다른 캐릭터 줄 숨김 */L.sort(function(a,b){var fa=fm(a)?0:1,fb=fm(b)?0:1;return fa-fb})}
       var nch=FOC?L.filter(function(x){return (fm(x))||cls(x)===0}).length:c.nch,cut=c.g==='ed'?SHOWN:Math.max(SHOWN,nch)/* 12/20 제이: 디오라마는 6줄까지 */,mk='more|'+c.key,mo=OPEN[mk]===1;
       var adds=L.filter(function(x){return x.add}),main=L.filter(function(x){return !x.add});
@@ -172,7 +179,8 @@
       if(main.length>cut)h+='<button type="button" class="r2more" data-o="'+esc(mk)+'">'+(mo?'➖ 접기':'➕ '+(main.length-cut)+'개 더보기')+'</button>'+(mo?'<ul>'+main.slice(cut).map(line).join('')+'</ul>':'');
       if(adds.length)h+='<p class="r2addh">➕ 어느 판에서나 같이 할 수 있는 것</p><ul>'+adds.map(line).join('')+'</ul>';
       h+='</section>'});
-    h+=spellLine();
+    if(R.cum.length){var co=OPEN['cum']===1;h+='<section class="r2card r2cum"><button type="button" class="r2more" data-o="cum">🔁 하다 보면 되는 것 '+R.cum.length+'개 '+(co?'➖ 접기':'➕ 보기')+'</button>'+(co?'<ul>'+R.cum.map(line).join('')+'</ul>':'')+'</section>'}
+    h+=buyLine()+spellLine();
     h+='<p class="r2foot">☐ 를 누르면 해금 목록에 바로 체크됩니다 · 🔄 를 누르면 체크를 반영해 다시 추천합니다</p>';
     root.innerHTML=h}
 

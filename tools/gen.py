@@ -2084,6 +2084,10 @@ for u in BU:   # 유물도 "이걸 주는 해금"을 체크해야 있는 것 (�
 _stbyname=sorted(((v,k) for k,v in BSN.items() if not k.startswith(('ADV_','OTC_')) and v),key=lambda x:-len(x[0]))
 for u in BU:
     c=BCO.get(u['id'],{});k='b-'+u['id']
+    # 1/2 제이: 못 가는 맵 보스까지 추천에 나옴 → 맵이 정해진 것(보스 · 관)은 그 맵 칸에, 맵이 열려야 나오게
+    _fst=c.get('stage',[])[:1] if c.get('kind')=='누적' else {'FindCoffinStage1':['FOREST'],'FindCoffinStage2':['LIBRARY'],'FindCoffinStage3':['WAREHOUSE'],'FindCoffinStage4':['TOWER'],'FindCoffinStage5':['CHAPEL']}.get(u['id'])
+    if _fst:
+        BRC['rows'][k]={'g':'base','ak':_akw(u),'ch':[],'st':_fst,'nl':0,'w':[],'it':[],'inv':False,'rk':0,'sc':3,'sec':0};continue
     if c.get('kind')=='누적':BRC['cum'].append(k)
     if c.get('kind')!='한판':continue
     st=list(c.get('stage',[]))
@@ -2127,7 +2131,7 @@ for _p in _CVM['pins']:
 BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP_ACID1','TP_EVIL1','TP_HOLY1','BONE']}}
 BRC['drop']['cv']['bn']={w:[_RK[x] for x in _z7need(_Z7[n],_CB7[n]['ph'])] for w,n in CVBDROP.items()}   # 12/10 제이: 보스 드랍도 그 보스를 잡을 수 있어야 (구역 게이트 · ⚫/📜 단계) · 풀구르 = 19 크리처 = 블랙 디스크
 BRC['drop']['cv']['bb']={w:f"{n}번 {_CB7[n]['n']} ({_Z7[n]-1}구역)" for w,n in CVBDROP.items()}   # 12/9 제이: 드랍하는 보스 · 구역
-BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀']
+BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀' and 'b-'+u['id'] not in BRC['rows']]
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
     seen=set() if seen is None else seen
@@ -2142,7 +2146,7 @@ def _mats(k,seen=None):
         else:ps.append(m)
     return ws,ps
 for _k,_r in BRC['rows'].items():
-    if _r['w'] or not _k.startswith('b-Evolve'):continue
+    if _r['w'] or not _k.startswith(('b-Evolve','b-Unite')):continue
     for _it in list(_r['it']):
         if not items.get(_it,{}).get('f'):continue
         _w,_p=_mats(_it);_r['w']+=[x for x in dict.fromkeys(_w) if x not in _r['w']];_r['it']+=[x for x in dict.fromkeys(_p) if x not in _r['it']]
