@@ -36,7 +36,7 @@
   // 폰 자판이 올라오면 그 위로
   if(window.visualViewport){var vv=visualViewport,kb=function(){H.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 
-  function sync(force){var x=world();if(!x)return;var ch=x.k!==w;if(ch){w=x.k;box.style.setProperty('--tc',x.c);$('.cmw').textContent=(ADV?'🧭 ':'')+x.n;setTag(null);setRe(0)}lab();if(open&&(ch||force))load(0)}
+  function sync(force){var x=world();if(!x)return;var ch=x.k!==w;if(ch){w=x.k;box.style.setProperty('--tc',x.c);$('.cmw').textContent=(ADV?'⚔️ ':'')+x.n;setTag(null);setRe(0)}lab();if(open&&(ch||force))load(0)}
   function load(o){var my=++seq;off=o;if(!o){list.innerHTML='';list.appendChild(el('p','cmz','불러오는 중…'))}more.hidden=true;
     api('/list?w='+w+'&sort='+sort+'&off='+o).then(function(r){if(my!==seq)return;if(!o)list.innerHTML='';
       if(r.err){list.appendChild(el('p','cmz',r.err));return}

@@ -326,7 +326,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   var hhmm=function(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
   var stool=document.getElementById('savetool');
   if(stool){var msg=stool.querySelector('.msg');
-    var show=function(r){msg.innerHTML='✅ '+(r.name?'「'+esc(r.name)+'」 ':'')+'세이브를 읽어 체크했습니다'+(r.mod?' · 게임 저장 '+hhmm(r.mod):'')+'<br>🔓 <a href="/vs/unlocks.html">본편 해금 '+r.nb+' / '+r.tb+'</a> · 💎 <a href="/vs/unlocks.html#sec-ed">디오라마 해금 '+r.ne+' / '+r.te+'</a> · 🌙 <a href="/vs/unlocks.html#ms">다른 DLC 해금 '+r.nd+' / '+r.td+'</a>'+(r.na?' · 🧭 <a href="/vs/adv/unlocks.html">어드벤처 해금 '+r.na+'개</a>':'')+' · 🤫 <a href="/vs/unlocks.html#base">비밀 '+r.ns+' / '+r.ts+'</a><br><button type="button" class="tqr fgbtn">🔖 저장 · 폰으로 보내기</button> <small>링크·QR로 저장 · 폰 카메라로 찍으면 폰에서도 같은 체크</small>'};
+    var show=function(r){msg.innerHTML='✅ '+(r.name?'「'+esc(r.name)+'」 ':'')+'세이브를 읽어 체크했습니다'+(r.mod?' · 게임 저장 '+hhmm(r.mod):'')+'<br>🔓 <a href="/vs/unlocks.html">본편 해금 '+r.nb+' / '+r.tb+'</a> · 💎 <a href="/vs/unlocks.html#sec-ed">디오라마 해금 '+r.ne+' / '+r.te+'</a> · 🌙 <a href="/vs/unlocks.html#ms">다른 DLC 해금 '+r.nd+' / '+r.td+'</a>'+(r.na?' · 🧭 <a href="/vs/adv/unlocks.html">Adventure 해금 '+r.na+'개</a>':'')+' · 🤫 <a href="/vs/unlocks.html#base">비밀 '+r.ns+' / '+r.ts+'</a><br><button type="button" class="tqr fgbtn">🔖 저장 · 폰으로 보내기</button> <small>링크·QR로 저장 · 폰 카메라로 찍으면 폰에서도 같은 체크</small>'};
     var fail=function(){msg.textContent='⚠ 세이브 파일을 못 읽었습니다. SaveData 파일이 맞는지 확인해 주세요.'};
     var rd=function(f){if(!f)return;f.text().then(SAVE.apply).then(show).catch(fail)};
     stool.querySelector('input').addEventListener('change',function(e){rd(e.target.files[0]);e.target.value=''});   // 같은 파일을 다시 골라도 읽히게
@@ -342,7 +342,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   // 🔄 세이브 버튼 (버튼 모음 빈 칸) · 연결된 세이브가 있을 때만 · 크롬이 다시 허락을 원하면 "!" 표시
   var sbtn=null,gap=document.querySelector('.dk-gap');
   var sflash=function(t){if(!sbtn)return;sbtn.querySelector('i').textContent=t;sbtn.classList.add('msg');clearTimeout(sbtn._t);sbtn._t=setTimeout(function(){sbtn.classList.remove('msg')},3500)};
-  var loadFile=function(f){if(!f)return;sflash('⏳');f.text().then(SAVE.apply).then(function(r){sflash('✅ 세이브 로드 · 본편 '+r.nb+'/'+r.tb+' · 💎 '+r.ne+'/'+r.te+' · 다른 DLC '+r.nd+'/'+r.td+(r.na?' · 🧭 어드벤처 '+r.na:''));toast('✅ 세이브 로드 완료 · <button type="button" class="tqr">🔖 저장 · 폰으로 보내기</button>')}).catch(function(){sflash('⚠ 세이브 파일이 아닙니다')})};
+  var loadFile=function(f){if(!f)return;sflash('⏳');f.text().then(SAVE.apply).then(function(r){sflash('✅ 세이브 로드 · 본편 '+r.nb+'/'+r.tb+' · 💎 '+r.ne+'/'+r.te+' · 다른 DLC '+r.nd+'/'+r.td+(r.na?' · ⚔️ Adventure '+r.na:''));toast('✅ 세이브 로드 완료 · <button type="button" class="tqr">🔖 저장 · 폰으로 보내기</button>')}).catch(function(){sflash('⚠ 세이브 파일이 아닙니다')})};
   var isPC=matchMedia('(hover:hover) and (pointer:fine)').matches;   // 폰·태블릿엔 세이브 로드 안 보이게 (11/26 럭키)
   if(gap&&isPC&&/^\/vs\//.test(location.pathname)){
     sbtn=document.createElement('button');sbtn.type='button';sbtn.className='dk dk-save';sbtn.title='💾 세이브 파일 로드';sbtn.innerHTML='💾<i></i><input type="file" hidden>';gap.parentNode.replaceChild(sbtn,gap);
@@ -353,7 +353,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       g.innerHTML='<div class="sgc"><button type="button" class="sgx" aria-label="닫기">✕</button><h3>💾 세이브 파일 로드</h3><p>게임 세이브를 넣으면 해금 체크가 한 번에 채워집니다.</p>'+
         '<h4>① 세이브 위치</h4><p><code>'+PATH+'</code> <button type="button" class="sgcp">📋 복사</button><br>→ 숫자 폴더 → <b>1794680</b> → <b>remote</b> → <b>SaveData</b> (슬롯 번호: SaveData, SaveData2 …)</p>'+
         '<h4>② 빠르게 가기</h4><p>파일 열기 창 아래 <b>"파일 이름"</b> 칸에 붙여넣고 <b>엔터</b>를 치면 그 폴더로 바로 가요.</p>'+
-        '<h4>③ 알아두기</h4><p>· 지금 체크는 <b>세이브 기준으로 바뀝니다</b><br>· 🧭 어드벤처 체크는 더하기만 (폰에서 깬 체크는 그대로)<br>· 다음부터는 창이 마지막 폴더를 기억해서 더 빨라요<br>· 파일은 이 브라우저 안에서만 읽습니다</p>'+
+        '<h4>③ 알아두기</h4><p>· 지금 체크는 <b>세이브 기준으로 바뀝니다</b><br>· ⚔️ Adventure 체크는 더하기만 (폰에서 깬 체크는 그대로)<br>· 다음부터는 창이 마지막 폴더를 기억해서 더 빨라요<br>· 파일은 이 브라우저 안에서만 읽습니다</p>'+
         '<button type="button" class="sggo">📂 파일 고르기</button></div>';
       document.body.appendChild(g);var cl=function(){g.remove()};
       g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.sgx'))cl();
@@ -376,7 +376,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   document.addEventListener('visibilitychange',autoRe);window.addEventListener('focus',autoRe);setTimeout(autoRe,800);
   document.addEventListener('click',function(e){var sp=e.target.closest('.spoil');if(sp){e.preventDefault();sp.classList.add('show')}});
   // 📌 상단 고정 추천 띠 · ll_chk로 계산 · 띠 안에서 펼치기/체크
-  if(/^\/vs\//.test(location.pathname)){
+  if(document.documentElement.dataset.side==='cls'){   // 1/2 제이: 추천은 Classic 안에서만
     // 12/12 제이 최적화: 추천 창 = v2 (assets/reco2.js · 설계도 claude/reco_design.md) · 예전 계산(calcBase · grpBase · 난이도)은 지움
     var bar=null,mode='min',first=false;try{mode=localStorage.getItem('ll_rbar');if(!mode){mode='min';first=true}if(mode==='off')mode='min'}catch(e){}
     // 12/8 럭키: 폰에서 추천 창 = 전체화면 · 뒤 페이지 스크롤 잠금 · 뒤로가기로 닫기 (PC는 그대로)
@@ -463,12 +463,11 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
         l.innerHTML='<input type="checkbox" data-buy="'+id+'">💰 구입';var c=l.firstChild;c.checked=has(id);l.addEventListener('click',function(e){e.stopPropagation()});c.addEventListener('change',function(){set(id,c.checked)});s.insertBefore(l,s.querySelector('.k')||null)});
       [].forEach.call(tiles,function(t){var id=t.dataset.ch;if(!NB[id]||t.querySelector('.buyt'))return;var b=document.createElement('button');b.type='button';b.className='buyt'+(has(id)?' on':'');b.dataset.buy=id;b.title='구입 체크 · '+NB[id]+' 골드';b.textContent='💰';
         b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(id,!has(id))});t.appendChild(b)})}).catch(function(){})})();
-  // 📢 12/17 제이: 공지 띠 (금색 · 누르면 📊 진행 현황 · ✕ 닫으면 NID 바뀔 때까지 안 뜸)
-  (function(){var NID='n1220';if(!/^\/vs\//.test(location.pathname)||/\/vs\/progress\.html/.test(location.pathname))return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
-    var b=document.createElement('div');b.className='ntc';
-    b.innerHTML='<a class="ntc-h" href="/vs/progress.html"><span class="ntc-i">📢</span><span class="ntc-t"><b>12/20 캐슬 지도 정리 · 디오라마 추천 캐릭터</b> · 공략 진행 현황 보기</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="공지 닫기">✕</button>';
-    document.body.insertBefore(b,document.body.firstChild);
-    b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();try{localStorage.setItem('ll_notice',NID)}catch(e){}})})();
+  // 📢 알림 띠 = 사이트에 하나만 · 제일 새 소식 (1/2 제이 · 바꿀 때 NID 도 같이 바꾸기 · ✕ 누르면 다음 소식까지 안 뜸)
+  (function(){var NID='n0102',GO='/vs/adv/',TX='<b>Adventure 세계 9개 전부 공개</b> · 이야기 · 해금 · 지도';if(!/^\/vs\//.test(location.pathname)||location.pathname.indexOf(GO)===0)return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
+    var b=document.createElement('div');b.className='ntc';b.innerHTML='<a class="ntc-h" href="'+GO+'"><span class="ntc-i">📢</span><span class="ntc-t">'+TX+'</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="알림 닫기">✕</button>';
+    document.body.insertBefore(b,document.body.firstChild);var x=function(){try{localStorage.setItem('ll_notice',NID)}catch(e){}};
+    b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();x()});b.querySelector('a').addEventListener('click',x)})();
   // 🆕 12/17 제이: 새 업데이트 표시 (data/vs/new.json) · 페이지 위 "새것만 보기"
   (function(){if(!/^\/vs\//.test(location.pathname))return;fetch('/data/vs/new.json?v='+VER).then(function(r){return r.json()}).then(function(N){
     var K={};N.keys.forEach(function(k){K[k]=1});var n=0;
@@ -496,7 +495,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
         (Q.groups[k]||[]).concat(Q.sec[k]||[]).forEach(function(c){if(on){if(!S[c]){S[c]=1;n++}}else{if(S[c]){delete S[c];n++}[].forEach.call(document.querySelectorAll('.ul[data-id="'+c+'"] input.swk'),function(x){delete S[x.dataset.k]})/* 1/2 제이: 묶음 해제 = 안쪽 진화 · 보상 체크도 같이 */}});   /* 12/25 제이: 비밀 · 새 해금 항상 포함 */
         try{localStorage.setItem('ll_chk',JSON.stringify(S))}catch(x){}dirty=1;toast(on?'✅ '+Q.names[k]+' '+n+'개 체크':'☐ '+Q.names[k]+' '+n+'개 해제')});
       g.addEventListener('click',function(e){if((e.target===g||e.target.closest('.sgx'))&&dirty)location.reload()})})});})();
-  var rs=document.getElementById('dkReco');
+  var rs=document.getElementById('dkReco')||document.getElementById('mtools');
   if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';var mt=document.getElementById('mtools');if(mt){bkb.insertAdjacentHTML('beforeend','<span class="ml">내 체크 저장 · 불러오기</span>');mt.appendChild(bkb)}else rs.parentNode.insertBefore(bkb,rs.nextSibling);
     bkb.addEventListener('click',function(){bookmark()});setTimeout(bkBadge,0);document.addEventListener('llchk',function(){setTimeout(bkBadge,0)})}
   // 📱 폰: 스크롤하는 동안 독을 흐리게 (글자 가림 줄이기 · 11/27 럭키)
@@ -578,10 +577,10 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   });
   // 검색
   var q=document.getElementById('sq'),res=document.getElementById('sres');
-  var PAGES=[['해금 (본편 + DLC)','/vs/unlocks.html'],['디오라마 캐릭터','/vs/ed/chars.html'],['에메랄드 디오라마','/vs/ed/'],['에메랄드 디오라마 지도','/vs/ed/map.html'],['본편 진화 조합','/vs/evo.html'],['뱀파이어 서바이벌','/vs/'],['전체 글','/all.html']];
+  var PAGES=[];[].forEach.call(document.querySelectorAll('.mvs .chips a'),function(a){var g=a.parentNode.previousElementSibling.textContent,n=a.textContent.replace('↗','').trim();if(!PAGES.some(function(p){return p[1]===a.getAttribute('href')}))PAGES.push([n,a.getAttribute('href'),n.indexOf('진화')>=0?'공용 · 새 창':g])});PAGES.push(['📚 전체 글','/all.html',''])   // 1/2 제이: 목록 = ☰ 메뉴와 같음
   var sb=document.getElementById('searchBtn');if(sb&&q)sb.addEventListener('click',function(){setTimeout(function(){q.focus()},150)});
   if(q)q.addEventListener('input',function(){var v=q.value.trim().replace(/\s/g,'');if(!v){res.innerHTML='';return}
-    load().then(function(I){var out=[];PAGES.forEach(function(p){if(p[0].replace(/\s/g,'').indexOf(v)>=0)out.push('<a href="'+p[1]+'">📄 '+esc(p[0])+'</a>')});
+    load().then(function(I){var out=[];PAGES.forEach(function(p){if(p[0].replace(/\s/g,'').indexOf(v)>=0)out.push('<a href="'+p[1]+'">'+esc(p[0])+(p[2]?'<small>'+esc(p[2])+'</small>':'')+'</a>')});
       Object.keys(I).forEach(function(k){var it=I[k];if(out.length<30&&it.n.replace(/\s/g,'').indexOf(v)>=0)out.push('<span class="pop" data-pop="'+k+'">'+(it.i?'<img class="ic" src="'+it.i+'" alt="">':'')+esc(it.n)+'<small>'+esc(it.t)+'</small></span>')});
       res.innerHTML=out.join('')||'<span>찾는 게 없습니다</span>'})});
 })();
@@ -654,13 +653,6 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(
   new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.querySelector&&n.querySelector('.swl')})}))sync()}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState!=='loading')sync();else document.addEventListener('DOMContentLoaded',function(){sync()});
 })();
-/* 12/25 제이: 사이트 맨 위 공지 · 사용법 영상 (✕ 누르면 다시 안 뜸) */
-(function(){var K='ll_nt_yt2';try{if(localStorage.getItem(K)||/\/vs\/(howto|videos)\.html/.test(location.pathname))return}catch(e){}
-function go(){if(document.getElementById('llnt'))return;var d=document.createElement('div');d.id='llnt';
-d.innerHTML='<a href="/vs/videos.html">🎬 사용법 · 블러드문 영상 공략이 올라왔습니다 → 보기</a><button type="button" aria-label="닫기">✕</button>';
-d.querySelector('button').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){}d.remove()};document.body.insertBefore(d,document.body.firstChild)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
-
 /* 1/2 제이: 새 위쪽 바 — 🔍 누르면 뜨는 검색 · ☰ 안에 도구 모음 · 폰 체크칸 글자 (전체 페이지 · 1/2 06:46 ㄱㄱ) */
 (function(){
   if(!document.querySelector('.nbar'))return;
@@ -671,8 +663,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function dot(){mb.classList.toggle('new',!!mt.querySelector('.new,.need'))}
   new MutationObserver(dot).observe(mt,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});dot();
   mt.addEventListener('click',function(e){if(e.target.closest('.dk-free,.dk-bk'))mclose()});
-  // 뱀서 밖 페이지(홈 · 리뷰 …): 🧭 추천 = 해금 페이지로 가서 추천 창 바로 열기
-  var dr=document.getElementById('dkReco');if(dr&&!/^\/vs\//.test(location.pathname)){dr.innerHTML='<a class="nbb" href="/vs/unlocks.html" title="추천 해금">🧭<span>추천</span></a>';dr.firstChild.addEventListener('click',function(){try{localStorage.setItem('ll_rbar','open')}catch(e){}})}
   [].forEach.call(document.querySelectorAll('.layer a[href],.nbl a'),function(a){if(a.pathname===location.pathname)a.classList.add('on')});
   // 🔍 검색
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -696,4 +686,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var S={},seen=1;try{S=JSON.parse(localStorage.getItem('ll_chk')||'{}');seen=localStorage.getItem('ll_nbseen')}catch(e){}
   if(!seen&&Object.keys(S).length){var d=document.createElement('button');d.type='button';d.className='nbtip';d.innerHTML='☰ 메뉴가 위로 이사했습니다<small>🎁 무료게임 · 🔖 저장 · 💾 세이브도 이 안에 있습니다</small>';document.querySelector('.nbr').appendChild(d);
     var bye=function(){d.remove();try{localStorage.setItem('ll_nbseen','1')}catch(e){}};d.addEventListener('click',bye);mb.addEventListener('click',bye)}
+})();
+
+/* 1/2 제이: 사이트 틀 — ✨ 진화 새 창 · Classic ↔ Adventure 전환 · 처음 안내 · 뱀서 대문 내 진행 (기준 claude/site_frame.md) */
+(function(){
+  var D=document,EV='/vs/evo.html';
+  // ✨ 진화 = 공용 → 새 창 (열려 있던 진화 창을 다시 씀)
+  D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.pathname!==EV||location.pathname===EV||a.host!==location.host||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    var w=window.open(a.href,'ll_evo');if(w){e.preventDefault();try{w.focus()}catch(x){}}});
+  var ex=D.querySelector('.evx');if(ex&&(window.name==='ll_evo'||window.opener)){ex.hidden=false;ex.onclick=function(){window.close();setTimeout(function(){if(history.length>1)history.back();else location.href='/vs/'},250)}}
+  // Classic ↔ Adventure: 보던 세계를 따라감
+  var sw=D.querySelector('.sdsw a');if(sw){var C2A={ms:'moonspell',fs:'foscari',em:'emergency',og:'guns',cv:'otc',bm:'bloodmoon'},A2C={garlic:'base',lightdark:'base',iceage:'base'};Object.keys(C2A).forEach(function(k){A2C[C2A[k]]=k});
+    sw.addEventListener('click',function(){var b=D.querySelector('.cpside .cpt-b.on[data-tab]'),k=b?b.dataset.tab:(location.pathname.match(/\/vs\/adv\/(\w+)\.html/)||[])[1],t=(D.documentElement.dataset.side==='cls'?C2A:A2C)[k];if(t&&!/\/adv\/$/.test(sw.pathname))sw.hash=t})}
+  // 처음 안내 (❓)
+  var gd=D.querySelector('.gd');if(gd)gd.addEventListener('click',function(){var o=D.createElement('div');o.className='gdov';
+    o.innerHTML='<div class="gdbx" role="dialog" aria-label="사용법"><button type="button" class="gdx" aria-label="닫기">✕</button><b class="gdt">이렇게 씁니다</b>'
+      +'<div class="gds"><div class="gdp"><span class="gdk on">✓</span><span>레벨 5에 도달</span></div><p><b>① 깬 것만 체크</b>목록에서 이미 깬 해금을 누릅니다. PC 스팀판은 ☰ 메뉴의 💾로 세이브를 넣으면 한 번에 됩니다.</p></div>'
+      +'<div class="gds"><div class="gdp"><span>🧭</span><span>추천: 광기의 숲</span></div><p><b>② 🧭 추천 누르기</b>지금 할 수 있는 해금만 골라서 한 판에 같이 할 것끼리 묶어 줍니다.</p></div>'
+      +'<div class="gds"><div class="gdp"><span>🌳</span><span>먼저: 날개 얻기</span></div><p><b>③ 막히면 줄 펼치기</b>그 해금을 하려면 먼저 해야 할 것이 나무로 나옵니다.</p></div>'
+      +'<div class="gdb"><a class="gdgo" href="/vs/unlocks.html">🏰 Classic 시작하기</a><a href="/vs/howto.html">사용법 더 보기 ›</a></div></div>';
+    D.body.appendChild(o);var bye=function(){o.remove();D.removeEventListener('keydown',k);gd.focus()},k=function(e){if(e.key==='Escape')bye()};D.addEventListener('keydown',k);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.gdx'))bye()});o.querySelector('.gdx').focus()});
+  // 뱀서 대문: 내 진행
+  [].forEach.call(D.querySelectorAll('.hubp'),function(p){var a=p.dataset.hub==='adv',S={};try{S=JSON.parse(localStorage.getItem(a?'ll_adv_chk':'ll_chk')||'{}')}catch(e){}
+    var t=+p.dataset.n,n=Object.keys(S).filter(function(k){return S[k]&&(a?/^ADV_/.test(k):/^(b|ms|fs|em|og|cv|ed|ac|bm|s)-/.test(k))}).length;if(!n)return;n=Math.min(n,t);p.hidden=false;p.querySelector('i').style.width=(n/t*100)+'%';p.querySelector('small').textContent='내 진행 '+n+' / '+t});
 })();

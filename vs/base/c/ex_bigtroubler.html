@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko" class="nui"><head>
-<script>try{var _q=new URLSearchParams(location.search).get('me');if(_q==='1')localStorage.setItem('ll_me','1');if(_q==='0')localStorage.removeItem('ll_me')}catch(e){}</script><!-- 12/28 제이: GA4 · 고트카운터 지움 · 관리자 모드(?me=1)만 남김 -->
+<html lang="ko" class="nui" data-side="cls"><head>
+<script>try{var _q=new URLSearchParams(location.search).get('me');if(_q==='1')localStorage.setItem('ll_me','1');if(_q==='0')localStorage.removeItem('ll_me');if((localStorage.getItem('ll_chk')||'{}').length>2||(localStorage.getItem('ll_adv_chk')||'{}').length>2)document.documentElement.classList.add('hasck')}catch(e){}</script><!-- 12/28 제이: GA4 · 고트카운터 지움 · 관리자 모드(?me=1)만 남김 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>트러블러 · 뱀파이어 서바이벌 캐릭터 · LucKey's Lab</title>
 <meta name="description" content="뱀파이어 서바이벌 캐릭터 트러블러 · 시작 스킬 저세상 번개 · 능력치 · 해금 방법 (저세상 번개 진화)">
@@ -8,11 +8,11 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=d2fd78f3">
+<link rel="stylesheet" href="/assets/site.css?v=ec889d41">
 </head><body>
 <header class="bar nbar">
  <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>LucKey's Lab</span></a>
- <nav class="nbl" aria-label="자주 쓰는 페이지"><a href="/vs/unlocks.html">🔓 해금</a><a href="/vs/map.html">🗺️ 지도</a><a href="/vs/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화</a></nav>
+ <nav class="nbl" aria-label="Classic"><a href="/vs/unlocks.html">🔓 해금</a><a href="/vs/map.html">🗺️ 지도</a><a href="/vs/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화<i class="nw">↗</i></a></nav>
  <div class="nbr"><button class="nbb" id="srBtn" type="button" aria-label="검색" title="검색 ( / )">🔍</button><div id="dkReco"></div><button class="nbb" id="menuBtn" type="button" aria-label="메뉴" aria-expanded="false">☰<span>메뉴</span><b class="nbd"></b></button></div>
 </header>
 <div class="srov" id="srov" hidden><div class="srbx" role="dialog" aria-label="검색"><div class="srh"><input id="sq" type="search" placeholder="🔍 스킬 · 캐릭터 · 보스 · 페이지" autocomplete="off" aria-label="검색"><button type="button" class="srx" aria-label="닫기">✕</button></div><div id="srec"></div><div id="sres"></div></div></div>
@@ -21,42 +21,13 @@
 <nav class="layer" aria-label="메뉴"><div class="layer-in">
  <div class="lhead"><b>☰ 메뉴</b><button type="button" class="lx" aria-label="닫기">✕</button></div>
  <div class="mtools" id="mtools"><div class="dk-gap"></div></div>
- <div class="grp open"><button type="button">📖 공략 <i>▼</i></button>
-  <div class="grp-body">
-   <div class="gm">뱀파이어 서바이벌</div>
-   <div class="chips">
-    <a href="/vs/">뱀서 홈</a>
-    <a href="/vs/progress.html">📊 진행 현황</a>
-    <a href="/vs/update-1-17.html">📰 1.17 업데이트</a>
-    <a href="/vs/tips.html">📌 공통 팁</a>
-    <a href="/vs/videos.html">🎬 영상 공략</a>
-   </div>
-   <div class="gm">🏰 Classic</div>
-   <div class="chips">
-    <a href="/vs/unlocks.html">🔓 해금</a>
-    <a href="/vs/evo.html">✨ 진화</a>
-    <a href="/vs/chars.html">🧛 캐릭터</a>
-    <a href="/vs/collection.html">📦 컬렉션</a>
-    <a href="/vs/bestiary.html">📖 우화집</a>
-    <a href="/vs/map.html">🗺️ 지도</a>
-   </div>
-   <div class="gm">🧭 Adv</div>
-   <div class="chips">
-    <a href="/vs/adv/">📖 이야기</a>
-    <a href="/vs/adv/unlocks.html">🔓 해금</a>
-    <a href="/vs/adv/chars.html">🧛 캐릭터</a>
-    <a href="/vs/adv/collection.html">📦 컬렉션</a>
-    <a href="/vs/adv/maps.html">🗺️ 지도</a>
-   </div>
-  </div></div>
- <div class="grp"><button type="button">🛠 도구 <i>▼</i></button>
-  <div class="grp-body"><div class="chips"><a class="pc-only" href="/tools/save.html">💾 세이브 자동 체크 <small>🧪 테스트</small></a><a class="adm" href="/vs/test/adv.html" hidden>🧪 테스트 페이지 <small>🔒 관리자</small></a></div></div></div>
- <div class="grp"><button type="button">🎬 리뷰 <i>▼</i></button>
-  <div class="grp-body"><div class="chips"><a href="/review/free.html">🎮 게임 소식</a></div></div></div>
+ <div class="mvs"><a class="gmh" href="/vs/">🧛 뱀파이어 서바이벌 <span>›</span></a><div class="gm">🏰 Classic</div><div class="chips"><a href="/vs/unlocks.html">🔓 해금</a><a href="/vs/map.html">🗺️ 지도</a><a href="/vs/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화<i class="nw">↗</i></a><a href="/vs/collection.html">📦 컬렉션</a><a href="/vs/bestiary.html">📖 우화집</a></div><div class="gm">⚔️ Adventure</div><div class="chips"><a href="/vs/adv/">📖 이야기</a><a href="/vs/adv/unlocks.html">🔓 해금</a><a href="/vs/adv/maps.html">🗺️ 지도</a><a href="/vs/adv/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화<i class="nw">↗</i></a><a href="/vs/adv/collection.html">📦 컬렉션</a></div><div class="gm">📌 공통</div><div class="chips"><a href="/vs/howto.html">❓ 사용법</a><a href="/vs/tips.html">📌 공통 팁</a><a href="/vs/videos.html">🎬 영상 공략</a><a href="/vs/update-1-17.html">📰 1.17 업데이트</a><a href="/vs/progress.html">📊 진행 현황</a></div></div>
+ <div class="grp"><a href="/review/free.html">🎮 게임 소식 <span>›</span></a></div>
  <div class="grp"><a href="/all.html">📚 전체 글 <span>›</span></a></div>
+ <div class="grp adm" hidden><a href="/vs/test/adv.html">🧪 테스트 페이지 <small>🔒 관리자</small></a></div>
 </div></nav>
 <main>
-<div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/chars.html#extra">캐릭터</a></div><a class="cback" href="/vs/chars.html#extra" onclick="if(document.referrer.indexOf('/vs/chars.html')>=0){history.back();return false}">← 캐릭터 목록으로</a>
+<div class="crl"><div class="crumb"><a href="/">홈</a> › <a href="/vs/"><span class="fl">뱀파이어 서바이벌</span><span class="sh">뱀서</span></a> › <a href="/vs/unlocks.html">🏰 Classic</a> › <a href="/vs/chars.html#extra">캐릭터</a></div><nav class="sdsw" aria-label="Classic · Adventure 바꾸기"><b>🏰 Classic</b><a href="/vs/adv/">⚔️ <span class="fl">Adventure</span><span class="sh">Adv</span></a></nav></div><a class="cback" href="/vs/chars.html#extra" onclick="if(document.referrer.indexOf('/vs/chars.html')>=0){history.back();return false}">← 캐릭터 목록으로</a>
 <div class="chead"><img class="sp big" src="/assets/vs/c/ex_bigtroubler.png" alt="트러블러"><div><h1>트러블러</h1><p class="fn">빅 트러블러</p>
 <p class="sub"><img class="ic" src="/assets/vs/i/unearthlybolt1.png" alt="">저세상 번개 <em class="spd">👟 +20%</em> · 💰 50,000골드</p></div></div>
 <div class="quote"><span class="pop" data-pop="COIN"><img class="ic" src="/assets/vs/i/CoinGold.png" alt="" loading="lazy">금화</span>를 획득하면 주무기를 활성화됩니다. 금화를 피해 방어막으로 사용합니다. 포일 <span class="pop" data-pop="SV_DRAFT1"><img class="ic" src="/assets/vs/i/Tarots3.png" alt="" loading="lazy">서바로트</span>를 뽑을 확률이 4배입니다.</div>
@@ -66,10 +37,10 @@
 <div class="ad" data-slot="end"></div>
 </main>
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),W='https://luckeys-counter.puhahah.workers.dev',BASE=1241;try{m=localStorage.getItem('ll_me')}catch(e){}
-if(m){[].forEach.call(document.querySelectorAll('a.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
+if(m){[].forEach.call(document.querySelectorAll('.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
 var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=localStorage.getItem('ll_cfday')}catch(e){}var nw=ls!==dy?1:0;
 fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})
 /* 12/28 제이: 우리 카운터(Cloudflare luckeys-counter · tools/cf_counter.js) · 오늘 = 한국 새벽 5시 초기화 · 전체 = 고트카운터 마지막 값 1241 + 우리 카운터 누적 방문자 · 관리자(?me=1)는 안 셈 */})()</script></footer>
-<script src="/assets/site.js?v=d2fd78f3" defer></script>
+<script src="/assets/site.js?v=ec889d41" defer></script>
 </body></html>

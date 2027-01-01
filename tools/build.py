@@ -21,6 +21,8 @@ for _j in list((R/'data/vs').rglob('*.json'))+[R/'data/free.json']:
 # 캐시 번호 자동: css·js·items.json 내용이 바뀌면 ?v= 도 자동으로 바뀜 (손으로 안 올려도 됨)
 import hashlib
 V=hashlib.md5(b''.join((R/f).read_bytes() for f in ['assets/site.css','assets/site.js','assets/reco2.js','assets/cmt.js','data/free.json']+sorted(str(x.relative_to(R)) for x in (R/'data/vs').rglob('*.json')))).hexdigest()[:8]   # 12/9: 사이트가 읽는 데이터 json 전부 (폰 캐시에 옛 데이터 섞이지 않게)
+import sys;sys.path.insert(0,str(R/'tools'));import nav
+(R/'_src/vs/index.html').write_text(nav.hub(),encoding='utf-8');(R/'_src/all.html').write_text(nav.allp(),encoding='utf-8')   # 1/2 목록 하나 (tools/nav.py)
 HEAD=re.sub(r'site\.css\?v=\w+','site.css?v='+V,HEAD);FOOT=re.sub(r'site\.js\?v=\w+','site.js?v='+V,FOOT)
 # [[이름]] 태그 → 카드 링크 (카드집 이름으로 찾음 · 캐릭터는 앞 이름만 써도 됨)
 import json,html as _h
@@ -46,7 +48,9 @@ for src in sorted((R/'_src').rglob('*.html')):
         k,v=lines.pop(0).split(':',1);meta[k]=v.strip()
     title=meta.get('title',"LucKey's Lab");desc=meta.get('desc','게임 공략 연구소')
     full=f"{title} · LucKey's Lab" if title!="LucKey's Lab" else "LucKey's Lab · 게임 공략 연구소"
-    out=HEAD.replace('{{TITLE}}',full).replace('{{DESC}}',desc)+'\n'.join(lines)+FOOT
+    _rel=rel.as_posix();_bd='\n'.join(lines);_bd=nav.body(_bd,_rel)
+    if _rel.startswith('vs/') and not _rel.startswith('vs/test/'):_bd=nav.name(_bd)
+    out=nav.frame(HEAD,_rel).replace('{{TITLE}}',full).replace('{{DESC}}',desc)+_bd+FOOT
     if rel.as_posix() in ('vs/unlocks.html','vs/adv/unlocks.html'):out=out.replace('</body>',f'<script src="/assets/cmt.js?v={V}" defer></script>\n</body>')   # 1/2 💬 댓글
     out=re.sub(r'reco2\.js\?v=\w+','reco2.js?v='+V,out)   # 12/12 추천 v2 테스트
     out=unlk(out)

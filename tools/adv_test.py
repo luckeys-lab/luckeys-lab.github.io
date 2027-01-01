@@ -782,8 +782,8 @@ for k_ in [k for k in _IT if k.startswith('MER_')]:del _IT[k_]
 for m,v in MER.items():
     x=['🏪 시장: '+' · '.join(WI[k][0]+' '+WI[k][1] for k in v['w'])]
     if m in MST:x.append('🗺️ 맵에서 만남: '+' · '.join(f'{WI[k][0]} {n}장 {nm}' for k,n,nm in MST[m]))
-    _IT['MER_'+m]={'n':cname(m),'t':'🧭 어드벤처 상인','i':cimg(m),'d':'💬 '+ko(f'adventureLang/adv_merc_{m}',''),'x':x,'nl':1}
-_IT['MER_COMMON']={'n':'마스터 사서 · 트라우저','t':'🏰 클래식 상인 · 어드벤처에도 나옴','i':'/assets/vs/cv/c/tp_librarian.png','d':'어드벤처 맵에선 시작 근처 같은 자리에 나오는 공통 상인 (지도 📚 핀)','x':['📚 마스터 사서 = 캐슬바니아(OTC) 해금 · 트라우저 = 본편 해금 · 둘이 같은 자리','🏰 클래식에선 판 안에서 만나는 상인'],'nl':1}
+    _IT['MER_'+m]={'n':cname(m),'t':'⚔️ Adventure 상인','i':cimg(m),'d':'💬 '+ko(f'adventureLang/adv_merc_{m}',''),'x':x,'nl':1}
+_IT['MER_COMMON']={'n':'마스터 사서 · 트라우저','t':'🏰 Classic 상인 · Adventure에도 나옴','i':'/assets/vs/cv/c/tp_librarian.png','d':'어드벤처 맵에선 시작 근처 같은 자리에 나오는 공통 상인 (지도 📚 핀)','x':['📚 마스터 사서 = 캐슬바니아(OTC) 해금 · 트라우저 = 본편 해금 · 둘이 같은 자리','🏰 클래식에선 판 안에서 만나는 상인'],'nl':1}
 json.dump(GRAPH,open(D/'adv/graph.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 # 1/1 제이: 🧪 해금 순서도 (확인용 · 공개 X) · 맨 위 = 럭키가 볼 🟡 · ❓ 목록만
 _CF={'✅':'데이터 확정','👀':'플레이 확인','🟡':'추론','❓':'못 찾음'}

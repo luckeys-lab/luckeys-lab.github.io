@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko" class="nui"><head>
-<script>try{var _q=new URLSearchParams(location.search).get('me');if(_q==='1')localStorage.setItem('ll_me','1');if(_q==='0')localStorage.removeItem('ll_me')}catch(e){}</script><!-- 12/28 제이: GA4 · 고트카운터 지움 · 관리자 모드(?me=1)만 남김 -->
+<html lang="ko" class="nui" data-side="-"><head>
+<script>try{var _q=new URLSearchParams(location.search).get('me');if(_q==='1')localStorage.setItem('ll_me','1');if(_q==='0')localStorage.removeItem('ll_me');if((localStorage.getItem('ll_chk')||'{}').length>2||(localStorage.getItem('ll_adv_chk')||'{}').length>2)document.documentElement.classList.add('hasck')}catch(e){}</script><!-- 12/28 제이: GA4 · 고트카운터 지움 · 관리자 모드(?me=1)만 남김 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>전체 글 · LucKey's Lab</title>
-<meta name="description" content="LucKey's Lab 전체 글 목록">
+<meta name="description" content="LucKey's Lab 전체 글 목록 · 뱀파이어 서바이벌 Classic · 어드벤처 공략과 게임 소식.">
 <meta name="theme-color" content="#1E2346">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=d2fd78f3">
+<link rel="stylesheet" href="/assets/site.css?v=ec889d41">
 </head><body>
 <header class="bar nbar">
  <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>LucKey's Lab</span></a>
- <nav class="nbl" aria-label="자주 쓰는 페이지"><a href="/vs/unlocks.html">🔓 해금</a><a href="/vs/map.html">🗺️ 지도</a><a href="/vs/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화</a></nav>
- <div class="nbr"><button class="nbb" id="srBtn" type="button" aria-label="검색" title="검색 ( / )">🔍</button><div id="dkReco"></div><button class="nbb" id="menuBtn" type="button" aria-label="메뉴" aria-expanded="false">☰<span>메뉴</span><b class="nbd"></b></button></div>
+ <button type="button" class="gd" aria-haspopup="dialog"><span class="gl">☑ 깬 것 체크 <i>→</i> 🧭 다음 할 것 추천 <i>→</i> 🌳 막히면 먼저 할 것 <u>자세히</u></span><span class="gs">❓ 처음이에요</span><span class="gu">❓ 사용법</span></button>
+ <div class="nbr"><button class="nbb" id="srBtn" type="button" aria-label="검색" title="검색 ( / )">🔍</button><button class="nbb" id="menuBtn" type="button" aria-label="메뉴" aria-expanded="false">☰<span>메뉴</span><b class="nbd"></b></button></div>
 </header>
 <div class="srov" id="srov" hidden><div class="srbx" role="dialog" aria-label="검색"><div class="srh"><input id="sq" type="search" placeholder="🔍 스킬 · 캐릭터 · 보스 · 페이지" autocomplete="off" aria-label="검색"><button type="button" class="srx" aria-label="닫기">✕</button></div><div id="srec"></div><div id="sres"></div></div></div>
 <div class="dim"></div>
@@ -21,59 +21,21 @@
 <nav class="layer" aria-label="메뉴"><div class="layer-in">
  <div class="lhead"><b>☰ 메뉴</b><button type="button" class="lx" aria-label="닫기">✕</button></div>
  <div class="mtools" id="mtools"><div class="dk-gap"></div></div>
- <div class="grp open"><button type="button">📖 공략 <i>▼</i></button>
-  <div class="grp-body">
-   <div class="gm">뱀파이어 서바이벌</div>
-   <div class="chips">
-    <a href="/vs/">뱀서 홈</a>
-    <a href="/vs/progress.html">📊 진행 현황</a>
-    <a href="/vs/update-1-17.html">📰 1.17 업데이트</a>
-    <a href="/vs/tips.html">📌 공통 팁</a>
-    <a href="/vs/videos.html">🎬 영상 공략</a>
-   </div>
-   <div class="gm">🏰 Classic</div>
-   <div class="chips">
-    <a href="/vs/unlocks.html">🔓 해금</a>
-    <a href="/vs/evo.html">✨ 진화</a>
-    <a href="/vs/chars.html">🧛 캐릭터</a>
-    <a href="/vs/collection.html">📦 컬렉션</a>
-    <a href="/vs/bestiary.html">📖 우화집</a>
-    <a href="/vs/map.html">🗺️ 지도</a>
-   </div>
-   <div class="gm">🧭 Adv</div>
-   <div class="chips">
-    <a href="/vs/adv/">📖 이야기</a>
-    <a href="/vs/adv/unlocks.html">🔓 해금</a>
-    <a href="/vs/adv/chars.html">🧛 캐릭터</a>
-    <a href="/vs/adv/collection.html">📦 컬렉션</a>
-    <a href="/vs/adv/maps.html">🗺️ 지도</a>
-   </div>
-  </div></div>
- <div class="grp"><button type="button">🛠 도구 <i>▼</i></button>
-  <div class="grp-body"><div class="chips"><a class="pc-only" href="/tools/save.html">💾 세이브 자동 체크 <small>🧪 테스트</small></a><a class="adm" href="/vs/test/adv.html" hidden>🧪 테스트 페이지 <small>🔒 관리자</small></a></div></div></div>
- <div class="grp"><button type="button">🎬 리뷰 <i>▼</i></button>
-  <div class="grp-body"><div class="chips"><a href="/review/free.html">🎮 게임 소식</a></div></div></div>
+ <div class="mvs"><a class="gmh" href="/vs/">🧛 뱀파이어 서바이벌 <span>›</span></a><div class="gm">🏰 Classic</div><div class="chips"><a href="/vs/unlocks.html">🔓 해금</a><a href="/vs/map.html">🗺️ 지도</a><a href="/vs/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화<i class="nw">↗</i></a><a href="/vs/collection.html">📦 컬렉션</a><a href="/vs/bestiary.html">📖 우화집</a></div><div class="gm">⚔️ Adventure</div><div class="chips"><a href="/vs/adv/">📖 이야기</a><a href="/vs/adv/unlocks.html">🔓 해금</a><a href="/vs/adv/maps.html">🗺️ 지도</a><a href="/vs/adv/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화<i class="nw">↗</i></a><a href="/vs/adv/collection.html">📦 컬렉션</a></div><div class="gm">📌 공통</div><div class="chips"><a href="/vs/howto.html">❓ 사용법</a><a href="/vs/tips.html">📌 공통 팁</a><a href="/vs/videos.html">🎬 영상 공략</a><a href="/vs/update-1-17.html">📰 1.17 업데이트</a><a href="/vs/progress.html">📊 진행 현황</a></div></div>
+ <div class="grp"><a href="/review/free.html">🎮 게임 소식 <span>›</span></a></div>
  <div class="grp"><a href="/all.html">📚 전체 글 <span>›</span></a></div>
+ <div class="grp adm" hidden><a href="/vs/test/adv.html">🧪 테스트 페이지 <small>🔒 관리자</small></a></div>
 </div></nav>
 <main>
 <div class="crumb"><a href="/">홈</a> › 전체 글</div>
 <h1>📚 전체 글</h1>
-<h2>뱀파이어 서바이벌</h2>
-<div class="tiles">
- <a class="tile" href="/vs/ed/"><b>💎 에메랄드 디오라마 · 해금 41개</b><span>체크 · 거르기</span></a>
- <a class="tile" href="/vs/unlocks.html"><b>🔓 해금 (본편 + DLC)</b><span>체크 · 게임처럼 숨기기</span></a>
- <a class="tile" href="/vs/chars.html"><b>🧛 캐릭터</b><span>DLC별 탭 · 스킨별 시작 스킬</span></a>
- <a class="tile" href="/vs/collection.html"><b>📦 컬렉션</b><span>DLC별 탭</span></a> <a class="tile" href="/vs/bestiary.html"><b>📖 우화집</b><span>DLC별 탭</span></a> <a class="tile" href="/vs/map.html"><b>🗺️ 지도</b><span>DLC별 탭</span></a>
- <a class="tile" href="/vs/evo.html"><b>✨ 진화</b><span>본편 · 합체 · 디오라마</span></a>
-</div>
-<h2>리뷰</h2>
-<div class="tiles"><a class="tile" href="/review/free.html"><b>🎁 이번주 무료게임</b><span>매주 금요일 갱신</span></a></div>
+<h2>🏰 Classic</h2><div class="tiles"><a class="tile" href="/vs/unlocks.html"><b>🔓 해금</b><span>체크 · 먼저 할 것 · 추천</span></a><a class="tile" href="/vs/map.html"><b>🗺️ 지도</b><span>관 · 보스 · 유물 자리</span></a><a class="tile" href="/vs/chars.html"><b>🧛 캐릭터</b><span>스킨별 시작 스킬</span></a><a class="tile" href="/vs/evo.html"><b>✨ 진화<i class="nw">↗</i></b><span>재료 조합</span></a><a class="tile" href="/vs/collection.html"><b>📦 컬렉션</b><span>스킬 · 아이템 · 유물</span></a><a class="tile" href="/vs/bestiary.html"><b>📖 우화집</b><span>몹 그림 · 나오는 곳</span></a></div><details class="alld"><summary>🤫 비밀 공략 <small>27</small></summary><div class="chips"><a href="/vs/secret/batdragonscount2.html">🧩 일 몰리제에서 박쥐 드래곤을 처치하세요.</a><a href="/vs/secret/beagoodboy.html">🧩 일 몰리제에서 착하게 행동하세요.</a><a href="/vs/secret/bossrashboss.html">🧩 무기 하나만으로 보스 래쉬에서 생존하세요.</a><a href="/vs/secret/breakmazerellawall.html">🧩 17번째 거대 조각상이 새로운 지평선으로 떠도는 것을 목격하세요.</a><a href="/vs/secret/breakspacebounds.html">🧩 우주의 한계를 빠르게 격파하고 사랑을 찾으세요.</a><a href="/vs/secret/bringmebackthere.html">🧩 갈로의 탑 하단을 조사하세요.</a><a href="/vs/secret/castthiefspell.html">🧩 1) x-x1viiq 주문을 시전하세요.</a><a href="/vs/secret/cheeseaccident.html">🧩 유제품 공장에서 치즈를 훔친 대가를 치르세요.</a><a href="/vs/secret/edgeoftheworld.html">🧩 푸른 초원에서 가장 큰 역경을 이겨내며 세계의 가장자리를 벗어나세요.</a><a href="/vs/secret/feedthecrows.html">🧩 까마귀에게 옥수수를 먹이세요.</a><a href="/vs/secret/getringofrings.html">🧩 방법은 아주 간단합니다. 반지 중의 반지를 차지해 보세요.</a><a href="/vs/secret/hearthethunder.html">🧩 작은 다리에서 울리는 천둥의 근원을 발견합니다.</a><a href="/vs/secret/killbatdragonscutum.html">🧩 비거스 디스커스에서 박쥐 드래곤을 처치하세요.</a><a href="/vs/secret/killthareapa.html">🧩 사신으로 점수를 획득하세요.</a><a href="/vs/secret/kissme.html">🧩 광기의 숲에서 붉은 심장과 미치광이의 두개골을 약탈한 후 길을 따라가세요.</a><a href="/vs/secret/mafaipianooo.html">🧩 반전된 화려한 도서관에서만 감지할 수 있습니다. 그러면 좋은 친구들이 길을 보여줄지도 모릅니다.</a><a href="/vs/secret/master16.html">🧩 16개 장신구를 모두 마스터한 상태로 달빛에서 도망치세요.</a><a href="/vs/secret/princessshadow.html">🧩 충성스러운 그림자가 46번째 문 뒤에 숨어 있습니다.</a><a href="/vs/secret/pureheart.html">🧩 순수한 마음과 좋은 친구 2명과 함께 마그나 예배당의 불타는 발코니로 이동하세요.</a><a href="/vs/secret/slumsflowers.html">🧩 뼈의 대지에서 꽃이 피어나는 유일한 장소를 찾으세요.</a><a href="/vs/secret/spamspamspam.html">🧩 3) 그냥 도움을 요청하기만 하면 되는 때도 있습니다.</a><a href="/vs/secret/spells.html">🔑 비밀 주문 · 모드</a><a href="/vs/secret/triochallenge.html">🧩 비거스 디스커스 게임에서 트리스테베레 경, 체스트엘로, 시코바를 처치하세요.</a><a href="/vs/secret/underthecoffin.html">🧩 이전에 소유했던 관 아래를 살펴보세요.</a><a href="/vs/secret/uppercutreaper.html">🧩 2) 붉은색이 아닌 사신에게 어퍼컷을 날리세요.</a><a href="/vs/secret/westwoodspreorder.html">🧩 멍청한 큰손과 함께 애프터파티 시간을 보내세요.</a><a href="/vs/secret/wincarlocart.html">🧩 카를로 카트에서 관광하려면 승리를 포기하세요.</a></div></details><details class="alld"><summary>🧛 본편 캐릭터 <small>60</small></summary><div class="chips"><a href="/vs/base/c/exdash.html">Exdash Exiviiq</a><a href="/vs/base/c/fino.html">MissingN▯</a><a href="/vs/base/c/nostro.html">가면</a><a href="/vs/base/c/boros.html">가인스 보로스</a><a href="/vs/base/c/yolo.html">가제보</a><a href="/vs/base/c/pino.html">갈로 발레토</a><a href="/vs/base/c/dragogion.html">교룬톤</a><a href="/vs/base/c/gyoruntin.html">교룬틴</a><a href="/vs/base/c/dommario.html">돔마리오</a><a href="/vs/base/c/febbra.html">디바노 델마</a><a href="/vs/base/c/lama.html">라마 라돈나</a><a href="/vs/base/c/maria.html">람바</a><a href="/vs/base/c/veranda.html">레다</a><a href="/vs/base/c/tupu.html">로버트</a><a href="/vs/base/c/rose.html">로즈 드 인퍼나스</a><a href="/vs/base/c/ex_sefirotto.html">리얼 트리오</a><a href="/vs/base/c/neo.html">마라비오</a><a href="/vs/base/c/mortaccio.html">모르타치오</a><a href="/vs/base/c/arengijus.html">무작위</a><a href="/vs/base/c/graziella.html">민나 만나라</a><a href="/vs/base/c/batsbatsbats.html">배트 배트</a><a href="/vs/base/c/santa.html">산타 라돈나</a><a href="/vs/base/c/ex_giocare.html">세크레티노 닥슨</a><a href="/vs/base/c/shemoonita.html">쉬문 에타</a><a href="/vs/base/c/smith.html">스미스 4세</a><a href="/vs/base/c/scorej.html">스코레지 오니</a><a href="/vs/base/c/spacedudette.html">스페이스 데트</a><a href="/vs/base/c/sigma.html">시그마</a><a href="/vs/base/c/ciro.html">아르카 라돈나</a><a href="/vs/base/c/avatar.html">아바타 인페르나스</a><a href="/vs/base/c/antonio.html">안토니오 벨파에제</a><a href="/vs/base/c/ambrogio.html">암브로조</a><a href="/vs/base/c/amberborne.html">앰버본</a><a href="/vs/base/c/tatanka.html">오&#x27;솔레 미오</a><a href="/vs/base/c/spacedude.html">우주 친구</a><a href="/vs/base/c/imelda.html">이멜다 벨파에제</a><a href="/vs/base/c/gennaro.html">젠나로 벨파에제</a><a href="/vs/base/c/assunta.html">지아순타 벨파에제</a><a href="/vs/base/c/ex_ziappunta.html">지아푼타 벨파에제</a><a href="/vs/base/c/giovanna.html">지오반나 그라나</a><a href="/vs/base/c/ex_chulareh.html">출라레</a><a href="/vs/base/c/cavallo.html">카발로</a><a href="/vs/base/c/cannone.html">칸노네 라돈나</a><a href="/vs/base/c/pavone.html">코스모 파보네</a><a href="/vs/base/c/concetta.html">콘체타 카치오타</a><a href="/vs/base/c/croci.html">크로치 프리토</a><a href="/vs/base/c/cristina.html">크리스틴 다베인</a><a href="/vs/base/c/germana.html">클레리씨</a><a href="/vs/base/c/ex_paracoolio.html">클레오</a><a href="/vs/base/c/torino.html">토리노</a><a href="/vs/base/c/panini.html">토스티</a><a href="/vs/base/c/pantalone.html">트라우저</a><a href="/vs/base/c/ex_bigtroubler.html">트러블러</a><a href="/vs/base/c/pasqualina.html">파스콸리나 벨파에제</a><a href="/vs/base/c/peppino.html">페피노</a><a href="/vs/base/c/camillo.html">포 랏초</a><a href="/vs/base/c/porta.html">포르타 라돈나</a><a href="/vs/base/c/poppea.html">포페아 페코리나</a><a href="/vs/base/c/pugnala.html">푸냘라 프로볼라</a><a href="/vs/base/c/ex_baronhusker.html">허스커</a></div></details><h2>⚔️ Adventure</h2><div class="tiles"><a class="tile" href="/vs/adv/"><b>📖 이야기</b><span>세계 9개 · 에피소드별 공략</span></a><a class="tile" href="/vs/adv/unlocks.html"><b>🔓 해금</b><span>세계별 목록 · 체크</span></a><a class="tile" href="/vs/adv/maps.html"><b>🗺️ 지도</b><span>에피소드별 지도</span></a><a class="tile" href="/vs/adv/chars.html"><b>🧛 캐릭터</b><span>합류하는 때</span></a><a class="tile" href="/vs/adv/collection.html"><b>📦 컬렉션</b><span>세계별 무기 · 상인</span></a></div><details class="alld"><summary>📖 세계별 이야기 <small>9</small></summary><div class="chips"><a href="/vs/adv/bloodmoon.html">블러드문의 유산</a><a href="/vs/adv/emergency.html">긴급회의</a><a href="/vs/adv/foscari.html">Foscari의 물결</a><a href="/vs/adv/garlic.html">마늘 천국</a><a href="/vs/adv/guns.html">작전 총기</a><a href="/vs/adv/iceage.html">빙하기의 종말</a><a href="/vs/adv/lightdark.html">빛과 어둠의 세계</a><a href="/vs/adv/moonspell.html">문스펠의 유산</a><a href="/vs/adv/otc.html">캐슬바니아에 바치는 송가</a></div></details><h2>📌 뱀서 공통</h2><div class="tiles"><a class="tile" href="/vs/howto.html"><b>❓ 사용법</b><span>처음이면 여기부터</span></a><a class="tile" href="/vs/tips.html"><b>📌 공통 팁</b><span>알아 두면 빨라지는 것</span></a><a class="tile" href="/vs/videos.html"><b>🎬 영상 공략</b><span>사용법 · 블러드문</span></a><a class="tile" href="/vs/update-1-17.html"><b>📰 1.17 업데이트</b><span>비거스 디스커스</span></a><a class="tile" href="/vs/progress.html"><b>📊 진행 현황</b><span>공략 확인 · 업데이트 기록</span></a></div><h2>🎮 게임 소식</h2><div class="tiles"><a class="tile" href="/review/free.html"><b>🎮 게임 소식</b><span>이번주 무료게임 · 세일 · 매주 금요일</span></a></div>
 </main>
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),W='https://luckeys-counter.puhahah.workers.dev',BASE=1241;try{m=localStorage.getItem('ll_me')}catch(e){}
-if(m){[].forEach.call(document.querySelectorAll('a.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
+if(m){[].forEach.call(document.querySelectorAll('.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
 var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=localStorage.getItem('ll_cfday')}catch(e){}var nw=ls!==dy?1:0;
 fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})
 /* 12/28 제이: 우리 카운터(Cloudflare luckeys-counter · tools/cf_counter.js) · 오늘 = 한국 새벽 5시 초기화 · 전체 = 고트카운터 마지막 값 1241 + 우리 카운터 누적 방문자 · 관리자(?me=1)는 안 셈 */})()</script></footer>
-<script src="/assets/site.js?v=d2fd78f3" defer></script>
+<script src="/assets/site.js?v=ec889d41" defer></script>
 </body></html>
