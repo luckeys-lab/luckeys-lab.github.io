@@ -32,10 +32,10 @@ EN={e['id']:e['n'] for g in json.load(open(D/'dlc/bestiary.json',encoding='utf-8
 # 12/29 제이: 다 끝내고 🔄 갱신하면 엔딩 (유화 작성 · 게임엔 엔딩 문구 없음)
 ENDTXT={'ADV_SHEMOON_001': '불새의 불꽃이 얼음 위로 번지자, 얼어붙은 세상이 천천히 숨을 내쉬었습니다. 모르타치오의 뼈는 여전히 덜그럭거렸지만, 이번엔 웃음소리처럼 들렸죠. 그리고 그날 저녁, 오래도록 비어 있던 식탁 위에 따끈한 로스트 치킨이 올랐습니다.', 'ADV_POES_001': '포는 결국 은퇴 생활 사흘 만에 의자에서 일어났습니다. "쉬는 것도 일이네." 그는 투덜대며 마늘 한 자루를 어깨에 멨죠. 세상은 여전히 악취가 났고, 우리의 영웅도 여전히 악취가 났습니다. 그래서 딱 좋았습니다.', 'ADV_IMEL_001': '마그나 예배당의 종이 멈추었을 때, 이멜다는 비로소 알았습니다. 진짜 적은 천국도 지옥도 아닌, 한쪽만 옳다고 믿는 마음이었다는 걸. 푸냘라가 총을 내려놓았고, 두 자매는 처음으로 아무것도 쏘지 않은 밤을 보냈습니다.', 'ADV_LMS_001': '여덟 개의 머리가 모두 쓰러지고, 문스펠 산 위로 다시 달이 떠올랐습니다. 슈토는 여전히 가끔 오니로 변했고, 타누키들은 여전히 꼬리를 흔들었죠. 미앙은 그걸로 됐다고 생각했습니다. 고향이란, 원래 좀 시끄러운 곳이니까요.', 'ADV_EMER_001': '표본실의 콩 생물은 무사히 우주로 방출되었습니다. 실종된 크루원들도 하나둘 돌아왔지만, 누가 처음부터 거짓말을 했는지는 끝내 아무도 몰랐죠. 레드는 보고서 맨 아래에 한 줄을 적었습니다. "다음 회의는 메신저로."', 'ADV_FBLOOD_001': '알 산란지가 불길에 휩싸이고, 본부에서 마침내 무전이 들어왔습니다. "수고했다, 콘트라 유닛. 그런데… 대통령의 사촌의 조카의 개는?" 그 순간, 헬기 문틈으로 꼬리 하나가 신나게 흔들리고 있었습니다.', 'ADV_TIDES_001': '그리고 그들은 모두 살았습니다. 행복하게. 오래도록. 영원히. …라고 적힌 책장을, 누군가 조용히 넘겼습니다. 호수는 오늘도 잔잔했고, 다음 장은 아직 아무도 읽지 않았습니다.', 'ADV_OTC_001': '무한 회랑의 끝에서, 시간과 죽음이 동시에 멈춰 섰습니다. 채찍을 든 손이 떨렸지만, 벨몬트의 후손은 끝내 놓지 않았죠. 성은 다시 무너졌습니다. 언젠가 또 일어나겠지만, 그때도 누군가는 채찍을 들 겁니다.', 'ADV_BMN_001': '붉은 달이 저물고, 저택의 뒤틀린 복도에도 고요가 찾아왔습니다. 신과 마주하고도 살아남은 블러드문 일족은 깨달았습니다. 그들이 찾던 유산은 성배도, 왕관도 아닌, 끝까지 함께 걸어온 서로였다는 것을.'}
 HIDE1={'ADV_LMS_001'}   # 12/29 제이: 문스펠 에피1 = 오로치마리오 1분 전투판 → 에피1만 열려 있을 땐 원정일지 숨김
-PUB=['ADV_SHEMOON_001','ADV_POES_001','ADV_IMEL_001','ADV_BMN_001','ADV_LMS_001','ADV_TIDES_001'];PUBT=[]   # 12/29 공개 (지도 검증 끝)
+PUB=['ADV_SHEMOON_001','ADV_POES_001','ADV_IMEL_001','ADV_BMN_001','ADV_LMS_001','ADV_TIDES_001','ADV_FBLOOD_001','ADV_EMER_001'];PUBT=[];MAPOK=set(PUB)   # 1/1 제이: 지도 검증 끝난 세계 = 🟡 안 붙임 · 12/29 공개 (지도 검증 끝)
 STARTW={'PEARLMAGATAMA':'GEKKOJIN'}   # 12/30 제이: 문스펠 #8 펄 마가타마 = 게코진 시작 템 → 게코진 해금 뒤에 원정일지
 EARLY={'FS001_ACH012':'📖 에피1 '+'세계를 먹는 자에서 30분까지 버티면 해금 (옆의 쥬느비에브 동료 · 럭키 확인)'}   # 12/30 제이: 캐릭터 해금 전에 동료로 풀리는 것 → 처음부터 일지
-OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨 · 🟡 여러 판 합쳐서 6000','CHAL_ACH016':'🔫 피에라 데 투펠로 + 에잇 더 스패로우 → 피에라지 만들기 (럭키 확인) · 두 총 다 맵엔 안 나옴 → 🏪 시장(평면 바자회) 🛒 푸냘라 프로볼라 (어드벤처에서 레벨 80 찍으면 바자회 열림)'}   # 12/30 제이: 말장난 비밀 해금 풀이
+OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨','CHAL_ACH016':'🔫 피에라 데 투펠로 + 에잇 더 스패로우 → 피에라지 만들기 · 두 총 다 처음부터 레벨업에 나옴','CHAL_ACH010':'⬆️ 에피6 · 시험관의 고난에서 레벨 80'}   # 12/30 제이: 말장난 비밀 해금 풀이
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵입니다. 반지 4개 위치는 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멉니다) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노입니다. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩입니다.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -89,6 +89,9 @@ def cname(c):
 # 1/1 제이: 찾기 해금 = 클래식처럼 글 + 🔍 확대 그림(노란 동그라미) + 🗺️ 미니 지도 (한 세계 먼저 → 확인 후 전체)
 ZOOMW={w[0] for w in W}   # 1/1 제이: 빛과 어둠 확인 → 전체
 from PIL import Image as _I, ImageDraw as _D
+def near(k):   # 1/1 제이: 같은 템이 여러 자리면 시작에서 가까운 것부터 안내
+    m=AM.get(k,{});ps=m.get('pins',[]);s_=next((q for q in ps if q['k']=='st'),None)
+    return sorted(ps,key=lambda q:((q['x']-s_['x'])*m['w'])**2+((q['y']-s_['y'])*m['h'])**2) if s_ else ps
 def zoomviz(sk,q,lab,ico,icp=''):
     m=AM.get(sk)
     if not m:return ''
@@ -176,7 +179,7 @@ def page(key,slug,color,tyo):
             xm,ym=q['xm'],q['ym'];c=clk(xm,ym)
             return c   # 1/1 제이: 몇 칸은 의미 없음 · 방향만
         if 'xm' in q:return '시작 근처'
-        return (clk(q['x']-stq['x'],q['y']-stq['y'])+' 🟡') if stq else '🟡'
+        return (clk(q['x']-stq['x'],q['y']-stq['y'])+('' if key in MAPOK else ' 🟡')) if stq else '🟡'
     LOC={}
     for n_,sk_ in enumerate(stages,1):
         m_=AM.get(sk_);
@@ -280,7 +283,7 @@ def page(key,slug,color,tyo):
             if w in sold:return '🛒','상인 '+' · '.join(cname(m) for m in sold[w])
             for n_,k_ in enumerate(stages):   # 12/30 제이: 맵에 고정으로 놓인 템 = 🗺️ 맵에 있음 (사탕 상자 아님)
                 if k_ not in AM:continue
-                q_=next((q for q in AM[k_]['pins'] if q['k'] in ('it','rel') and q['t'] and (q['t']==w or wkey(q['t'])==wkey(w))),None)
+                q_=next((q for q in near(k_) if q['k'] in ('it','rel') and q['t'] and (q['t']==w or wkey(q['t'])==wkey(w))),None)
                 if q_:
                     stq=next((q for q in AM[k_]['pins'] if q['k']=='st'),None)
                     return '🗺️','맵에 있음: 에피'+str(n_+1)+' · '+dist(q_,stq)+' (지도)'
@@ -361,6 +364,9 @@ def page(key,slug,color,tyo):
             if tl and int(tl)//60<int(mn):add('',c='❓',why=f'❌ 장 제한 {int(tl)//60}분 < {mn}분')
         if t in RND:nt.append('🎲 '+RND[t])
         if cf=='❓' and (t in AFTER or t in OVR or t in EARLY):cf='👀';nt=[x for x in nt if not x.startswith('❓')]+['👀 손으로 정한 공략 있음']
+        uc_=p.get('characterToUnlock');bz=next((q_['stageToUnlock'] for q_ in P if 'BAZAAR' in (q_.get('stageToUnlock') or '')),'')   # 1/1 제이: 보상으로 합류하는 상인이 파는 재료 = 그 해금만으론 영영 안 뜸 (긴급회의 #16) → 바자회 열린 뒤
+        if bz and uc_ and 'c:'+uc_ in N:
+            N=[x for x in N if x!='c:'+(uc_ or '')]+['s:'+bz];nt.append('🏪 평면 바자회 열린 뒤 (레벨 80)')
         return N,cf,nt
     NEED={i:need(p_,i) for i,p_ in enumerate(P,1)}
     MAIN=set()
@@ -460,7 +466,7 @@ def page(key,slug,color,tyo):
                         if q__:vz=zoomviz(k__,q__,'관','<i class="bcofi">⚰️</i>','/assets/vs/i/coffin.png');break
                 elif fw_ and hi=='🗺️':
                     for k__ in stages:
-                        q__=next((x for x in AM.get(k__,{}).get('pins',[]) if x['k'] in ('it','rel') and x['t'] and (x['t']==fw_ or wkey(x['t'])==wkey(fw_))),None)
+                        q__=next((x for x in near(k__) if x['k'] in ('it','rel') and x['t'] and (x['t']==fw_ or wkey(x['t'])==wkey(fw_))),None)
                         if q__:
                             ic__=wico(q__['t'])[0];vz=zoomviz(k__,q__,wico(q__['t'])[1],f'<img class="ic" src="{ic__}" alt="">' if ic__ else '📍',ic__ or '');break
                 if vz:pl+=f'<span class="bd advzv">{vz}</span>'

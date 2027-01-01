@@ -65,7 +65,7 @@ function ending(bx){
    var need=Math.max(0,(sp.offsetTop-y0+lh)+sp.offsetHeight+wh*0.12+lh*0.6-wh);if(need>0&&!RM)q.style.transform='translateY('+(-need)+'px)'},(fi+i*step)*1000)})})});
  var done=0;function card(){if(done)return;done=1;   // 2) 완주 카드
   var fs=[].map.call(bk.querySelectorAll('.advparty .advc img'),function(im,i){return '<img src="'+im.getAttribute('src')+'" alt="" style="--i:'+i+'">'}).join('');
-  ov.querySelector('.advovb').innerHTML='<small>COMPLETE</small><h2>'+tt.replace(/[<>&]/g,'')+'</h2><div class="advfaces">'+fs+'</div><div class="advstamp">🏆 완주!</div><p class="advsm">화면을 누르면 닫혀요</p>';
+  ov.querySelector('.advovb').innerHTML='<small>COMPLETE</small><h2>'+tt.replace(/[<>&]/g,'')+'</h2><div class="advfaces">'+fs+'</div><div class="advstamp">🏆 완주!</div><p class="advsm">화면을 누르면 닫힙니다</p>';
   setTimeout(function(){ov.classList.add('stamp');if(!RM)confetti(ov)},400+bk.querySelectorAll('.advparty .advc').length*90);
   ov.addEventListener('click',function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');setTimeout(function(){ov.remove()},2100)})}
  setTimeout(card,T*1000);ov.addEventListener('click',card,{once:true})}
