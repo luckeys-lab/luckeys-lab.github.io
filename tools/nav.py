@@ -78,7 +78,7 @@ def allp():
 import json
 VER17=json.loads((R/'data/vs/new.json').read_text(encoding='utf-8'))['ver']
 A2G={'moonspell':'ms','foscari':'fs','emergency':'em','guns':'og','otc':'cv','bloodmoon':'bm'}
-OWNBAN=False   # 새 배너 3장 (assets/vs/adv/ban · tools/proto/banners.py) = 제이 OK 하면 True
+OWNBAN=True   # 새 배너 3장 (assets/vs/adv/ban · tools/proto/banners.py) · 1/2 08:10 제이 OK
 STEAM='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'
 BASEBAN=STEAM+'1794680/2ca07b690dde645771125ed9d9206c4c5fde4dd4/header.jpg'
 TPROW=lambda allb:f'<div class="tprow"><button type="button" class="onlynew" disabled>🆕 {VER17} 새것만 <b>0</b></button>'+('<button type="button" class="allchk">☑ 모두 해금</button>' if allb else '')+'</div>'
