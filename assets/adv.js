@@ -31,12 +31,12 @@ function typeOnce(sec){
  document.body.appendChild(ov);document.documentElement.classList.add('advlock');
  var n=lines.length,sps=q.querySelectorAll('.advph'),lh=sps[0]?sps[0].offsetHeight:36,ph=q.offsetHeight;
  // 12/29 제이: 창 = 위아래 한 줄씩 여유 (최대 7줄) · 새 줄은 아래 여유 칸 위에서 나오고 · 넘치면 부드럽게 계속 올라감
- var wh=Math.min(ph+lh*2,lh*7,Math.round(innerHeight*0.62));q.style.paddingTop=lh+'px';
+ var wh=Math.min(ph+lh*2,lh*7,Math.round(innerHeight*0.62));q.style.paddingTop=lh+'px';q.style.paddingBottom=Math.round(lh*0.8)+'px';
  w.style.height=wh+'px';w.classList.add('ovf');
  var fi=1,hold=2,step=Math.max(0.4,Math.min(1,(10-fi-hold)/n)),T=fi+n*step+hold;   // 줄당 최대 1초 · 많으면 빨리 · 합계 10초 이하
  ov.style.setProperty('--T',(T+2)+'s');
  var vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
- var tot=k<0?0:(ph-vis),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6;
+ var tot=k<0?0:(ph-vis+lh*0.8),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6;   // 1/1 제이: 아래 여백 (마지막 줄이 흐림에 안 걸리게)
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
   [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on')},(fi+i*step)*1000)});
   if(tot>0)setTimeout(function(){q.style.transition='transform '+(t1-t0)+'s linear';q.style.transform='translateY('+(-tot)+'px)'},t0*1000)})});
@@ -53,9 +53,9 @@ function ending(bx){
  lines.forEach(function(t){var sp=document.createElement('span');sp.className='advph';sp.textContent=t;q.appendChild(sp)});
  document.body.appendChild(ov);document.documentElement.classList.add('advlock');
  var n=lines.length,sps=q.querySelectorAll('.advph'),lh=sps[0]?sps[0].offsetHeight:36,ph=q.offsetHeight,wh=Math.min(ph+lh*2,lh*7,Math.round(innerHeight*0.62));
- q.style.paddingTop=lh+'px';w.style.height=wh+'px';w.classList.add('ovf');
+ q.style.paddingTop=lh+'px';q.style.paddingBottom=Math.round(lh*0.8)+'px';w.style.height=wh+'px';w.classList.add('ovf');
  var fi=1,step=RM?0:Math.max(0.5,Math.min(1.1,10/n)),vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
- var tot=k<0?0:(ph-vis),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6,T=fi+n*step+2.5;
+ var tot=k<0?0:(ph-vis+lh*0.8),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6,T=fi+(n-1)*step+5.5;   // 1/1 제이: 아래 여백 · 마지막 줄 나오고 5.5초 머문 뒤 완주 카드
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
   [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on')},(fi+i*step)*1000)});
   if(tot>0&&!RM)setTimeout(function(){q.style.transition='transform '+(t1-t0)+'s linear';q.style.transform='translateY('+(-tot)+'px)'},t0*1000)})});
