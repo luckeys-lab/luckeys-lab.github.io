@@ -1056,3 +1056,5 @@ html.advlock,html.advlock body{overflow:hidden}
   .advtip{color:#7a5200}
   .cpt-b.on[href^="#"][data-tab] b{color:color-mix(in srgb,var(--tc,#A8730F) 40%,#1a1408)}
 }
+/* 1/1 제이: 지도 💀 핀이 카드 딱지(.bboss 노란 네모)랑 이름이 같아서 찌그러지던 것 */
+.bpin.bboss{right:auto;padding:0;background:none;border-radius:0}
