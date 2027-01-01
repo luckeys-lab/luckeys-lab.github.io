@@ -124,6 +124,8 @@ var t=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*\S*\s*/,'');
  if(STORY)[].forEach.call(bx.querySelectorAll('input[data-rk]'),function(r){var o=bk.querySelector('input[data-k="'+r.dataset.rk+'"]');r.checked=o.checked;
   r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));r.closest('[data-n],[data-jn],li').classList.toggle('done',r.checked)})})}
 reco();
+document.addEventListener('llchk',function(e){if(e.detail!=='save')return;try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(x){}   // 1/1 세이브 로드 → 바로 반영
+ IN.forEach(function(i){i.checked=!!S[i.dataset.k];i.closest('[data-n]').classList.toggle('done',i.checked)});reco()});
 [].forEach.call(bk.querySelectorAll('.advfold'),function(b){b.addEventListener('click',function(){b.closest('.advch').classList.toggle('open')})});
 var ub=bk.querySelector('.advupd');if(ub)ub.addEventListener('click',function(){reco();var bx=bk.querySelector('.advreco');if(bx)bx.scrollIntoView({behavior:'smooth',block:'start'})});
 var b=bk.querySelector('.advmode');if(b)b.addEventListener('click',function(){var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'});

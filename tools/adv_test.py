@@ -587,7 +587,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
         st_=S[sk][0];nm_=ko(f'stageLang/{{{sk}}}stageName',st_.get('stageName'))
         rr=[(i,p) for i,p in enumerate(P,1) if rst(p)==sk]
         if rr:ug.append(f'<div class="sec"><h3>{esc(slabel(st_))} · {esc(nm_)} <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rr)+'</div>')
-    rest_u=[(i,p) for i,p in rest if not rst(p)]   # 1/1 이야기 모드 rest = 장 해금도 포함 → 해금 페이지는 장 없는 것만
+    rest_u=[(i,p) for i,p in enumerate(P,1) if not rst(p)]   # 1/1 진화로 다음 장 여는 해금(빛과 어둠 #5 · 캐슬 #8)이 빠지던 것   # 1/1 이야기 모드 rest = 장 해금도 포함 → 해금 페이지는 장 없는 것만
     if rest_u:ug.append('<div class="sec"><h3>🎯 언제든 <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rest_u)+'</div>')
     hdr=(f'<div class="awh" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><div><h2>{esc(title)}</h2>{oy}'
          f'<p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,} · <a href="/vs/test/{slug}.html">📖 이야기로 보기</a></p></div><b class="awc"></b></div>')
@@ -704,13 +704,13 @@ def cp(ic,h1,sub,L):return f'<div class="cp" data-tk="adv"><div class="cphead"><
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 해금 224개.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 해금</div>
 {cp("🔓","어드벤처 해금","9개 어드벤처 · 해금 224개 · 체크는 📖 이야기 페이지와 같이 저장됩니다. 줄을 누르면 보상 · 방법이 펼쳐집니다.",UNL)}
-<script src="/assets/advbase.js"></script>
+<script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 (R/'_src/vs/test/adv-chars.html').write_text(f'''title: 🧪 테스트 · 어드벤처 캐릭터
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 캐릭터와 합류 조건.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 캐릭터</div>
 {cp("🧛","어드벤처 캐릭터","어드벤처마다 따로 모으는 캐릭터와 합류 조건 · 🛒 상인으로 나오는 캐릭터는 파는 물건까지.",CHR)}
-<script src="/assets/advbase.js"></script>
+<script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 print('base pages ok')
 
@@ -718,14 +718,14 @@ print('base pages ok')
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처별 사용 가능 무기 · 상인 구매.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 컬렉션</div>
 {cp("📦","어드벤처 컬렉션","어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있습니다. 처음부터 · 해금 · 상인 · 판에서 찾기로 나눴습니다.",COL)}
-<script src="/assets/advbase.js"></script>
+<script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 
 (R/'_src/vs/test/adv-maps.html').write_text(f'''title: 🧪 테스트 · 어드벤처 지도
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 스테이지 지도.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 지도</div>
 {cp("🗺️","어드벤처 지도","어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었습니다. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).",MAPP)}
-<script src="/assets/advbase.js"></script>
+<script src="{imv('/assets/advbase.js')}"></script>
 ''',encoding='utf-8')
 # 12/30 제이: 메뉴 🧭 Adv = 이야기 · 해금 · 캐릭터 · 컬렉션 · 지도 (공개된 세계만 탭)
 import re as _re
@@ -741,7 +741,7 @@ for fn,ic,h1,sub,L,ds in [('unlocks','🔓','어드벤처 해금','공개된 어
 desc: {ds}
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/adv/">🧭 어드벤처</a> › {h1[5:]}</div>
 {cp(ic,h1,sub,_pl(L))}
-<script src="/assets/advbase.js"></script>
+<script src="{imv('/assets/advbase.js')}"></script>
 '''),encoding='utf-8')
 
 

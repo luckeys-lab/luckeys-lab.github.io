@@ -10,4 +10,6 @@ function cnt(){W.forEach(function(w){var r=w.querySelectorAll('.aul'),d=w.queryS
  i.addEventListener('click',function(e){e.stopPropagation()});
  i.addEventListener('change',function(){if(i.checked)S[i.dataset.k]=1;else delete S[i.dataset.k];r.classList.toggle('done',i.checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cnt()})});
 cnt();
+document.addEventListener('llchk',function(e){if(e.detail!=='save')return;try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(x){}   // 1/1 세이브 로드 → 바로 반영
+ [].forEach.call(document.querySelectorAll('.aul input[data-k]'),function(i){i.checked=!!S[i.dataset.k];i.closest('.aul').classList.toggle('done',i.checked)});cnt()});
 })();

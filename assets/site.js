@@ -255,6 +255,8 @@
         var X={cw:(o.CollectedWeapons||[]).concat(o.CollectedItems||[]).concat((o.UnlockedArcanas||[]).map(function(a){return 'ARCANA_'+a})).concat(Object.keys(o.PickupCount||{}).filter(function(k){return o.PickupCount[k]>0})),kc:{},uc:(o.UnlockedCharacters||[]).concat(o.OpenedCoffins||[]),oc:o.OpenedCoffins||[]/* 12/20 제이: 관으로 연 캐릭터(로즈 등)는 OpenedCoffins 에만 있음 */,bc:o.BoughtCharacters||[],uw:o.UnlockedWeapons||[]};   /* 12/14 진화: 해금(UnlockedWeapons)도 봄 */
         var KC=o.KillCount||{};Object.keys(KC).forEach(function(k){if(KC[k]>0)X.kc[k]=KC[k]});   // 12/17 제이: 우화집 전부 (본편 · DLC · 디오라마)
         try{localStorage.setItem('ll_extra',JSON.stringify(X))}catch(e){}
+        // 1/1 제이: 어드벤처 해금도 세이브로 체크 · 더하기만 (폰에서 깬 건 PC 세이브에 없음 → 지우지 않음)
+        r.na=0;r.aa=0;try{var AC=JSON.parse(localStorage.getItem('ll_adv_chk')||'{}'),AD=o.AdventuresSaveData||{};Object.keys(AD).forEach(function(w){((AD[w]||{}).ADV_AdventureProgress||[]).forEach(function(t){var k=w+':'+t;r.na++;if(!AC[k]){AC[k]=1;r.aa++}})});if(r.aa)localStorage.setItem('ll_adv_chk',JSON.stringify(AC))}catch(e){}
         try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}return r})},
     db:function(){return new Promise(function(ok,no){if(!window.indexedDB)return no();var q=indexedDB.open('ll',1);q.onupgradeneeded=function(){q.result.createObjectStore('h')};q.onsuccess=function(){ok(q.result)};q.onerror=no})},
     getH:function(){return SAVE.db().then(function(d){return new Promise(function(ok){var t=d.transaction('h').objectStore('h').get('save');t.onsuccess=function(){ok(t.result||null)};t.onerror=function(){ok(null)}})}).catch(function(){return null})},
@@ -268,7 +270,7 @@
   var hhmm=function(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
   var stool=document.getElementById('savetool');
   if(stool){var msg=stool.querySelector('.msg');
-    var show=function(r){msg.innerHTML='✅ '+(r.name?'「'+esc(r.name)+'」 ':'')+'세이브를 읽어 체크했어요'+(r.mod?' · 게임 저장 '+hhmm(r.mod):'')+'<br>🔓 <a href="/vs/unlocks.html">본편 해금 '+r.nb+' / '+r.tb+'</a> · 💎 <a href="/vs/unlocks.html#sec-ed">디오라마 해금 '+r.ne+' / '+r.te+'</a> · 🌙 <a href="/vs/unlocks.html#ms">다른 DLC 해금 '+r.nd+' / '+r.td+'</a> · 🤫 <a href="/vs/unlocks.html#base">비밀 '+r.ns+' / '+r.ts+'</a><br><button type="button" class="tqr fgbtn">🔖 저장 · 폰으로 보내기</button> <small>링크·QR로 저장 · 폰 카메라로 찍으면 폰에서도 같은 체크</small>'};
+    var show=function(r){msg.innerHTML='✅ '+(r.name?'「'+esc(r.name)+'」 ':'')+'세이브를 읽어 체크했어요'+(r.mod?' · 게임 저장 '+hhmm(r.mod):'')+'<br>🔓 <a href="/vs/unlocks.html">본편 해금 '+r.nb+' / '+r.tb+'</a> · 💎 <a href="/vs/unlocks.html#sec-ed">디오라마 해금 '+r.ne+' / '+r.te+'</a> · 🌙 <a href="/vs/unlocks.html#ms">다른 DLC 해금 '+r.nd+' / '+r.td+'</a>'+(r.na?' · 🧭 <a href="/vs/adv/unlocks.html">어드벤처 해금 '+r.na+'개</a>':'')+' · 🤫 <a href="/vs/unlocks.html#base">비밀 '+r.ns+' / '+r.ts+'</a><br><button type="button" class="tqr fgbtn">🔖 저장 · 폰으로 보내기</button> <small>링크·QR로 저장 · 폰 카메라로 찍으면 폰에서도 같은 체크</small>'};
     var fail=function(){msg.textContent='⚠ 세이브 파일을 못 읽었어요. SaveData 파일이 맞는지 확인해 주세요.'};
     var rd=function(f){if(!f)return;f.text().then(SAVE.apply).then(show).catch(fail)};
     stool.querySelector('input').addEventListener('change',function(e){rd(e.target.files[0]);e.target.value=''});   // 같은 파일을 다시 골라도 읽히게
@@ -284,7 +286,7 @@
   // 🔄 세이브 버튼 (버튼 모음 빈 칸) · 연결된 세이브가 있을 때만 · 크롬이 다시 허락을 원하면 "!" 표시
   var sbtn=null,gap=document.querySelector('.dock .dk-gap');
   var sflash=function(t){if(!sbtn)return;sbtn.querySelector('i').textContent=t;sbtn.classList.add('msg');clearTimeout(sbtn._t);sbtn._t=setTimeout(function(){sbtn.classList.remove('msg')},3500)};
-  var loadFile=function(f){if(!f)return;sflash('⏳');f.text().then(SAVE.apply).then(function(r){sflash('✅ 세이브 로드 · 본편 '+r.nb+'/'+r.tb+' · 💎 '+r.ne+'/'+r.te+' · 다른 DLC '+r.nd+'/'+r.td);toast('✅ 세이브 로드 완료 · <button type="button" class="tqr">🔖 저장 · 폰으로 보내기</button>')}).catch(function(){sflash('⚠ 세이브 파일이 아니에요')})};
+  var loadFile=function(f){if(!f)return;sflash('⏳');f.text().then(SAVE.apply).then(function(r){sflash('✅ 세이브 로드 · 본편 '+r.nb+'/'+r.tb+' · 💎 '+r.ne+'/'+r.te+' · 다른 DLC '+r.nd+'/'+r.td+(r.na?' · 🧭 어드벤처 '+r.na:''));toast('✅ 세이브 로드 완료 · <button type="button" class="tqr">🔖 저장 · 폰으로 보내기</button>')}).catch(function(){sflash('⚠ 세이브 파일이 아니에요')})};
   var isPC=matchMedia('(hover:hover) and (pointer:fine)').matches;   // 폰·태블릿엔 세이브 로드 안 보이게 (11/26 럭키)
   if(gap&&isPC&&/^\/vs\//.test(location.pathname)){
     sbtn=document.createElement('button');sbtn.type='button';sbtn.className='dk dk-save';sbtn.title='💾 세이브 파일 로드';sbtn.innerHTML='💾<i></i><input type="file" hidden>';gap.parentNode.replaceChild(sbtn,gap);
@@ -295,7 +297,7 @@
       g.innerHTML='<div class="sgc"><button type="button" class="sgx" aria-label="닫기">✕</button><h3>💾 세이브 파일 로드</h3><p>게임 세이브를 넣으면 해금 체크가 한 번에 채워져요.</p>'+
         '<h4>① 세이브 위치</h4><p><code>'+PATH+'</code> <button type="button" class="sgcp">📋 복사</button><br>→ 숫자 폴더 → <b>1794680</b> → <b>remote</b> → <b>SaveData</b> (슬롯 번호: SaveData, SaveData2 …)</p>'+
         '<h4>② 빠르게 가기</h4><p>파일 열기 창 아래 <b>"파일 이름"</b> 칸에 붙여넣고 <b>엔터</b>를 치면 그 폴더로 바로 가요.</p>'+
-        '<h4>③ 알아두기</h4><p>· 지금 체크는 <b>세이브 기준으로 바뀌어요</b><br>· 다음부터는 창이 마지막 폴더를 기억해서 더 빨라요<br>· 파일은 이 브라우저 안에서만 읽어요</p>'+
+        '<h4>③ 알아두기</h4><p>· 지금 체크는 <b>세이브 기준으로 바뀌어요</b><br>· 🧭 어드벤처 체크는 더하기만 (폰에서 깬 체크는 그대로)<br>· 다음부터는 창이 마지막 폴더를 기억해서 더 빨라요<br>· 파일은 이 브라우저 안에서만 읽어요</p>'+
         '<button type="button" class="sggo">📂 파일 고르기</button></div>';
       document.body.appendChild(g);var cl=function(){g.remove()};
       g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.sgx'))cl();
