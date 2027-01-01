@@ -87,7 +87,7 @@ def _bans():
 def bnr(url,name,act,cls='',attr=''):return f'<div class="bnr{cls}"{attr} style="--bn:url({url})"><b class="bnt">{name}</b>{act}</div>'
 ONLY=lambda c,x='':f'<div class="onrow"><label class="only"><input type="checkbox" class="{c}"> 미해금만 보기</label>{x}</div>'
 def unlock(t,rel):
-    B=_bans();note='<p class="sub cpsub">줄을 누르면 보상과 방법이 나옵니다</p>'
+    B=_bans();note='<p class="sub cpsub">👇 해금 제목을 클릭하면 보상과 공략이 나옵니다</p>'
     t=t.replace('<span class="cpc"></span>','',1);t=re.sub(r'<p class="sub cpsub">.*?</p>',note,t,count=1,flags=re.S)
     if rel=='vs/unlocks.html':
         t=re.sub(r' data-intro="[^"]*"','',t)
