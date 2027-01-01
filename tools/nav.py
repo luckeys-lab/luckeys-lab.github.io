@@ -83,7 +83,8 @@ STEAM='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'
 BASEBAN=STEAM+'1794680/2ca07b690dde645771125ed9d9206c4c5fde4dd4/header.jpg'
 TPROW=lambda allb,new=True:'<div class="tprow">'+(f'<button type="button" class="onlynew" disabled>🆕 {VER17} 새것만 <b>0</b></button>' if new else '')+('<button type="button" class="allchk">☑ 모두 해금</button>' if allb else '')+'</div>'
 def _bans():
-    h=(R/'_src/vs/unlocks.html').read_text(encoding='utf-8');return {g:u for g,u in re.findall(r'<div class="rsw rsbg" data-grp="(\w+)" style="--rsbg:url\(([^)]*)\)"',h)}
+    h=(R/'_src/vs/unlocks.html').read_text(encoding='utf-8');H=dict(re.findall(r'apps/(\d+)/([0-9a-f]{40})/header\.jpg',(R/'_src/index.html').read_text(encoding='utf-8')))   # 1/2 안테 챔버 · 블러드문 · 디오라마 = 스팀 새 주소 (해시 들어감) · 옛 주소로는 안 뜸
+    return {g:re.sub(r'apps/(\d+)/header',lambda m:f'apps/{m.group(1)}/{H[m.group(1)]}/header' if m.group(1) in H else m.group(0),u) for g,u in re.findall(r'<div class="rsw rsbg" data-grp="(\w+)" style="--rsbg:url\(([^)]*)\)"',h)}
 def bnr(url,name,act,cls='',attr=''):return f'<div class="bnr{cls}"{attr} style="--bn:url({url})"><b class="bnt">{name}</b>{act}</div>'
 ONLY=lambda c,x='':f'<div class="onrow"><label class="only"><input type="checkbox" class="{c}"> 미해금만 보기</label>{x}</div>'
 def unlock(t,rel):
