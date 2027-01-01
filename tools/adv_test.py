@@ -38,7 +38,7 @@ STARTW={'PEARLMAGATAMA':'GEKKOJIN'}   # 12/30 제이: 문스펠 #8 펄 마가타
 EARLY={'FS001_ACH012':'📖 에피1 '+'세계를 먹는 자에서 30분까지 버티면 해금 (옆의 쥬느비에브 동료 · 럭키 확인)'}   # 12/30 제이: 캐릭터 해금 전에 동료로 풀리는 것 → 처음부터 일지
 OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨','CHAL_ACH016':'🔫 피에라 데 투펠로 + 에잇 더 스패로우 → 피에라지 만들기 · 두 총 다 처음부터 레벨업에 나옴','CHAL_ACH010':'⬆️ 에피6 · 시험관의 고난에서 레벨 80'}   # 12/30 제이: 말장난 비밀 해금 풀이
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
-NOTE={'ADV_OTC_001_006_Sunken':['🟡 이 지도는 게임 데이터로 그렸고 게임 화면과 비교하는 중입니다'],'ADV_OTC_001_007_Ecclesia':['🟡 이 지도는 게임 데이터로 그렸고 게임 화면과 비교하는 중입니다'],'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵입니다. 반지 4개 위치는 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멉니다) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노입니다. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩입니다.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
+NOTE={'ADV_OTC_001_006_Sunken':['🟡 이 지도는 게임 데이터로 그렸고 게임 화면과 비교하는 중입니다'],'ADV_OTC_001_007_Ecclesia':['💬 바닥에 진화 재료(스킬 · 패시브)가 모여 있는 맵입니다 · 생존이 남은 캐릭터로 오면 진화까지 한 판에 하기 좋습니다','🟡 지도는 게임 화면과 비교하는 중입니다 (바닥 장비가 더 있음)'],'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵입니다. 반지 4개 위치는 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멉니다) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노입니다. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩입니다.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 AM=json.load(open(D/'adv/maps.json')) if (D/'adv/maps.json').exists() else {}
 BM={m['k']:m for m in json.load(open(D/'base_map.json'))}
@@ -504,6 +504,14 @@ def page(key,slug,color,tyo):
         if not any(P[i-1].get('stageToUnlock')==sk_ for i in MAIN):
             for i,p_ in enumerate(P,1):
                 if p_.get('stageToUnlock')==sk_:MSEC.setdefault(stages[n_-1],[]).append(i);MAIN.add(i);break
+    NOMAIN=set()   # 1/2 제이: 다음 에피를 안 여는 에피 (막다른 길 · 마지막) = 지도 아래에 그 에피에서 할 것 전부 (에클레시아 건너뛰던 것)
+    for sk_ in stages:
+        if MSEC.get(sk_):continue
+        NOMAIN.add(sk_)
+        for i,p_ in enumerate(P,1):
+            if i not in MAIN and (rst(p_)==sk_ or 's:'+sk_ in NEED[i][0] and not p_['adventureUnlockData'].get('foundWeaponType') and not rst(p_)):MSEC.setdefault(sk_,[]).append(i);MAIN.add(i)
+    for sk_ in stages:   # 올리기 전 자동 검사: 할 것이 안 보이는 에피가 있으면 멈춤
+        if not MSEC.get(sk_):raise SystemExit(f'❌ {key} {sk_}: 이 에피에서 할 것이 하나도 안 보임')
     GRAPH[key]={'stages':stages,'items':{i:{'t':P[i-1]['adventureUnlockData']['Type'],'need':NEED[i][0],'cf':NEED[i][1],'why':NEED[i][2],'main':i in MAIN,'txt':ko(f'progressLang/{{{P[i-1]["adventureUnlockData"]["Type"]}}}description',P[i-1]['description']),'us':P[i-1].get('stageToUnlock',''),'uc':P[i-1].get('characterToUnlock','')} for i in NEED}}
     def row(p,i,cl=False):
         u=p['adventureUnlockData'];t=u['Type'];txt=ko(f'progressLang/{{{t}}}description',p['description'])
@@ -630,10 +638,10 @@ def page(key,slug,color,tyo):
         jh=''.join(f'<div class="advjoin"><img src="{cimg(j)}" alt=""><div><small>합류</small><b>{esc(cname(j))}</b><span>{esc(ko(f"characterLang/{{{j}}}description"))}</span></div></div>' for j in join)
         nt=''.join(f'<p class="advnote">{esc(x)}</p>' for x in NOTE.get(sk,[]))
         ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}"{(' data-bg="/assets/vs/adv/story/'+sk+'.svg" style="--sbg:url(/assets/vs/adv/story/'+sk+'.svg)"') if (R/'assets/vs/adv/story'/(sk+'.svg')).exists() else ''}>
-{(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} ✅<span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · 🏁 엔딩') if sk in ENDING else ((' · ⏱️ '+str(tlm)+'분') if tlm else '')}</div><h2>{esc(nm)}</h2>
+{(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} <span class="fk">✅</span><span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · 🏁 엔딩') if sk in ENDING else ((' · ⏱️ '+str(tlm)+'분') if tlm else '')}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
 {'' if sk in ENDING else '<details class="advmapw"><summary>🗺️ 지도</summary>'+mph+'</details>'}
-'''+(f'<div class="advtodo"><b>{('🏁 엔딩 · 가는 곳이 없어서 🎲 랜덤 이벤트로만 해금 가능') if sk in ENDING else ('🚪 다음 에피 열기' if key in STORY else ('🎯 이 장에서'+((" · "+esc(tip)) if tip else "")))}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
+'''+(f'<div class="advtodo"><b>{('🏁 엔딩 · 가는 곳이 없어서 🎲 랜덤 이벤트로만 해금 가능') if sk in ENDING else (('🎯 이 에피에서 할 것' if sk in NOMAIN else '🚪 다음 에피 열기') if key in STORY else ('🎯 이 장에서'+((" · "+esc(tip)) if tip else "")))}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
     rest=[(i,p) for i,p in enumerate(P,1) if i not in used]
     sc=c.get('startingCharacter');sk0=(c.get('completionSkinsReward') or [{}])[0].get('skin','')
     skin=' '.join(x for x in (ko(f'skinLang/{{{sk0}}}prefix'),cname(sc)) if x)
@@ -661,7 +669,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <header class="advcover"><small>뱀파이어 서바이벌 · 어드벤처</small>{'<div class="advep">EPISODE <span>1</span></div>' if key in STORY else ''}<h1>{esc(title)}</h1>{oy}
 <div class="advhero"><img src="{cimg(sc)}" alt=""><span>{"" if key in STORY else "주인공 · "}<b>{esc(cname(sc))}</b></span></div>
 <p class="advmeta">{(f'📜 전체 Episode {len(stages)} · 🔓 해금 {len(P)}개 · 🛡️ 원정대 {len(a["CHARACTER_DATA"])}명') if key in STORY else (f'📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,}')}</p>
-{'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
+{'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}{'<div class="advepn"></div>' if key in STORY else ''}</header>
 <section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}" data-end="{esc(ENDTXT.get(key,''))}"{f' data-endbg="/assets/vs/adv/story/END_{key}.svg"' if (R/f'assets/vs/adv/story/END_{key}.svg').exists() else ''}{' data-hide1="1"' if key in HIDE1 else ''}><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2>{PICK}{PREJ}<div class="advrl"></div>
 <p class="advlg">🗺️ 맵에 있음 · 🟪 아르카나 상자 · 🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<p class="advlg advnt">💡 게임 알림 중 <b>「어드벤처 진행 상황입니다!」</b>만 체크합니다 · 「신규 업적!」은 클래식 해금입니다</p>' if key in STORY else ''}{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
 <details class="advcast advparty"><summary>{(f'🛡️ 원정대 <span class="advcnt">1 / {len(a["CHARACTER_DATA"])}</span>') if key in STORY else (f'🧛 등장인물 {len(a["CHARACTER_DATA"])}명')}</summary><div class="advcl">{chars}</div></details>{pasv}{mh}
@@ -689,7 +697,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
     if rest_u:ug.append('<div class="sec"><h3>🎯 언제든 <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rest_u)+'</div>')
     hdr=(f'<div class="awh" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><div><h2>{esc(title)}</h2>{oy}'
          f'<p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,} · <a href="/vs/test/{slug}.html">📖 이야기로 보기</a></p></div><b class="awc"></b></div>')
-    UNL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color};--adv:{color}" data-adv="{key}">{hdr}{PREJ}<button type="button" class="advupd aupd">🔄 갱신</button>{"".join(ug)}</section>'))
+    UNL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color};--adv:{color}" data-adv="{key}">{hdr}{PREJ}<div class="advbar"><label class="only"><input type="checkbox" class="advonly"> 미해금만 보기</label><button type="button" class="ulref aupd">🔄 갱신</button></div>{"".join(ug)}</section>'))
     how_={}
     for i,p in enumerate(P,1):
         if p.get('characterToUnlock'):how_.setdefault(p['characterToUnlock'],[]).append((i,p))

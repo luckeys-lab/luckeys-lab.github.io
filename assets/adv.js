@@ -106,8 +106,12 @@ function reco(){
   var any0=bk.querySelector('.advany'),end=bk.querySelector('.advend');if(end)end.hidden=!!ok.length||L.some(function(li){return !li.querySelector('input').checked});
   if(last)last.after(bx);
   if(last)typeOnce(last);
-  Object.keys(SEC).forEach(function(k){var sc=SEC[k],past=!!st[k]&&sc!==last;sc.classList.toggle('past',past);if(!past)sc.classList.remove('open');
-   var left=[].filter.call(sc.querySelectorAll('[data-n] input[data-k]'),function(i){return !i.checked}).length,fr=sc.querySelector('.advfold .fr');if(fr)fr.textContent=left?' · 남은 '+left:''});
+  // 1/2 제이: "열었다 ≠ 끝났다" → 그 에피 해금을 다 해야 ✅ · 남은 에피는 안 접음 (눌러서 접을 수는 있음)
+  var nav=[];Object.keys(SEC).forEach(function(k,i){var sc=SEC[k],on=!!st[k],left=L.filter(function(li){return (li.dataset.st==k||li.closest('.advch')===sc)&&!li.querySelector('input').checked}).length;
+   var past=on&&(sc!==last||!left);sc.classList.toggle('past',past);sc.classList.toggle('open',past&&left>0&&!sc.dataset.uf);
+   var fr=sc.querySelector('.advfold .fr'),fk=sc.querySelector('.advfold .fk');if(fr)fr.textContent=left?' · 남은 '+left:'';if(fk)fk.hidden=left>0;
+   nav.push(on?'<button type="button" data-ep="'+k+'" class="'+(left?'left':'ok')+'" title="'+sc.dataset.nm+'">'+(i+1)+' '+(left?'<b>남은 '+left+'</b>':'✅')+'</button>':'<span>'+(i+1)+' 🔒</span>')});
+  [].forEach.call(bk.querySelectorAll('.advepn'),function(e){e.innerHTML=nav.join('')});
   [].forEach.call(bk.querySelectorAll('.advgap'),function(x){x.remove()});   // 1/2 제이: 뒤 에피만 체크 → 가운데 에피가 사라져 보이던 것
   if(ADVCHK.pre(bk.dataset.adv||''))Object.keys(SEC).forEach(function(k,i,A){if(st[k]||!A.slice(i+1).some(function(x){return st[x]}))return;
    var o=L.filter(function(li){return li.dataset.us==k})[0];if(!o)return;var g=document.createElement('button');g.type='button';g.className='advgap';
@@ -155,7 +159,8 @@ var t=g[0].querySelector('label').textContent.replace(/^\s*#\d+\s*\S*\s*/,'');
   r.addEventListener('change',function(){o.checked=r.checked;o.dispatchEvent(new Event('change'));r.closest('[data-n],[data-jn],li').classList.toggle('done',r.checked)})})}
 reco();
 document.addEventListener('llchk',function(e){if(e.detail!=='save')return;ADVCHK.marks();reco()});   // 1/1 세이브 로드 → 바로 반영
-[].forEach.call(bk.querySelectorAll('.advfold'),function(b){b.addEventListener('click',function(){b.closest('.advch').classList.toggle('open')})});
+[].forEach.call(bk.querySelectorAll('.advfold'),function(b){b.addEventListener('click',function(){var c=b.closest('.advch');if(c.classList.toggle('open'))delete c.dataset.uf;else c.dataset.uf=1})});
+bk.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.advepn [data-ep]');if(!t)return;var c=SEC[t.dataset.ep];if(c.classList.contains('past')){c.classList.add('open');delete c.dataset.uf}c.scrollIntoView({behavior:'smooth',block:'start'})});
 var ub=bk.querySelector('.advupd');if(ub)ub.addEventListener('click',function(){ADVCHK.marks();reco();var bx=bk.querySelector('.advreco');if(bx)bx.scrollIntoView({behavior:'smooth',block:'start'})});
 var b=bk.querySelector('.advmode');if(b)b.addEventListener('click',function(){var on=bk.classList.toggle('guide');b.textContent=on?'📖 이야기로 보기':'📋 공략만 보기'});
 })();

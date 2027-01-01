@@ -1,3 +1,10 @@
+/* 1/2 제이: 🔄 따라다니는 갱신 버튼 (해금 페이지) · 체크하면 나타남 · 누르면 정리하고 사라짐 · 보던 자리 그대로 */
+window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.type='button';b.className='reffab';b.hidden=true;document.body.appendChild(b);
+  function draw(){var n=Object.keys(P).length;b.hidden=!n;b.innerHTML='🔄 갱신 <b>'+n+'</b>'}
+  function go(){var R=[].slice.call(document.querySelectorAll(rowSel)).filter(function(r){return r.getClientRects().length&&r.getBoundingClientRect().bottom>90}),T=R.map(function(r){return r.getBoundingClientRect().top});
+    run();P={};draw();for(var i=0;i<R.length;i++)if(R[i].getClientRects().length){scrollBy(0,R[i].getBoundingClientRect().top-T[i]);break}}
+  b.addEventListener('click',function(e){e.stopPropagation();go()});
+  return {tick:function(k){if(P[k])delete P[k];else P[k]=1;draw()},clear:function(){P={};draw()},go:go}};
 /* LucKey's Lab · 공통 기능 (메뉴 레이어 · 위로 가기 · 광고 설정) */
 (function(){
   var root=document.documentElement;
@@ -207,10 +214,11 @@
       if(y)y.classList.toggle('show',rows.length>0&&n===rows.length)}
     rows.forEach(function(r){var c=r.querySelector('summary input');c.checked=!!S[r.dataset.id];
       c.addEventListener('click',function(e){e.stopPropagation()});
-      c.addEventListener('change',function(){if(c.checked&&window.LLBUY)LLBUY.ask(r.dataset.id,c);try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}/* 1/2 창 여러 개: 최신 목록 다시 읽고 이 줄만 */if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply(true)})});
+      c.addEventListener('change',function(){if(c.checked&&window.LLBUY)LLBUY.ask(r.dataset.id,c);try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}FAB.tick(r.dataset.id);/* 1/2 창 여러 개: 최신 목록 다시 읽고 이 줄만 */if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply(true)})});
+    var FAB=LLREF('#ulist .ul',function(){reread();apply()});
     function reread(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]})}
     addEventListener('storage',function(e){if(e.key===KEY){reread();apply(true)}});
-    [].forEach.call(document.querySelectorAll('.onlyLeft, #onlyLeft'),function(o){var l=o.closest('label');if(!l)return;var b=document.createElement('button');b.type='button';b.className='ulref';b.textContent='🔄 갱신';b.title='체크한 것 정리 · 다시 계산';l.after(b);b.addEventListener('click',function(e){e.stopPropagation();/* 거르기 칩으로 잡히지 않게 */reread();apply()})});
+    [].forEach.call(document.querySelectorAll('.onlyLeft, #onlyLeft'),function(o){var l=o.closest('label');if(!l)return;var b=document.createElement('button');b.type='button';b.className='ulref';b.textContent='🔄 갱신';b.title='체크한 것 정리 · 다시 계산';l.after(b);b.addEventListener('click',function(e){e.stopPropagation();/* 거르기 칩으로 잡히지 않게 */FAB.go()})});
     function bar(id,attr,set){var b=document.getElementById(id);if(!b)return;b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
       [].forEach.call(b.querySelectorAll('button'),function(x){x.classList.toggle('on',x===t)});set(t.dataset[attr]);apply()})}
     bar('fType','f',function(v){fT=v});bar('fGrp','g',function(v){fG=v;[].forEach.call(list.querySelectorAll('.secblk'),function(x){x.style.display=(!v||v==='secret')?'':'none'});[].forEach.call(list.querySelectorAll('.lhd:not(.sh)'),function(x){x.classList.toggle('gh',v==='main'||v==='secret')});var sp=list.querySelector('.secblk details.spells');if(sp&&v==='secret')sp.open=true});bar('fScope','s',function(v){fS=v});
