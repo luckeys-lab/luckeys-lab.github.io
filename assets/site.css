@@ -1037,3 +1037,5 @@ html.advlock,html.advlock body{overflow:hidden}
 .barc img{width:26px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px #b07bff)}
 .advpasv{margin:8px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.9}.advpasv p{margin:2px 0}.advpasv small{opacity:.75}
 .bboss img{width:24px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 3px #f33)}
+.tt .tfix{display:block;margin-top:3px;font-size:.88em;color:var(--mut,#9aa);font-weight:normal}
+.tt .tfix .pop{color:var(--gold2,#e6c36a)}

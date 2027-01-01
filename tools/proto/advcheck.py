@@ -28,6 +28,10 @@ for dk,n,tt,k,bdy in rows:
   if kill and '나오는 시간' not in bdy:add('6 처치 대상 시간 없음 (이벤트 보스?)',f'{tag} | {kill}')
   for w in (p or {}).get('weaponToUnlock') and [p['weaponToUnlock']] or []:
     pass
+  if fw and not kill and '<img' not in tt and 'tfix' not in tt:add('9 제목 아이콘 누락 (오역? → adv_test TFIX)',f'{tag} | {fw}')   # 1/1 제이: 오역 = 원문 + 🔤 바른 이름
+  for cc in (u.get('requiredCharacter'),u.get('foundCoffin')):
+    nm=(K.get('characterLang/{%s}charName'%cc) or '').split(' ')[0]
+    if cc and nm and nm in txt and '<img' not in tt:add('9 제목 아이콘 누락 (오역? → adv_test TFIX)',f'{tag} | {cc}')
   b2=re.sub(r'<span class="pop.*?</span>','',bdy,flags=re.S)
   if re.search(r'🛒 상인 [가-힣]',b2):add('7 상인 이름 칩 없음',tag)
   rw=re.search(r'🎁 보상 →(.*)',bdy,re.S)

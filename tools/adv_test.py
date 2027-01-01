@@ -123,6 +123,14 @@ def zoomviz(sk,q,lab,ico,icp=''):
             +f'<span class="mp hit" style="left:{q["x"]}%;top:{q["y"]}%">{ico}</span><i>📍 {nm}</i></span>')
 MRCX={'ADV_FB_':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브로조 경도 나옴
 BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써클을 밟으면 나옴'}   # 1/1 보스 자리 한마디 (럭키 확인)
+MISS=[]
+# 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
+#  (세계, 번호): (원문 속 이름, 바른 이름, 아이콘 키 — 무기/아이템 키 or 'C:'캐릭터)
+TFIX={('ADV_FBLOOD_001',7):('무기 강화','무기 파워업','FB_WEAPONPU'),('ADV_FBLOOD_001',12):('칼날 석궁','블레이드 석궁','FB_BLADECROSSBOW'),
+      ('ADV_FBLOOD_001',27):('메탈 크로우','메탈 클로','FB_METALCLAW'),('ADV_OTC_001',33):('빈 고서','빈 책','COOLDOWN'),
+      ('ADV_OTC_001',35):('티리자수','티라미수','REVIVAL'),('ADV_OTC_001',13):('트레버','랄프','C:TP_TREVOR'),
+      ('ADV_OTC_001',20):('샬롯','살럿','C:TP_CHARLOTTE'),('ADV_OTC_001',38):('재블린','투창','TP_JAVELIN1'),
+      ('ADV_SHEMOON_001',9):('쉬문 이타','쉬문 에타','C:SHEMOONITA'),('ADV_EMER_001',17):('총 한 쌍','피에라 데 투펠로','GUNS')}
 CIMGX={'C1_GHOST':'/assets/vs/dlc/em/w_c1_shrink_ghostt.png','C1_IMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png','C1_MEGAIMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png'}   # 12/31 제이: 그림 깨짐 → 미니 그림으로 (🟡 원래 캐릭터 그림은 PC에서)
 def cimg(c):return citem(c).get('i') or CIMGX.get(c) or f'/assets/vs/c/{c.lower()}.png'
 def wkey(w):
@@ -288,7 +296,7 @@ def page(key,slug,color,tyo):
                     ic,wn,wk,_=wico(w)
                     for nm_ in [wn]+WALIAS.get(w,[]):
                         if not nm_:continue
-                        rx=re.compile(r'\s*'.join(map(re.escape,esc(nm_).replace(' ',''))))
+                        rx=re.compile(r'\s*'.join(map(re.escape,esc(nm_).replace(' ','').rstrip('!?'))))
                         m=rx.search(re.sub(r'<span class="pop.*?</span>',lambda z:'\x02'*len(z.group(0)),t2))   # 12/28 이미 칩인 이름은 다시 안 감쌈
                         if m:
                             t2=t2[:m.start()]+(f'<span class="pop" data-pop="{wk}">' if wk else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+m.group(0)+'</span>'+t2[m.end():];break
@@ -299,6 +307,20 @@ def page(key,slug,color,tyo):
                     m2=rx2.search(re.sub(r'<span class="pop.*?</span>',lambda z:'\x02'*len(z.group(0)),t2))
                     if m2:
                         ic2=IT[k_].get('i');t2=t2[:m2.start()]+f'<span class="pop" data-pop="{k_}">'+(f'<img class="ic" src="{ic2}" alt="">' if ic2 else '')+m2.group(0)+'</span>'+t2[m2.end():]
+            for cc_ in (u.get('requiredCharacter'),u.get('foundCoffin')):   # 1/1 짧은 이름 (멘야 · 마리아 · 존 · 암브로조) → 그 캐릭터 아이콘만 (문장 그대로)
+                if not cc_ or f'data-pop="{ckey(cc_)}"' in t2:continue
+                for w_ in cname(cc_).split():
+                    m_=re.search(re.escape(esc(w_))+(r'(?=으로|로|의|와|과|를|을|,| |$)' if len(w_)>=2 else r'(?=으로|로)'),re.sub(r'<span class="pop.*?</span>',lambda z:'\x02'*len(z.group(0)),t2))
+                    if m_:t2=t2[:m_.start()]+chip(ckey(cc_),cimg(cc_),m_.group(0))+t2[m_.end():];break
+            if (key,i) in TFIX:
+                a_,b_,k_=TFIX[(key,i)]
+                if k_.startswith('C:'):c_=chip(ckey(k_[2:]),cimg(k_[2:]),b_)
+                else:ic_,_,wk_,_=wico(k_);c_=(f'<span class="pop" data-pop="{wk_}">' if wk_ else '<span>')+(f'<img class="ic" src="{ic_}" alt="">' if ic_ else '')+esc(b_)+'</span>'
+                jb_=(ord(b_[-1])-0xAC00)%28 if '가'<=b_[-1]<='힣' else 0   # 조사 맞추기 (파워업을 · 책을 · 랄프로)
+                fx_=esc(txt).replace(esc(a_),'\x01',1)
+                fx_=re.sub('\x01(을|를|이|가|은|는|으로|로|과|와)',lambda m:'\x01'+{'을':'을를','를':'을를','이':'이가','가':'이가','은':'은는','는':'은는','과':'과와','와':'과와'}.get(m.group(1),'으로로')[0 if jb_ else 1] if m.group(1) not in('으로','로') else '\x01'+('으로' if jb_ and jb_!=8 else '로'),fx_)
+                t2+=f'<span class="tfix">↳ 🔤 바른 이름: '+fx_.replace('\x01',c_)+'</span>'
+            if fw and not re.search(r'<img class="ic"',t2):MISS.append((key,i,txt,'무기',wico(fw)[1]))
             pl=f'<span class="bd">{hi} {esc(ht)}</span>' if ht else ''
             fw_=u.get('foundWeaponType')
             if hi=='🛒' and fw_ in sold:   # 12/28 제이: "상인 ○○에게서 구매 가능" · 이름 = 상인 카드
@@ -555,3 +577,7 @@ desc: {ds}
 <script src="/assets/advbase.js"></script>
 '''),encoding='utf-8')
 
+
+import sys
+if '--miss' in sys.argv:
+    for m in MISS:print(*m,sep=' | ')
