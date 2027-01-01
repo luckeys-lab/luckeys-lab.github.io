@@ -35,7 +35,7 @@ HIDE1={'ADV_LMS_001'}   # 12/29 제이: 문스펠 에피1 = 오로치마리오 1
 PUB=['ADV_SHEMOON_001','ADV_POES_001','ADV_IMEL_001','ADV_BMN_001','ADV_LMS_001','ADV_TIDES_001'];PUBT=[]   # 12/29 공개 (지도 검증 끝)
 STARTW={'PEARLMAGATAMA':'GEKKOJIN'}   # 12/30 제이: 문스펠 #8 펄 마가타마 = 게코진 시작 템 → 게코진 해금 뒤에 원정일지
 EARLY={'FS001_ACH012':'📖 에피1 '+'세계를 먹는 자에서 30분까지 버티면 해금 (옆의 쥬느비에브 동료 · 럭키 확인)'}   # 12/30 제이: 캐릭터 해금 전에 동료로 풀리는 것 → 처음부터 일지
-OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치'}   # 12/30 제이: 말장난 비밀 해금 풀이
+OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨 · 🟡 여러 판 합쳐서 6000'}   # 12/30 제이: 말장난 비밀 해금 풀이
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵이에요. 반지 4개 위치는 럭키 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멀어요) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노예요. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩이에요.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -269,6 +269,11 @@ def page(key,slug,color,tyo):
                 if gl:pl='<br>'.join(f'<span class="bd">{g}</span>' for g in gl)
             if t in EARLY:pl=f'<span class="bd">{EARLY[t]}</span>'
             if t in OVR:pl=f'<span class="bd">{esc(OVR[t])}</span>'
+            uc_=p.get('characterToUnlock','')   # 1/1 제이: 보상으로 합류하는 상인이 파는 재료 = 맵엔 못 만남 → 🏪 시장(평면 바자회)
+            if uc_ and f'🛒 상인 <span class="pop" data-pop="MER_{uc_}"' in pl:
+                pl=pl.replace(f'🛒 상인 <span class="pop" data-pop="MER_{uc_}"',f'맵엔 안 나옴 → 🏪 시장(평면 바자회) 🛒 <span class="pop" data-pop="MER_{uc_}"')
+                k_=pl.find(f'data-pop="MER_{uc_}"');e_=pl.find('</span>',k_)+7
+                pl=pl[:e_]+' <small>(어드벤처에서 레벨 80 찍으면 바자회 열림)</small>'+pl[e_:]
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{'' if t in EARLY else u.get("requiredCharacter","")}" data-min="{'' if t in EARLY else u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
