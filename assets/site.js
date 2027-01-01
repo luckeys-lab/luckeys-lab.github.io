@@ -169,14 +169,14 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   // 🗂 콘텐츠 틀: 왼쪽 DLC 탭 (11/26) · #base #ed … · 다른 콘텐츠로 가도 같은 탭(ll_tab)
   var CP=document.querySelector('.cp');
   function cpCount(){if(!CP)return;var X=null,C=false;try{X=JSON.parse(localStorage.getItem('ll_extra')||'null');C=localStorage.getItem('ll_chk')&&localStorage.getItem('ll_chk')!=='{}'}catch(e){}
-    [].forEach.call(CP.querySelectorAll('.cpt'),function(p){var b=CP.querySelector('.cpt-b[data-tab="'+p.dataset.tab+'"] .cn'),t='',its=p.querySelectorAll('[data-col],[data-kill],[data-ch],[data-evo]');
+    [].forEach.call(CP.querySelectorAll('.cpt'),function(p){var b=CP.querySelector('.cpt-b[data-tab="'+p.dataset.tab+'"] .cn'),t='',its=p.querySelector('details.ul')?[]:p.querySelectorAll('[data-col],[data-kill],[data-ch],[data-evo]');
       if(its.length){var kl=p.querySelector('[data-kill]');t=(X||(C&&!kl))?p.querySelectorAll('.sok').length+' / '+its.length:''+its.length}
       else{var a=0,n=0;[].forEach.call(p.querySelectorAll('.ul'),function(r){if(r.classList.contains('lock'))return;n++;if(r.classList.contains('done'))a++});if(n)t=a+' / '+n}
       if(b)b.textContent=t;if(p.classList.contains('on')){var c=CP.querySelector('.cpc'),pb=CP.querySelector('#pbar');
         if(pb){   // 12/6 럭키: 해금 페이지 = 위 제목 줄엔 전체(작게) · 막대는 지금 칸
           var pt=CP.querySelector('#ptxt'),m=/(\d+) \/ (\d+)/.exec(t);if(pt)pt.textContent=t;if(m)pb.style.width=(+m[1]/(+m[2]||1)*100)+'%';
           if(c){c.classList.add('all');c.textContent=window.LLALL?'전체 '+window.LLALL:''}
-          var sb=CP.querySelector('.cpsub');if(sb&&p.dataset.intro)sb.innerHTML=p.dataset.intro}
+          }
         else if(c)c.textContent=t}})}
   if(CP){var tabs=[].slice.call(CP.querySelectorAll('.cpt-b[data-tab]')),pans=[].slice.call(CP.querySelectorAll('.cpt'));
     var act=function(k,save){var b=tabs.filter(function(x){return x.dataset.tab===k})[0];if(!b)return false;
@@ -190,7 +190,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     addEventListener('hashchange',fromHash);
     tabs.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();act(b.dataset.tab,true);try{history.replaceState(null,'','#'+b.dataset.tab)}catch(x){}
       var r=CP.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-56})})});
-    document.addEventListener('llchk',function(){setTimeout(cpCount,0)})}
+    document.addEventListener('llchk',function(){setTimeout(cpCount,0)});document.addEventListener('advmark',function(){setTimeout(cpCount,0)})}
   // 해금 체크 + 진행률 + 거르기
   var list=document.getElementById('ulist');
   if(list){
@@ -464,33 +464,36 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       [].forEach.call(tiles,function(t){var id=t.dataset.ch;if(!NB[id]||t.querySelector('.buyt'))return;var b=document.createElement('button');b.type='button';b.className='buyt'+(has(id)?' on':'');b.dataset.buy=id;b.title='구입 체크 · '+NB[id]+' 골드';b.textContent='💰';
         b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(id,!has(id))});t.appendChild(b)})}).catch(function(){})})();
   // 📢 알림 띠 = 사이트에 하나만 · 제일 새 소식 (1/2 제이 · 바꿀 때 NID 도 같이 바꾸기 · ✕ 누르면 다음 소식까지 안 뜸)
-  (function(){var NID='n0102',GO='/vs/adv/',TX='<b>Adventure 세계 9개 전부 공개</b> · 이야기 · 해금 · 지도';if(!/^\/vs\//.test(location.pathname)||location.pathname.indexOf(GO)===0)return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
+  (function(){var NID='n0102',GO='/vs/adv/',TX='<b>Adventure 세계 9개 전부 공개</b> · 이야기 · 해금 · 지도';if(!/^\/vs\//.test(location.pathname)||location.pathname===GO)return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
     var b=document.createElement('div');b.className='ntc';b.innerHTML='<a class="ntc-h" href="'+GO+'"><span class="ntc-i">📢</span><span class="ntc-t">'+TX+'</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="알림 닫기">✕</button>';
-    document.body.insertBefore(b,document.body.firstChild);var x=function(){try{localStorage.setItem('ll_notice',NID)}catch(e){}};
-    b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();x()});b.querySelector('a').addEventListener('click',x)})();
-  // 1/2 제이: 경로 위 한 줄 (새것만 보기 · 모두 해금) — 제목이 안 밀리게
-  function topRow(){var r=document.querySelector('.tprow');if(r)return r;var c=document.querySelector('main .crl')||document.querySelector('main .crumb');if(!c)return null;r=document.createElement('div');r.className='tprow';c.parentNode.insertBefore(r,c);return r}
+    document.body.appendChild(b);document.documentElement.classList.add('hasntc');var x=function(){try{localStorage.setItem('ll_notice',NID)}catch(e){}};
+    b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();document.documentElement.classList.remove('hasntc');x()});b.querySelector('a').addEventListener('click',x)})();
   // 🆕 12/17 제이: 새 업데이트 표시 (data/vs/new.json) · 페이지 위 "새것만 보기"
   (function(){if(!/^\/vs\//.test(location.pathname))return;fetch('/data/vs/new.json?v='+VER).then(function(r){return r.json()}).then(function(N){
     var K={};N.keys.forEach(function(k){K[k]=1});var n=0;
     [].forEach.call(document.querySelectorAll('[data-id],[data-ch],[data-evo],[data-col],[data-kill]'),function(el){var k=el.dataset.id||el.dataset.ch||el.dataset.evo||el.dataset.col||el.dataset.kill;if(!K[k]||el.classList.contains('isnew'))return;
       el.classList.add('isnew');n++;var b=document.createElement('span');b.className='nbadge';b.textContent='🆕 '+N.ver;var t=el.querySelector('summary .tt,b,.n')||el;t.appendChild(b)});
-    if(!n)return;var h=document.querySelector('main h1');if(!h)return;var bt=document.createElement('button');bt.type='button';bt.className='onlynew';bt.innerHTML='🆕 '+N.ver+' 새것만 <b>'+n+'</b>';
-    bt.addEventListener('click',function(){var on=document.body.classList.toggle('shownew');bt.classList.toggle('on',on);bt.firstChild.nodeValue=on?'✕ 전부 보기 ':'🆕 '+N.ver+' 새것만 '});var TR=topRow();if(TR)TR.insertBefore(bt,TR.firstChild);else h.parentNode.insertBefore(bt,h.nextSibling)}).catch(function(){})})();
-  // 1/2 07:32 제이: 모두 해금 ↔ 모두 미해금 — 지금 탭에 있는 것 전부 (비밀까지) · 묻지 않고 바로 · Classic · Adventure 같이
-  (function(){var ADV=/\/vs\/adv\/unlocks\.html/.test(location.pathname);if(!ADV&&!/\/vs\/unlocks\.html/.test(location.pathname))return;var K=ADV?'ll_adv_chk':'ll_chk',TR=topRow();if(!TR)return;
-    var bt=document.createElement('button');bt.type='button';bt.className='allchk';TR.appendChild(bt);
-    function L(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
-    function rows(){return [].map.call(document.querySelectorAll(ADV?'.cpt.on .aul input[data-k]':'.cpt.on details.ul[data-id]'),function(e){return ADV?e.dataset.k:e.dataset.id}).filter(function(k,i,a){return a.indexOf(k)===i})}
-    function full(){var S=L(),r=rows();return r.length>0&&r.every(function(k){return S[k]})}
-    function lb(){var f=full();bt.textContent=f?'☐ 모두 미해금':'☑ 모두 해금';bt.classList.toggle('on',f)}
-    function put(s){try{localStorage.setItem(K,s)}catch(e){}if(ADV&&window.ADVCHK)ADVCHK.marks();document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}));lb()}
-    var U=null,ut;function undo(x,s){if(U)U.remove();clearTimeout(ut);U=document.createElement('div');U.className='allun';U.setAttribute('role','status');U.appendChild(document.createTextNode(x+' '));var b=document.createElement('button');b.type='button';b.textContent='되돌리기';b.onclick=function(){U.remove();put(s)};U.appendChild(b);document.body.appendChild(U);ut=setTimeout(function(){U.remove()},6000)}
-    bt.addEventListener('click',function(){var was=localStorage.getItem(K)||'{}',S=L(),off=full(),n=0,tb=document.querySelector('.cpt-b.on b');
-      rows().forEach(function(k){if(off){if(S[k]){delete S[k];n++}if(!ADV)[].forEach.call(document.querySelectorAll('.ul[data-id="'+k+'"] input.swk'),function(x){delete S[x.dataset.k]})}else if(!S[k]){S[k]=1;n++}});
-      put(JSON.stringify(S));undo((tb?tb.textContent+' ':'')+(off?'모두 미해금':'모두 해금')+' · '+n+'개',was)});
-    var sd=document.querySelector('.cpside');if(sd)new MutationObserver(lb).observe(sd,{subtree:true,attributes:true,attributeFilter:['class']});
-    document.addEventListener('llchk',function(){setTimeout(lb,0)});document.addEventListener('advmark',lb);addEventListener('storage',lb);lb()})();
+    var bt=document.querySelector('.tprow .onlynew');if(!bt)return;
+    var dr=function(){var on=document.body.classList.contains('shownew'),k=document.querySelectorAll((document.querySelector('.cpt.on')?'.cpt.on ':'main ')+'.isnew').length;bt.classList.toggle('on',on);bt.disabled=!k&&!on;bt.innerHTML=on?'✕ 전부 보기':'🆕 '+N.ver+' 새것만 <b>'+k+'</b>'};
+    bt.addEventListener('click',function(){document.body.classList.toggle('shownew');dr()});var sd=document.querySelector('.cpside');if(sd)new MutationObserver(dr).observe(sd,{subtree:true,attributes:true,attributeFilter:['class']});dr()}).catch(function(){})})();
+  // 1/2 07:57 제이: 모두 해금 작은 창 — 지금 탭에서 보고 있는 것 (거르기 · 새것만 · 찾기 따라감 · 비밀 포함) · 되돌리기 = 직전 1번만 (새로고침해도 남음 · 이 버튼이 바꾼 것만)
+  (function(){var bt=document.querySelector('.allchk');if(!bt)return;var ADV=/\/vs\/adv\//.test(location.pathname),K=ADV?'ll_adv_chk':'ll_chk',UK='ll_allundo'+(ADV?'_a':'');
+    function J(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+    function rows(){var c=document.querySelector('.cpt.on');if(!c)return [];var g=c.querySelector('#fGrp button.on,.fgx button.on,.agx button.on'),f=g?(g.dataset.g||g.dataset.gx||g.dataset.ag||''):'',nw=document.body.classList.contains('shownew');
+      return [].filter.call(c.querySelectorAll('details.ul'),function(r){var sec=r.dataset.grp==='secret';if(r.classList.contains('qhide')||(nw&&!r.classList.contains('isnew')))return false;
+        if(!f)return true;if(ADV)return !!r.dataset.main;return f==='secret'||f==='s'?sec:f==='1'?!sec:r.dataset.grp===f})}
+    function key(r){return ADV?(r.querySelector('input[data-k]')||{dataset:{}}).dataset.k:r.dataset.id}
+    function save(S){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(ADV&&window.ADVCHK)ADVCHK.marks();document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}
+    bt.addEventListener('click',function(){var o=document.createElement('div');o.className='gdov';var tb=document.querySelector('.cpt-b.on'),R=rows(),nm=tb?(tb.querySelector('i')||{}).textContent+' '+tb.querySelector('b').textContent:'';
+      o.innerHTML='<div class="gdbx allbx" role="dialog" aria-label="모두 해금"><button type="button" class="gdx" aria-label="닫기">✕</button><b class="gdt"></b><p class="alln"></p><div class="allb"><button type="button" data-a="1">☑ 모두 해금</button><button type="button" data-a="0">☐ 모두 미해금</button></div><button type="button" class="allu" data-a="u">↩ 되돌리기</button></div>';
+      o.querySelector('.gdt').textContent=nm;var n=o.querySelector('.alln'),ub=o.querySelector('.allu');
+      function draw(){var S=J(K)||{},d=R.filter(function(r){return S[key(r)]}).length,U=J(UK);n.textContent=d+' / '+R.length;ub.disabled=!U;ub.textContent='↩ 되돌리기'+(U?' · '+U.t:'')}draw();
+      function bye(){o.remove();document.removeEventListener('keydown',esc);bt.focus()}function esc(e){if(e.key==='Escape')bye()}document.addEventListener('keydown',esc);
+      o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.gdx'))return bye();var b=e.target.closest('[data-a]');if(!b)return;var S=J(K)||{},a=b.dataset.a;
+        if(a==='u'){var U=J(UK);if(!U)return;U.k.forEach(function(k){if(U.on)delete S[k];else S[k]=1});try{localStorage.removeItem(UK)}catch(x){}save(S);return draw()}
+        var on=a==='1',ch=[];R.forEach(function(r){var k=key(r);if(!k)return;if(on?!S[k]:S[k]){ch.push(k);if(on)S[k]=1;else delete S[k]}if(!on&&!ADV)[].forEach.call(r.querySelectorAll('input.swk'),function(x){if(S[x.dataset.k]){ch.push(x.dataset.k);delete S[x.dataset.k]}})});
+        if(!ch.length)return;try{localStorage.setItem(UK,JSON.stringify({k:ch,on:on,t:nm.replace(/^\S+ /,'')+' '+(on?'해금 ':'미해금 ')+ch.length+'개'}))}catch(x){}save(S);draw()});
+      document.body.appendChild(o);o.querySelector('.gdx').focus()})})();
   var rs=document.getElementById('dkReco')||document.getElementById('mtools');
   if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';var mt=document.getElementById('mtools');if(mt){bkb.insertAdjacentHTML('beforeend','<span class="ml">내 체크 저장 · 불러오기</span>');mt.appendChild(bkb)}else rs.parentNode.insertBefore(bkb,rs.nextSibling);
     bkb.addEventListener('click',function(){bookmark()});setTimeout(bkBadge,0);document.addEventListener('llchk',function(){setTimeout(bkBadge,0)})}
@@ -693,7 +696,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cvf');if(
   var ex=D.querySelector('.evx');if(ex&&(window.name==='ll_evo'||window.opener)){ex.hidden=false;ex.onclick=function(){window.close();setTimeout(function(){if(history.length>1)history.back();else location.href='/vs/'},250)}}
   // Classic ↔ Adventure: 보던 세계를 따라감
   var sw=D.querySelector('.sdsw a');if(sw){var C2A={ms:'moonspell',fs:'foscari',em:'emergency',og:'guns',cv:'otc',bm:'bloodmoon'},A2C={garlic:'base',lightdark:'base',iceage:'base'};Object.keys(C2A).forEach(function(k){A2C[C2A[k]]=k});
-    sw.addEventListener('click',function(){var b=D.querySelector('.cpside .cpt-b.on[data-tab]'),k=b?b.dataset.tab:(location.pathname.match(/\/vs\/adv\/(\w+)\.html/)||[])[1],t=(D.documentElement.dataset.side==='cls'?C2A:A2C)[k];if(t&&!/\/adv\/$/.test(sw.pathname))sw.hash=t})}
+    sw.addEventListener('click',function(){var b=D.querySelector('.cpside .cpt-b.on[data-tab]'),k=b?b.dataset.tab:(location.pathname.match(/\/vs\/adv\/(\w+)\.html/)||[])[1],t=(D.documentElement.dataset.side==='cls'?C2A:A2C)[k];if(t&&!/\/adv\/$/.test(sw.pathname))sw.hash=t;try{sessionStorage.setItem('ll_sw',scrollY+'|'+Date.now())}catch(e){}});
+    var pf=function(){if(sw.dataset.pf)return;sw.dataset.pf=1;var l=D.createElement('link');l.rel='prefetch';l.href=sw.pathname;D.head.appendChild(l)};sw.addEventListener('pointerenter',pf);sw.addEventListener('pointerdown',pf);
+    try{var z=(sessionStorage.getItem('ll_sw')||'').split('|');sessionStorage.removeItem('ll_sw');if(z[1]&&Date.now()-z[1]<15000){var y=+z[0];scrollTo(0,y);setTimeout(function(){scrollTo(0,y)},60)}}catch(e){}}
   // 처음 안내 (❓)
   var gd=D.querySelector('.gd');if(gd)gd.addEventListener('click',function(){var o=D.createElement('div');o.className='gdov';
     o.innerHTML='<div class="gdbx" role="dialog" aria-label="사용법"><button type="button" class="gdx" aria-label="닫기">✕</button><b class="gdt">이렇게 씁니다</b>'

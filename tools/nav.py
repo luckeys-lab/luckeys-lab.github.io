@@ -26,6 +26,7 @@ def menu(rel):
     return '<a class="gmh" href="/vs/">🧛 뱀파이어 서바이벌 <span>›</span></a>'+''.join(f'<div class="gm">{t}</div>{chips(L)}' for t,L in G)
 def frame(h,rel):
     h=h.replace('{{BAR}}',bar(rel)).replace('{{MENU}}',menu(rel)).replace('{{SIDE}}',side(rel) or '-')
+    if rel in('vs/unlocks.html','vs/adv/unlocks.html'):h=h.replace('</head>','<link rel="expect" href="#pgend" blocking="render">\n</head>',1)   # 다 읽힌 뒤 한 번에 그리기
     return h.replace('<div id="dkReco"></div>','') if side(rel)!='cls' else h
 # 본문: 경로 · 제목 · 전환 스위치
 PAIR={'vs/unlocks.html':'/vs/adv/unlocks.html','vs/map.html':'/vs/adv/maps.html','vs/chars.html':'/vs/adv/chars.html','vs/collection.html':'/vs/adv/collection.html'}
@@ -72,3 +73,50 @@ def allp():
     fold=lambda t,L,b:f'<details class="alld"><summary>{t} <small>{len(L)}</small></summary><div class="chips">'+''.join(f'<a href="{b}{k}.html">{html.escape(html.unescape(n))}</a>' for k,n in L)+'</div></details>'
     return ('title: 전체 글\ndesc: LucKey\'s Lab 전체 글 목록 · 뱀파이어 서바이벌 Classic · 어드벤처 공략과 게임 소식.\n<div class="crumb"><a href="/">홈</a> › 전체 글</div>\n<h1>📚 전체 글</h1>\n<h2>🏰 Classic</h2>'+T(CLS)+fold('🤫 비밀 공략',S,'/vs/secret/')+fold('🧛 본편 캐릭터',C,'/vs/base/c/')
         +'<h2>⚔️ Adventure</h2>'+T([x for x in ADV if x[2]!=SHARED])+fold('📖 세계별 이야기',W,'/vs/adv/')+'<h2>📌 뱀서 공통</h2>'+T(COM)+('<h2>🎬 리뷰</h2>'+T(REV) if REV else '')+'<h2>🎮 게임 소식</h2>'+T([('🎮','게임 소식','/review/free.html','이번주 무료게임 · 세일 · 매주 금요일')])+'\n')
+
+# ── 1/2 07:57 제이: 해금 페이지 틀 (Classic · Adventure 같은 줄 · 같은 높이) — 기준 claude/site_frame.md
+import json
+VER17=json.loads((R/'data/vs/new.json').read_text(encoding='utf-8'))['ver']
+A2G={'moonspell':'ms','foscari':'fs','emergency':'em','guns':'og','otc':'cv','bloodmoon':'bm'}
+OWNBAN=False   # 새 배너 3장 (assets/vs/adv/ban · tools/proto/banners.py) = 제이 OK 하면 True
+STEAM='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'
+BASEBAN=STEAM+'1794680/2ca07b690dde645771125ed9d9206c4c5fde4dd4/header.jpg'
+TPROW=lambda allb:f'<div class="tprow"><button type="button" class="onlynew" disabled>🆕 {VER17} 새것만 <b>0</b></button>'+('<button type="button" class="allchk">☑ 모두 해금</button>' if allb else '')+'</div>'
+def _bans():
+    h=(R/'_src/vs/unlocks.html').read_text(encoding='utf-8');return {g:u for g,u in re.findall(r'<div class="rsw rsbg" data-grp="(\w+)" style="--rsbg:url\(([^)]*)\)"',h)}
+def bnr(url,name,act,cls='',attr=''):return f'<div class="bnr{cls}"{attr} style="--bn:url({url})"><b class="bnt">{name}</b>{act}</div>'
+ONLY=lambda c,x='':f'<div class="onrow"><label class="only"><input type="checkbox" class="{c}"> 미해금만 보기</label>{x}</div>'
+def unlock(t,rel):
+    B=_bans();note='<p class="sub cpsub">줄을 누르면 보상과 방법이 나옵니다</p>'
+    t=t.replace('<span class="cpc"></span>','',1);t=re.sub(r'<p class="sub cpsub">.*?</p>',note,t,count=1,flags=re.S)
+    if rel=='vs/unlocks.html':
+        t=re.sub(r' data-intro="[^"]*"','',t)
+        def rs(m):
+            g=m.group(1);lb=re.search(r'data-tab="%s" data-lb="([^"]*)"'%g,t).group(1)
+            return bnr(B.get(g,BASEBAN),lb,f'<span class="bna">🧭 추천</span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button>',' rsw',f' data-grp="{g}"')
+        t=re.sub(r'<div class="rsw[^"]*" data-grp="(\w+)".*?</button></div>',rs,t,flags=re.S)
+        t=re.sub(r'(<div class="fbar[^>]*>(?:(?!</div>).)*?)<label class="only">.*?</label></div>',lambda m:'<div class="frow">'+m.group(1)+'</div>'+ONLY('onlyLeft')+'</div>',t,flags=re.S)
+        t=re.sub(r'<p class="secnav">.*?</p>','',t,flags=re.S);t=re.sub(r'<a class="vidban rsbg".*?</a>','',t,flags=re.S)
+    else:
+        t=t.replace(note,note+'\n<div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>',1)
+        def aw(m):
+            s=m.group(1);lb=m.group(2);u=B[A2G[s]] if s in A2G else (f'/assets/vs/adv/ban/{s}.jpg' if OWNBAN else BASEBAN)
+            return m.group(0)[:m.group(0).index('<div class="awh"')]+bnr(u,lb,f'<a class="bnb" href="/vs/adv/{s}.html">📖 이야기</a>',' own' if u[0]=='/' and 'ban' in u else '')
+        t=re.sub(r'<section class="aw sec cpt" id="t-\w+" data-tab="(\w+)" data-lb="([^"]*)"[^>]*><div class="awh".*?<b class="awc"></b></div>',aw,t,flags=re.S)
+        bar='<div class="lctl"><span class="lord"><button type="button" class="on" data-ao="ep">📖 에피 순서</button><button type="button" data-ao="num">🔢 번호 순서</button></span><input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div><div class="frow"><div class="fbar agx"><button type="button" class="on" data-ag="">전체</button><button type="button" data-ag="1">⭐ 다음 에피 여는 것</button></div>'+ONLY('advonly','<button type="button" class="ulref aupd">🔄 갱신</button>')+'</div>'
+        t,n=re.subn(r'<div class="advbar">.*?</button></div>',lambda m:bar,t,flags=re.S);assert n==9,n
+    return t
+_body0=body
+def body(t,rel):
+    t=_body0(t,rel)
+    if rel in('vs/unlocks.html','vs/adv/unlocks.html'):t=unlock(t,rel)
+    if rel in('vs/unlocks.html','vs/adv/unlocks.html','vs/chars.html','vs/collection.html','vs/bestiary.html','vs/map.html','vs/evo.html'):
+        t=re.sub(r'(<div class="crl">|<div class="crumb">)',lambda m:TPROW('unlocks' in rel)+m.group(1),t,count=1)
+    if rel in('vs/unlocks.html','vs/adv/unlocks.html'):t+=EARLY   # 1/2 탭 · 높이를 스크립트보다 먼저 맞춤 (깜빡임 · 밀림 막기)
+    return t
+EARLY="""<script>(function(){var D=document,P=D.querySelector('.cp');if(!P)return;var h=decodeURIComponent(location.hash.slice(1)),k='',q=function(x){return x&&/^[\\w-]+$/.test(x)?P.querySelector('.cpt[data-tab="'+x+'"]'):null},c=q(h);
+if(!c&&h){var r=[].filter.call(P.querySelectorAll('details.ul[data-id]'),function(e){return e.dataset.id===h})[0];c=r&&r.closest('.cpt')}
+try{if(!c)c=q(localStorage.getItem('ll_tab'+(P.dataset.tk||'')))}catch(e){}if(!c)c=P.querySelector('.cpt');k=c.dataset.tab;c.classList.add('on');
+var b=P.querySelector('.cpt-b[data-tab="'+k+'"]'),n=P.querySelector('.cpn');if(b){b.classList.add('on');P.style.setProperty('--tc',b.style.getPropertyValue('--tc'));var s=b.parentNode;if(s.scrollWidth>s.clientWidth)s.scrollLeft=b.offsetLeft-s.clientWidth/2+b.offsetWidth/2}if(n)n.textContent='· '+c.dataset.lb;
+try{var z=(sessionStorage.getItem('ll_sw')||'').split('|');if(z[1]&&Date.now()-z[1]<15000)scrollTo(0,+z[0])}catch(e){}})()</script><i id="pgend"></i>
+"""
