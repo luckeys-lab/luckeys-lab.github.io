@@ -79,8 +79,8 @@ def mapbox(sk,st,nm,cofc=''):
             it=IT.get(o_['t'],{})
             if it.get('t')=='소모품' or not o_.get('i'):continue
             x,y=o_['pos'];ps.append(pin('brel' if o_['t'].startswith('RELIC') else '',x,y,f'<img src="{o_["i"]}" alt="">',o_['t'],o_['n']))
-    return (f'<div class="bmw"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
-            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else (f' · 🔁 반복 맵 {AM[sk]["strip"]}장 가로로 이어 붙임 · 시작 = 왼쪽 · 오른쪽으로 갈수록 템' if sk in AM and AM[sk].get('strip') else f' · 🔁 반복 맵 {AM[sk]["mult"]}×{AM[sk]["mult"]}장 이어 붙임 · 시작 = 가운데 · 게임 가이드 지도 기준' if sk in AM and AM[sk].get('mult') else ''))+'</p>'))
+    return (f'<div class="bmw{" wide" if sk in AM and AM[sk].get("hrow") else ""}"><div class="bmin"><img class="bmbg" src="{img}" alt="{esc(nm)} 지도" loading="lazy" width="{w}" height="{h}">'+''.join(ps)+'</div></div>'
+            +('<p class="advsm">⭐ 시작 · ⚰️ 관 · 🛒 어드벤처 상인 · 📚 공통 상인(마스터 사서 · 트라우저 같은 자리) · 장비'+(' · 🔁 같은 무늬가 반복되는 맵 (3×3으로 이어 붙임 · 핀은 가운데)' if sk in AM and AM[sk].get('tile') else (f' · 🔁 반복 맵 {AM[sk]["strip"]}장 가로로 이어 붙임 · 시작 = 왼쪽 · 오른쪽으로 갈수록 템' if sk in AM and AM[sk].get('strip') else (f' · 🔁 좌우로만 반복되는 맵 ({AM[sk]["mult"]}장 이어 붙임) · 시작 = 가운데' if AM[sk].get('hrow') else f' · 🔁 반복 맵 {AM[sk]["mult"]}×{AM[sk]["mult"]}장 이어 붙임 · 시작 = 가운데 · 게임 가이드 지도 기준') if sk in AM and AM[sk].get('mult') else ''))+'</p>'))
 def citem(c):return IT.get('CH_'+c) or IT.get('DC_'+c) or {}
 def ckey(c):return 'CH_'+c if 'CH_'+c in IT else ('DC_'+c if 'DC_'+c in IT else '')
 def cname(c):
@@ -138,7 +138,7 @@ KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
 #  (세계, 번호): (원문 속 이름, 바른 이름, 아이콘 키 — 무기/아이템 키 or 'C:'캐릭터)
 TFIX={('ADV_FBLOOD_001',7):('무기 강화','무기 파워업','FB_WEAPONPU'),('ADV_FBLOOD_001',12):('칼날 석궁','블레이드 석궁','FB_BLADECROSSBOW'),
-      ('ADV_FBLOOD_001',27):('메탈 크로우','메탈 클로','FB_METALCLAW'),('ADV_OTC_001',33):('빈 고서','빈 책','COOLDOWN'),
+      ('ADV_FBLOOD_001',27):('메탈 크로우','메탈 클로','FB_METALCLAW'),('ADV_OTC_001',5):('진입 회랑','캐슬 회랑','S:'),('ADV_OTC_001',32):('진입 회랑','캐슬 회랑','S:'),('ADV_OTC_001',42):('진입 회랑','캐슬 회랑','S:'),('ADV_OTC_001',33):('빈 고서','빈 책','COOLDOWN'),
       ('ADV_OTC_001',35):('티리자수','티라미수','REVIVAL'),('ADV_OTC_001',13):('트레버','랄프','C:TP_TREVOR'),
       ('ADV_OTC_001',20):('샬롯','살럿','C:TP_CHARLOTTE'),('ADV_OTC_001',38):('재블린','투창','TP_JAVELIN1'),
       ('ADV_SHEMOON_001',9):('쉬문 이타','쉬문 에타','C:SHEMOONITA'),('ADV_EMER_001',17):('총 한 쌍','피에라 데 투펠로','GUNS')}
@@ -252,6 +252,7 @@ def page(key,slug,color,tyo):
         if k not in SWC and k not in BSW and k not in RWU:   # 중간 단계 무기 (볼 콘포데레) → 그 재료
             e_=REV.get(x) or REV.get(wkey(x) or x)
             k=next((_nk(y) for y in (e_[0] if e_ else []) if _nk(y) in SWC),k)
+        if k in SWC and not k.startswith('TP_'):return ''   # 본편 스킬 = 캐릭터 안내 X (얻기 쉬움)
         if k in SWC:
             c_=SWC[k];nm=cname(c_);ro='로' if (ord(nm[-1])-0xAC00)%28 in(0,8) else '으로'
             return '🧛 '+chip(ckey(c_),cimg(c_),esc(nm))+ro+' 시작'+(f' (#{UCN[c_]}에서 합류)' if c_ in UCN else '')
@@ -339,6 +340,7 @@ def page(key,slug,color,tyo):
         if w in base_ or (wkey(w) or w) in base_:return [],'✅'
         o=[]
         if key in CHARW:
+            if _nk(w) in SWC and not _nk(w).startswith('TP_') or wico(w)[3].startswith('스킬') and not _nk(w).startswith('TP_'):return [],'✅'   # 1/1 제이: 본편 스킬 = 상인도 있고 얻기 쉬움 → 조건 없이 · 캐슬 스킬 = 캐릭터 합류 순
             if _nk(w) in SWC:o.append('c:'+SWC[_nk(w)])
             o+=['u:'+t_ for _,t_ in RWU.get(_nk(w),[]) if t_!=ME[0]]
         for m in sold.get(w,[])+sold.get(wkey(w) or w,[]):
@@ -454,7 +456,8 @@ def page(key,slug,color,tyo):
                     if m_:t2=t2[:m_.start()]+chip(ckey(cc_),cimg(cc_),m_.group(0))+t2[m_.end():];break
             if (key,i) in TFIX:
                 a_,b_,k_=TFIX[(key,i)]
-                if k_.startswith('C:'):c_=chip(ckey(k_[2:]),cimg(k_[2:]),b_)
+                if k_=='S:':c_='<b>'+esc(b_)+'</b>'   # 장 이름 (1/1 제이: 진입 회랑 = 캐슬 회랑)
+                elif k_.startswith('C:'):c_=chip(ckey(k_[2:]),cimg(k_[2:]),b_)
                 else:ic_,_,wk_,_=wico(k_);c_=(f'<span class="pop" data-pop="{wk_}">' if wk_ else '<span>')+(f'<img class="ic" src="{ic_}" alt="">' if ic_ else '')+esc(b_)+'</span>'
                 jb_=(ord(b_[-1])-0xAC00)%28 if '가'<=b_[-1]<='힣' else 0   # 조사 맞추기 (파워업을 · 책을 · 랄프로)
                 fx_=esc(txt).replace(esc(a_),'\x01',1)

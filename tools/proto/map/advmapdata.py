@@ -206,5 +206,13 @@ for sk,add in FLIPV.items():
     if sk not in M:continue
     f=R/M[sk]['img'].lstrip('/');im=Image.open(f);im.transpose(Image.FLIP_TOP_BOTTOM).save(f)
     M[sk]['pins']=[dict(q,y=round(100-q['y'],1)) for q in M[sk]['pins'] if q['k']!='mrc']+add
+# 1/1 제이: 좌우로만 이어지는 맵 = 위아래 빈칸 자르기 (캐슬 2장 캐슬 회랑) · 값 = 남길 높이
+VCROP={'ADV_OTC_001_002_Entrance':440}
+for sk,H_ in VCROP.items():
+    m=M.get(sk)
+    if not m or m.get('hrow') and m['h']==H_:continue
+    f=R/m['img'].lstrip('/');im=Image.open(f);y0=im.height//2-H_//2;im.crop((0,y0,im.width,y0+H_)).save(f)
+    for q in m['pins']:q['y']=round((q['y']/100*im.height-y0)/H_*100,1)
+    m['h']=H_;m['hrow']=True
 json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 for k,v in M.items():print(k,v['w'],v['h'],'3x3' if v['tile'] else '',len(v['pins']),'mer:'+','.join(q['t'] for q in v['pins'] if q['k']=='mer'))
