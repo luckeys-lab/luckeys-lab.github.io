@@ -38,8 +38,9 @@ function typeOnce(sec){
  var vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
  var tot=k<0?0:(ph-vis+lh*0.8),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6;   // 1/1 제이: 아래 여백 (마지막 줄이 흐림에 안 걸리게)
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
-  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on')},(fi+i*step)*1000)});
-  if(tot>0)setTimeout(function(){q.style.transition='transform '+(t1-t0)+'s linear';q.style.transform='translateY('+(-tot)+'px)'},t0*1000)})});
+  var y0=sps[0]?sps[0].offsetTop:0;q.style.transition='transform '+Math.min(0.9,step*0.9)+'s ease-out';
+  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on');   // 1/1 제이: 새 줄이 나올 때 그 줄이 아래 흐림 위에 오도록 한 칸씩 올림
+   var need=Math.max(0,(sp.offsetTop-y0+lh)+sp.offsetHeight+wh*0.12+lh*0.6-wh);if(need>0&&!RM)q.style.transform='translateY('+(-need)+'px)'},(fi+i*step)*1000)})})});
  setTimeout(function(){ov.classList.add('out');document.documentElement.classList.remove('advlock');sec.scrollIntoView({block:'start'})},T*1000);
  setTimeout(function(){ov.remove()},T*1000+2100)}
 var ENDGO=/[?&]end=1/.test(location.search);   // ?end=1 = 테스트용 강제 재생
@@ -57,8 +58,9 @@ function ending(bx){
  var fi=1,step=RM?0:Math.max(0.5,Math.min(1.1,10/n)),vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
  var tot=k<0?0:(ph-vis+lh*0.8),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6,T=fi+(n-1)*step+5.5;   // 1/1 제이: 아래 여백 · 마지막 줄 나오고 5.5초 머문 뒤 완주 카드
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
-  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on')},(fi+i*step)*1000)});
-  if(tot>0&&!RM)setTimeout(function(){q.style.transition='transform '+(t1-t0)+'s linear';q.style.transform='translateY('+(-tot)+'px)'},t0*1000)})});
+  var y0=sps[0]?sps[0].offsetTop:0;q.style.transition='transform '+Math.min(0.9,step*0.9)+'s ease-out';
+  [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on');   // 1/1 제이: 새 줄이 나올 때 그 줄이 아래 흐림 위에 오도록 한 칸씩 올림
+   var need=Math.max(0,(sp.offsetTop-y0+lh)+sp.offsetHeight+wh*0.12+lh*0.6-wh);if(need>0&&!RM)q.style.transform='translateY('+(-need)+'px)'},(fi+i*step)*1000)})})});
  var done=0;function card(){if(done)return;done=1;   // 2) 완주 카드
   var fs=[].map.call(bk.querySelectorAll('.advparty .advc img'),function(im,i){return '<img src="'+im.getAttribute('src')+'" alt="" style="--i:'+i+'">'}).join('');
   ov.querySelector('.advovb').innerHTML='<small>COMPLETE</small><h2>'+tt.replace(/[<>&]/g,'')+'</h2><div class="advfaces">'+fs+'</div><div class="advstamp">🏆 완주!</div><p class="advsm">화면을 누르면 닫혀요</p>';
