@@ -569,6 +569,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     setInv(q||st);isw.addEventListener('click',function(e){var b=e.target.closest('[data-inv]');if(b)setInv(b.dataset.inv==='1')})}
   // 지도 크게 보기 (⛶ 또는 빈 곳 탭)
   [].forEach.call(document.querySelectorAll('.map'),function(m){
+    if(!m.querySelector('.mfull'))return;
     function tog(on){m.classList.toggle('full',on);document.body.classList.toggle('noscroll',on)}
     m.querySelector('.mfull').addEventListener('click',function(e){e.stopPropagation();tog(!m.classList.contains('full'))});
     m.addEventListener('click',function(e){if(e.target.closest('.pin'))return;if(m.classList.contains('full')&&!e.target.closest('.mi'))tog(false);else if(!m.classList.contains('full')&&e.target.tagName==='IMG')tog(true)});
@@ -660,7 +661,7 @@ d.innerHTML='<a href="/vs/videos.html">🎬 사용법 · 블러드문 영상 공
 d.querySelector('button').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){}d.remove()};document.body.insertBefore(d,document.body.firstChild)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
-/* 1/2 제이: 새 위쪽 바 — 🔍 누르면 뜨는 검색 · ☰ 안에 도구 모음 · 폰 체크칸 글자 (html.nui 에서만) */
+/* 1/2 제이: 새 위쪽 바 — 🔍 누르면 뜨는 검색 · ☰ 안에 도구 모음 · 폰 체크칸 글자 (전체 페이지 · 1/2 06:46 ㄱㄱ) */
 (function(){
   if(!document.querySelector('.nbar'))return;
   var H=document.documentElement,mb=document.getElementById('menuBtn'),mt=document.getElementById('mtools'),ov=document.getElementById('srov'),q=document.getElementById('sq'),res=document.getElementById('sres'),rec=document.getElementById('srec');
@@ -670,6 +671,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function dot(){mb.classList.toggle('new',!!mt.querySelector('.new,.need'))}
   new MutationObserver(dot).observe(mt,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});dot();
   mt.addEventListener('click',function(e){if(e.target.closest('.dk-free,.dk-bk'))mclose()});
+  // 뱀서 밖 페이지(홈 · 리뷰 …): 🧭 추천 = 해금 페이지로 가서 추천 창 바로 열기
+  var dr=document.getElementById('dkReco');if(dr&&!/^\/vs\//.test(location.pathname)){dr.innerHTML='<a class="nbb" href="/vs/unlocks.html" title="추천 해금">🧭<span>추천</span></a>';dr.firstChild.addEventListener('click',function(){try{localStorage.setItem('ll_rbar','open')}catch(e){}})}
   [].forEach.call(document.querySelectorAll('.layer a[href],.nbl a'),function(a){if(a.pathname===location.pathname)a.classList.add('on')});
   // 🔍 검색
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

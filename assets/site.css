@@ -444,7 +444,7 @@ html.inv .k-ogre .lbl{bottom:auto;top:calc(100% + 2px)}
 .lltoast.out{opacity:0}.lltoast .tqr{margin-left:6px;border:0;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:800;padding:4px 10px;cursor:pointer}
 .rhelp{color:var(--gold);font-weight:800;font-size:12.5px;text-decoration:none;margin-left:auto;white-space:nowrap}
 /* 🧭 사용법 */
-.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:10px 0 20px}
+.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin:10px 0 20px}
 .howc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft)}.howc h3{margin:0 0 8px;font-size:16px}.howc p{font-size:13.5px;margin:8px 0 0}.howc ol{padding-left:20px;font-size:14px;line-height:1.7}
 .hdemo{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:8px;margin-top:6px}.hdemo small{display:block;font-size:11px;color:var(--sub);font-weight:800;margin-bottom:4px}
 .hdemo.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1119,11 +1119,11 @@ html.advlock,html.advlock body{overflow:hidden}
 @media (prefers-color-scheme:light){.oyk,.tt .tfix{color:#8a5200}.oyk b,.tt .tfix .pop{color:#6b3d00}.gshot{background:rgba(0,0,0,.05)}.gshot .gst{color:#8a5200}}
 .aul .gshot img{max-width:520px}
 
-/* 1/2 제이: 새 위쪽 바 (html.nui · 지금은 🧪 시험 페이지만) */
+/* 1/2 제이: 새 위쪽 바 (html.nui · 전체 페이지) */
 .nbar{z-index:48;gap:10px}.nui .nbar .brand{font-size:16px;gap:8px;white-space:nowrap}.nbr{display:flex;align-items:center;gap:6px;margin-left:auto;position:relative}
 .nbb,.nui .nbar .rfab{position:relative;display:flex;align-items:center;gap:5px;height:34px;min-width:34px;padding:0 10px;border-radius:10px!important;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)!important;background:none!important;color:var(--gold)!important;font:inherit;font-size:15px!important;line-height:1;cursor:pointer;box-shadow:none;justify-content:center}
 .nbb span,.nui .nbar .rfab .rlab{font-size:13.5px;font-weight:700;color:#fff;max-width:none}#srBtn{border-color:transparent!important;font-size:17px!important}
-.nbb:hover,.nui .nbar .rfab:hover{background:#ffffff14!important}.nbb:focus-visible{outline:2px solid var(--gold)}.menu-open #menuBtn{background:#ffffff1f!important}
+a.nbb{text-decoration:none}.nbb:hover,.nui .nbar .rfab:hover{background:#ffffff14!important}.nbb:focus-visible{outline:2px solid var(--gold)}.menu-open #menuBtn{background:#ffffff1f!important}
 .nui .nbar #dkReco{min-width:70px;height:34px}.nui .nbar .rbar.fab{position:static}
 .nbd{display:none;position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#e03b3b;border:2px solid var(--navy)}.nbb.new .nbd{display:block}
 .nbl{display:none;gap:2px;margin-left:10px}.nbl a{color:#dfe2f2;text-decoration:none;font-size:14px;font-weight:500;padding:5px 11px;border-radius:9px;white-space:nowrap}.nbl a:hover{background:#ffffff14}.nbl a.on{color:var(--gold);font-weight:700}

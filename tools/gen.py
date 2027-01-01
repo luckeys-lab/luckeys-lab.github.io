@@ -80,7 +80,7 @@ def _mord(o):   # 12/25 제이: 지도 목록 순서 = 이벤트형(관 · 번�
 _VID=json.loads((D/'videos.json').read_text(encoding='utf-8'))   # 12/26 제이: 영상 목록
 def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
     od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
-    return f'<div class="rsw{" rsbg" if k in RSAPP else ""}" data-grp="{k}"{(f' style="--rsbg:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{RSAPP[k]}/header.jpg)"') if k in RSAPP else ""}><span>🧭 <b>{lb} 추천</b>{(f'<em class="rsen">{RSEN[k]}</em>') if k in RSEN else ''}<small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어갑니다</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
+    return f'<div class="rsw{" rsbg" if k in RSAPP else ""}" data-grp="{k}"{(f' style="--rsbg:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{RSAPP[k]}/header.jpg)"') if k in RSAPP else ""}><span>🧭 <b>{lb} 추천</b>{(f'<em class="rsen">{RSEN[k]}</em>') if k in RSEN else ''}<small>켜면 위쪽 🧭 추천에 이 칸이 들어갑니다</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
 def GBAR(lb,n,ns=0):   # 12/6 럭키: DLC 칸 탭 줄 + 미해금만 보기 (본편 #fGrp 와 같은 모양) · 12/9 🤫 비밀 칩
     return f'<div class="fbar fgx"><button type="button" class="on" data-gx="">전체</button><button type="button" data-gx="1">{esc(lb)} {n}</button>'+(f'<button type="button" data-gx="s">🤫 비밀 {ns}</button>' if ns else '')+'<label class="only"><input type="checkbox" class="onlyLeft"> 미해금만 보기</label></div>'
 _SECJ=json.loads((R/'data/vs/secrets.json').read_text(encoding='utf-8'));_DPJ=json.loads((R/'data/vs/dlc/pages.json').read_text(encoding='utf-8'))
@@ -2001,13 +2001,13 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 <h1>🧭 사용법</h1>
 <p class="sub">해금을 <b>☑ 체크</b>하면 사이트 전체가 <b>내 진행 상황</b>에 맞춰 바뀝니다 · 체크는 이 기기 브라우저에만 저장됩니다 (로그인 없음)</p>
 
-<a class="freehome" href="/vs/videos.html"><b>📺 사용법 영상으로 보기</b><span>해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금</span><i>›</i></a>
+<a class="freehome" href="/vs/videos.html"><b>📺 사용법 영상으로 보기</b><span>해금 → DLC 선택 → 추천 스위치 ON → 위쪽 🧭 추천</span><i>›</i></a>
 
 <h2>✨ 체크하면 이렇게 됩니다</h2>
 <div class="howgrid">
 <section class="howc"><h3>🧭 다음 판에 뭘 할지 골라 줍니다</h3>
 <div class="hdemo"><div class="hrc"><b>보니 블레어 · 기본 · 🌍 일반</b><span>🗡️ 시작 스킬 펀치</span><ul><li>💎7 펀치 레벨을 6에 맞추세요 <em class="st">🗡️ 시작 스킬</em></li><li>💎8 펀치를 완전히 진화시키세요 <em class="st">🗡️ 시작 스킬</em></li><li>💎33 <span class="binv">🔄 인버스</span> 아발론에서 아이언 메이든 처치</li></ul></div></div>
-<p>체크한 걸 보고 <b>한 판에 같이 노릴 수 있는 해금</b>을 캐릭터 + 스킨으로 묶어 줍니다. 왼쪽 아래 <b>🧭</b> 버튼.</p></section>
+<p>체크한 걸 보고 <b>한 판에 같이 노릴 수 있는 해금</b>을 캐릭터 + 스킨으로 묶어 줍니다. 위쪽 <b>🧭 추천</b> 버튼.</p></section>
 <section class="howc"><h3>🔓 게임처럼 다음 해금이 열립니다</h3>
 <div class="hdemo two"><div><small>체크 전</small><ul class="hul"><li>☐ 💎2 첫 번째 관을 찾아서 여세요</li><li class="hlk">🔒 아직 숨은 해금 12개</li></ul></div><div><small>체크 후</small><ul class="hul"><li class="hok">☑ 💎2 첫 번째 관을 찾아서 여세요</li><li>☐ 💎3 플뢰레 레벨을 6에 맞추세요</li><li>☐ 💎5 스플래셔 레벨을 6에…</li></ul></div></div>
 <p>먼저 필요한 해금을 체크해야 다음 줄이 보여요. 스포일러 걱정 없이 게임 화면이랑 똑같이.</p></section>
@@ -2024,12 +2024,12 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 <div class="howgrid">
 <section class="howc"><h3>📱 모바일 게임으로 할 때</h3><p class="note">모바일 게임은 세이브 파일을 꺼낼 수 없어서 직접 체크합니다</p><ol>
 <li><a href="/vs/unlocks.html">🔓 해금</a>에서 게임 해금 화면을 보면서 끝낸 걸 <b>☑ 체크</b> (DLC는 왼쪽 탭에서)</li>
-<li>왼쪽 아래 <b>🧭 추천 해금</b> → 🟢 쉬움 · 🟡 보통 · 🔥 지옥 중 고르기</li>
+<li>위쪽 <b>🧭 추천</b> → 🟢 쉬움 · 🟡 보통 · 🔥 지옥 중 고르기</li>
 <li>추천 카드의 <b>캐릭터 + 스킨</b>으로 게임 시작 · 줄을 누르면 공략 · 미니 지도</li>
 <li>판이 끝나면 해낸 걸 <b>☑</b> → 추천이 다음 판으로 바뀜</li>
 <li>가끔 <b>🔖 저장</b> → 링크를 카톡 나에게 보내 두면 체크가 날아갈 걱정 없음</li></ol></section>
 <section class="howc"><h3>🖥️ PC 스팀판으로 할 때</h3><ol>
-<li>왼쪽 아래 <b>💾</b> → 세이브 파일 고르기 (처음엔 위치 안내가 뜹니다) · 화면 아무 데나 끌어다 놓아도 됩니다</li>
+<li>위쪽 <b>☰ 메뉴</b> → <b>💾 세이브 파일 로드</b> → 세이브 파일 고르기 (처음엔 위치 안내가 뜹니다) · 화면 아무 데나 끌어다 놓아도 됩니다</li>
 <li>해금 체크 + 금테 표시가 한 번에 채워짐</li>
 <li>폰으로 공략을 보고 싶으면 <b>🔖</b> → PC 화면의 QR을 폰 기본 카메라로 찍기 <span class="note">(사이트 체크만 옮겨요 · 게임 진행이 옮겨지는 건 아닙니다)</span></li>
 <li>게임을 하고 나면 💾 다시 → 최신으로</li></ol>
@@ -2037,10 +2037,10 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 </div>
 
 <h2>🔖 체크 저장 · 불러오기</h2>
-<p class="sub">체크는 이 브라우저에만 있어서 <b>기록을 지우거나 폰을 바꾸면 사라집니다</b> · 왼쪽 아래 <b>🔖</b>에서 <b>코드를 복사</b>해 두세요 · 숫자 배지(+5)가 뜨면 저장한 뒤로 체크가 늘었다는 뜻</p>
+<p class="sub">체크는 이 브라우저에만 있어서 <b>기록을 지우거나 폰을 바꾸면 사라집니다</b> · 위쪽 <b>☰ 메뉴</b> → <b>🔖</b>에서 <b>코드를 복사</b>해 두세요 · 숫자 배지(+5)가 뜨면 저장한 뒤로 체크가 늘었다는 뜻</p>
 <div class="howgrid">
 <section class="howc"><h3>💾 저장</h3><ol>
-<li>왼쪽 아래 <b>🔖</b> 누르기</li><li><b>📋 코드 복사</b></li><li><b>메모장</b>이나 카톡 <b>나와의 채팅</b>에 붙여 두기</li></ol><p class="note">PC ↔ 폰으로 옮길 땐 아래 <b>📱 QR · 링크</b>를 펼치기</p></section>
+<li>위쪽 <b>☰ 메뉴</b> → <b>🔖</b> 누르기</li><li><b>📋 코드 복사</b></li><li><b>메모장</b>이나 카톡 <b>나와의 채팅</b>에 붙여 두기</li></ol><p class="note">PC ↔ 폰으로 옮길 땐 아래 <b>📱 QR · 링크</b>를 펼치기</p></section>
 <section class="howc"><h3>📥 불러오기</h3><ol>
 <li>🔖 → <b>📥 불러오기</b></li><li>저장해 둔 <b>코드 붙여넣기</b> → <b>📥 불러오기</b></li><li>QR 이미지 · 링크로 저장했으면 아래 <b>📱</b> 칸을 펼치기 · <b>PC → 폰</b>은 폰 카메라로 PC 화면 QR 찍기</li></ol>
 <p class="note">불러오면 지금 체크는 불러온 걸로 바뀝니다</p></section>
@@ -2059,7 +2059,7 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 <h2>❔ 자주 묻는 것</h2>
 <details class="faq"><summary>체크가 사라졌어요</summary><p>체크는 이 기기 브라우저에만 저장됩니다. 브라우저 기록 · 사이트 데이터를 지우거나 다른 브라우저로 열면 비어 보여요. 🔖로 복사해 둔 코드(또는 링크·QR)가 있으면 그걸로 되살릴 수 있습니다.</p></details>
 <details class="faq"><summary>PC 체크를 폰에서도 보고 싶어요</summary><p>PC에서 🔖 → 폰 기본 카메라로 PC 화면의 QR을 찍으면 돼요. 링크를 카톡으로 보내서 폰에서 눌러도 됩니다.</p></details>
-<details class="faq"><summary>처음부터 다시 하고 싶어요 (초기화)</summary><p>왼쪽 아래 <b>🔖</b> → <b>📥 불러오기</b> 탭 맨 아래 <b>🗑️ 내 체크 초기화</b>를 두 번 누르면 돼요. 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있습니다. 잠깐 처음 상태만 보고 싶으면 브라우저 <b>시크릿 탭</b>으로 열어도 됩니다.</p></details>
+<details class="faq"><summary>처음부터 다시 하고 싶어요 (초기화)</summary><p>위쪽 <b>☰ 메뉴</b> → <b>🔖</b> → <b>📥 불러오기</b> 탭 맨 아래 <b>🗑️ 내 체크 초기화</b>를 두 번 누르면 돼요. 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있습니다. 잠깐 처음 상태만 보고 싶으면 브라우저 <b>시크릿 탭</b>으로 열어도 됩니다.</p></details>
 <details class="faq"><summary>모바일 게임 세이브는 못 넣나요?</summary><p>모바일 게임은 세이브 파일을 밖으로 꺼낼 수 없어서 ☑ 직접 체크합니다. 체크만 해도 추천 · 🔒 표시는 똑같이 됩니다.</p></details>
 <details class="faq"><summary>DLC를 안 샀어요</summary><p>왼쪽 탭에서 본편 · 산 DLC만 보면 돼요. 추천은 체크한 것 기준이라 안 산 DLC는 신경 안 써도 됩니다.</p></details>
 <div class="ad" data-slot="end"></div>
@@ -2726,7 +2726,7 @@ _cards=''.join(f'<a class="vcard" href="/vs/video/{v["k"]}.html"><img src="https
 desc: LucKey's Lab 영상 공략 · 사이트 사용법 영상과 뱀파이어 서바이벌 블러드문 DLC 해금 영상 공략.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 영상 공략</div>
 <h1>🎬 영상 공략</h1>
-<div class="vidnt"><b>📌 공지 · 사이트 사용법</b>{_yt(_VID['howto'])}<p class="note">해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금 · <a href="/vs/howto.html">🧭 글로 보는 사용법 →</a></p></div>
+<div class="vidnt"><b>📌 공지 · 사이트 사용법</b>{_yt(_VID['howto'])}<p class="note">해금 → DLC 선택 → 추천 스위치 ON → 위쪽 🧭 추천 (영상 속 왼쪽 버튼들은 위로 옮겼습니다) · <a href="/vs/howto.html">🧭 글로 보는 사용법 →</a></p></div>
 <h2>🌕 블러드문 영상 공략</h2>
 <div class="vcards">{_cards}</div>
 """,encoding='utf-8')
@@ -2818,7 +2818,12 @@ def _pgt(x):
     if k.startswith('s-tp_'):return esc(_CVT.get(k[2:]) or k)
     return esc(x['t'])
 # 12/20 제이: 업데이트 기록 = 날짜 카드 · 줄마다 (아이콘, 꼬리표 new/fix/chk, 한 줄, 링크) · 최신 날짜만 펼침
-_PGL=[('2026-12-30',[('☰','new','메뉴 정리: 공통 · 🏰 Classic · 🧭 Adv',''),
+_PGL=[('2027-01-02',[('☰','new','위쪽 바 새로: 🔍 검색 · 🧭 추천 · ☰ 메뉴 (왼쪽 떠 있던 버튼은 ☰ 안으로)',''),
+        ('🔎','fix','클래식 해금 501개를 게임 원본(1.17.129)과 맞춤','/vs/unlocks.html'),
+        ('🧭','fix','추천 해금: 지금 할 수 있는 것만 · 여러 판 걸리는 것은 아래로 접기','/vs/unlocks.html'),
+        ('🌳','new','해금마다 먼저 할 것 나무','/vs/unlocks.html'),
+        ('🧭','new','어드벤처 9개 세계 전부 공개','/vs/adv/')]),
+      ('2026-12-30',[('☰','new','메뉴 정리: 공통 · 🏰 Classic · 🧭 Adv',''),
         ('🧭','new','어드벤처 해금 · 캐릭터 · 컬렉션 · 지도 페이지','/vs/adv/unlocks.html'),
         ('🌙','new','어드벤처 문스펠 공개 (7장 지도 확인)','/vs/adv/moonspell.html'),
         ('🌊','new','어드벤처 포스카리 공개 (7장 지도 확인)','/vs/adv/foscari.html'),

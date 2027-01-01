@@ -22,19 +22,6 @@ for _j in list((R/'data/vs').rglob('*.json'))+[R/'data/free.json']:
 import hashlib
 V=hashlib.md5(b''.join((R/f).read_bytes() for f in ['assets/site.css','assets/site.js','assets/reco2.js','data/free.json']+sorted(str(x.relative_to(R)) for x in (R/'data/vs').rglob('*.json')))).hexdigest()[:8]   # 12/9: 사이트가 읽는 데이터 json 전부 (폰 캐시에 옛 데이터 섞이지 않게)
 HEAD=re.sub(r'site\.css\?v=\w+','site.css?v='+V,HEAD);FOOT=re.sub(r'site\.js\?v=\w+','site.js?v='+V,FOOT)
-# 1/2 제이: 새 위쪽 바 (지금은 🧪 /vs/test/ui.html 한 곳만 · OK 나면 head.html 로 옮기고 이 줄 지우기)
-def nui(h):
-    nb='''<header class="bar nbar">
- <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>LucKey's Lab</span></a>
- <nav class="nbl" aria-label="자주 쓰는 페이지"><a href="/vs/unlocks.html">🔓 해금</a><a href="/vs/map.html">🗺️ 지도</a><a href="/vs/chars.html">🧛 캐릭터</a><a href="/vs/evo.html">✨ 진화</a></nav>
- <div class="nbr"><button class="nbb" id="srBtn" type="button" aria-label="검색" title="검색 ( / )">🔍</button><div id="dkReco"></div><button class="nbb" id="menuBtn" type="button" aria-label="메뉴" aria-expanded="false">☰<span>메뉴</span><b class="nbd"></b></button></div>
-</header>
-<div class="srov" id="srov" hidden><div class="srbx" role="dialog" aria-label="검색"><div class="srh"><input id="sq" type="search" placeholder="🔍 스킬 · 캐릭터 · 보스 · 페이지" autocomplete="off" aria-label="검색"><button type="button" class="srx" aria-label="닫기">✕</button></div><div id="srec"></div><div id="sres"></div></div></div>'''
-    h,n1=re.subn(r'<header class="bar">.*?</header>',lambda m:nb,h,flags=re.S)
-    h,n2=re.subn(r'<div class="dock" id="dock">.*?\n</div>\n','',h,flags=re.S)
-    h,n3=re.subn(r'(<div class="lhead">.*?</div>\n)',lambda m:m.group(1)+' <div class="mtools" id="mtools"><div class="dk-gap"></div></div>\n',h,flags=re.S)
-    assert (n1,n2,n3)==(1,1,1),(n1,n2,n3)
-    return h.replace('<html lang="ko">','<html lang="ko" class="nui">')
 # [[이름]] 태그 → 카드 링크 (카드집 이름으로 찾음 · 캐릭터는 앞 이름만 써도 됨)
 import json,html as _h
 ITEMS=json.loads((R/'data/vs/items.json').read_text(encoding='utf-8'))
@@ -63,9 +50,6 @@ for src in sorted((R/'_src').rglob('*.html')):
     out=re.sub(r'reco2\.js\?v=\w+','reco2.js?v='+V,out)   # 12/12 추천 v2 테스트
     out=unlk(out)
     dst=R/rel;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(out,encoding='utf-8');print('찍음',rel)
-    if rel.as_posix()=='vs/unlocks.html':
-        o2=nui(HEAD).replace('{{TITLE}}','🧪 새 화면 · '+full).replace('{{DESC}}',desc).replace('</head>','<meta name="robots" content="noindex">\n</head>',1)+'\n'.join(lines).replace('켜면 왼쪽 아래 🧭','켜면 위쪽 🧭')+FOOT
-        (R/'vs/test/ui.html').write_text(unlk(re.sub(r'reco2\.js\?v=\w+','reco2.js?v='+V,o2)),encoding='utf-8')
 
 # 사이트맵 + robots.txt (검색엔진용, 404는 제외)
 import datetime
