@@ -160,8 +160,7 @@ def page(key,slug,color,tyo):
     def dist(q,stq):
         if 'xm' in q and (q['xm'] or q['ym']):
             xm,ym=q['xm'],q['ym'];c=clk(xm,ym)
-            if not xm or not ym:return f'{c} · {abs(xm) or abs(ym)}칸'
-            return f'{c} · {"오른쪽" if xm>0 else "왼쪽"} {abs(xm)} · {"아래" if ym>0 else "위"} {abs(ym)}칸'
+            return c   # 1/1 제이: 몇 칸은 의미 없음 · 방향만
         if 'xm' in q:return '시작 근처'
         return (clk(q['x']-stq['x'],q['y']-stq['y'])+' 🟡') if stq else '🟡'
     LOC={}
