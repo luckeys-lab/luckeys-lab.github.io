@@ -471,7 +471,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     if(!n)return;var h=document.querySelector('main h1');if(!h)return;var bt=document.createElement('button');bt.type='button';bt.className='onlynew';bt.innerHTML='🆕 '+N.ver+' 새것만 보기 <b>'+n+'</b>';
     bt.addEventListener('click',function(){var on=document.body.classList.toggle('shownew');bt.classList.toggle('on',on);bt.firstChild.nodeValue=on?'✕ 전부 보기 ':'🆕 '+N.ver+' 새것만 보기 '});h.parentNode.insertBefore(bt,h.nextSibling)}).catch(function(){})})();
   // ⚡ 12/17 제이: 한 번에 체크 (해금 목록 · 폰 유저) · 다 깬 묶음 고르기 → 전부 체크 → 안 깬 것만 해제 · 주문은 항상 빼기
-  (function(){if(!/\/vs\/unlocks\.html/.test(location.pathname))return;var h=document.querySelector('main h1');if(!h)return;
+  (function(){if(!/\/vs\/(unlocks|test\/ui)\.html/.test(location.pathname))return;var h=document.querySelector('main h1');if(!h)return;
     var bt=document.createElement('button');bt.type='button';bt.className='qchk';bt.textContent='⚡ 한 번에 체크';h.parentNode.insertBefore(bt,h.nextSibling);
     var und=null;try{und=localStorage.getItem('ll_chk_undo')}catch(e){}
     if(und){var ub=document.createElement('button');ub.type='button';ub.className='qchk qund';ub.textContent='↩ 한 번에 체크 되돌리기';bt.parentNode.insertBefore(ub,bt.nextSibling);
