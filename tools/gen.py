@@ -812,10 +812,10 @@ for _k,_v in items.items():
     if not _e or '→' not in _e:continue
     for _part in _e.split(' · ') if ' · ' in _e else [_e]:
         _l,_,_r=_part.partition('→');_rk=name2id.get(_r.strip())
-        _ps=[x.strip() for x in _l.split('+') if x.strip()]
-        if _rk and len(_ps)>len(_RCP.get(_rk,[])):_RCP[_rk]=_ps   # 1/2 재료가 빠진 조합식(피눈물 → 붉은 장미 덩쿨) 말고 다 적힌 걸로
+        if _rk and _rk not in _RCP:_RCP[_rk]=[x.strip() for x in _l.split('+')]
 for _k,_v in items.items():
     if _k not in _RCP and _v.get('f'):_RCP[_k]=[x.strip() for x in _v['f'][0].split('+')]
+_RCP['VENTO2']=['성스러운 바람','피눈물']   # 1/2 원본 글에 '피눈물 →'만 적힌 줄이 먼저 잡혀 성스러운 바람이 빠지던 것
 def recipe(rk):   # [무기 아이콘] 무기 Lv 최대 + [패시브 아이콘] 패시브 → [결과 아이콘] 결과
     ps=_RCP.get(rk)
     if not ps:return ''
