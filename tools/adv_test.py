@@ -124,6 +124,7 @@ def zoomviz(sk,q,lab,ico,icp=''):
 MRCX={'ADV_FB_':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브로조 경도 나옴
 BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써클을 밟으면 나옴'}   # 1/1 보스 자리 한마디 (럭키 확인)
 MISS=[]
+KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
 #  (세계, 번호): (원문 속 이름, 바른 이름, 아이콘 키 — 무기/아이템 키 or 'C:'캐릭터)
 TFIX={('ADV_FBLOOD_001',7):('무기 강화','무기 파워업','FB_WEAPONPU'),('ADV_FBLOOD_001',12):('칼날 석궁','블레이드 석궁','FB_BLADECROSSBOW'),
@@ -202,6 +203,21 @@ def page(key,slug,color,tyo):
         for p_ in P:
             kt_=p_['adventureUnlockData'].get('requiredEnemyKillType')
             if kt_ and kt_ not in KST and kt_ in js:KST[kt_]=sk_
+    # 1/1 제이: 원정 일지 늦게 나올 애들 (작전 총기 #15 큰 퍼지 주먹 · #21 시몬도) → 찾는 순서 ② 이벤트 이름 ③ 해금 문장 속 장 이름 ④ 손으로 (KSTX)
+    def EMIN(kt,sk):   # 그 적 이름이 들어간 이벤트가 나오는 분 (FB_BIGFUZZ_POINTER = 큰 퍼지 주먹 15분)
+        b=kt.split('_')[-1]
+        return [m.get('minute') for m in S.get(sk,[]) if len(b)>=4 and any(b in e.get('eventType','') for e in (m.get('events') or []))]
+    for sk_ in stages:
+        for p_ in P:
+            kt_=p_['adventureUnlockData'].get('requiredEnemyKillType')
+            if kt_ and kt_ not in KST and EMIN(kt_,sk_):KST[kt_]=sk_
+    for p_ in P:
+        kt_=p_['adventureUnlockData'].get('requiredEnemyKillType');tx_=ko(f'progressLang/{{{p_["adventureUnlockData"]["Type"]}}}description',p_.get('description',''))
+        if kt_ and kt_ not in KST:
+            for sk_ in stages:
+                nm_=ko(f'stageLang/{{{sk_}}}stageName','')
+                if nm_ and len(nm_)>=3 and (nm_ in tx_ or nm_.split()[0] in tx_ and len(nm_.split()[0])>=3):KST[kt_]=sk_;break
+    for kt_,sk_ in KSTX.items():KST.setdefault(kt_,sk_)
     for p_ in P:   # 스테이지 데이터에 없는 보스(이벤트로 나옴) = 같은 보스를 장 조건으로 잡는 과제의 그 장 (블러드문 사르곤 = 3장 · 바알타사르 = 5장)
         u_=p_['adventureUnlockData'];kt_=u_.get('requiredEnemyKillType')
         if kt_ and u_.get('requiredStage') and kt_ not in KST:KST[kt_]=u_['requiredStage']
@@ -235,13 +251,13 @@ def page(key,slug,color,tyo):
             if lc:G.append('⚰️ 관 위치: '+esc(lc[0])+' (🗺️ 지도)')
         kt=u.get('requiredEnemyKillType')
         if kt and sk in S:
-            mins=[m.get('minute') for m in S[sk] if kt in (m.get('bosses') or [])]
+            mins=[m.get('minute') for m in S[sk] if kt in (m.get('bosses') or [])] or EMIN(kt,sk)
             if mins:G.append('💀 나오는 시간: '+' · '.join(f'{x}분' for x in mins))
         if kt and not sk and not KST.get(kt):G.append('🟡 이 적이 나오는 장 확인 필요 (플레이하면서 알려 주세요)')
         elif kt and not sk and KST.get(kt):
-            wh=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if kt in (m.get('bosses') or [])]) for i_,s_ in enumerate(stages)]
+            wh=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if kt in (m.get('bosses') or [])] or EMIN(kt,s_)) for i_,s_ in enumerate(stages)]
             wh=[(n_,ms) for n_,ms in wh if ms]   # 12/30 제이: 장 안 정해진 처치 = 나오는 에피 · 분
-            G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음')
+            G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 럭키 확인 필요)' if kt in KSTX else ''))
         return G
     GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
