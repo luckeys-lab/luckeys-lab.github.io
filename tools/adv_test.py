@@ -133,6 +133,7 @@ EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시�
 GPRE={'FB_ACH028':lambda:'🏪 작전 총기는 여기서 레벨 80을 찍어야 평면 바자회가 열립니다 (다른 세계는 어느 장이든 처음 레벨 80) · 바자회 상인 물건이 필요한 해금은 맨 마지막에','FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
 CHARW={'ADV_OTC_001'}   # 1/1 제이: 무기 = 그 무기로 시작하는 캐릭터가 합류해야 나옴 (사탕 상자 짐작 X) · 캐슬 먼저 → 확인 후 전체
 PICKX={'TP_RICHTER':[31]}   # 그 캐릭터로 해야 하는 나머지 (왕좌의 방 25분 · 뱀파이어 킬러)
+HARDSK={'LANCET'}   # 1/2 본편 스킬이라도 맵 한 곳에서만 나오는 것 (시곗바늘 = 시계탑)
 NOWOK={'SILF3'}   # 파괴자 = 처음부터 됨 (1/1 제이)
 KOK={'FB_SIMONDO'}   # 1/1 럭키 확인: 에피3에서 해금됨 → 🟡 뗌
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
@@ -303,7 +304,7 @@ def page(key,slug,color,tyo):
                 if we:G.append('💀 일반 몹 · '+' · '.join(f'에피{n_} {m_}분부터' for n_,m_ in we)+' (버티면 무기에 잡힘)'+(' · 보스 모양으로는 '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wb)+' 🟡' if wb else ''));return G
             G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 플레이 확인 필요)' if kt in KSTX and kt not in KOK else ''))
         return G
-    GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
+    GRND={'OTC_001_ACH010':'⚠️ 이 맵엔 시곗바늘이 없습니다 → 에피4 시계탑에서 먼저 해금 (#34) → 레벨업에서 시곗바늘 선택 (스킬 칸 하나 비워 두기)','OTC_001_ACH079':'✨ 시곗바늘 (에피4 시계탑 6시) + 은 반지 + 금 반지 · #10을 하면 같이 해금됩니다','POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
         w=u.get('foundWeaponType')
         if u.get('requiredEnemyKillType') and w:return '💀','처치'   # 12/28 처치하면 무기가 생기는 과제
@@ -341,7 +342,7 @@ def page(key,slug,color,tyo):
         if w in base_ or (wkey(w) or w) in base_:return [],'✅'
         o=[]
         if key in CHARW:
-            if _nk(w) in SWC and not _nk(w).startswith('TP_') or wico(w)[3].startswith('스킬') and not _nk(w).startswith('TP_'):return [],'✅'   # 1/1 제이: 본편 스킬 = 상인도 있고 얻기 쉬움 → 조건 없이 · 캐슬 스킬 = 캐릭터 합류 순
+            if _nk(w) not in HARDSK and (_nk(w) in SWC and not _nk(w).startswith('TP_') or wico(w)[3].startswith('스킬') and not _nk(w).startswith('TP_')):return [],'✅'   # 1/1 제이: 본편 스킬 = 상인도 있고 얻기 쉬움 → 조건 없이 · 캐슬 스킬 = 캐릭터 합류 순
             if _nk(w) in SWC:o.append('c:'+SWC[_nk(w)])
             o+=['u:'+t_ for _,t_ in RWU.get(_nk(w),[]) if t_!=ME[0]]
         for m in sold.get(w,[])+sold.get(wkey(w) or w,[]):
