@@ -368,6 +368,17 @@ def page(key,slug,color,tyo):
         mh='<details class="advcast"><summary>🛒 상인 '+str(len(merch))+'명 · 파는 물건</summary><p class="advsm">'+esc(ko('adventureLang/adv_adventureMerchantsPopup'))+'</p>'+''.join(
             f'<div class="advmer">{cchip(m)}<span>'+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in inv)+'</span></div>' for m,inv in merch.items())+'</details>'
     oy=f'<p class="advoy">오역: {esc(tyo[0])} → {esc(tyo[1])}</p>' if tyo else ''
+    # 1/1 제이: 🎒 처음부터 나오는 패시브 · 🛒 상인한테 사야 하는 패시브 (필요한 것만 사기)
+    def _pc(w):
+        i_,n_,k_,t_=wico(w);return f'<span class="pop" data-pop="{k_ or w}">'+(f'<img class="ic" src="{i_}" alt="">' if i_ else '')+esc(n_)+'</span>'
+    _bp=[w for w in a.get('WEAPON_DATA',[]) if wico(w)[3].startswith('패시브')]
+    _bk={wkey(w) or w for w in _bp}
+    _sp={}
+    for w_,ms_ in sold.items():
+        if wico(w_)[3].startswith('패시브') and (wkey(w_) or w_) not in _bk:_sp[w_]=ms_
+    pasv=(f'<div class="advpasv"><p>🎒 <b>처음부터 나오는 패시브 {len(_bp)}개</b> · '+' · '.join(_pc(w) for w in _bp)+'</p>'
+          +('<p>🛒 <b>상인한테 사야 하는 패시브</b> · '+' · '.join(_pc(w)+' <small>('+', '.join(esc(cname(m)) for m in ms_)+')</small>' for w,ms_ in _sp.items())+'</p>' if _sp else '')+'</div>') if _bp else ''
+
     body=f'''title: 🧪 테스트 · {title} · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a></div>
@@ -378,7 +389,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 {'' if key in STORY else '<button type="button" class="advmode">📋 공략만 보기</button>'}</header>
 <section class="advreco" data-s0="{c['startingStage']}" data-c0="{sc}" data-end="{esc(ENDTXT.get(key,''))}"{f' data-endbg="/assets/vs/adv/story/END_{key}.svg"' if (R/f'assets/vs/adv/story/END_{key}.svg').exists() else ''}{' data-hide1="1"' if key in HIDE1 else ''}><h2>{'🧭 원정 일지' if key in STORY else '🧭 이번 판 추천'}</h2><div class="advrl"></div>
 <p class="advlg">🗺️ 맵에 있음 · 🟪 아르카나 상자 · 🍬 사탕 상자 (무기만) · ⬆️ 레벨업 · 🛒 상인 · ⚰️ 관 · 💀 처치 · ⏱️ 생존</p>{'<button type="button" class="advupd">🔄 갱신</button>' if key in STORY else ''}</section>
-<details class="advcast advparty"><summary>{(f'🛡️ 원정대 <span class="advcnt">1 / {len(a["CHARACTER_DATA"])}</span>') if key in STORY else (f'🧛 등장인물 {len(a["CHARACTER_DATA"])}명')}</summary><div class="advcl">{chars}</div></details>{mh}
+<details class="advcast advparty"><summary>{(f'🛡️ 원정대 <span class="advcnt">1 / {len(a["CHARACTER_DATA"])}</span>') if key in STORY else (f'🧛 등장인물 {len(a["CHARACTER_DATA"])}명')}</summary><div class="advcl">{chars}</div></details>{pasv}{mh}
 {"".join(ch_html)}
 '''+(f'<section class="advch advany" id="any"{" hidden" if key in STORY else ""}><h2>🎯 언제든 할 수 있는 해금</h2><div class="advtodo"><ul>{"".join(row(p,i) for i,p in rest)}</ul></div></section>' if rest else '')+f'''
 <section class="advch advend"><div class="advno">에필로그</div><h2>🏆 어드벤처 완료</h2>
