@@ -61,7 +61,7 @@ def mapbox(sk,st,nm,cofc=''):
             elif q['k']=='mrc':
                 ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))
                 if (mx_:=next((v for k,v in MRCX.items() if sk.startswith(k)),None)):ps.append(pin('bmer',round(x+2.6,1),y,f'<img src="{cimg(mx_)}" alt=""><b>🛒</b>','MER_'+mx_,'상인 · '+cname(mx_)+' (사서 옆 · 럭키 확인)'))   # 12/27 제이: 사서 아이콘만
-            elif q['k']=='boss':ps.append(pin('bboss',x,y,'💀',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 회색 제단 왼쪽의 작은 빨간 써클을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
+            elif q['k']=='boss':ps.append(pin('bboss',x,y,'<img src="/assets/vs/cv/boss_skull.png" alt="">',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 회색 제단 왼쪽의 작은 빨간 써클을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
             elif q['k']=='tel':ps.append(pin('btel',x,y,'🌀','','보스 순간이동 자리 · '+esc(EN.get(q['t'],q['t']))))
             elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>{"⬇️" if q.get("far")=="남쪽" else "⬆️" if q.get("far")=="북쪽" else "🛒"}</b>','MER_'+q['t'],'상인 · '+cname(q['t'])+(f' ({q["far"]}으로 지도 밖 멀리 · 시작에서 쭉 내려가기)' if q.get('far')=='남쪽' else f' ({q["far"]}으로 지도 밖 멀리)' if q.get('far') else '')))
             else:
@@ -314,6 +314,18 @@ def page(key,slug,color,tyo):
                 pl=pl.replace(f'🛒 상인 <span class="pop" data-pop="MER_{uc_}"',f'맵엔 안 나옴 → 🏪 시장(평면 바자회) 🛒 <span class="pop" data-pop="MER_{uc_}"')
                 k_=pl.find(f'data-pop="MER_{uc_}"');e_=pl.find('</span>',k_)+7
                 pl=pl[:e_]+' <small>(어드벤처에서 레벨 80 찍으면 바자회 열림)</small>'+pl[e_:]
+            kt_=u.get('requiredEnemyKillType')   # 1/1 제이: 보스 처치 = 🗺️ 보스 자리 (필드 보스 · 소환 자리) + 확대 그림
+            if kt_:
+                for n__,k__ in enumerate(stages):
+                    if rst(p) and rst(p)!=k__:continue
+                    q__=next((x for x in AM.get(k__,{}).get('pins',[]) if x['k']=='boss' and x['t']==kt_),None)
+                    if q__:
+                        stq__=next((x for x in AM[k__]['pins'] if x['k']=='st'),None)
+                        pl+=f'<span class="bd">🗺️ 보스 자리: '+('' if rst(p) else f'에피{n__+1} · ')+dist(q__,stq__)+' (🗺️ 지도 💀)</span>'
+                        if key in ZOOMW:
+                            vb=zoomviz(k__,q__,'보스','<img class="ic" src="/assets/vs/cv/boss_skull.png" alt="">','/assets/vs/cv/boss_skull.png')
+                            if vb:pl+=f'<span class="bd advzv">{vb}</span>'
+                        break
             if key in ZOOMW:
                 vz=''
                 fc_=u.get('foundCoffin');fw_=u.get('foundWeaponType')

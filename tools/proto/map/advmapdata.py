@@ -10,7 +10,7 @@ Image.MAX_IMAGE_PIXELS=None
 R=pathlib.Path(__file__).resolve().parents[3];J=R/'data/vs/adv/maps.json';T=pathlib.Path('/tmp/advb')
 S=json.load(open(R/'data/vs/adv/AdventureStages.json',encoding='utf-8-sig'))
 M={}
-KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Yellow':'it','RELIC':'rel','MRC':'mrc','ARCANACHEST':'arc'}   # 12/30 제이: 아르카나 상자 = 게임 보라 상자 그림
+KEEP={'PlayerStart':'st','CFF':'cof','AdventureMerchant':'mer','Weapon':'it','Yellow':'it','RELIC':'rel','MRC':'mrc','ARCANACHEST':'arc','BossSpawn':'boss'}   # 1/1 제이: 보스 소환 자리도 (캐슬 필드 보스 등)   # 12/30 제이: 아르카나 상자 = 게임 보라 상자 그림
 BASE={'whiteout':['ADV_SHEMOON_001'],'chapel':['ADV_IME_6_Magna','ADV_SHEMOON_003'],'coop':['ADV_SHEMOON_005'],'forest':['ADV_POE_2_Forest','ADV_IME_3_Forest'],
       'library':['ADV_IME_2_Library'],'tower':['ADV_IME_4_Tower'],'astralstair':['ADV_IME_5_Stair'],'moonspell':['ADV_M007MOONSPELL'],
       'foscari':['ADV_FOSCARI_006'],'foscari2':['ADV_FOSCARI_007'],'polus':['ADV_CHAL_006_Trouble']}
@@ -45,7 +45,8 @@ def pins(d,n,grp=None,bb=None):
         if n==3:
             l,t,r,b=bb;x=((o['x']-l)/(r-l)+1)/3*100;y=((o['y']-t)/(b-t)+1)/3*100
         else:x=o['x']/d['w']*100;y=o['y']/d['h']*100
-        out.append({'k':kd,'t':(o.get('props') or {}).get('cffCharacterType','') if kd=='cof' else o['type'],'x':round(x,1),'y':round(y,1)})
+        if kd=='boss' and not (o.get('props') or {}).get('enemyType'):continue
+        out.append({'k':kd,'t':(o.get('props') or {}).get('enemyType','') if kd=='boss' else (o.get('props') or {}).get('cffCharacterType','') if kd=='cof' else o['type'],'x':round(x,1),'y':round(y,1)})
     return out
 for f in sorted(T.glob('ADV_*.json')):
     sk=f.stem;d=json.load(open(f));til=tiling(sk)
@@ -81,7 +82,7 @@ for sk in MULT:
     bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox();l,t,r,b=bb;im=im.crop(bb)
     ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name']) and not (o['go'].split('/')[2].startswith('ADV') and o['go'].split('/')[2]!=sk)]
     if sk in NEWM:ob=[o for o in ob if not o['type'] in ('LEFT','RIGHT','GOLD','SILVER') and _ch(o)>=1]   # 검증 끝난 맵은 그대로
-    mx=max([abs(_mv(o,k)) for o in ob for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2
+    mx=max([abs(_mv(o,k)) for o in ob if KEEP.get(o['name'])!='boss' for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2   # 보스 자리는 판 크기에 안 넣음 (가장자리에 붙임)
     _h=sk in HROW or (sk in NEWM and not any(_mv(o,'yMultiplier') for o in ob));_v=sk in VROW or (sk in NEWM and not any(_mv(o,'xMultiplier') for o in ob))
     NR=1 if _h else N;NC=1 if _v else N
     tw=max(40,1400//N) if sk not in STRIP else 1400//(STRIP[sk][1]-STRIP[sk][0]);th=round(tw*im.height/im.width);im=im.resize((tw,th),Image.LANCZOS)   # 칸 먼저 줄이고 이어 붙임(메모리)
@@ -102,7 +103,8 @@ for sk in MULT:
         if xm or ym:x=(cx+fx(st)+xm)/N;y=(cy+fy(st)+ym)/N
         else:x=(cx+fx(o))/N;y=(cy+fy(o))/N
         if _ch(o)<1:continue   # 12/30 100%만
-        P.append({'k':kd,'t':o['props'].get('cffCharacterType','') if kd=='cof' else o['type'],'x':round(x*100,1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
+        if kd=='boss' and not o['props'].get('enemyType'):continue
+        P.append({'k':kd,'t':o['props'].get('enemyType','') if kd=='boss' else o['props'].get('cffCharacterType','') if kd=='cof' else o['type'],'x':round(min(98,max(2,x*100)),1),'y':round(y*100,1),'xm':xm,'ym':ym,'ch':float(o['props'].get('chance',1))})
     # 12/28 제이: 같은 장비가 여러 자리(클로버 4 · 시금치 4)면 하나만 → 나올 확률 제일 높은 자리(같으면 시작에서 가까운 쪽)
     best={}
     for q in P:
@@ -137,7 +139,7 @@ for sk in ONE:
     for o in d['objs']:
         kd=KEEP.get(o['name'])
         if o['go'].count('/')<3 or not kd or kd=='rel':continue
-        P.append({'k':kd,'t':(o.get('props') or {}).get('cffCharacterType','') if kd=='cof' else o['type'],'x':round((o['x']-l)/(r-l)*100,1),'y':round((o['y']-t)/(b-t)*100,1)})
+        P.append({'k':kd,'t':(o.get('props') or {}).get('enemyType','') if kd=='boss' else (o.get('props') or {}).get('cffCharacterType','') if kd=='cof' else o['type'],'x':round((o['x']-l)/(r-l)*100,1),'y':round((o['y']-t)/(b-t)*100,1)})
     M[sk]={'img':f'/assets/vs/map/a/{out}','w':im.width,'h':im.height,'tile':False,'pins':P}
     json.dump(M,open(J,'w'),ensure_ascii=False,indent=0)
 # 12/29 제이: 지역 보스 자리 💀 (블러드문 3장 = 가운데 제단 발판 밟으면 사르곤 소환 · 제이 확인) + 🌀 순간이동 자리
