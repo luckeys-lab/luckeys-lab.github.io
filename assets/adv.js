@@ -15,7 +15,7 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 function typeOnce(sec){
  var k=sec.dataset.sk;if(!k||PLAYED[k]||(ONCE&&SEEN[k]))return;PLAYED[k]=1;
  Object.keys(SEC).forEach(function(x){if(!SEC[x].hidden)SEEN[x]=1});try{localStorage.setItem('ll_adv_seen',JSON.stringify(SEEN))}catch(e){}
- var p=sec.querySelector('.advstory');if(!p||RM)return;
+ var p=sec.querySelector('.advstory');if(!p)return;   // 1/1: 애니메이션 줄이기 켠 PC도 인트로 보여 줌 (움직임 없이 전체 글)
  var no=sec.querySelector('.advno'),h=sec.querySelector('h2'),ov=document.createElement('div');ov.className='advov';
  ov.style.setProperty('--adv',getComputedStyle(bk).getPropertyValue('--adv'));
  if(sec.dataset.bg){ov.classList.add('hasbg');ov.style.setProperty('--bg','url("'+sec.dataset.bg+'")')}   // 12/28 제이: 이야기에 맞는 동화책 그림 배경
@@ -33,7 +33,8 @@ function typeOnce(sec){
  // 12/29 제이: 창 = 위아래 한 줄씩 여유 (최대 7줄) · 새 줄은 아래 여유 칸 위에서 나오고 · 넘치면 부드럽게 계속 올라감
  var wh=Math.min(ph+lh*2,lh*7,Math.round(innerHeight*0.62));q.style.paddingTop=lh+'px';q.style.paddingBottom=Math.round(lh*0.8)+'px';
  w.style.height=wh+'px';w.classList.add('ovf');
- var fi=1,hold=2,step=Math.max(0.4,Math.min(1,(10-fi-hold)/n)),T=fi+n*step+hold;   // 줄당 최대 1초 · 많으면 빨리 · 합계 10초 이하
+ var fi=1,hold=2,step=Math.max(0.4,Math.min(1,(10-fi-hold)/n)),T=fi+n*step+hold;
+ if(RM){w.style.height='auto';w.classList.remove('ovf');q.style.paddingTop='0';step=0;T=fi+Math.max(4,n*0.5+2)}   // 1/1 제이 PC = 애니메이션 줄이기 → 안 잘리게 전체 글 한 번에   // 줄당 최대 1초 · 많으면 빨리 · 합계 10초 이하
  ov.style.setProperty('--T',(T+2)+'s');
  var vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
  var tot=k<0?0:(ph-vis+lh*0.8),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6;   // 1/1 제이: 아래 여백 (마지막 줄이 흐림에 안 걸리게)
@@ -55,8 +56,9 @@ function ending(bx){
  document.body.appendChild(ov);document.documentElement.classList.add('advlock');
  var n=lines.length,sps=q.querySelectorAll('.advph'),lh=sps[0]?sps[0].offsetHeight:36,ph=q.offsetHeight,wh=Math.min(ph+lh*2,lh*7,Math.round(innerHeight*0.62));
  q.style.paddingTop=lh+'px';q.style.paddingBottom=Math.round(lh*0.8)+'px';w.style.height=wh+'px';w.classList.add('ovf');
+ if(RM){w.style.height='auto';w.classList.remove('ovf');q.style.paddingTop='0'}   // 1/1 제이 PC = 애니메이션 줄이기 → 잘리던 원인 · 전체 글 한 번에
  var fi=1,step=RM?0:Math.max(0.5,Math.min(1.1,10/n)),vis=wh-lh*2,k=-1;[].forEach.call(sps,function(sp,i){if(k<0&&sp.offsetTop-sps[0].offsetTop+sp.offsetHeight>vis)k=i});
- var tot=k<0?0:(ph-vis+lh*0.8),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6,T=fi+(n-1)*step+5.5;   // 1/1 제이: 아래 여백 · 마지막 줄 나오고 5.5초 머문 뒤 완주 카드
+ var tot=k<0?0:(ph-vis+lh*0.8),t0=k<0?0:fi+k*step-step/2,t1=fi+(n-1)*step+0.6,T=RM?fi+Math.max(5.5,n*0.5+3):fi+(n-1)*step+5.5;   // 1/1 제이: 아래 여백 · 마지막 줄 나오고 5.5초 머문 뒤 완주 카드
  requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in');
   var y0=sps[0]?sps[0].offsetTop:0;q.style.transition='transform '+Math.min(0.9,step*0.9)+'s ease-out';
   [].forEach.call(sps,function(sp,i){setTimeout(function(){sp.classList.add('on');   // 1/1 제이: 새 줄이 나올 때 그 줄이 아래 흐림 위에 오도록 한 칸씩 올림
