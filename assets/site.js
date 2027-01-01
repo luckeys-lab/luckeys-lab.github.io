@@ -464,7 +464,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       g.addEventListener('change',function(e){var i=e.target;if(!i.closest||!i.closest('.qgrid'))return;var k=i.value,on=i.checked;
         
         var S={};try{S=JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(x){}var n=0;
-        (Q.groups[k]||[]).concat(Q.sec[k]||[]).forEach(function(c){if(on){if(!S[c]){S[c]=1;n++}}else if(S[c]){delete S[c];n++}});   /* 12/25 제이: 비밀 · 새 해금 항상 포함 */
+        (Q.groups[k]||[]).concat(Q.sec[k]||[]).forEach(function(c){if(on){if(!S[c]){S[c]=1;n++}}else{if(S[c]){delete S[c];n++}[].forEach.call(document.querySelectorAll('.ul[data-id="'+c+'"] input.swk'),function(x){delete S[x.dataset.k]})/* 1/2 제이: 묶음 해제 = 안쪽 진화 · 보상 체크도 같이 */}});   /* 12/25 제이: 비밀 · 새 해금 항상 포함 */
         try{localStorage.setItem('ll_chk',JSON.stringify(S))}catch(x){}dirty=1;toast(on?'✅ '+Q.names[k]+' '+n+'개 체크':'☐ '+Q.names[k]+' '+n+'개 해제')});
       g.addEventListener('click',function(e){if((e.target===g||e.target.closest('.sgx'))&&dirty)location.reload()})})});})();
   var rs=document.getElementById('dkReco');
