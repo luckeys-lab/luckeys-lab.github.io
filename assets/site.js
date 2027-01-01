@@ -468,33 +468,29 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     var b=document.createElement('div');b.className='ntc';b.innerHTML='<a class="ntc-h" href="'+GO+'"><span class="ntc-i">📢</span><span class="ntc-t">'+TX+'</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="알림 닫기">✕</button>';
     document.body.insertBefore(b,document.body.firstChild);var x=function(){try{localStorage.setItem('ll_notice',NID)}catch(e){}};
     b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();x()});b.querySelector('a').addEventListener('click',x)})();
+  // 1/2 제이: 경로 위 한 줄 (새것만 보기 · 모두 해금) — 제목이 안 밀리게
+  function topRow(){var r=document.querySelector('.tprow');if(r)return r;var c=document.querySelector('main .crl')||document.querySelector('main .crumb');if(!c)return null;r=document.createElement('div');r.className='tprow';c.parentNode.insertBefore(r,c);return r}
   // 🆕 12/17 제이: 새 업데이트 표시 (data/vs/new.json) · 페이지 위 "새것만 보기"
   (function(){if(!/^\/vs\//.test(location.pathname))return;fetch('/data/vs/new.json?v='+VER).then(function(r){return r.json()}).then(function(N){
     var K={};N.keys.forEach(function(k){K[k]=1});var n=0;
     [].forEach.call(document.querySelectorAll('[data-id],[data-ch],[data-evo],[data-col],[data-kill]'),function(el){var k=el.dataset.id||el.dataset.ch||el.dataset.evo||el.dataset.col||el.dataset.kill;if(!K[k]||el.classList.contains('isnew'))return;
       el.classList.add('isnew');n++;var b=document.createElement('span');b.className='nbadge';b.textContent='🆕 '+N.ver;var t=el.querySelector('summary .tt,b,.n')||el;t.appendChild(b)});
-    if(!n)return;var h=document.querySelector('main h1');if(!h)return;var bt=document.createElement('button');bt.type='button';bt.className='onlynew';bt.innerHTML='🆕 '+N.ver+' 새것만 보기 <b>'+n+'</b>';
-    bt.addEventListener('click',function(){var on=document.body.classList.toggle('shownew');bt.classList.toggle('on',on);bt.firstChild.nodeValue=on?'✕ 전부 보기 ':'🆕 '+N.ver+' 새것만 보기 '});h.parentNode.insertBefore(bt,h.nextSibling)}).catch(function(){})})();
-  // ⚡ 12/17 제이: 한 번에 체크 (해금 목록 · 폰 유저) · 다 깬 묶음 고르기 → 전부 체크 → 안 깬 것만 해제 · 주문은 항상 빼기
-  (function(){if(!/\/vs\/(unlocks|test\/ui)\.html/.test(location.pathname))return;var h=document.querySelector('main h1');if(!h)return;
-    var bt=document.createElement('button');bt.type='button';bt.className='qchk';bt.textContent='⚡ 한 번에 체크';h.parentNode.insertBefore(bt,h.nextSibling);
-    var und=null;try{und=localStorage.getItem('ll_chk_undo')}catch(e){}
-    if(und){var ub=document.createElement('button');ub.type='button';ub.className='qchk qund';ub.textContent='↩ 한 번에 체크 되돌리기';bt.parentNode.insertBefore(ub,bt.nextSibling);
-      ub.addEventListener('click',function(){if(!confirm('한 번에 체크하기 전 상태로 되돌릴까요?'))return;try{localStorage.setItem('ll_chk',localStorage.getItem('ll_chk_undo'));localStorage.removeItem('ll_chk_undo')}catch(e){}location.reload()})}
-    bt.addEventListener('click',function(){fetch('/data/vs/quick.json?v='+VER).then(function(r){return r.json()}).then(function(Q){
-      var gs=Object.keys(Q.groups);/* 12/25 제이: 다시 누르면 해제 · 이미 다 체크된 묶음은 체크된 채로 열림 → 끄고 적용하면 그 묶음 해제 */var S1={};try{S1=JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(e){}var NW1={};(Q['new']||[]).forEach(function(k){NW1[k]=1});var FULL={};gs.forEach(function(k){var L=Q.groups[k].concat(Q.sec[k]||[]);FULL[k]=L.length&&L.every(function(c){return S1[c]})});var g=document.createElement('div');g.className='sguide';
-      g.innerHTML='<div class="sgc qbox"><button type="button" class="sgx" aria-label="닫기">✕</button><h3>⚡ 한 번에 체크</h3><p class="sub">이미 <b>다 깬 것</b>을 누르면 전부 체크됩니다 · 그다음 <b>안 깬 것만 체크 해제</b>하면 내 진행 상황과 같아집니다</p><div class="qgrid">'+
-        gs.map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(FULL[k]?' checked data-full="1"':'')+'> '+Q.names[k]+' <small>'+Q.groups[k].length+'</small></label>'}).join('')+
-        '</div><div class="qopt"><p class="note">🔑 주문은 숨겨진 코드라 항상 빼고 체크합니다</p></div><p class="note">👆 묶음을 누르면 바로 전부 체크 · 한 번 더 누르면 전부 해제 · 다 고르면 ✕ 로 닫기</p></div>';
-      document.body.appendChild(g);
-      g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.sgx'))g.remove()});
-      var dirty=0;try{localStorage.setItem('ll_chk_undo',localStorage.getItem('ll_chk')||'{}')}catch(e){}   /* 12/25 제이: 묶음 한 번 누르면 체크 · 한 번 더 누르면 해제 · 바로 반영 */
-      g.addEventListener('change',function(e){var i=e.target;if(!i.closest||!i.closest('.qgrid'))return;var k=i.value,on=i.checked;
-        
-        var S={};try{S=JSON.parse(localStorage.getItem('ll_chk')||'{}')}catch(x){}var n=0;
-        (Q.groups[k]||[]).concat(Q.sec[k]||[]).forEach(function(c){if(on){if(!S[c]){S[c]=1;n++}}else{if(S[c]){delete S[c];n++}[].forEach.call(document.querySelectorAll('.ul[data-id="'+c+'"] input.swk'),function(x){delete S[x.dataset.k]})/* 1/2 제이: 묶음 해제 = 안쪽 진화 · 보상 체크도 같이 */}});   /* 12/25 제이: 비밀 · 새 해금 항상 포함 */
-        try{localStorage.setItem('ll_chk',JSON.stringify(S))}catch(x){}dirty=1;toast(on?'✅ '+Q.names[k]+' '+n+'개 체크':'☐ '+Q.names[k]+' '+n+'개 해제')});
-      g.addEventListener('click',function(e){if((e.target===g||e.target.closest('.sgx'))&&dirty)location.reload()})})});})();
+    if(!n)return;var h=document.querySelector('main h1');if(!h)return;var bt=document.createElement('button');bt.type='button';bt.className='onlynew';bt.innerHTML='🆕 '+N.ver+' 새것만 <b>'+n+'</b>';
+    bt.addEventListener('click',function(){var on=document.body.classList.toggle('shownew');bt.classList.toggle('on',on);bt.firstChild.nodeValue=on?'✕ 전부 보기 ':'🆕 '+N.ver+' 새것만 '});var TR=topRow();if(TR)TR.insertBefore(bt,TR.firstChild);else h.parentNode.insertBefore(bt,h.nextSibling)}).catch(function(){})})();
+  // 1/2 07:32 제이: 모두 해금 ↔ 모두 미해금 — 지금 탭에 있는 것 전부 (비밀까지) · 묻지 않고 바로 · Classic · Adventure 같이
+  (function(){var ADV=/\/vs\/adv\/unlocks\.html/.test(location.pathname);if(!ADV&&!/\/vs\/unlocks\.html/.test(location.pathname))return;var K=ADV?'ll_adv_chk':'ll_chk',TR=topRow();if(!TR)return;
+    var bt=document.createElement('button');bt.type='button';bt.className='allchk';TR.appendChild(bt);
+    function L(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
+    function rows(){return [].map.call(document.querySelectorAll(ADV?'.cpt.on .aul input[data-k]':'.cpt.on details.ul[data-id]'),function(e){return ADV?e.dataset.k:e.dataset.id}).filter(function(k,i,a){return a.indexOf(k)===i})}
+    function full(){var S=L(),r=rows();return r.length>0&&r.every(function(k){return S[k]})}
+    function lb(){var f=full();bt.textContent=f?'☐ 모두 미해금':'☑ 모두 해금';bt.classList.toggle('on',f)}
+    function put(s){try{localStorage.setItem(K,s)}catch(e){}if(ADV&&window.ADVCHK)ADVCHK.marks();document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}));lb()}
+    var U=null,ut;function undo(x,s){if(U)U.remove();clearTimeout(ut);U=document.createElement('div');U.className='allun';U.setAttribute('role','status');U.appendChild(document.createTextNode(x+' '));var b=document.createElement('button');b.type='button';b.textContent='되돌리기';b.onclick=function(){U.remove();put(s)};U.appendChild(b);document.body.appendChild(U);ut=setTimeout(function(){U.remove()},6000)}
+    bt.addEventListener('click',function(){var was=localStorage.getItem(K)||'{}',S=L(),off=full(),n=0,tb=document.querySelector('.cpt-b.on b');
+      rows().forEach(function(k){if(off){if(S[k]){delete S[k];n++}if(!ADV)[].forEach.call(document.querySelectorAll('.ul[data-id="'+k+'"] input.swk'),function(x){delete S[x.dataset.k]})}else if(!S[k]){S[k]=1;n++}});
+      put(JSON.stringify(S));undo((tb?tb.textContent+' ':'')+(off?'모두 미해금':'모두 해금')+' · '+n+'개',was)});
+    var sd=document.querySelector('.cpside');if(sd)new MutationObserver(lb).observe(sd,{subtree:true,attributes:true,attributeFilter:['class']});
+    document.addEventListener('llchk',function(){setTimeout(lb,0)});document.addEventListener('advmark',lb);addEventListener('storage',lb);lb()})();
   var rs=document.getElementById('dkReco')||document.getElementById('mtools');
   if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';var mt=document.getElementById('mtools');if(mt){bkb.insertAdjacentHTML('beforeend','<span class="ml">내 체크 저장 · 불러오기</span>');mt.appendChild(bkb)}else rs.parentNode.insertBefore(bkb,rs.nextSibling);
     bkb.addEventListener('click',function(){bookmark()});setTimeout(bkBadge,0);document.addEventListener('llchk',function(){setTimeout(bkBadge,0)})}
