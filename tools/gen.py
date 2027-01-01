@@ -409,8 +409,20 @@ def dgal(k):
 for _k,_t in {'cv-TP_Maria_unlock':'💡 무한 모드를 끄고 샤노아 · 쥬스트로 각각 30분 (사신에게 죽으면 완료)',
               'cv-TP_Richter_EvoBeasts':'💡 아이언 실드 + 파마산 보호구 → 수호 방패 · 리히터가 해금되면 다음은 <a href="#cv-TP_Relic_BlackDisk">27 데스 결투</a>',
               'cv-TP_Selector_FamiliarForge':'💡 블랙 디스크 전: 헥터로 레벨 10 (고유 능력 = 10레벨마다 사역마)'}.items():DTIP.setdefault(_k,[]).append(_t)
-_LT='🎁 정해진 자리 없음 → 촛대 · 화로 같은 <b>빛나는 물건</b>을 부수면 가끔 나옴 · 🍀 <b>행운</b>이 높을수록 잘 나옴 · 여러 판 합쳐서'
+_LT='🎁 맵 자리 말고도 촛대 · 화로 같은 <b>빛나는 물건</b>을 부수면 가끔 나옴 · 🍀 <b>행운</b>이 높을수록 잘 나옴 · 여러 판 합쳐서'
 for _k in ['cv-TP_Sonia_HeartRefresh','cv-TP_Hector_KarmaCoins','cv-TP_Charlotte_Mirrors','og-FB_17_Find__Barrier','og-FB_20_Find__Rapid','og-FB_23_Find__Grenade']:DTIP.setdefault(_k,[]).append(_LT)
+# 1/2 제이 DLC 최종 검수: 맵 원본에 자리가 있었음 (fb_galuga · tp_castledraculanew 번들) · 금색 = 바로 · 흐림 = 블랙 디스크 얻은 뒤
+_CPN=json.loads((D/'dlc/collect_pins.json').read_text(encoding='utf-8'))
+for _k,_w,_im,_mk,_mn,_lab in [('cv-TP_Sonia_HeartRefresh','TP_HEART_REFRESH','/assets/vs/cv/castle.jpg','m-castle','캐슬 전체 지도','하트 리프레시'),('cv-TP_Hector_KarmaCoins','TP_KARMA_COIN','/assets/vs/cv/castle.jpg','m-castle','캐슬 전체 지도','카르마 코인'),('cv-TP_Charlotte_Mirrors','TP_MIRROR_OF_TRUTH','/assets/vs/cv/castle.jpg','m-castle','캐슬 전체 지도','진실의 거울'),
+    ('og-FB_17_Find__Barrier','FB_BARRIER','/assets/vs/map/d/og1.png','m-fb_galuga','네오 갈루가','장벽'),('og-FB_20_Find__Rapid','FB_RAPIDFIRE','/assets/vs/map/d/og1.png','m-fb_galuga','네오 갈루가','래피드파이어'),('og-FB_23_Find__Grenade','FB_GRENADE','/assets/vs/map/d/og1.png','m-fb_galuga','네오 갈루가','수류탄')]:
+    _P0=_CPN[_w];_a=[x for x in _P0 if not x[2]];_b=[x for x in _P0 if x[2]]
+    DTIP[_k].insert(0,f'📍 맵 바닥에 <b>{len(_a)}개</b>'+(f' · 블랙 디스크를 얻으면 <b>{len(_b)}개</b> 더 (흐린 점)' if _b else '')+' · 여러 판 합쳐서'
+        +f'<a class="mmap mwide" href="/vs/map.html#{_mk}" title="지도"><img src="{_im}" alt="{_lab} 자리" loading="lazy">'+''.join(f'<span class="mp mdot{" mlate" if c else ""}" style="left:{x}%;top:{y}%"></span>' for x,y,c in _P0)+f'<i>📍 {_mn}</i></a>')
+DTIP['og-FB_17_Find__Barrier'].append('✏️ 게임 글에는 7개로 나오지만 실제로는 <b>14개</b>를 모아야 열림')
+DTIP['og-FB_20_Find__Rapid'].append('✏️ 게임 글에는 14개로 나오지만 실제로는 <b>21개</b>를 모아야 열림')
+DTIP.setdefault('ms-MOON13_Defeat6kWater',[]).append('📍 <b>11시 얼어붙은 호수</b>에 떼로 나옴 · 6시 늪에도 조금 · 여러 판 합쳐서')   # 11/11 제이 플레이 확인
+DTIP.setdefault('bm-BMN18_Defeat6000Witches',[]).append('📍 <b>황토 미로 맨 위쪽 줄</b>(눈 구역 바로 아래)에서 떼로 나옴 · 여러 판 합쳐서')   # 11/21 제이 플레이 확인
+DTIP.setdefault('cv-TP_Hyper_Castle',[]).append('⏱ <b>25분</b>에 나오는 보스')
 DTIP['cv-TP_Relic_LibrarianCard']=['💀 <b>트렌트</b>가 떨굼 · 얻으면 마스터 사서가 모든 스테이지에 나옴']
 DTIP['cv-TP_Relic_PileOfSecrets']=['💀 <b>벨제레제벌브</b>가 떨굼 · 드라큘라를 얻고 <b>게이트를 전부 연 뒤</b>에 방이 열림']
 DTIP['cv-TP_Relic_EbonyCrimsonStone']=['💀 <b>레기온 군단</b>이 떨굼']
@@ -2246,6 +2258,11 @@ for _k in ['fs-FOSC03_GetStreamToLevel6','fs-FOSC04_GetStrikeToLevel6','fs-FOSC0
     if _k in BRC['rows']:BRC['rows'][_k]['ch']=['ELEANOR']
 if 'ms-MOON24_FindPearlMagatama' in BRC['rows']:BRC['rows']['ms-MOON24_FindPearlMagatama']['ch']=['GEKKOJIN']   # 12/22 제이: 펄 마가타마 = 게코진이 처음부터 들고 있음
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
+# 1/2 제이 DLC 검수: 진화 재료 패시브가 아직 안 열렸으면 추천 X · 그 맵 바닥에 놓여 있으면 OK (맵 번들 원본)
+_FLP={'ms':{'REGEN','POWER','AREA','GREED','MAGNET','AMOUNT'},'fs':{'SPEED','CURSE','LUCK','GROWTH','ARMOR','MAGNET','COOLDOWN','GREED','PANDORA'},'em':set(),'og':{'MOVESPEED','ARMADIO'},'ac':set(),'bm':{'AREA','REGEN','MAGNET','AMOUNT','PANDORA'},'cv':{'REVIVAL','DOMINION','PARMA'}}
+for _k,_v in json.loads((D/'dlc/evo_pass.json').read_text(encoding='utf-8')).items():
+    if _k in BRC['rows']:BRC['rows'][_k]['ps']=[x for x in _v if x not in _FLP.get(_k.split('-')[0],set()) and x in BRC['lock']]
+for _k,_s in {'og-FB_01_Find__Coffin':['FB_GALUGA'],'og-FB_30_Find__Map':['FB_GALUGA'],'og-FB_10_Find__Coffin':['FB_HIGHWAY']}.items():BRC['rows'][_k]['st']=_s
 BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n'],txt=u['text'],ch=lambda z:chipify(esc(z),g)),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
 _EDU=json.loads((D/'ed/unlocks.json').read_text(encoding='utf-8'))['unlocks']   # 12/20 제이: 새 추천 창에 💎 디오라마 일반 해금도 (없으면 비밀만 혼자 뜸)
 for _x in BRC['dx'].get('ms',[]):
@@ -2290,7 +2307,7 @@ def _ednd(u):
     for nm,k in _EDCH.items():
         if nm in t and k not in nd and k!='ed-%d'%u['n']:nd.append(k)
     if '보니 또는 포미나' in t:nd=[k for k in nd if k!='ed-10']
-    if INVM(u) or '인버스' in t:nd.append('ed-25')
+    if INVM(u) or '인버스' in t:nd+=['ed-25','b-ObtainGraciasMirror']   # 1/2 원본: 인버스 = 그라시아의 거울이 있어야
     return sorted(set(nd))
 # 12/20 제이: 스킬 줄은 손에 넣을 방법이 있을 때만 (캐슬 기준) · any = 하나라도 있으면 · 레벨 6 줄 = 그 스킬로 시작하는 캐릭터(스킨) · 진화 줄 = 시작 캐릭터 또는 레벨 6(스킬 해금)
 _EDSTART={3:['ed-2'],5:['ed-4'],7:['ed-6'],9:['ed-8'],11:['ed-10'],13:['ed-12'],15:['ed-14'],17:['ed-14','ed-30'],19:['ed-18'],26:['ed-25'],28:['ed-27']}
@@ -2305,6 +2322,10 @@ def _edx(u):
     if u['n'] in _EDANY:d['any']=_EDANY[u['n']]
     return d
 BRC['dx']['ed']=[_edx(u) for u in _EDU]
+for _x in BRC['dx'].get('fs',[]):
+    if _x['id']=='fs-FOSC21_DefeatBossAbyss':_x['ch']=[]   # 1/2 원본: 제네비를 '잡는' 것 (제네비 캐릭터가 있어야 하는 게 아님)
+for _x in BRC['dx'].get('bm',[]):
+    if _x['id']=='bm-BMN20_BreakStatue':_x['k']='spc'   # 108 = 무기 이름
 # 12/20 제이: 디오라마도 캐슬처럼 👤 추천 캐릭터 (캐릭터 · 스킨마다 시작 무기)
 _EDCU={'EME_RAPIERDUAL':'ed-2','EME_PUNCHKICK':'ed-6','EME_CANNONGUN':'ed-10','EME_MECHKATANA':'ed-14','EME_MAGICALL':'ed-18','EME_SWORDBITE':'ed-25','EME_PUPALL':'ed-30','EME_EXSPEAR':'ed-31','EME_EXGREATSWORD':'ed-32','EME_EXKNIFE':'ed-33','EME_EXAXE':'ed-34','EME_MRS':'ed-35'}
 _EDSK={'Dual Swords':'ed-4','KickKick':'ed-8','Vector Ray':'ed-12','Blood':'ed-27'}

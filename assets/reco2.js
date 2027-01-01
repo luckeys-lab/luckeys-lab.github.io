@@ -32,7 +32,7 @@
     // 1) 해금 줄 (카드 데이터에 있는 것)
     var multi=[];
     Object.keys(BR.rows).forEach(function(k){var R=BR.rows[k];if(!G[R.g]||has(k)||!needOK(k)||R.nl)return;
-      if(R.inv&&!inv)return;if(R.nd&&!R.nd.some(has))return;
+      if(R.inv&&!inv)return;if(R.nd&&!R.nd.some(has))return;if(R.ps&&R.ps.some(wlock))return;
       var x={id:k,sc:R.sc,tg:[],who:null};
       // 캐릭터 조건
       if(R.ch.length){var oc=R.ch.filter(function(c){return own[c]});if(!oc.length)return;x.who=oc}
@@ -77,11 +77,11 @@
         if(x0.chx){var cx=x0.chx.filter(function(c){return own[c]});if(!cx.length)return;x.who=cx}   /* 12/21 제이: '보니 또는 포미나' = 둘 중 가진 캐릭터 */
         if(x0.w){var sc=starters(x0.w);if(sc.length&&!x.who)x.who=sc;else if(wlock(x0.w)&&BR.lock[x0.w].indexOf(x0.id)<0)return;/* 12/22 제이: 갓파 6000 = 보상 스킬(밀레 볼레 블루)에 안 막힘 · 1판 */x.w=x0.w;
           if(x.who&&x.who.some(function(c){return own[c]&&(own[c].tw||[]).indexOf(x0.w)>=0})&&!x.who.some(function(c){return own[c]&&own[c].w[0]===x0.w}))x.tg.push('👥 팀 · 솔로 스킨 ✕')}   /* 12/21 유화: 짝꿍 무기 줄 (보니 → 포미나 세이버 기관총) */
-        if(x0.k==='cum')x.tg.push('🔁 여러 판');else if(x0.k==='spc')x.tg.push('⭐ 특수');
-        if(hint)x.hint=hint;pushIt(gcard(g),x)})});
-    if(G.cv&&BR.dx&&BR.dx.cv&&!has('s-tp_clocktower')&&!(LS('ll_extra',{})||{cw:[]}).cw.some(function(k){return k==='TP_CLOCKTOWER_WEAPON'})){var cc=gcard('cv');cc.clk=1}   /* 12/15 제이: 시계탑 = 4종 합체 진화 하나 · 비밀 체크 또는 세이브에 시계탑 있으면 안 뜸 */   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
+        if(x0.k==='spc')x.tg.push('⭐ 특수');
+        if(hint)x.hint=hint;if(x0.k==='cum'){CUM=CUM||[];CUM.push(x);return}/* 1/2 제이: DLC 누적도 접는 칸 */pushIt(gcard(g),x)})});
+    if(G.cv&&BR.dx&&BR.dx.cv&&!has('s-tp_clocktower')&&!((LS('ll_extra',{})||{}).cw||[]).some(function(k){return k==='TP_CLOCKTOWER_WEAPON'})){var cc=gcard('cv');cc.clk=1}   /* 12/15 제이: 시계탑 = 4종 합체 진화 하나 · 비밀 체크 또는 세이브에 시계탑 있으면 안 뜸 */   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
     // 3) 본편 누적
-    var CUM=[],one={};   /* 1/2 제이: 누적 = 하다 보면 되는 것 → 맨 아래 접는 칸 · 컬렉션 N개는 바로 다음 것 하나만 */
+    var CUM=CUM||[],one={};   /* 1/2 제이: 누적 = 하다 보면 되는 것 → 맨 아래 접는 칸 · 컬렉션 N개는 바로 다음 것 하나만 */
     if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;var cs=(BR.cst||{})[k];if(cs&&!cs.some(function(s){return stn[s]}))return;/* 1/2 제이: 그 몹 나오는 맵이 열려야 */var cn=(BR.cnd||{})[k];if(cn&&!cn.some(has))return;var on=/^b-See\d+Items$/.test(k)?'see':/^b-Unlock\dHypers/.test(k)?'hyp':'';if(on){if(one[on])return;one[on]=1}CUM.push({id:k,sc:3,tg:[]})});
     corder.forEach(function(k){var c=cards[k],b=c.L.filter(function(x){return /^b-Banish\d+Items$/.test(x.id)}).sort(function(a,b){return RB[a.id].n-RB[b.id].n});if(b.length>1)c.L=c.L.filter(function(x){return b.indexOf(x)<1})});
     // 4) 🟣 비밀 (조건 되는 것만)
