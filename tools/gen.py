@@ -2307,58 +2307,117 @@ def _clpre():
         t=t.strip().rstrip('.')
         for a_,b_ in [(r'에 도달(?:합니다|하세요)?$|에 도달$',' 달성'),(r'(?<=\d) 도달$',' 달성'),(r' ?(?:동안 )?(?:생존합니다|생존하세요|생존하기|살아남으세요)(?:\. \(.*\))?$',' 생존'),(r'(?<=분)을 생존$',' 생존'),(r'마리룰','마리를'),(r' 처치합니다$',' 처치'),(r'[을를] (?:달성합니다|달성하세요)$',' 달성'),(r'을 레벨 7에 맞추세요$',' 레벨 7까지'),(r'의 레벨을 7까지$| 레벨을 7까지$',' 레벨 7까지'),(r'[을를] \d+개 찾으세요$',lambda m_:' '+re.search(r'\d+',m_.group(0)).group(0)+'개 찾기'),(r' 획득하기$',' 얻기'),(r'[을를] 완료하세요$| 한 번 완료하세요$',' 완료'),(r'[을를] (?:발동하세요|발동시키세요)$',' 발동'),(r'[을를]? ?발견$',' 찾기'),(r'[을를] (?:찾습니다|찾으세요)$',' 찾기'),(r'[을를] 찾아 구매하세요$|[을를] 발견해 구매합니다$',' 사기'),(r'[을를] 획득합니다$| 획득$',' 얻기'),(r'[을를] 찾아서 열기$',' 열기'),(r'[을를] 진화시키세요$',' 진화'),(r'[을를] 쓰러뜨리기$',' 처치'),(r'[을를] (?:처치하세요|처치합니다)$',' 처치'),(r'[을를] 완성합니다$',' 완성'),(r'[을를] (?:지웁니다|지우세요)$',' 지우기'),(r'까지 올리세요$|까지 올리기$','까지'),(r'[을를] 잠금 해제합니다$| 잠금 해제$',' 열기'),(r'[을를] 주우세요$',' 줍기')]:t=re.sub(a_,b_,t)
         return re.sub(r'\s+',' ',t)
-    def wg(w,me):   # 스킬 = 해금 or 그 스킬로 시작하는 캐릭터 · [] = 처음부터
-        l=[z for z in LK.get(w,[]) if z!=me]
-        if w not in LK:return []
-        o=list(l)
+    # 🌳 조합식 나무 (1/2 제이 · 롤 아이템 조합식처럼): r = 이 해금 중 하나 · s = 그 스킬로 시작하는 캐릭터 · k = 진화 재료 · h = N개 · f = 처음부터
+    from PIL import Image as _TI
+    TD=R/'assets/vs/st';TD.mkdir(parents=True,exist_ok=True)
+    MP={m['k']:m['img'] for m in json.load(open(D/'base_map.json')) if m.get('img')} if isinstance(json.load(open(D/'base_map.json')),list) else {}
+    if not MP:
+        def _w(o):
+            if isinstance(o,dict):
+                if o.get('k') and o.get('img'):MP[o['k']]=o['img']
+                for x in o.values():_w(x)
+            elif isinstance(o,list):
+                for x in o:_w(x)
+        _w(json.load(open(D/'base_map.json')))
+    for k_,f_ in {'GREENACRES':'/assets/vs/map/a/adv_poe_1_acres.png','MOLISE':'/assets/vs/map/a/adv_poe_6_molise.png'}.items():
+        if (R/f_[1:]).exists():MP.setdefault(k_,f_)
+    SI={}
+    for k_,x_ in ST.items():
+        if k_ not in MP:continue
+        o_=TD/f'{k_.lower()}.png';src_=R/MP[k_].split('?')[0].lstrip('/')
+        if not src_.exists():continue
+        if not o_.exists():
+            im=_TI.open(src_).convert('RGB');w_,h_=im.size;c_=min(w_,h_,160 if max(w_,h_)>600 else 120);im=im.crop(((w_-c_)//2,(h_-c_)//2,(w_+c_)//2,(h_+c_)//2)).resize((72,72),_TI.LANCZOS)
+            m_=sum(sum(p_) for p_ in im.getdata())/72/72/3
+            if m_<90:
+                f2=min(2.6,95/max(m_,8));im=_TI.eval(im,lambda v:min(255,int(v*f2)))
+            im.save(o_,optimize=True)
+        SI[x_['sn']]=f'/assets/vs/st/{k_.lower()}.png'
+    def ic(nm_):
+        k_=name2id.get(nm_);return items.get(k_,{}).get('i') or SI.get(nm_) or ''
+    def rwd(u):   # 보상 → (이름, 그림)
+        for x in (u['reward'] if isinstance(u['reward'],list) else [u['reward']]):
+            cat,_,n_=x.partition(' ')
+            if cat in('골드','스킨') or '{' in x:continue
+            if cat=='캐릭터':
+                k_=next((z for z in items if z.startswith('CH_') and items[z].get('n') and (items[z]['n']==n_ or n_ in items[z]['n'])),None)
+                if k_:return items[k_]['n'],items[k_].get('i') or ''
+            if cat=='하이퍼':return n_+' 하이퍼',ic(n_)
+            return (x if cat=='파워업' else n_.rstrip(',. ')),ic(n_.rstrip(',. ')) or ic(n_)
+        return '',''
+    def cs_(w,me):
+        o=[]
         for c in CH.values():
             if w in c['w'][:1]:
-                if not c['need']:return []
-                o+=[z for z in c['need'] if z!=me]
-        return list(dict.fromkeys(o)) if l or o else []
-    def mats(k,seen=()):
-        out=[]
+                nd=[z for z in c['need'] if z!=me]
+                if nd or not c['need']:o.append([c['cn'],nd])   # 이 해금으로 오는 캐릭터(무한 회랑 → 갈로)는 재료를 주는 사람이 아님
+        return o
+    def mat(w,me):   # 스킬 · 패시브 하나
+        x=items.get(w,{});b={'n':x.get('n',w),'i':x.get('i') or ''}
+        if w in('GOLD','SILVER','LEFT','RIGHT'):return {**b,'s':[['',['b-FindYellowSign']]],'tt':'맵에서 줍기'}   # 반지 세트 = 노란색 신호가 있어야 맵에 나옴
+        l=[z for z in LK.get(w,[]) if z!=me];cc=cs_(w,me) if x.get('t','').startswith('스킬') else []
+        if w not in LK or any(not c[1] for c in cc):
+            fr=next((c[0] for c in cc if not c[1]),'') if w in LK else ''
+            return {**b,'f':1,'t':(fr.split(' ')[0]+'로 시작') if fr else '처음부터'}
+        if not l and not cc:return None
+        return {**b,**({'r':l} if l else {}),**({'s':cc} if cc else {})}
+    def rec(k,me,d=0):
+        x=items.get(k,{});ks=[]
         for nm in _RCP.get(k,[]):
-            i_=name2id.get(nm)
-            if not i_ or i_ in seen:continue
-            out+=mats(i_,seen+(k,)) if i_ in _RCP else [i_]
-        return out
+            y=name2id.get(nm)
+            if not y:continue
+            z=rec(y,me,d+1) if y in _RCP and d<3 else mat(y,me)
+            if z:ks.append(z)
+        ks.sort(key=lambda z:0 if (items.get(name2id.get(z['n']),{}).get('t','')).startswith(('스킬','진화')) else 1)
+        return {'n':x.get('n',k),'i':x.get('i') or '','t':'진화','k':ks}
     it={}
     for i,u in enumerate(BU,1):
-        k='b-'+u['id'];r=RW.get(k) or {};g=[]
-        def add(o,c=0):
-            o=[z for z in dict.fromkeys(o) if z!=k]
-            if o and not any(x['t']==o for x in g):g.append({'t':o,**({'c':c} if c else {})})
+        k='b-'+u['id'];r=RW.get(k) or {};c=[];seen=[]
+        def add(o,first=False):
+            o=[z for z in dict.fromkeys(o) if z!=k and z in ALLB]
+            if o and o not in seen:seen.append(o);c.append({'r':o})
+        ALLB={'b-'+x['id'] for x in BU}
         ss=list(r.get('st') or [])
-        if not r:   # 추천 데이터에 없는 줄 (관 · 보스 · 누적) = 문장 속 맵 이름
+        if not r:
             hit=next((s_ for n_,s_ in SNM if n_ in u['text_fix']),None)
             if hit:ss=[hit]
         if ss and all(s_ in ST and ST[s_]['need'] for s_ in ss):add([z for s_ in ss for z in ST[s_]['need']])
-        cs=[c for c in (r.get('ch') or []) if c in CH]
-        if cs and all(CH[c]['need'] for c in cs):add([z for c in cs for z in CH[c]['need']])
-        for x in u.get('need',[]):add(x)
-        if r.get('inv'):add([BRC['invk']])
-        W_=list(r.get('w') or []);I_=[]
+        cs=[z for z in (r.get('ch') or []) if z in CH]
+        if cs and all(CH[z]['need'] for z in cs):add([y for z in cs for y in CH[z]['need']])
+        root=None
+        ev=[x for x in (r.get('it') or []) if x in _RCP and LK.get(x) is None or x in _RCP and k in LK.get(x,[])]
+        if ev:
+            root=ev[-1];c+=rec(root,k)['k']
+        else:
+            for w in r.get('w') or []:
+                m_=mat(w,k)
+                if m_:c.append(m_)
+        def hasn(z,n_):return z.get('n')==n_ or any(hasn(y,n_) for y in z.get('k',[]))
         for x in r.get('it') or []:
-            if x in _RCP:
-                for y in mats(x):(W_ if items.get(y,{}).get('t','').startswith('스킬') else I_).append(y)
-            else:I_.append(x)
-        for w in dict.fromkeys(W_):add(wg(w,k))
-        for x in dict.fromkeys(I_):
             l=LK.get(x,[])
-            if l and k not in l:add(l)
-        if u['id']=='EvolveWind':add(wg('VENTO',k))
-        if u['id']=='FindRandomazzoT06':g=[x for x in g if x['t']!=['b-FindRandomazzo']]   # 같은 걸 줍는 해금
+            if l and k not in l and x not in _RCP and not any(hasn(z,items.get(x,{}).get('n')) for z in c):
+                m_=mat(x,k)
+                if m_:c.append(m_)
+        def cov(z,o):return any(o_ in z.get('r',[]) for o_ in o) or any(o_ in q[1] for q in z.get('s',[]) for o_ in o) or any(cov(y,o) for y in z.get('k',[]))
+        for x in u.get('need',[]):
+            if not any(cov(z,x) for z in c):add(x)
+        if r.get('inv') and not any(cov(z,[BRC['invk']]) for z in c):add([BRC['invk']])
+        if u['id']=='FindRandomazzoT06':c=[z for z in c if 'b-FindRandomazzo' not in z.get('r',[])]
         hy={'Unlock3Hypers':1,'Unlock2Hypers':2,'Unlock3Hypers_Correct':3,'Unlock4Hypers':4,'Unlock5Hypers':5}.get(u['id'])
-        if hy:g=[{'t':['b-DefeatBossMadForest','b-DefeatBossLibrary','b-DefeatBossPlant','b-DefeatBossTower','b-DefeatBossChapel'],'c':hy}]
-        rw=u['reward'] if isinstance(u['reward'],list) else [u['reward']]
-        it[k]={'l':esc({'EvolveJavelin':'산타 재블린 진화'}.get(u['id']) or lab(lab(u['text_fix']))),'r':'' if all(x.startswith('골드') or '{' in x for x in rw) else ' · '.join(link_names(x) for x in rw),'g':g}
-    KS=set(it)
-    for v in it.values():
-        for x in v['g']:x['t']=[z for z in x['t'] if z in KS or z.split('-')[0]!='b']
+        if hy:c=[{'n':f'하이퍼 {hy}개','i':'','h':hy,'r':['b-DefeatBossMadForest','b-DefeatBossLibrary','b-DefeatBossPlant','b-DefeatBossTower','b-DefeatBossChapel']}]
+        n_,i_=rwd(u)
+        if root:n_,i_=items[root]['n'],items[root].get('i') or i_
+        l_={'EvolveJavelin':'산타 재블린 진화'}.get(u['id']) or lab(lab(u['text_fix']))
+        def strip(z):   # 본편 밖 해금 참조 빼기
+            if 'r' in z:z['r']=[y for y in z['r'] if y in ALLB]
+            if 's' in z:z['s']=[[q[0],[y for y in q[1] if y in ALLB]] for q in z['s']];z['s']=[q for q in z['s'] if q[1]]
+            for y in z.get('k',[]):strip(y)
+            return z
+        c=[strip(z) for z in c];c=[z for z in c if z.get('f') or z.get('k') or z.get('r') or z.get('s')]
+        it[k]={'l':l_,'n':n_ or l_,'i':i_,'c':c}
     return it
 _CP=_clpre();_uf=R/'_src/vs/unlocks.html';_ut=_uf.read_text(encoding='utf-8')
-_uf.write_text(_ut.rstrip('\n')+'\n<script type="application/json" id="clprej">'+json.dumps(_CP,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>\n',encoding='utf-8')
+_uf.write_text(_ut.rstrip('\n')+'\n<script type="application/json" id="clprej">'+json.dumps(_CP,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('[[','[ [').replace(']]','] ]')+'</script>\n',encoding='utf-8')
 
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:

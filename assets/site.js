@@ -217,20 +217,43 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       c.addEventListener('change',function(){if(c.checked&&window.LLBUY)LLBUY.ask(r.dataset.id,c);try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}FAB.tick(r.dataset.id);/* 1/2 창 여러 개: 최신 목록 다시 읽고 이 줄만 */if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply(true)})});
     /* 1/2 제이: ☑️ 먼저 할 것 (클래식 본편) · 안 깬 선행 중 제일 먼저 할 것 하나만 · 체크 = 원래 줄과 같음 · 정리는 🔄 갱신 */
     var CPJ=document.getElementById('clprej'),CP0=CPJ?JSON.parse(CPJ.textContent):null;
-    function clfill(bx){if(!CP0)return;var me=bx.dataset.c;if(!CP0[me])return;
-      var sat=function(g){if(g.c)return g.t.filter(function(t){return S[t]}).length>=g.c;return g.t.some(function(t){return S[t]})},memo={};
-      function first(k,seen){if(seen[k]||!CP0[k])return null;if(memo[k])return memo[k];var s2={};for(var x in seen)s2[x]=1;s2[k]=1;var res=null,gs=CP0[k].g;
-        for(var i=0;i<gs.length;i++){if(sat(gs[i]))continue;var r=best(gs[i].t,s2);if(!r)return null;if(!res)res={n:r.n,d:0};res.d+=r.d}
-        return memo[k]=res?{n:res.n,d:res.d+1}:{n:k,d:1}}
-      function best(ts,seen){var b=null;ts.forEach(function(t){if(S[t])return;var r=first(t,seen);if(r&&(!b||r.d<b.d))b=r});return b}
-      var h='',dup={},m={};m[me]=1;
-      if(!S[me])CP0[me].g.forEach(function(g){if(sat(g))return;var r=best(g.t,m);if(!r||dup[r.n])return;dup[r.n]=1;var q=CP0[r.n];
-        h+='<label class="advq"><input type="checkbox" data-ck="'+r.n+'"> <span><b>'+q.l+'</b>'+(q.r?' → '+q.r:'')+(g.c?' <small>('+g.t.filter(function(t){return S[t]}).length+' / '+g.c+')</small>':'')+'</span></label>'});
-      bx.innerHTML=h?'<div class="advqh">🔒 먼저 할 것</div>'+h:'';bx.hidden=!h}
-    function clopen(){if(CP0)[].forEach.call(list.querySelectorAll('.ul[open] .clpre'),clfill)}
+    /* 🌳 조합식 나무 (1/2 제이 · 롤 아이템 조합식처럼) · 네모 = 체크 · 금색 = 지금 할 것 · 초록 = 가짐 · PC = 위아래 나무 / 좁으면 옆으로 가지 */
+    var TR={E:function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},
+      sat:function(z){if(z.f)return true;if(z.k)return z.k.every(TR.sat);if(z.h)return z.r.filter(function(t){return S[t]}).length>=z.h;
+        return (z.r||[]).some(function(t){return S[t]})||(z.s||[]).some(function(q){return q[1].some(function(t){return S[t]})})},
+      cost:function(k,seen){if(S[k])return 0;if(seen[k]||!CP0[k])return 99;var s2={};for(var x in seen)s2[x]=1;s2[k]=1;return CP0[k].c.reduce(function(a,z){return Math.max(a,TR.zc(z,s2))},0)+1},
+      zc:function(z,seen){if(TR.sat(z))return 0;if(z.k)return z.k.reduce(function(a,y){return Math.max(a,TR.zc(y,seen))},0);var b=TR.pick(z,seen);return b?b.d:99},
+      pick:function(z,seen){var b=null;(z.r||[]).forEach(function(t){if(S[t])return;var d=TR.cost(t,seen);if(!b||d<b.d)b={k:t,d:d}});(z.s||[]).forEach(function(q){q[1].forEach(function(t){if(S[t])return;var d=TR.cost(t,seen)+.5;if(!b||d<b.d)b={k:t,d:d,by:q[0]}})});return b},
+      row:function(k,seen,nm,im){var q=CP0[k],o={n:nm||q.n,i:nm?im:q.i,t:q.l===(nm||q.n)?'':q.l,ck:k,ok:!!S[k],k:[]};if(o.ok)return o;if(seen[k])return null;
+        if(TR.dup[k]){o.same=1;return o}TR.dup[k]=1;var s2={};for(var x in seen)s2[x]=1;s2[k]=1;o.k=TR.kids(q.c,s2);return o},
+      kids:function(c,seen){var R=[];c.forEach(function(z){var y=TR.node(z,seen);if(y&&!R.some(function(r){return r.ck&&r.ck===y.ck}))R.push(y)});return R},
+      node:function(z,seen){if(z.f)return {n:z.n,i:z.i,t:z.t,ok:true,k:[]};
+        if(z.k){var ok=TR.sat(z);return {n:z.n,i:z.i,t:z.t,ok:ok,k:ok?[]:TR.kids(z.k,seen)}}
+        if(z.h){var n=z.r.filter(function(t){return S[t]}).length;return {n:z.n,i:z.i,t:Math.min(n,z.h)+' / '+z.h,ok:n>=z.h,k:n>=z.h?[]:z.r.map(function(t){return TR.row(t,seen)}).filter(Boolean)}}
+        if(TR.sat(z)){if(z.n)return {n:z.n,i:z.i,t:'',ok:true,k:[],ck:(z.r||[]).filter(function(t){return S[t]})[0]};return null}
+        var b=TR.pick(z,seen);if(!b||b.d>=99)return null;
+        if(b.by!=null){var c=TR.row(b.k,seen);return {n:z.n,i:z.i,t:z.tt||b.by.split(' ')[0]+(function(s){var h=(s.charCodeAt(s.length-1)-0xAC00)%28;return h&&h!==8?'으로':'로'})(b.by.split(' ')[0])+' 시작',ok:false,k:c?[c]:[]}}
+        return TR.row(b.k,seen,z.n,z.i)},
+      leaf:function(o){return o.k.length?o.k.reduce(function(a,y){return a+TR.leaf(y)},0):1},
+      size:function(o){return o.k.reduce(function(a,y){return a+TR.size(y)},1)},
+      html:function(o,big){var now=!o.ok&&!o.same&&o.ck&&!o.k.some(function(y){return !y.ok}),c=o.ok?'ok':now?'now':'no';
+        var h='<div class="tb"><div class="tn '+c+(o.same?' same':'')+(o.root?' root':'')+'">'+(o.ck&&!o.root?'<input type="checkbox" data-ck="'+o.ck+'"'+(o.ok?' checked':'')+' aria-label="'+TR.E(o.n)+' 체크">':'')+(o.i&&!/yellowsign/.test(o.i)?'<img src="'+o.i+'" alt="">':'<span class="tq">'+(/하이퍼/.test(o.n)?'⚡':/노란색 신호/.test(o.n)?'🟡':/^파워업/.test(o.n)?'⬆️':'🎯')+'</span>')+'<span class="tx"><b>'+TR.E(o.n)+'</b><small>'+(o.ok&&!o.ck?'✓ ':'')+TR.E(o.t||(o.ok?'가짐':''))+(o.same?' · 위와 같음':'')+'</small></span></div>';
+        var ks=o.k;if(ks.length){   // 긴 외길은 가운데를 접음 (지금 할 것은 늘 보임)
+          if(big&&ks.length===1){var mid=[],e=ks[0];while(e.k.length===1&&!e.ok){mid.push(e);e=e.k[0]}if(mid.length>=3){var full='';full=TR.html(ks[0],false);return h+'<div class="tk one"><div class="tb"><button type="button" class="tm">⋯ '+mid.length+'단계 더 보기</button><div class="tk one">'+TR.html(e,big)+'</div></div></div><template>'+full+'</template></div>'}}
+          h+='<div class="tk'+(ks.length===1?' one':'')+'">'+ks.map(function(y){return TR.html(y,big)}).join('')+'</div>'}
+        return h+'</div>'}};
+    function clfill(bx,keep){if(!CP0)return;var me=bx.dataset.c,q=CP0[me];if(!q)return;
+      var st=bx.querySelector('.tw'),y=st?st.scrollTop:0;if(S[me]||!q.c.some(function(z){return !TR.sat(z)})){if(!keep||!st){bx.innerHTML='';bx.hidden=true;return}}
+      TR.dup={};var sn={};sn[me]=1;var o={n:q.n,i:q.i,t:q.l===q.n?'':q.l,ck:me,root:1,ok:!!S[me],k:TR.kids(q.c,sn)},L=TR.leaf(o);
+      bx.hidden=false;var wd=bx.clientWidth||(bx.parentNode.clientWidth-20),tree=wd>=480&&L*128<=wd;
+      bx.innerHTML='<div class="advqh">🌳 먼저 할 것 <small><i class="tg now"></i> 지금 할 것 <i class="tg ok"></i> 가짐</small></div><div class="tw '+(tree?'up':'side')+'">'+TR.html(o,TR.size(o)>6)+'</div>';
+      var w=bx.querySelector('.tw'),n=w.querySelector('.tn.now');function sh(){w.classList.toggle('more',w.scrollHeight-w.clientHeight-w.scrollTop>6)}
+      if(w.scrollHeight>w.clientHeight+4){if(keep)w.scrollTop=y;else if(n)w.scrollTop=Math.max(0,n.getBoundingClientRect().top-w.getBoundingClientRect().top-w.clientHeight/2)}w.addEventListener('scroll',sh);sh()}
+    list.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tm');if(!b)return;var k=b.closest('.tk'),t=k.nextElementSibling;k.innerHTML=t.innerHTML;t.remove()});
+    function clopen(){if(CP0)[].forEach.call(list.querySelectorAll('.ul[open] .clpre'),function(b){clfill(b)})}
     list.addEventListener('toggle',function(e){var d=e.target;if(d.open&&d.classList&&d.classList.contains('ul')){var b=d.querySelector('.clpre');if(b)clfill(b)}},true);
-    list.addEventListener('change',function(e){var i=e.target;if(!i.dataset||!i.dataset.ck)return;var k=i.dataset.ck,rw=list.querySelector('.ul[data-id="'+k+'"]'),m=rw&&rw.querySelector('summary input');i.closest('.advq').classList.toggle('done',i.checked);
-      if(m){m.checked=i.checked;m.dispatchEvent(new Event('change'))}});
+    list.addEventListener('change',function(e){var i=e.target;if(!i.dataset||!i.dataset.ck)return;var k=i.dataset.ck,rw=list.querySelector('.ul[data-id="'+k+'"]'),m=rw&&rw.querySelector('summary input'),bx=i.closest('.clpre');
+      if(m){m.checked=i.checked;m.dispatchEvent(new Event('change'))}if(bx)clfill(bx,true)});
     var FAB=LLREF('#ulist .ul',function(){reread();apply();clopen()});
     function reread(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]})}
     addEventListener('storage',function(e){if(e.key===KEY){reread();apply(true)}});

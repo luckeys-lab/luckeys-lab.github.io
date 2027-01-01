@@ -1096,3 +1096,20 @@ html.advlock,html.advlock body{overflow:hidden}
 .advfold .fk[hidden]{display:none}
 
 .advleft{margin:10px 0;padding:10px 12px;border:1px solid var(--adv);border-radius:10px}.advleft>b{display:block;margin-bottom:4px}
+
+/* 1/2 제이: 🌳 조합식 나무 */
+.clpre{padding:10px}.clpre .advqh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.clpre .advqh small{font-weight:400}.tg{display:inline-block;width:11px;height:11px;border-radius:3px;border:2px solid var(--gold);background:#e6b84f33;vertical-align:-1px;margin-left:6px}.tg.ok{border:1.5px solid #3fae6a;background:none}
+.tw{max-height:min(56vh,520px);overflow:auto;padding:4px 2px 8px}.tw.more{-webkit-mask-image:linear-gradient(#000 82%,#0003);mask-image:linear-gradient(#000 82%,#0003)}
+.tn{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 9px;box-sizing:border-box;min-width:0}
+.tn img,.tn .tq{width:32px;height:32px;flex:none;object-fit:contain;image-rendering:pixelated;border-radius:6px}.tn .tq{display:flex;align-items:center;justify-content:center;font-size:20px}
+.tn b{display:block;font-size:13.5px;line-height:1.35}.tn small{display:block;font-size:12.5px;line-height:1.4;color:var(--sub)}.tn input{width:20px;height:20px;flex:none;margin:0;cursor:pointer}
+.tn.no img{filter:grayscale(1);opacity:.5}.tn.ok{border-color:#3fae6a}.tn.now{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg))}.tn.now small{color:var(--txt);font-weight:600}.tn.same{border-style:dashed}
+.tm{border:1px dashed var(--line);border-radius:99px;background:none;color:inherit;font-size:12.5px;padding:6px 12px;cursor:pointer}
+.tw.up{text-align:center}.tw.up .tb{display:inline-flex;flex-direction:column;align-items:center}.tw.up .tn{flex-direction:column;width:120px;text-align:center;gap:3px;padding:8px 6px}.tw.up .tn input{position:absolute;left:5px;top:5px}
+.tw.up .tk{display:flex;justify-content:center;align-items:flex-start;position:relative;padding-top:12px}.tw.up .tk:before{content:'';position:absolute;top:0;left:50%;height:12px;border-left:2px solid var(--sub);opacity:.5}
+.tw.up .tk>.tb{position:relative;padding:12px 4px 0}.tw.up .tk>.tb:before{content:'';position:absolute;top:0;left:50%;height:12px;border-left:2px solid var(--sub);opacity:.5}.tw.up .tk:not(.one)>.tb:after{content:'';position:absolute;top:0;left:0;right:0;border-top:2px solid var(--sub);opacity:.5}
+.tw.up .tk>.tb:first-child:after{left:50%}.tw.up .tk>.tb:last-of-type:after{right:50%}
+.tw.side .tn{margin:3px 0;width:fit-content;max-width:100%}.tw.side .tk{margin-left:14px;padding-left:12px;border-left:2px solid color-mix(in srgb,var(--sub) 45%,transparent)}.tw.side .tk.one{margin-left:10px;padding-left:10px}
+
+.tn.root img{filter:none;opacity:1}.tw.up{max-height:min(74vh,680px)}
+@media (max-width:480px){.tw.side .tk,.tw.side .tk.one{margin-left:5px;padding-left:7px}.tn{padding:6px 7px;gap:7px}.tn img,.tn .tq{width:28px;height:28px}.tn b,.tn small{overflow-wrap:anywhere}}
