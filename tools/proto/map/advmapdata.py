@@ -81,7 +81,7 @@ for sk in MULT:
     d=json.load(open(f));im=Image.open(str(src)+'.png').convert('RGB')
     bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox();l,t,r,b=bb;im=im.crop(bb)
     ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name']) and not (o['go'].split('/')[2].startswith('ADV') and o['go'].split('/')[2]!=sk)]
-    if sk in NEWM:ob=[o for o in ob if not o['type'] in ('LEFT','RIGHT') and _ch(o)>=1]   # 검증 끝난 맵은 그대로
+    if sk in NEWM:ob=[o for o in ob if _ch(o)>=1]   # 1/1 제이: 금 · 은 반지 + 좌 · 우 메탈리오도 (작전 총기 2장 스샷 양옆 빨간 표시 = 메탈리오)
     mx=max([abs(_mv(o,k)) for o in ob if KEEP.get(o['name'])!='boss' for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2   # 보스 자리는 판 크기에 안 넣음 (가장자리에 붙임)
     _h=sk in HROW or (sk in NEWM and not any(_mv(o,'yMultiplier') for o in ob));_v=sk in VROW or (sk in NEWM and not any(_mv(o,'xMultiplier') for o in ob))
     NR=1 if _h else N;NC=1 if _v else N
