@@ -77,12 +77,14 @@ var PKC='';try{PKC=localStorage.getItem('ll_adv_pick')||''}catch(e){}
 function pick(D,L,jl,ch,has){
  var by={};L.forEach(function(li){by[li.dataset.n]=li});
  var left=function(n){return by[n]&&!by[n].querySelector('input').checked},can=function(n){var d=by[n].dataset;return (!d.need||d.need.split(' ').every(has))};
+ Object.keys(D.on).forEach(function(n){if(by[n])by[n].style.display=''});   // 숨김 풀고 다시 계산
+ var star={};D.st.forEach(function(s){if(left(s[0])&&!by[s[0]].closest('.advch').hidden)star[s[1]]=1});
  var own={};D.ch.forEach(function(c){c.n.forEach(function(n){own[n]=1})});
  var cs=D.ch.filter(function(c){return ch[c.c]&&c.n.some(left)});
- cs.forEach(function(c){c.r=(c.g&&left(c.sv)?0:c.sv&&left(c.sv)?1:2)});cs.sort(function(a,b){return a.r-b.r});
+ cs.forEach(function(c){c.r=star[c.c]?-1:(c.g&&left(c.sv)?0:c.sv&&left(c.sv)?1:2)});cs.sort(function(a,b){return a.r-b.r});
  var cur=cs.filter(function(c){return c.c==PKC})[0]||cs[0],h='';
  if(cur){
-  h+='<div class="advpk"><small>👤 누구로 할까요 <i>🎁 = 패시브 보상</i></small><div class="advpks">'+cs.map(function(c){return '<button type="button" class="advpb'+(c===cur?' on':'')+'" data-pk="'+c.c+'"><img src="'+c.i+'" alt=""><b>'+c.s+'</b>'+(c.g&&left(c.sv)?'<em>🎁<img src="'+c.g[0]+'" alt="'+c.g[1]+'" title="'+c.g[1]+'"></em>':'')+'</button>'}).join('')+'</div></div>';
+  h+='<div class="advpk"><small>👤 누구로 할까요 <i>'+(cs.some(function(c){return star[c.c]})?'⭐ = 다음 에피 열기 좋음 · ':'')+'🎁 = 패시브 보상</i></small><div class="advpks">'+cs.map(function(c){return '<button type="button" class="advpb'+(c===cur?' on':'')+'" data-pk="'+c.c+'">'+(star[c.c]?'<u>⭐</u>':'')+'<img src="'+c.i+'" alt=""><b>'+c.s+'</b>'+(c.g&&left(c.sv)?'<em>🎁<img src="'+c.g[0]+'" alt="'+c.g[1]+'" title="'+c.g[1]+'"></em>':'')+'</button>'}).join('')+'</div></div>';
   h+='<div class="advg"><h3>🧛 '+cur.nm+' 판</h3>'+cur.n.filter(left).map(function(n){if(can(n))return lk(by[n]);
    return '<p class="advlk">🔒 <b>#'+n+'</b> '+by[n].querySelector('.tt').innerHTML.replace(/<span class="tfix">.*$/,'')+(cur.p[n]&&cur.p[n].length?'<br><small>재료 먼저: '+cur.p[n].join(' · ')+'</small>':'<br><small>아직 그 에피가 안 열렸습니다</small>')+'</p>'}).join('')+'</div>'}
  var w=jl.filter(function(li){return !own[li.dataset.n]}),cin={};
@@ -91,6 +93,7 @@ function pick(D,L,jl,ch,has){
  var cd=D.cd.filter(function(d){return left(d.n)&&!shown[d.n]&&d.need.every(has)});
  if(cd.length){var a=cd.slice(0,5),b=cd.slice(5),f=function(d){return lk(by[d.n])};
   h+='<details class="advg advcd"><summary>🍬 사탕 상자가 나오면 <small>'+cd.length+'개</small></summary><p class="advsm">본편에서 캐슬 스킬을 해금해 둔 경우에만 사탕 상자에 나옵니다. 안 나오면 그 캐릭터가 합류한 뒤에 하면 됩니다.</p>'+a.map(f).join('')+(b.length?'<details class="advcm"><summary>➕ 더보기 '+b.length+'개</summary>'+b.map(f).join('')+'</details>':'')+'</details>'}
+ Object.keys(D.on).forEach(function(n){if(by[n]&&left(n)&&ch[D.on[n]])by[n].style.display='none'});   // 그 캐릭터가 아니면 절대 안 되는 것 = 그 캐릭터 판에만 (중복 X · 합류 전이면 지도 아래에 보임)
  return h||'<p class="advsm">이 에피소드의 목표만 남았습니다. 위 🎯 목록을 끝내고 🔄 갱신!</p>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.advpb');if(!b)return;PKC=b.dataset.pk;try{localStorage.setItem('ll_adv_pick',PKC)}catch(x){}var o=bk.querySelector('.advcd'),op=o&&o.open;reco();o=bk.querySelector('.advcd');if(o)o.open=!!op});
 function reco(){

@@ -433,7 +433,15 @@ def page(key,slug,color,tyo):
             ch_.append({'c':c_,'nm':cname(c_),'s':'드라큘라' if c_=='TP_DRACULA' else cname(c_).split(' ')[0],'i':cimg(c_),'n':[x_ for x_ in (sv_.get(c_),ev_.get(c_,(None,))[0]) if x_]+PICKX.get(c_,[]),'sv':sv_.get(c_,0),'g':[gi_[0],gi_[1]] if gi_ and gi_[3].startswith('패시브') else None,
                         'p':{ev_[c_][0]:[wchip(x_) for x_ in ev_[c_][1]]} if c_ in ev_ else {}})
         cd_.sort(key=lambda d_:(d_['p'],d_['n']))
-        PICK='<script type="application/json" class="advpick">'+json.dumps({'ch':ch_,'cd':cd_},ensure_ascii=False).replace('</','<\\/')+'</script>'
+        # 1/2 제이 기준: 추천은 하되 강제 X · on = 그 캐릭터 아니면 절대 안 되는 해금 · st = ⭐ 다음 에피 여는 데 좋은 캐릭터
+        on_={n_:c_ for c_,L_ in PICKX.items() for n_ in L_};star_=[]
+        for n_,p_ in enumerate(P,1):
+            u_=p_['adventureUnlockData']
+            if p_.get('stageToUnlock') not in stages:continue
+            if u_.get('requiredCharacter') and not u_.get('requiredMinute'):on_[n_]=u_['requiredCharacter'];star_.append([n_,u_['requiredCharacter']])
+            else:star_+=[[n_,c_] for c_,e_ in ev_.items() if e_[0]==n_]
+        for d_ in ch_:d_['n']+=[n_ for n_,c_ in on_.items() if c_==d_['c'] and n_ not in d_['n']]
+        PICK='<script type="application/json" class="advpick">'+json.dumps({'ch':ch_,'cd':cd_,'on':on_,'st':star_},ensure_ascii=False).replace('</','<\\/')+'</script>'
     MSEC={}   # 지도 아래 = 다음 맵 여는 해금만 (갈림길이면 여는 것 다 · 장 조건 없으면 바로 앞 장에)
     for n_,sk_ in enumerate(stages):
         for i,p_ in enumerate(P,1):
