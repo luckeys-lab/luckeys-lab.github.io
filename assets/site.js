@@ -334,7 +334,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       SAVE.getH().then(function(h){if(h){var i=document.getElementById('saveinfo');if(i)i.textContent='📌 연결된 세이브: '+h.name}})}}
   // 사이트로 돌아올 때(탭 다시 보기) 연결된 세이브가 바뀌었으면 자동으로 다시 읽기
   // 🔄 세이브 버튼 (버튼 모음 빈 칸) · 연결된 세이브가 있을 때만 · 크롬이 다시 허락을 원하면 "!" 표시
-  var sbtn=null,gap=document.querySelector('.dock .dk-gap');
+  var sbtn=null,gap=document.querySelector('.dk-gap');
   var sflash=function(t){if(!sbtn)return;sbtn.querySelector('i').textContent=t;sbtn.classList.add('msg');clearTimeout(sbtn._t);sbtn._t=setTimeout(function(){sbtn.classList.remove('msg')},3500)};
   var loadFile=function(f){if(!f)return;sflash('⏳');f.text().then(SAVE.apply).then(function(r){sflash('✅ 세이브 로드 · 본편 '+r.nb+'/'+r.tb+' · 💎 '+r.ne+'/'+r.te+' · 다른 DLC '+r.nd+'/'+r.td+(r.na?' · 🧭 어드벤처 '+r.na:''));toast('✅ 세이브 로드 완료 · <button type="button" class="tqr">🔖 저장 · 폰으로 보내기</button>')}).catch(function(){sflash('⚠ 세이브 파일이 아닙니다')})};
   var isPC=matchMedia('(hover:hover) and (pointer:fine)').matches;   // 폰·태블릿엔 세이브 로드 안 보이게 (11/26 럭키)
@@ -354,7 +354,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
         if(e.target.closest('.sgcp')){var b=e.target.closest('.sgcp');(navigator.clipboard?navigator.clipboard.writeText(PATH):Promise.reject()).then(function(){b.textContent='✅ 복사됨'}).catch(function(){b.textContent='복사 실패 · 직접 선택'})}
         if(e.target.closest('.sggo')){cl();fin.click()}});
       try{localStorage.setItem('ll_saveguide','1')}catch(e){}};
-    var q=document.createElement('span');q.className='sq';q.textContent='?';q.title='사용 방법';sbtn.appendChild(q);
+    var q=document.createElement('span');q.className='sq';q.textContent='?';q.title='사용 방법';sbtn.appendChild(q);if(document.getElementById('mtools'))sbtn.insertAdjacentHTML('beforeend','<span class="ml">세이브 파일 로드</span>');
     sbtn.addEventListener('click',function(e){if(e.target===fin)return;if(e.target.closest('.sq')){guide();return}
       if(sbtn.classList.contains('linked')){sflash('⏳');SAVE.reread(true,true).then(function(r){sbtn.classList.remove('need');sflash(r&&r.need?'🔒 허락 필요':'✅ '+(r&&r.mod?hhmm(r.mod)+' 저장분 반영':'반영'))}).catch(function(){sflash('⚠ 못 읽음')});return}
       var seen=false;try{seen=localStorage.getItem('ll_saveguide')==='1'}catch(x){}if(!seen){guide();return}
@@ -382,7 +382,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       draw()}
     window.addEventListener('popstate',function(){if(HST&&mode==='open'){HST=false;setMode('min',true)}else HST=false});
     function draw(){if(!bar)return;
-      if(mode!=='open'){bar.className='rbar fab'+(first?' hint':'');bar.innerHTML='<button type="button" class="rfab" data-m="open" title="추천 해금">🧭<span class="rlab">추천 해금</span></button>';return}
+      if(mode!=='open'){bar.className='rbar fab'+(first?' hint':'');bar.innerHTML='<button type="button" class="rfab" data-m="open" title="추천 해금">🧭<span class="rlab">'+(document.querySelector('.nbar')?'추천':'추천 해금')+'</span></button>';return}
       bar.className='rbar open';bar.innerHTML='<div class="rbody r2wrap"></div>';if(window.RECO2)RECO2.mount(bar.querySelector('.r2wrap'),{close:function(){setMode('min')}})}
     var rs2=document.createElement('script');rs2.src='/assets/reco2.js?v='+VER;rs2.onload=function(){
       bar=document.createElement('div');(document.getElementById('dkReco')||document.body).appendChild(bar);if(mode==='open'&&MOB()){rlock(1);try{history.pushState({rbar:1},'');HST=true}catch(x){}}
@@ -491,13 +491,13 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
         try{localStorage.setItem('ll_chk',JSON.stringify(S))}catch(x){}dirty=1;toast(on?'✅ '+Q.names[k]+' '+n+'개 체크':'☐ '+Q.names[k]+' '+n+'개 해제')});
       g.addEventListener('click',function(e){if((e.target===g||e.target.closest('.sgx'))&&dirty)location.reload()})})});})();
   var rs=document.getElementById('dkReco');
-  if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';rs.parentNode.insertBefore(bkb,rs.nextSibling);
+  if(rs&&/^\/vs\//.test(location.pathname)){bkb=document.createElement('button');bkb.type='button';bkb.className='dk dk-bk';bkb.innerHTML='🔖<b></b>';var mt=document.getElementById('mtools');if(mt){bkb.insertAdjacentHTML('beforeend','<span class="ml">내 체크 저장 · 불러오기</span>');mt.appendChild(bkb)}else rs.parentNode.insertBefore(bkb,rs.nextSibling);
     bkb.addEventListener('click',function(){bookmark()});setTimeout(bkBadge,0);document.addEventListener('llchk',function(){setTimeout(bkBadge,0)})}
   // 📱 폰: 스크롤하는 동안 독을 흐리게 (글자 가림 줄이기 · 11/27 럭키)
   if(matchMedia('(max-width:720px)').matches){var dsT=null;addEventListener('scroll',function(){document.documentElement.classList.add('dscroll');clearTimeout(dsT);dsT=setTimeout(function(){document.documentElement.classList.remove('dscroll')},700)},{passive:true})}
   // 🎁 이번주 무료게임 독 버튼 (11/27 · 사이트 전체 · 새 게임을 아직 안 봤으면 빨간 점 · 누르면 작은 창)
   var mb2=document.getElementById('menuBtn');
-  if(mb2&&!document.getElementById('freebox')){var fbB=document.createElement('button');fbB.type='button';fbB.className='dk dk-free';fbB.title='🎁 이번주 무료게임';fbB.innerHTML='🎁<b></b>';mb2.parentNode.insertBefore(fbB,mb2.nextSibling);
+  if(mb2&&!document.getElementById('freebox')){var fbB=document.createElement('button');fbB.type='button';fbB.className='dk dk-free';fbB.title='🎁 이번주 무료게임';fbB.innerHTML='🎁<b></b>';var mt2=document.getElementById('mtools');if(mt2){fbB.insertAdjacentHTML('beforeend','<span class="ml">이번주 무료게임</span>');mt2.appendChild(fbB)}else mb2.parentNode.insertBefore(fbB,mb2.nextSibling);
     var FJ=null,fload=function(){return FJ?Promise.resolve(FJ):fetch('/data/free.json?v='+VER).then(function(r){return r.json()}).then(function(j){FJ=j;return j})};
     var fstate=function(j){var now=Date.now(),cur=j.games.filter(function(g){return Date.parse(g.start)<=now&&now<Date.parse(g.end)}),nx=j.games.filter(function(g){return now<Date.parse(g.start)});return {now:now,cur:cur,nx:nx}};
     var fdot=function(){fload().then(function(j){var st=fstate(j),seen=+(localStorage.getItem('ll_freeseen')||0),nw=st.cur.some(function(g){return Date.parse(g.start)>seen});fbB.classList.toggle('new',nw)}).catch(function(){})};
@@ -653,3 +653,38 @@ function go(){if(document.getElementById('llnt'))return;var d=document.createEle
 d.innerHTML='<a href="/vs/videos.html">🎬 사용법 · 블러드문 영상 공략이 올라왔습니다 → 보기</a><button type="button" aria-label="닫기">✕</button>';
 d.querySelector('button').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){}d.remove()};document.body.insertBefore(d,document.body.firstChild)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* 1/2 제이: 새 위쪽 바 — 🔍 누르면 뜨는 검색 · ☰ 안에 도구 모음 · 폰 체크칸 글자 (html.nui 에서만) */
+(function(){
+  if(!document.querySelector('.nbar'))return;
+  var H=document.documentElement,mb=document.getElementById('menuBtn'),mt=document.getElementById('mtools'),ov=document.getElementById('srov'),q=document.getElementById('sq'),res=document.getElementById('sres'),rec=document.getElementById('srec');
+  function mclose(){if(H.classList.contains('menu-open'))mb.click()}
+  mb.addEventListener('click',function(){H.style.setProperty('--hb',document.querySelector('.nbar').getBoundingClientRect().bottom+'px');if(H.classList.contains('menu-open')){var l=document.querySelector('.layer');l.scrollTop=0}},true);
+  // ☰ 빨간 점 = 새 무료게임 · 세이브 다시 허락
+  function dot(){mb.classList.toggle('new',!!mt.querySelector('.new,.need'))}
+  new MutationObserver(dot).observe(mt,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});dot();
+  mt.addEventListener('click',function(e){if(e.target.closest('.dk-free,.dk-bk'))mclose()});
+  [].forEach.call(document.querySelectorAll('.layer a[href],.nbl a'),function(a){if(a.pathname===location.pathname)a.classList.add('on')});
+  // 🔍 검색
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function getR(){try{return JSON.parse(localStorage.getItem('ll_srch')||'[]')}catch(e){return []}}
+  function drawR(){var a=q.value.trim()?[]:getR();rec.innerHTML=a.length?'<small>최근 찾은 것</small>'+a.map(function(w){return '<button type="button">'+esc(w)+'</button>'}).join(''):''}
+  function keep(){var v=q.value.trim();if(!v)return;var a=getR().filter(function(x){return x!==v});a.unshift(v);try{localStorage.setItem('ll_srch',JSON.stringify(a.slice(0,6)))}catch(e){}}
+  function open(){mclose();ov.hidden=false;H.classList.add('srlock');drawR();q.focus();q.select()}
+  function shut(){if(ov.hidden)return;ov.hidden=true;H.classList.remove('srlock');q.blur();q.value='';res.innerHTML='';var p=document.getElementById('popbox');if(p)p.style.display='none'}
+  document.getElementById('srBtn').addEventListener('click',open);
+  ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.srx')){shut();return}
+    var b=e.target.closest('#srec button');if(b){q.value=b.textContent;q.dispatchEvent(new Event('input'));drawR();return}
+    if(e.target.closest('#sres a,#sres .pop'))keep();if(e.target.closest('#sres a'))shut()});
+  q.addEventListener('input',drawR);
+  document.addEventListener('click',function(e){if(!ov.hidden&&e.target.closest('#popbox a'))shut()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();
+    else if(e.key==='/'&&ov.hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){e.preventDefault();open()}});
+  // 폰: 체크칸 옆 "해금" 글자 (글자를 눌러도 체크)
+  [].forEach.call(document.querySelectorAll('details.ul>summary>input[type=checkbox]'),function(i){i.insertAdjacentHTML('afterend','<span class="cklb">해금</span>')});
+  document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.cklb');if(!c)return;e.preventDefault();e.stopPropagation();c.previousElementSibling.click()},true);
+  // 처음 한 번: 메뉴가 옮겨졌다는 안내
+  var S={},seen=1;try{S=JSON.parse(localStorage.getItem('ll_chk')||'{}');seen=localStorage.getItem('ll_nbseen')}catch(e){}
+  if(!seen&&Object.keys(S).length){var d=document.createElement('button');d.type='button';d.className='nbtip';d.innerHTML='☰ 메뉴가 위로 이사했습니다<small>🎁 무료게임 · 🔖 저장 · 💾 세이브도 이 안에 있습니다</small>';document.querySelector('.nbr').appendChild(d);
+    var bye=function(){d.remove();try{localStorage.setItem('ll_nbseen','1')}catch(e){}};d.addEventListener('click',bye);mb.addEventListener('click',bye)}
+})();

@@ -1118,3 +1118,40 @@ html.advlock,html.advlock body{overflow:hidden}
 .shint{margin:6px 0;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,#9B6BFF 12%,transparent);border-left:3px solid #9B6BFF}.shint b{margin-right:4px}.bdy .sgal{margin-top:10px}
 @media (prefers-color-scheme:light){.oyk,.tt .tfix{color:#8a5200}.oyk b,.tt .tfix .pop{color:#6b3d00}.gshot{background:rgba(0,0,0,.05)}.gshot .gst{color:#8a5200}}
 .aul .gshot img{max-width:520px}
+
+/* 1/2 제이: 새 위쪽 바 (html.nui · 지금은 🧪 시험 페이지만) */
+.nbar{z-index:48;gap:10px}.nui .nbar .brand{font-size:16px;gap:8px;white-space:nowrap}.nbr{display:flex;align-items:center;gap:6px;margin-left:auto;position:relative}
+.nbb,.nui .nbar .rfab{position:relative;display:flex;align-items:center;gap:5px;height:34px;min-width:34px;padding:0 10px;border-radius:10px!important;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)!important;background:none!important;color:var(--gold)!important;font:inherit;font-size:15px!important;line-height:1;cursor:pointer;box-shadow:none;justify-content:center}
+.nbb span,.nui .nbar .rfab .rlab{font-size:13.5px;font-weight:700;color:#fff;max-width:none}#srBtn{border-color:transparent!important;font-size:17px!important}
+.nbb:hover,.nui .nbar .rfab:hover{background:#ffffff14!important}.nbb:focus-visible{outline:2px solid var(--gold)}.menu-open #menuBtn{background:#ffffff1f!important}
+.nui .nbar #dkReco{min-width:70px;height:34px}.nui .nbar .rbar.fab{position:static}
+.nbd{display:none;position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#e03b3b;border:2px solid var(--navy)}.nbb.new .nbd{display:block}
+.nbl{display:none;gap:2px;margin-left:10px}.nbl a{color:#dfe2f2;text-decoration:none;font-size:14px;font-weight:500;padding:5px 11px;border-radius:9px;white-space:nowrap}.nbl a:hover{background:#ffffff14}.nbl a.on{color:var(--gold);font-weight:700}
+@media (min-width:860px){.nbl{display:flex}.nbar{padding:0 20px}}
+@media (max-width:640px){.nui .nbar{gap:6px;padding:0 10px}.nui .nbar .brand{font-size:14.5px;gap:6px}.nbr{gap:4px}.nbb,.nui .nbar .rfab{padding:0 8px}}
+@media (max-width:345px){.nui .nbar .brand span{display:none}}
+.nui .layer{top:calc(var(--hb,var(--bar)) + 6px);bottom:auto;left:auto;right:14px;width:min(420px,calc(100% - 28px));max-height:calc(100dvh - var(--hb,var(--bar)) - 24px);transform:translateY(-8px)}.nui.menu-open .layer{transform:none}
+@media (max-width:640px){.nui .layer{left:0;right:0;top:var(--hb,var(--bar));width:auto;border-radius:0 0 16px 16px;border-width:0 0 2px;max-height:calc(100dvh - var(--hb,var(--bar)) - 40px)}}
+.nui .layer .chips a{padding:7px 12px;font-size:14px}
+.mtools{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding:6px 10px}.mtools:empty{display:none}.mtools .dk-gap{display:none}
+.mtools .dk{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 8px;border:0;border-radius:10px;background:none;color:var(--txt);font:inherit;font-size:18px;text-align:left;cursor:pointer}.mtools .dk:hover{background:var(--soft)}
+.mtools .ml{order:1;font-size:15px;font-weight:700}.mtools b{order:2;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e03b3b;color:#fff;font-size:12px;line-height:20px;text-align:center}.mtools .dk-bk b:empty,.mtools .dk-free b{display:none}.mtools .dk-free.new b{display:block;min-width:10px;width:10px;height:10px;padding:0}
+.mtools .dk-free{order:3}.mtools .dk-save{order:1}.mtools .dk-bk{order:2}
+.mtools .dk-save i{order:4;font-style:normal;font-size:12.5px;color:var(--gold2)}.mtools .sq{order:3;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);font-size:12.5px;font-weight:800;line-height:20px;text-align:center}.mtools .dk-save.need .ml:after{content:' · 허락 필요';color:#e03b3b}
+.srov{position:fixed;inset:0;z-index:58;background:rgba(5,6,15,.66);display:flex;justify-content:center;align-items:flex-start;padding:min(14vh,120px) 14px 14px}.srov[hidden]{display:none}html.srlock{overflow:hidden}
+.srbx{width:min(620px,100%);max-height:min(70dvh,620px);display:flex;flex-direction:column;background:var(--bg);color:var(--txt);border:2px solid var(--gold);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden}
+.srh{display:flex;align-items:center;gap:6px;padding:10px}.srh input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--txt);outline:none}.srh input::-webkit-search-cancel-button{display:none}.nui.rlock .nbar,.nui .nbar:has(.rbar.open){z-index:90}.srh input:focus{border-color:var(--gold)}.srx{width:42px;height:42px;border:0;background:none;color:var(--sub);font-size:18px;cursor:pointer}
+#srec{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 14px 12px}#srec:empty{display:none}#srec small{color:var(--sub);font-size:12.5px}#srec button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--soft);color:var(--txt);border-radius:99px;padding:4px 12px;cursor:pointer}
+.srov #sres{overflow:auto;padding:0 14px}.srov #sres:empty{display:none}.srov #sres>*{padding:10px 2px;font-size:15px;cursor:pointer}
+@media (max-width:640px){.srov{padding:10px}.srbx{max-height:72dvh}}
+.nbtip{position:absolute;top:calc(100% + 12px);right:0;width:max-content;max-width:calc(100vw - 24px);text-align:left;font:inherit;font-size:14px;font-weight:700;background:var(--gold);color:#1a1408;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;box-shadow:0 8px 24px #0006}.nbtip small{display:block;font-weight:500;font-size:12.5px}.nbtip:before{content:'';position:absolute;bottom:100%;right:26px;border:8px solid transparent;border-bottom-color:var(--gold)}
+/* 폰: 체크 · 구입 · 번호 · 종류 = 제목 위 얇은 줄 (왼쪽부터 · 오른쪽은 비움) */
+.cklb{display:none}
+@media (max-width:720px){
+ .nui details.ul>summary{flex-wrap:wrap;align-items:center;gap:0 7px;padding:5px 10px 7px}
+ .nui details.ul>summary>input{order:1;margin:0;width:22px;height:22px}.nui .cklb{display:block;order:2;font-size:12.5px;font-weight:700;color:var(--sub);line-height:22px;padding:7px 4px 7px 0;margin:-7px 0 -7px -2px}
+ .nui details.ul .buyck{order:3;margin:0;font-size:12.5px;line-height:18px;padding:1px 7px}.nui details.ul .buyck input{width:16px;height:16px}
+ .nui details.ul>summary>.n{order:4;margin:0;min-width:0;font-size:13px;line-height:22px}.nui details.ul>summary>.k{order:5;margin:0;line-height:22px}.nui details.ul>summary>.gi{order:5}
+ .nui details.ul>summary:before{content:'';order:6;flex-basis:100%;height:4px}
+ .nui details.ul>summary>.uic{order:7!important;margin:0 0 4px!important}.nui details.ul>summary>.tt{order:8;flex:1 1 0;min-width:0;font-size:15px}
+}
