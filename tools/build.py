@@ -56,9 +56,6 @@ for src in sorted((R/'_src').rglob('*.html')):
     out=unlk(out)
     dst=R/rel;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(out,encoding='utf-8');print('찍음',rel)
 
-# 1/2 🧪 비밀 주문 새 틀 시험 (제이가 보고 정하면 진짜 페이지로)
-_h=nav.frame(HEAD,'vs/unlocks.html').replace('{{TITLE}}','🧪 비밀 주문').replace('{{DESC}}','').replace('</head>','<meta name="robots" content="noindex">\n</head>',1)
-(R/'vs/test/spells.html').write_text(unlk(re.sub(r'reco2\.js\?v=\w+','reco2.js?v='+V,_h+nav.spells_page(None,None)+FOOT)),encoding='utf-8')
 # 사이트맵 + robots.txt (검색엔진용, 404는 제외)
 import datetime
 BASE='https://luckeys-lab.github.io/';today=datetime.date.today().isoformat()

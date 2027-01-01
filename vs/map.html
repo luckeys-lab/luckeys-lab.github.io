@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=d5b61054">
+<link rel="stylesheet" href="/assets/site.css?v=04f232e9">
 <style>@view-transition{navigation:auto}</style>
 <link rel="expect" href="#pgend" blocking="render">
 </head><body>
@@ -285,7 +285,7 @@
 <ul class="mlist"><li class="mst">⭐ 시작</li><li class="mcof">⚰️ 관</li><li><img class="ic" src="/assets/vs/i/BoxArcana.png" alt="">아르카나 상자</li><li><b class="bno">①</b> 쿠자타 동상</li><li><b class="bno">②~⑤</b> 텔레포트</li><li><img class="ic" src="/assets/vs/i/-08-Map_BMN.png" alt=""><span class="pop" data-pop="RELIC_MAP_BMN">붉은 달 장원 지도</span></li><li><img class="ic" src="/assets/vs/dlc/ms/w_bocce.png" alt=""><span class="pop" data-pop="DW_BOCCE">108 보체</span></li><li><img class="ic" src="/assets/vs/dlc/bm/w_prayers.png" alt=""><span class="pop" data-pop="DW_PRAYERS">108번의 교독</span></li><li><img class="ic" src="/assets/vs/i/OrbGlow.png" alt=""><span class="pop" data-pop="MAGNET">매혹구</span></li><li><img class="ic" src="/assets/vs/dlc/bm/w_bmn_dodecahedron.png" alt=""><span class="pop" data-pop="DW_BMN_DODECAHEDRON">벨벳 십이면체</span></li><li><img class="ic" src="/assets/vs/i/Ring.png" alt=""><span class="pop" data-pop="AMOUNT">복제 반지</span></li><li><img class="ic" src="/assets/vs/i/HeartRuby.png" alt=""><span class="pop" data-pop="REGEN">붉은 심장</span></li><li><img class="ic" src="/assets/vs/dlc/bm/w_descent_misery.png" alt=""><span class="pop" data-pop="DW_DESCENT_MISERY">비참한 나락</span></li><li><img class="ic" src="/assets/vs/i/Candelabra.png" alt=""><span class="pop" data-pop="AREA">촛대</span></li><li><img class="ic" src="/assets/vs/i/torrone.png" alt=""><span class="pop" data-pop="PANDORA">토로나의 상자</span></li><li><img class="ic" src="/assets/vs/dlc/ms/w_pearlmagatama.png" alt=""><span class="pop" data-pop="DW_PEARLMAGATAMA">펄 마가타마</span></li><li><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><span class="pop" data-pop="BOSS_BMN_BOSS_ASHTART">애쉬타트</span></li><li><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><span class="pop" data-pop="BOSS_BMN_BOSS_SARGON">사르곤</span></li><li><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><span class="pop" data-pop="BOSS_BMN_BOSS_CONGREGATION">신도단</span></li><li><img class="ic" src="/assets/vs/i/bsleft.png" alt=""><span class="pop" data-pop="LEFT">좌 메탈리오</span></li><li><img class="ic" src="/assets/vs/i/bsright.png" alt=""><span class="pop" data-pop="RIGHT">우 메탈리오</span></li><li><img class="ic" src="/assets/vs/i/silverring.png" alt=""><span class="pop" data-pop="SILVER">은 반지</span></li><li><img class="ic" src="/assets/vs/i/goldring.png" alt=""><span class="pop" data-pop="GOLD">금 반지</span></li></ul></section><p class="note">봉인 · 발판 · 텔레포트 = 📍 · 같은 장비가 여러 자리에 확률로 나오면 확정 자리 하나만 표시</p>
 </div></div></div></div>
 <div class="ad" data-slot="end"></div>
-<script>(function(){var D=document,P=D.querySelector('.cp');if(!P)return;var h=decodeURIComponent(location.hash.slice(1)),k='',q=function(x){return x&&/^[\w-]+$/.test(x)?P.querySelector('.cpt[data-tab="'+x+'"]'):null},c=q(h);
+<script>(function(){var D=document,P=D.querySelector('.cp');if(!P)return;var h=decodeURIComponent(location.hash.slice(1)).replace(/^sp-/,''),k='',q=function(x){return x&&/^[\w-]+$/.test(x)?P.querySelector('.cpt[data-tab="'+x+'"]'):null},c=q(h);
 if(!c&&h){var r=[].filter.call(P.querySelectorAll('details.ul[data-id]'),function(e){return e.dataset.id===h})[0];c=r&&r.closest('.cpt')}
 try{if(!c)c=q(localStorage.getItem('ll_tab'+(P.dataset.tk||'')))}catch(e){}if(!c)c=P.querySelector('.cpt');k=c.dataset.tab;c.classList.add('on');
 var b=P.querySelector('.cpt-b[data-tab="'+k+'"]'),n=P.querySelector('.cpn');if(b){b.classList.add('on');P.style.setProperty('--tc',b.style.getPropertyValue('--tc'));var s=b.parentNode;if(s.scrollWidth>s.clientWidth)s.scrollLeft=b.offsetLeft-s.clientWidth/2+b.offsetWidth/2}if(n)n.textContent='· '+c.dataset.lb;
@@ -297,5 +297,5 @@ var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=lo
 fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})
 /* 12/28 제이: 우리 카운터(Cloudflare luckeys-counter · tools/cf_counter.js) · 오늘 = 한국 새벽 5시 초기화 · 전체 = 고트카운터 마지막 값 1241 + 우리 카운터 누적 방문자 · 관리자(?me=1)는 안 셈 */})()</script></footer>
-<script src="/assets/site.js?v=d5b61054" defer></script>
+<script src="/assets/site.js?v=04f232e9" defer></script>
 </body></html>

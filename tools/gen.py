@@ -957,7 +957,7 @@ desc: 뱀파이어 서바이벌 해금 조건 전체 · 본편 · 추가 · 에�
 {cpage('🔓','해금',{'base':RSW('base','🧛 본편 + 추가')+f'''<div class="fbar" id="fGrp"><button type="button" class="on" data-g="">전체</button><button type="button" data-g="main">🧛 본편 {NMAIN}</button><button type="button" data-g="extra">➕ 추가 {len(BU)-NMAIN}</button><button type="button" data-g="secret">🤫 비밀 <!--SECN--></button><label class="only"><input type="checkbox" id="onlyLeft"> 미해금만 보기</label></div>'''+chr(10).join(brows[:NMAIN])+f'<div class="lhd" data-gi="{NMAIN}.5" data-ord="1e9">➕ 추가 (게임 해금 화면 {NMAIN+1}번부터)</div>'+chr(10).join(brows[NMAIN:])+'<!--SECROWS-->','ed':RSW('ed','💎 디오라마')+GBAR('💎 디오라마',len(U['unlocks']),_DRD('ed'))+'<p class="secnav"><a href="/vs/map.html#ed">🗺️ 지도</a> · <a href="/vs/chars.html#ed">🧛 캐릭터</a></p>'+chr(10).join(rows)+_DSB('ed'),**DROWS},hide={'extra'},intro=_INTRO,xtab='<a class="cpt-b cpt-x" href="/vs/secret/spells.html" style="--tc:#C8A0FF"><i>🔑</i><b>비밀 주문</b><small>143개</small></a>',top=f'''<p class="sub cpsub">게임 해금 화면처럼 칸으로 나눴습니다 · 기본은 <b>열리는 순서(추천 순서)</b> · 같은 스킬의 레벨·진화는 붙여 놨습니다(🔗 한 판에 같이) · 번호는 게임 순서</p>
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt"></span></div>
 ''',wrap='id="ulist" data-group="all" data-lock="1"')}
-<p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
+<p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 ☰ 메뉴 → 💾 세이브 파일 로드로 한 번에 채울 수 있습니다.</p>
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
 # 예전 주소 → 통합 페이지로 (검색·링크 보존)
@@ -1390,7 +1390,7 @@ secs=[];_spsec={}
 for g in SEC:
     rd=[r for r in g['rows'] if r['kind']=='riddle'];spl=[r for r in g['rows'] if r['kind']!='riddle']
     _spsec[g['key']]=spl
-    secs.append((g['key'],f'''<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g['key']}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>'''+(f'''<h3>🧩 수수께끼 {len(rd)} · 눌러서 공략 보기</h3>
+    secs.append((g['key'],f'''<p class="smore spgo"><a href="/vs/secret/spells.html#{g['key']}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>'''+(f'''<h3>🧩 수수께끼 {len(rd)} · 눌러서 공략 보기</h3>
 {chr(10).join(srow(r) for r in rd)}''' if rd else '')))
 _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 캐릭터로 · q=1 확인 중 · nd=추가 조건
  'tp_clocktower':([],'엔도 기어 + 페리 진자 + 마이오 리프트 + 에피 헤드 → 시계탑 합체 진화',0,[],[]),   # 12/14 제이: 그냥 진화
@@ -1526,7 +1526,7 @@ for g,_dp in DLCP.items():
     rd=[r for r in _dp['sec'] if r['kind']=='riddle'];spl=[r for r in _dp['sec'] if r['kind']!='riddle']
     if not rd and not spl:continue
     _spsec[g]=spl
-    secs.append((g,(f'<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>' if spl else '')+(f'<h3>🧩 수수께끼 {len(rd)}</h3>'+chr(10).join(_dsrow(r,g) for r in rd) if rd else '<p class="note">이 DLC 비밀은 주문으로만 열립니다</p>')))
+    secs.append((g,(f'<p class="smore spgo"><a href="/vs/secret/spells.html#{g}">🔑 주문 · 모드 {len(spl)}개 · 스포일러 페이지 →</a></p>' if spl else '')+(f'<h3>🧩 수수께끼 {len(rd)}</h3>'+chr(10).join(_dsrow(r,g) for r in rd) if rd else '<p class="note">이 DLC 비밀은 주문으로만 열립니다</p>')))
 _SPN={'base':'🧛 본편','ed':'💎 디오라마',**{g:DLCU[g]['name'] for g in DLCP}}
 (R/'_src/vs/secret/spells.html').write_text(f'''title: 비밀 주문 · 모드 목록 (스포일러)
 desc: 뱀파이어 서바이벌 비밀 주문 전체 · 주문 입력으로 열리는 캐릭터 · 스테이지 · 스킬 · 게임 효과(모드) · 게임 데이터 기준.
@@ -1539,7 +1539,7 @@ desc: 뱀파이어 서바이벌 비밀 주문 전체 · 주문 입력으로 열�
 {chr(10).join(f'<section class="sec" id="sp-{k}"><h2>{_SPN.get(k,k)} · {len(v)}개</h2><input class="lfind" type="search" placeholder="🔍 이름·주문으로 찾기" autocomplete="off">'+chr(10).join(srow(r) for r in v)+'</section>' for k,v in _spsec.items() if v)}
 <p class="sback"><a href="/vs/unlocks.html">← 해금 목록으로</a></p>
 </div>
-<p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 🛠 도구 → 💾 세이브 자동 체크로 한 번에 채울 수 있습니다.</p>
+<p class="note">☑ 체크는 이 기기(브라우저)에만 저장됩니다. PC는 ☰ 메뉴 → 💾 세이브 파일 로드로 한 번에 채울 수 있습니다.</p>
 <div class="ad" data-slot="end"></div>
 ''',encoding='utf-8')
 (R/'_src/vs/secrets.html').write_text('''title: 비밀 → 해금 목록으로 옮김
@@ -1568,7 +1568,7 @@ for _r in _DRL('cv'):   # 12/14 제이: 해금 목록 성 비밀도 보상 체�
     _rw=' · '.join(link_names(x) for x in _r['rw'] if x!='게임 효과(모드)')
     _ut=_ut.replace(f"<!--CVB:{_r['id']}-->",(_swl(_r['id']) or (('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''))+hintp(_r['id'])+_cvsg(_r))
 for _r in _DRL('ed'):_ut=_ut.replace(f"<!--EDB:{_r['id']}-->",_edsg(_r))   # 12/21 디오라마 비밀 공략 한 줄
-def _splp(g):n=len(_spsec.get(g) or []);return f'<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g}">🔑 주문 · 모드 {n}개 · 스포일러 페이지 →</a></p>' if n else ''
+def _splp(g):n=len(_spsec.get(g) or []);return f'<p class="smore spgo"><a href="/vs/secret/spells.html#{g}">🔑 주문 · 모드 {n}개 · 스포일러 페이지 →</a></p>' if n else ''
 for _g in list(_spsec)+list(DLCP)+['base','ed']:
     _ut=_ut.replace(f'<!--SPL:{_g}-->',_splp(_g))
     _ut=_ut.replace(f'<!--SPLX:{_g}-->',(f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀</div>{_splp(_g)}<p class="note">이 DLC 비밀은 주문으로만 열립니다</p></div>') if _splp(_g) else '')

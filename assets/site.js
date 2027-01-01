@@ -184,7 +184,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       var p=CP.querySelector('.cpt[data-tab="'+k+'"]');CP.querySelector('.cpn').textContent=p?'· '+p.dataset.lb:'';CP.style.setProperty('--tc',b.style.getPropertyValue('--tc'));
       var sd=b.parentNode;if(sd.scrollWidth>sd.clientWidth)sd.scrollLeft=b.offsetLeft-sd.clientWidth/2+b.offsetWidth/2;
       if(save){try{localStorage.setItem(('ll_tab'+((CP&&CP.dataset.tk)||'')),k)}catch(e){}}cpCount();return true};
-    var fromHash=function(){var h=decodeURIComponent(location.hash.slice(1)).replace(/^sec-/,'');if(!h)return false;if(act(h,true))return true;
+    var fromHash=function(){var h=decodeURIComponent(location.hash.slice(1)).replace(/^(sec|sp)-/,'');if(!h)return false;if(act(h,true))return true;
       var el=document.getElementById(h)||document.querySelector('[data-id="'+h+'"]'),p=el&&el.closest('.cpt');if(p){act(p.dataset.tab,true);return true}return false};
     if(!fromHash()){var st=null;try{st=localStorage.getItem(('ll_tab'+((CP&&CP.dataset.tk)||'')))}catch(e){}if(!(st&&act(st)))act(tabs[0].dataset.tab)}
     addEventListener('hashchange',fromHash);
