@@ -196,8 +196,14 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   if(list){
     var KEY='ll_chk',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
     var rows=[].slice.call(list.querySelectorAll('.ul'));var fT='',fG='',fS='',only=false,LOCK=list.dataset.lock==='1',showL=false,lb=null;
-    if(LOCK){lb=document.createElement('button');lb.type='button';lb.className='lockbtn';list.parentNode.insertBefore(lb,list.nextSibling);
-      lb.addEventListener('click',function(){showL=!showL;apply()})}
+    if(LOCK){lb=document.createElement('button');lb.type='button';lb.className='lockbtn';list.appendChild(lb);   /* 1/2 제이: PC에서 왼쪽 탭 밑에 찌그러져 있던 것 → 목록 바로 아래 · 지금 보는 칸 것만 셈 */
+      lb.addEventListener('click',function(){showL=!showL;apply();if(showL){var f=cursec();f=f&&[].filter.call(f.querySelectorAll('.ul.lock'),function(x){return x.getClientRects().length})[0];if(f)f.scrollIntoView({block:'center'})}});
+      addEventListener('hashchange',function(){setTimeout(lbl,0)});document.addEventListener('click',function(e){if(e.target.closest('.cpt-b,.fbar button'))setTimeout(lbl,0)})}
+    function cursec(){return list.querySelector('.sec.cpt.on')||list}
+    function lbl(){if(!lb)return;var n=[].filter.call(cursec().querySelectorAll('.ul.lock'),function(x){return !fG||!x.dataset.grp||x.dataset.grp===fG}).length;lb.style.display=n?'':'none';lb.innerHTML=showL?'🔓 숨은 해금 다시 접기':'🔒 <b>아직 안 열린 해금 '+n+'개</b> · 눌러서 보기<small>먼저 할 해금을 체크하면 저절로 나타납니다</small>'}
+    /* 잠긴 줄 = 먼저 할 것 한 줄 (펼쳐 봤을 때만) */
+    function lkw(){[].forEach.call(list.querySelectorAll('.ul .lkw'),function(x){x.remove()});if(!showL)return;[].forEach.call(list.querySelectorAll('.ul.lock'),function(r){var g=(r.dataset.need||'').split(';').filter(function(g){return !g.split('|').some(function(k){return S[k]})})[0];if(!g)return;var q=list.querySelector('.ul[data-id="'+g.split('|')[0]+'"]'),tt=q&&q.querySelector('.tt'),h=r.querySelector('.tt');if(!tt||!h)return;
+      var c=tt.cloneNode(true);[].forEach.call(c.querySelectorAll('.lkw,.oyk,.tfix,.nbadge'),function(x){x.remove()});var s=document.createElement('small');s.className='lkw';s.textContent='↳ 먼저: '+c.textContent.trim();h.appendChild(s)})}
     // 게임처럼: 먼저 필요한 해금(캐릭터·스테이지·유물)이 체크돼야 줄이 보임 · need = "a|b;c" (|는 또는, ;는 그리고)
     function locked(r){var nd=r.dataset.need;if(!LOCK||!nd)return false;return nd.split(';').some(function(g){return !g.split('|').some(function(k){return S[k]})})}
     function apply(soft){var n=0,nl=0;/* 1/2 제이: soft = 체크만 (저장 · 숫자) · 숨기기 · 정리는 🔄 갱신 */rows.forEach(function(r){var d=!!S[r.dataset.id];if(d)n++;r.classList.toggle('done',d);if(soft===true)return;
@@ -206,7 +212,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       [].forEach.call(list.querySelectorAll('.sec'),function(sec){var a=0,b=0;[].forEach.call(sec.querySelectorAll('.ul'),function(r){if(!r.classList.contains('lock'))b++;if(r.classList.contains('done'))a++});
         var sc=sec.querySelector('.sc');if(sc)sc.textContent=a+' / '+b});cpCount();
       try{document.dispatchEvent(new CustomEvent('llchk',{detail:soft===true?'mark':'list'}))}catch(e){}
-      if(lb&&soft!==true){lb.style.display=nl?'':'none';lb.textContent=showL?'🔓 숨은 해금 다시 접기':'🔒 아직 숨은 해금 '+nl+'개 · 게임처럼 먼저 필요한 해금을 체크하면 나타나요 (눌러서 미리 보기)'}
+      if(lb&&soft!==true){lbl();lkw()}
       var pt=document.getElementById('ptxt'),pb=document.getElementById('pbar');window.LLALL=n+' / '+rows.length;
       if(pb&&pb.closest('.cp')){var cc=document.querySelector('.cp .cpc');if(cc){cc.classList.add('all');cc.textContent='전체 '+window.LLALL}}
       else{if(pt)pt.textContent=n+' / '+rows.length;if(pb)pb.style.width=(n/rows.length*100)+'%'}

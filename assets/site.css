@@ -1155,3 +1155,6 @@ html.advlock,html.advlock body{overflow:hidden}
  .nui details.ul>summary:before{content:'';order:6;flex-basis:100%;height:4px}
  .nui details.ul>summary>.uic{order:7!important;margin:0 0 4px!important}.nui details.ul>summary>.tt{order:8;flex:1 1 0;min-width:0;font-size:15px}
 }
+
+/* 1/2 숨은 해금 버튼 · 먼저 할 것 */
+.lockbtn{padding:12px 14px;font-size:14px}.lockbtn small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}.ul .lkw{display:block;font-size:12.5px;font-weight:400;color:var(--sub);margin-top:2px}

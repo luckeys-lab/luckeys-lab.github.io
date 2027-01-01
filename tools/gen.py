@@ -671,7 +671,7 @@ for u in json.loads((D/'base_unlocks.json').read_text(encoding='utf-8')):
         if r.startswith('캐릭터 '):_chprov.setdefault(r[4:],[]).append(u)
 (R/'_src/vs/base/c').mkdir(parents=True,exist_ok=True)
 btiles={'base':[],'extra':[]}
-SKKO={'DEFAULT':'기본','LEGACY':'레거시'}
+SKKO={'DEFAULT':'기본','LEGACY':'레거시','SKIN_IMELDA_UNBLINDED':'블라인드 해제','SKIN_POE_RETIRED':'은퇴함','SKIN_SHEMOON_REBORN':'재탄생'}
 for c in BCH:
     sl=c['id'].lower();ck='CH_'+c['id'];it=items.get(ck,{});w=items.get(c['start'] or '',{})
     sw=((f'<img class="ic" src="{w["i"]}" alt="">' if w.get('i') else '')+esc(w['n'])) if w.get('n') else '🗡️ -'   # 12/17 제이: 타일 스킬은 팝업 없이 (카드에 다 있음)
@@ -730,12 +730,12 @@ for _k,_v in {
  'FindManyGildedClovers':['🍀 <b>황금 피버 40번</b> 하면 완료 · 피버는 '+_P('GILDED')+'를 주우면 시작 (그 판 <b>레벨 30 이후</b> 촛대·화로 같은 광원을 부수면 드물게 나옴 · '+_P('LUCK')+' 올리면 잘 나옴) · 여러 판 누적 (럭키 확인)','🗺️ 40개 → 새 스테이지 <b>비거스 디스커스</b> + 하이퍼 · <a href="/vs/update-1-17.html">1.17 정리</a>'],
  'FindMPShout':['🛒 비거스 디스커스 <b>시작 지점</b> 근처 천막 상점에서 '+_P('RELIC_MPSHOUT')+' 구매 (1000골드) · ⚠️ 천막 아래 <b>발판 위에 1초쯤 서 있어야</b> 구매됨 (지나가기만 하면 안 됨) · 다음 판부터 옵션에 아나운서 생김 (럭키 확인)'],
  'GetMartHelloToLevel7':['🔨 비거스 디스커스에서 '+_P('EX_HAMMER1')+' 줍기 → 7레벨 · '+_P('LUCK')+' 올리면 좋음','💬 20분 버티면 '+_P('CH_AMBERBORNE')+'까지 한 판에'],
- 'EvolveMartHello':['✨ '+_P('EX_HAMMER1')+' 최대 + '+_P('PARMA')+' 최대 → '+_P('EX_HAMMER2')],
+ 'EvolveMartHello':['🎒 '+_P('PARMA')+'는 들고만 있으면 됨 (레벨 안 올려도 됨)'],
  'Survive20minutesInScutum':['⏱️ 비거스 디스커스 20분 · 처음 깨기 전에는 캐릭터가 계속 <b>통통 튑니다</b> (스테이지 설명)'],
  'FindAmimic':['🎁 비거스 디스커스 탐욕의 벽 <b>오른쪽 데인저 존</b>(성문 앞 발판으로 열기)의 문지기 <b>체스텔로</b>를 처치하면 '+_P('EX_AMIMIC1')+' (럭키 확인)','🔀 아미믹 3레벨 이후 레벨업 선택지에 아폴로 · 오메가 · 발키리 · 헤파이스토스 아미믹이 나옴 (방패 4종)'],
  'FindAntipyretic':['💥 비거스 디스커스의 <b>탐욕의 벽</b>(벽 앞 발판을 밟으면 등장 · 체력바 한 줄 1,000만, 색이 바뀔 때마다 다시 1,000만 · 치명타 안 터짐)에 <b>피해 100만 이상</b> (영어 원문) → '+_P('RELIC_ANTIPYRETIC'),'✏️ 게임 문구 "안티파이레틱" = 유물 이름은 <b>해열제</b>'],
- 'Defeat1000SelfDestructEnemies':['💣 <b>화려한 도서관 · 갈로의 탑</b>에서 하다 보면 무난하게 완료 (럭키 확인) · 도서관은 <b>시뇨라 로시</b>(빨간 그림자) 무리가 자주 몰려오고, 탑은 촛대처럼 날아드는 <b>폴터가이스트</b>도 자폭 몹으로 셈 · 비거스 디스커스(시뇨라 지알로)도 많음 · 누적 1,999'],
- 'EvolveGarneton':['✨ '+_P('EX_CANNON1')+' 최대 + '+_P('POWER')+' 최대 → '+_P('EX_CANNON2')+' → '+_P('CH_CANNONE')],
+ 'Defeat1000SelfDestructEnemies':['💣 <b>화려한 도서관</b> 시뇨라 로시 (빨간 그림자) · <b>갈로의 탑 · 마그나 예배당</b> 폴터가이스트 · <b>협동 농장</b> 폴로 로소 · <b>비거스 디스커스</b> 시뇨라 지알로 · 하다 보면 끝남'],
+ 'EvolveGarneton':['🎒 '+_P('POWER')+'는 들고만 있으면 됨 (레벨 안 올려도 됨)'],
  'Dark_14Amberborne':['🛡️ '+_P('CH_AMBERBORNE')+'로 <b>30초 연속 무적</b> · 앰버본은 맞아서 생긴 무적이 끝날 때 행운에 따라 다시 발동 → '+_P('LUCK')+' 높이고 일부러 맞기 (럭키 확인)'],
  'Dark_07Cannone':['💥 '+_P('CH_CANNONE')+'는 무적일 때 폭발을 모았다가 <b>매분 정각</b>에 터뜨림 · 그 폭발 피해 <b>누적 100만</b>','🐍 비거스 디스커스 <b>탐욕의 벽</b>(벽 앞 발판으로 등장 · 치명타 안 터짐)을 때리면 한 판에 완료 (럭키 확인)'],
  'Dark_15Challenge':['📍 <b>달빛</b> 시작 지점에서 <b>오른쪽으로 2화면</b> · '+_P('DOMINION')+' 자리 바로 아래 분홍 마법진 (<a href="/vs/map.html#m-sinking">달빛 지도</a>) 위에서 버티면 <b>유령 들린 보물창고</b>로 이동 · 시간 상관없음 · 반전 필요 없음','🏚️ 보물창고: 제한 5분 · 골드 12배 · 이동 속도 고정 · 💀 사신은 닿으면 즉시 종료 (부활·넉백·시간 정지 안 먹힘) · 뒤에서 쫓아옴','🌀 멈추지 말고 방 바깥쪽을 따라 계속 빙글빙글 돌기 → 2분 만에 182만 (럭키 확인)'],
@@ -778,7 +778,7 @@ for _u in BU:
         if not _i.startswith('RELIC_'):continue
         if not RELLOC.get(_i) and _i in _RELST:
             _st,_yl=_RELST[_i];_sn=BSN0.get(_st,_st)
-            BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(_RELHTML[_i] if _i in _RELHTML else esc(_RELHINT[_i]) if _i in _RELHINT else '자리는 확인 중'+(' · 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else '')))
+            BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_st.lower()}"><b>{esc(_sn)}</b></a> · '+(_RELHTML[_i] if _i in _RELHTML else esc(_RELHINT[_i]) if _i in _RELHINT else '⏱ 그 시간까지 버티면 나옴' if _i in('RELIC_CHARM','RELIC_MALACHITE','RELIC_BRAVESTORY') else '자리는 확인 중'+(' · 노란색 신호를 얻은 뒤 나타나는 유물로 보임 ❓' if _yl else '')))
         for _k,_n,_d in RELLOC.get(_i,[]):
             BTIP.setdefault(_u['id'],[]).insert(0,f'🟢 <a href="/vs/map.html#m-{_k.lower()}"><b>{esc(_n)}</b></a> · {esc(("시작에서 "+_d) if "방향" in _d else _d)}'+_crop(_u['id'],_k))
 # 📍 12/1 블로그(RUN 글) + 게임 맵 데이터로 위치 한 줄 · 사진 = 블로그 캡처(luckeys-img) · 위치 확대 = 맵 데이터
@@ -806,14 +806,22 @@ for _k,_v in _UX.items():
 # 🔗 12/2 럭키: 지도 링크는 그 자리가 보이는 확대 그림이 있을 때만 · 없으면 맵 이름만 글자로 (눌렀다가 실망 방지)
 _MLNK=re.compile(r'<a href="/vs/map\.html#m-[^"]*">(.*?)</a>')
 def _unlink(t):return t if '<a class="ucrop" href="/vs/map.html' in t else _MLNK.sub(r'\1',t)
+# 💬 1/2 제이 경험 + 게임 원본 (claude/audit_source.md)
+for _k,_v in {'Defeat0EnemiesInCoop':['🐥 시작하고 <b>1분쯤 아무것도 안 죽이면</b> 끝','🎒 무기는 시작할 때 고르는 창에서 취소 · 랜덤 이벤트 끄기'],
+ 'HitManyEnemiesWithTrain':['🚂 시작 자리에서 아래로 → 선로 바로 아래에 <b>레버가 옆으로 한 줄</b> → 그 줄을 따라 한쪽으로 쭉 달리기 · 지겨우면 반대로 · 여러 판 합쳐서'+_uimg('lab_lever.png','실험실 레버 줄 (파란 점 = 시작 · 노란 동그라미 = 레버)')],
+ 'EvolvePenshin':['🎣 여섯 모습을 모두 거치기 (톤네 · 톤네이도 · 톤노모토 · 톤노디오 · 초월 불가 · 톤노 수비토) → 마지막에 <b>곱셈의 기적</b>'],
+ 'GreatestJubilee':['🎆 <a href="/vs/map.html#m-machine"><b>에우다이모니아 M.</b></a>에서 나팔 · 거울을 둘 다 받은 뒤 다시 들어가 <b>디렉터</b> 처치 → 불꽃놀이','💪 화면을 넓게 쓸어버리는 무기 + 회복 챙기기'],
+ 'DefeatBossChapel2':['💀 30분에 나오는 <b>디 엔더</b> · 체력 높은 캐릭터로: '+pop('가면')+' · '+pop('교룬톤')+' · 아직 없으면 '+pop('클레리씨')+' · '+pop('라마 라돈나')],
+ 'Have6DifferentWeapons':['🗡️ 무기 칸 6개를 서로 다른 스킬로 채우기'],'Destroy20Candles':['🕯️ 촛대 · 화로 같은 빛나는 물건 부수기'],
+ 'Have6Evolutions':['✨ 무기 칸 6개를 전부 진화 → <a href="/vs/evo.html">진화 재료 보기</a>']}.items():BTIP.setdefault(_k,[]).extend(_v)
 # 12/5 럭키: 처치 해금 → 그 몹이 나오는 스테이지·시간 (tools/proto/killspawn.py → kill_spawns.json)
-def _mins(rs):return '·'.join(f'{a}' if a==b else f'{a}~{b}' for a,b in rs[:3])+'분'
+def _mins(rs):return '·'.join(f'{a}' if a==b else f'{a}~{b}' for a,b in rs[:4])+'분'
 for _k,_v in json.loads((D/'kill_spawns.json').read_text(encoding='utf-8')).items():
     if not _v['where']:continue
     _boss=all(w['b'] for w in _v['where'])
     _ic=(f'<img class="ic" src="{_v["e"]["i"]}" alt="" loading="lazy">'+('' if _boss else esc(_v["e"]["n"])+' · ')) if _v['e'] else ''
     _w=' · '.join(f'<a href="/vs/map.html#m-{w["k"].lower()}"><b>{esc(w["s"])}</b></a> {_mins(w["r"])}'+(' (보스)' if w['b'] and not _boss else '') for w in _v['where'])
-    _t=('📍 나오는 곳: ' if _boss else '📍 많이 나오는 곳: ')+_ic+_w+(f' 외 {_v["more"]}곳' if _v['more'] else '')+(' · 박쥐 종류 전부 기준 ❓' if _k=='DefeatManyBats' else '')
+    _t=('📍 나오는 곳: ' if _boss else '📍 많이 나오는 곳: ')+_ic+_w+(f' 외 {_v["more"]}곳' if _v['more'] else '')+(' · 박쥐 종류 전부 기준 ❓' if _k=='DefeatManyBats' else ' · 총알 쏘는 몹 기준' if _k=='DefeatShootingEnemies' else '')
     BTIP.setdefault(_k,[]).insert(0,_t)
 for _k in list(BTIP):BTIP[_k]=[_unlink(x) for x in BTIP[_k]]
 ICON2={'성장·진화':'📈','발견':'⚰️','특수':'🎯','레벨':'🆙','생존':'⏱','성장':'📈','처치 수':'💀','비밀':'🔒','진화':'✨','기타':'📦'}
@@ -2065,7 +2073,7 @@ def _bsc(c):
     s+=2*len(c.get('mods',[]))+2*len(c.get('evo',[]))+len(c.get('items',[]))+(1 if c.get('kill') else 0)
     return max(s,1)
 _MS=json.loads((D/'base_speed.json').read_text(encoding='utf-8'))   # 캐릭터 이동 속도 (vs_cards base/character.json moveSpeed)
-BOVR={'FindYellowSign':{'st':['SINKING'],'sec':900,'nl':0},'FindAStoneMask':{'st':['LIBRARY','SINKING']},'FindAnArmaDio':{'st':['EX_MAZERELLA']}}   # 1/2 제이: 맵 바닥에만 있는 것 = 그 맵이 열려야 (돌가면 · 아르마 디오)
+BOVR={'FindYellowSign':{'st':['SINKING'],'sec':900,'nl':0},'FindAStoneMask':{'st':['LIBRARY','SINKING']},'FindAnArmaDio':{'st':['EX_MAZERELLA']},'HitManyEnemiesWithTrain':{}}   # 1/2 제이: 맵 바닥에만 있는 것 = 그 맵이 열려야 (돌가면 · 아르마 디오)
 _=None   # 달빛 15분 → Holy Forbidden (11/27)
 # ⭐ 12/2 럭키 애용 아르카나 우선순위 (추천 순서): 5 초반(마늘·체력) → 4 우박·볼레로 → 3 나머지 ⭐ → 2 추가 다음 → 1 그 밖 · 그루브는 맨 뒤(펜신 파차가 더 빨리 열림)
 _AKT=[(5,('푸른 강철의 의지','블러드 아스트로노미아','치유의 사라반드')),(4,('미래에서 온 우박','달빛 볼레로')),(3,('게임 킬러','신성한 혈통','진주의 왈츠','근원','사악한 계절','황금 디스코','고요한 옛 성역')),(2,('크리스탈의 곡소리','운명의 계승자','미친 달의 부름')),(0,('광기의 그루브',))]
@@ -2077,7 +2085,7 @@ def _akw(u):
     return 1
 BRC={'rows':{},'chars':[],'stages':[],'invk':'b-ObtainGraciasMirror','lock':{k:v for k,v in LMAP.items() if not k.startswith(('CH_','ED_'))},'cum':[]}
 BRC['cst']={};_KSP={k:[w['k'] for w in v['where']] for k,v in json.loads((D/'kill_spawns.json').read_text(encoding='utf-8')).items() if v['where']}
-_KSP['Defeat1000SelfDestructEnemies']=['LIBRARY','TOWER']   # 1/2 제이: 자폭 몹 = 도서관부터
+_KSP['Defeat1000SelfDestructEnemies']=['LIBRARY','TOWER','CHAPEL','COOP','EX_SCUTUM']   # 1/2 제이: 자폭 몹 = 도서관부터
 BRC['selfch']=['LEM_INFERNO1','LEM_FIBONACCI1','LEM_BANANA1','LEM_PLANETS1','BMN006_SCREAM1']   # 12/25 제이: 안테 챔버 무기 = 그 캐릭터(짐보→카니오→치코트→페르케오) 시작 무기 · 필드 아님
 for u in BU:   # 유물도 "이걸 주는 해금"을 체크해야 있는 것 (예: 레벨 50 조건의 란도마조)
     for r in u['reward']:
@@ -2111,12 +2119,23 @@ BSPC={'Dark_00Troubler':{'ch':['EX_BIGTROUBLER'],'st':['FOREST'],'sec':1080,'it'
  'Dark_18Challenge':{'st':['GREENACRES'],'inv':True,'sec':1800,'solo':1},
  'Dark_19Challenge':{'st':['RASH'],'inv':True,'sec':900,'it':['RELIC_TRISECTION','RELIC_BRAVESTORY']},
  'Dark_14Amberborne':{'ch':['AMBERBORNE']},'Dark_07Cannone':{'ch':['CANNONE']},'Dark_15Challenge':{'st':['SINKING']},   # 12/17 1.17
+ # 1/2 제이 ㄱㄱ: 추천에 한 번도 안 나오던 특수 해금
+ 'Survive20MinutesWithCurse':{'sec':1200},'Have6DifferentWeapons':{'sc':1},'Have6Evolutions':{'sc':5},'Earn5000CoinsInASingleRun':{'sc':4},'Destroy20Candles':{'sc':1},
+ 'GalloDivano':{'ch':['PINO','FEBBRA'],'sec':1800},'HitManyEnemiesWithTrain':{'st':['LABORRATORY']},'Defeat0EnemiesInCoop':{'st':['COOP'],'sc':1},'DefeatBatDragons':{'st':['FOREST']},'EvolvePenshin':{'st':['EX_LYCAEUM']},
  'Banish10Items':{'add':1},'Banish20Items':{'add':1},'Banish40Items':{'add':1},'Banish80Items':{'add':1}}
 for u in BU:
     o=BSPC.get(u['id'])
     if not o or BCO.get(u['id'],{}).get('kind')!='특수':continue
     BRC['rows']['b-'+u['id']]={'g':'base','ak':_akw(u),'ch':o.get('ch',[]),'st':o.get('st',[]),'nl':0,'w':[],'it':o.get('it',[]),'inv':o.get('inv',False),'rk':0,
-        'sc':_bsc({'sec':o.get('sec',0),'mods':['Inverse'] if o.get('inv') else []})+2,'sec':o.get('sec',0),**({'solo':1} if o.get('solo') else {}),**({'add':1} if o.get('add') else {})}
+        'sc':o['sc'] if 'sc' in o else _bsc({'sec':o.get('sec',0),'mods':['Inverse'] if o.get('inv') else []})+2,'sec':o.get('sec',0),**({'solo':1} if o.get('solo') else {}),**({'add':1} if o.get('add') else {})}
+BRC['rows']['b-Have6Evolutions']['nd']=[k for k in BRC['rows'] if k.startswith('b-Evolve')]   # 진화를 하나라도 해 본 뒤
+BRC['rows']['b-GreatestJubilee']={'g':'base','ak':0,'ch':[],'st':['MACHINE'],'nl':0,'w':[],'it':['RELIC_TRUMPET','RELIC_MIRROR'],'inv':False,'rk':0,'sc':6,'sec':0}
+# 하다 보면 되는 것 (접는 칸) · cnd = 이게 있어야 보임 (끝판 것이 처음부터 안 뜨게)
+BRC['cnd']={}
+for _k,_n in {'Recover1000HP':[],'DefeatManyBats':[],'DefeatShootingEnemies':[],'Unlock3Hypers':[],'Unlock2Hypers':[],'Unlock3Hypers_Correct':[],'Unlock4Hypers':[],'Unlock5Hypers':[],'ObtainAllRelics':['FindYellowSign'],'EvolveAll':['See100Items'],'CompleteCollection':['See100Items']}.items():
+    BRC['cum'].append('b-'+_k)
+    if _n:BRC['cnd']['b-'+_k]=['b-'+x for x in _n]
+    if _k in _KSP:BRC['cst']['b-'+_k]=_KSP[_k]
 # 🤫 12/7 럭키: 선행이 비밀(주문 등)에 막힌 해금 → 카드 위에 "비밀만 풀면 열림" (비밀 b- 줄 목록)
 # 📍🎁 12/8 럭키: 캐슬 = 해금 전 무기도 필드·보스 드랍으로 얻음 → 🟡 보통부터 필드 · 🔥 지옥은 보스 드랍까지 (위키 Stage items · 지도 데이터)
 _CVM=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'))
@@ -2136,7 +2155,7 @@ BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP
 BRC['drop']['cv']['bn']={w:[_RK[x] for x in _z7need(_Z7[n],_CB7[n]['ph'])] for w,n in CVBDROP.items()}   # 12/10 제이: 보스 드랍도 그 보스를 잡을 수 있어야 (구역 게이트 · ⚫/📜 단계) · 풀구르 = 19 크리처 = 블랙 디스크
 BRC['drop']['cv']['bb']={w:f"{n}번 {_CB7[n]['n']} ({_Z7[n]-1}구역)" for w,n in CVBDROP.items()}   # 12/9 제이: 드랍하는 보스 · 구역
 for _k in ('10','20','40','80'):BRC['rows']['b-Banish'+_k+'Items']['nd']=['b-See60Items']   # 1/2: 무기 지우기 = 파워업 '지우기'(#112 컬렉션 60개 보상)가 있어야
-BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀' and 'b-'+u['id'] not in BRC['rows']]
+BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀' and 'b-'+u['id'] not in BRC['rows'] and 'b-'+u['id'] not in BRC['cum']]
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
     seen=set() if seen is None else seen
@@ -2150,6 +2169,7 @@ def _mats(k,seen=None):
         elif items[m].get('t')=='스킬':ws.append(m)
         else:ps.append(m)
     return ws,ps
+for _k,_w in {'b-EvolveWind':['VENTO','WHIP'],'b-ObtainTheInfiniteCorridor':['LANCET'],'b-ObtainTheCrimsonShroud':['LAUREL']}.items():BRC['rows'][_k]['w']=_w;BRC['rows'][_k]['it']+=['MAXHEALTH'] if _k=='b-EvolveWind' else []   # 1/2 원본: 재료 스킬이 열려야
 for _k,_r in BRC['rows'].items():
     if _r['w'] or not _k.startswith(('b-Evolve','b-Unite')):continue
     for _it in list(_r['it']):

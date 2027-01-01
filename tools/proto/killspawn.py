@@ -1,38 +1,42 @@
-# 12/5 럭키: 처치 해금 → 그 몹이 나오는 스테이지·시간 · python3 -I killspawn.py → data/vs/kill_spawns.json
-# 근거: ACHIEVEMENT_DATA RequiredEnemyTypes + STAGE_DATA 분별 enemies/bosses (본편 스테이지만)
-import json5,json,collections
-A='/mnt/user-data/uploads/vs_unit/ExportedProject/Assets/TextAsset/'
-R='/home/claude/luckeys-lab.github.io/data/vs/'
-ach=json5.load(open(A+'ACHIEVEMENT_DATA.json'));st=json5.load(open(A+'STAGE_DATA.json'))
-SN={m['k']:m['n'] for m in json.load(open(R+'base_map.json'))}
-best={b['id']:b for b in json.load(open(R+'base_bestiary.json'))}
-T={}
+# 처치 해금 → 그 몹이 나오는 스테이지·시간 · python3 tools/proto/killspawn.py <원본 폴더> → data/vs/kill_spawns.json
+# 1/2 제이 최종 검수: 게임 원본(ACHIEVEMENT_DATA · STAGE_DATA · ENEMY_DATA)에서 새로 · 맵이 정해진 보스는 그 맵만 · 보스판 이름이 다른 몹은 안 셈
+import json,json5,collections,sys,pathlib
+R=pathlib.Path(__file__).resolve().parents[2]/'data/vs';A=pathlib.Path(sys.argv[1])
+def load(n):
+    t=(A/n).read_text(encoding='utf-8',errors='surrogateescape').lstrip('\ufeff')
+    try:return json.loads(t)
+    except ValueError:return json5.loads(t)
+ach=load('ACHIEVEMENT_DATA.txt');st=load('STAGE_DATA.txt');en=load('ENEMY_DATA.txt')
+SN={s['s']:s['sn'] for s in json.load(open(R/'breco.json'))['stages']};best={b['id']:b for b in json.load(open(R/'base_bestiary.json'))}
+old=json.load(open(R/'kill_spawns.json'));T={};ONLY={}
 for k,v in ach.items():
-  for c in v.get('UnlockConditions',[]):
-    if c.get('RequiredEnemyTypes'):T[k]=c['RequiredEnemyTypes']
-T['DefeatManyBats']=['BAT1','BAT2','BAT3','BAT4','BAT5','BAT6','XLBAT','MOON_BAT']   # 데이터에 조건 없음 · 글자("박쥐") 기준 ❓
+    cs=v.get('UnlockConditions',[])
+    for c in cs:
+        if c.get('RequiredEnemyTypes'):T[k]=c['RequiredEnemyTypes']
+        if c.get('RequiredStageType'):ONLY[k]=c['RequiredStageType']
+T['DefeatManyBats']=old['DefeatManyBats']['t']   # 조건이 데이터에 없음 · 글자("박쥐") 기준 ❓
+T['DefeatShootingEnemies']=[k for k,v in en.items() if (v[0] if isinstance(v,list) else v).get('bulletType')]   # 총알 쏘는 몹
 def ranges(ms):
-  ms=sorted(set(ms));out=[];a=b=ms[0]
-  for m in ms[1:]:
-    if m==b+1:b=m
-    else:out.append((a,b));a=b=m
-  out.append((a,b));return out
+    ms=sorted(set(ms));out=[[ms[0],ms[0]]]
+    for m in ms[1:]:
+        if m==out[-1][1]+1:out[-1][1]=m
+        else:out.append([m,m])
+    return out
 OUT={}
 for k,ts in T.items():
-  hit=collections.defaultdict(list);boss=collections.defaultdict(list)
-  for s,w in st.items():
-    if s not in SN or not isinstance(w,list):continue
-    for x in w:
-      if not isinstance(x,dict) or 'minute' not in x:continue
-      m=x['minute']
-      if any(e in ts for e in x.get('enemies',[])):hit[s].append(m)
-      if any(e in ts or e.replace('BOSS_','') in ts for e in x.get('bosses',[])):boss[s].append(m)
-  rows=[]
-  for s in set(hit)|set(boss):
-    if hit[s]:rows.append({'s':SN[s],'k':s,'n':len(hit[s]),'r':[list(r) for r in ranges(hit[s])],'b':False})
-    elif boss[s]:rows.append({'s':SN[s],'k':s,'n':0,'r':[list(r) for r in ranges(boss[s])],'b':True})
-  rows.sort(key=lambda r:(-r['n'],r['s']))
-  e=next((best[t] for t in ts if t in best),None)
-  OUT[k]={'t':ts,'e':{'n':e['n'],'i':e['i']} if e else None,'where':rows[:3],'more':max(0,len(rows)-3)}
-json.dump(OUT,open(R+'kill_spawns.json','w'),ensure_ascii=False,indent=1)
-for k,v in OUT.items():print(k,v['e'] and v['e']['n'],[(r['s'],r['r'][:3],r['b']) for r in v['where']],v['more'])
+    hit=collections.defaultdict(list);boss=collections.defaultdict(list);wt=collections.Counter()
+    for s,w in st.items():
+        if s not in SN or (k in ONLY and s!=ONLY[k]):continue
+        for x in w:
+            m=x.get('minute')
+            if m is None:continue
+            if any(e in ts for e in x.get('enemies') or []):hit[s].append(m);wt[s]+=x.get('minimum') or 0
+            if any(e in ts for e in x.get('bosses') or []):boss[s].append(m)
+    rows=[]
+    for s in set(hit)|set(boss):
+        b=k.startswith('DefeatBoss') and bool(boss[s]) or not hit[s]
+        rows.append({'s':SN[s],'k':s,'n':0 if b else len(hit[s]),'r':ranges(boss[s] if b else hit[s]),'b':b})
+    rows.sort(key=lambda r:(-r['n'],-wt[r['k']],r['s']));e=next((best[t] for t in ts if t in best),None)
+    OUT[k]={'t':ts,'e':{'n':e['n'],'i':e['i']} if e and k!='DefeatShootingEnemies' else None,'where':rows[:4 if k=='DefeatShootingEnemies' else 3],'more':0 if k=='DefeatShootingEnemies' else max(0,len(rows)-3)}
+json.dump(OUT,open(R/'kill_spawns.json','w'),ensure_ascii=False,indent=1)
+for k,v in OUT.items():print(k,[(r['s'],r['r'],r['b']) for r in v['where']],v['more'])

@@ -3922,7 +3922,7 @@
   "text": "빛과 어둠의 세계 모험을 한 번 완료하세요.",
   "text_fix": "빛과 어둠의 세계 모험을 한 번 완료하세요.",
   "reward": [
-   "스킨 {'character': 'IMELDA', 'skin': 'SKIN_IMELDA_UNBLINDED'}"
+   "스킨 이멜다 · 블라인드 해제"
   ],
   "type": "특수",
   "mode": "한판",
@@ -3944,7 +3944,7 @@
   "text": "마늘 천국을 한 번 완료하세요.",
   "text_fix": "마늘 천국을 한 번 완료하세요.",
   "reward": [
-   "스킨 {'character': 'CAMILLO', 'skin': 'SKIN_POE_RETIRED'}"
+   "스킨 포 · 은퇴함"
   ],
   "type": "특수",
   "mode": "한판",
@@ -3969,7 +3969,7 @@
   "text": "빙하기의 종말 모험을 완료하세요.",
   "text_fix": "빙하기의 종말 모험을 완료하세요.",
   "reward": [
-   "스킨 {'character': 'SHEMOONITA', 'skin': 'SKIN_SHEMOON_REBORN'}"
+   "스킨 쉬문 · 재탄생"
   ],
   "type": "특수",
   "mode": "한판",
@@ -3994,7 +3994,7 @@
   "text": "금박 클로버 40개를 찾으세요.",
   "text_fix": "금박 클로버 40개를 찾으세요.",
   "reward": [
-   "스테이지 비거스 디스커스"
+   "스테이지 비거스 디스커스", "하이퍼 비거스 디스커스"
   ],
   "type": "발견",
   "mode": "누적",

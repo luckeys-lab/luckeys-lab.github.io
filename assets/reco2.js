@@ -82,7 +82,7 @@
     if(G.cv&&BR.dx&&BR.dx.cv&&!has('s-tp_clocktower')&&!(LS('ll_extra',{})||{cw:[]}).cw.some(function(k){return k==='TP_CLOCKTOWER_WEAPON'})){var cc=gcard('cv');cc.clk=1}   /* 12/15 제이: 시계탑 = 4종 합체 진화 하나 · 비밀 체크 또는 세이브에 시계탑 있으면 안 뜸 */   // 12/12 제이: ⭐ 무기 모으기에 🕰️ 시계탑 4종 (수집 진행도만)
     // 3) 본편 누적
     var CUM=[],one={};   /* 1/2 제이: 누적 = 하다 보면 되는 것 → 맨 아래 접는 칸 · 컬렉션 N개는 바로 다음 것 하나만 */
-    if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;var cs=(BR.cst||{})[k];if(cs&&!cs.some(function(s){return stn[s]}))return;/* 1/2 제이: 그 몹 나오는 맵이 열려야 */if(/^b-See\d+Items$/.test(k)){if(one.see)return;one.see=1}CUM.push({id:k,sc:3,tg:[]})});
+    if(BR.cum&&(G.base||G.extra))BR.cum.forEach(function(k){if(has(k)||!needOK(k))return;var cs=(BR.cst||{})[k];if(cs&&!cs.some(function(s){return stn[s]}))return;/* 1/2 제이: 그 몹 나오는 맵이 열려야 */var cn=(BR.cnd||{})[k];if(cn&&!cn.some(has))return;var on=/^b-See\d+Items$/.test(k)?'see':/^b-Unlock\dHypers/.test(k)?'hyp':'';if(on){if(one[on])return;one[on]=1}CUM.push({id:k,sc:3,tg:[]})});
     corder.forEach(function(k){var c=cards[k],b=c.L.filter(function(x){return /^b-Banish\d+Items$/.test(x.id)}).sort(function(a,b){return RB[a.id].n-RB[b.id].n});if(b.length>1)c.L=c.L.filter(function(x){return b.indexOf(x)<1})});
     // 4) 🟣 비밀 (조건 되는 것만)
     if(BR.secs&&(G.base||G.extra))BR.secs.forEach(function(x0){if(has(x0.id)||!x0.need.every(function(g){return g.some(has)}))return;var s0=x0.st.filter(function(s){return stn[s]})[0];if(!s0)return;pushIt(card(s0,'📍 '+stn[s0],'base'),{id:x0.id,sec:1,t:x0.t,rw:x0.rw,tg:['🟣 비밀']})});

@@ -9,6 +9,26 @@
   },
   "where": [
    {
+    "s": "뼈의 대지",
+    "k": "BONEZONE",
+    "n": 11,
+    "r": [
+     [
+      1,
+      5
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      21,
+      21
+     ]
+    ],
+    "b": false
+   },
+   {
     "s": "광기의 숲",
     "k": "FOREST",
     "n": 4,
@@ -39,21 +59,9 @@
      ]
     ],
     "b": false
-   },
-   {
-    "s": "갈로의 탑",
-    "k": "TOWER",
-    "n": 1,
-    "r": [
-     [
-      4,
-      4
-     ]
-    ],
-    "b": false
    }
   ],
-  "more": 1
+  "more": 2
  },
  "Defeat3000Buers": {
   "t": [
@@ -83,25 +91,14 @@
      ]
     ],
     "b": false
-   },
-   {
-    "s": "보스 래쉬",
-    "k": "RASH",
-    "n": 0,
-    "r": [
-     [
-      2,
-      2
-     ]
-    ],
-    "b": true
    }
   ],
   "more": 0
  },
  "Defeat3000Milk": {
   "t": [
-   "MILK"
+   "MILK",
+   "MILK2"
   ],
   "e": {
    "n": "우유 엘리멘탈",
@@ -109,25 +106,49 @@
   },
   "where": [
    {
-    "s": "유제품 공장",
-    "k": "WAREHOUSE",
-    "n": 2,
+    "s": "마제렐라",
+    "k": "EX_MAZERELLA",
+    "n": 6,
     "r": [
      [
-      3,
-      4
+      2,
+      2
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      13,
+      13
+     ],
+     [
+      17,
+      17
      ]
     ],
     "b": false
    },
    {
-    "s": "마제렐라",
-    "k": "EX_MAZERELLA",
-    "n": 1,
+    "s": "유제품 공장",
+    "k": "WAREHOUSE",
+    "n": 5,
     "r": [
      [
-      2,
-      2
+      3,
+      5
+     ],
+     [
+      9,
+      10
      ]
     ],
     "b": false
@@ -178,18 +199,6 @@
      ]
     ],
     "b": false
-   },
-   {
-    "s": "보스 래쉬",
-    "k": "RASH",
-    "n": 0,
-    "r": [
-     [
-      5,
-      5
-     ]
-    ],
-    "b": true
    }
   ],
   "more": 0
@@ -235,23 +244,15 @@
    {
     "s": "광기의 숲",
     "k": "FOREST",
-    "n": 2,
-    "r": [
-     [
-      25,
-      26
-     ]
-    ],
-    "b": false
-   },
-   {
-    "s": "보스 래쉬",
-    "k": "RASH",
     "n": 0,
     "r": [
      [
-      1,
-      1
+      21,
+      21
+     ],
+     [
+      24,
+      24
      ]
     ],
     "b": true
@@ -268,18 +269,6 @@
    "i": "/assets/vs/e/boss_count1.png"
   },
   "where": [
-   {
-    "s": "보스 래쉬",
-    "k": "RASH",
-    "n": 0,
-    "r": [
-     [
-      4,
-      4
-     ]
-    ],
-    "b": true
-   },
    {
     "s": "화려한 도서관",
     "k": "LIBRARY",
@@ -301,18 +290,6 @@
   ],
   "e": null,
   "where": [
-   {
-    "s": "보스 래쉬",
-    "k": "RASH",
-    "n": 0,
-    "r": [
-     [
-      8,
-      8
-     ]
-    ],
-    "b": true
-   },
    {
     "s": "유제품 공장",
     "k": "WAREHOUSE",
@@ -366,18 +343,6 @@
      [
       25,
       25
-     ]
-    ],
-    "b": true
-   },
-   {
-    "s": "보스 래쉬",
-    "k": "RASH",
-    "n": 0,
-    "r": [
-     [
-      9,
-      9
      ]
     ],
     "b": true
@@ -465,22 +430,122 @@
     "b": false
    },
    {
-    "s": "Holy Forbidden",
-    "k": "STAGEX",
+    "s": "박쥐 나라",
+    "k": "BATCOUNTRY",
     "n": 2,
     "r": [
      [
-      0,
-      0
-     ],
-     [
-      30,
-      30
+      6,
+      7
      ]
     ],
     "b": false
    }
   ],
   "more": 5
+ },
+ "DefeatShootingEnemies": {
+  "t": [
+   "XLMAGIO",
+   "PILE1",
+   "PILE2",
+   "PILE3",
+   "EX_CONSTABLEBOT_RANGED",
+   "EX_TDCCC_RANGED",
+   "EX_BOUNTYHUNTER_RANGED",
+   "EX_ER2000_RANGED",
+   "EX_RACING_PILE1",
+   "EX_RACING_PILE2",
+   "EX_RACING_PILE3",
+   "PILE4",
+   "PILE4_SCALED",
+   "ARMOR_SWORD",
+   "EX_GOLDPILE",
+   "EX_SKELEBEAN_O",
+   "EX_SKELEBEAN_P",
+   "EX_SKELEBEAN_Y",
+   "EX_SKELEBEAN_G",
+   "EX_SKELEBEAN_B",
+   "EX_BOSS_ARCHON3",
+   "EX_BOSS_ARCHON6",
+   "EX_ARCHON_DISK_SHOOTER",
+   "EX_ARCHON_DISK_SHOOTER2"
+  ],
+  "e": null,
+  "where": [
+   {
+    "s": "뼈의 대지",
+    "k": "BONEZONE",
+    "n": 4,
+    "r": [
+     [
+      5,
+      5
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      23,
+      23
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "유제품 공장",
+    "k": "WAREHOUSE",
+    "n": 4,
+    "r": [
+     [
+      10,
+      10
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      21,
+      21
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "카를로 카트",
+    "k": "CARLOCART",
+    "n": 3,
+    "r": [
+     [
+      12,
+      14
+     ]
+    ],
+    "b": false
+   },
+   {
+    "s": "갈로의 탑",
+    "k": "TOWER",
+    "n": 2,
+    "r": [
+     [
+      16,
+      17
+     ]
+    ],
+    "b": false
+   }
+  ],
+  "more": 0
  }
 }
