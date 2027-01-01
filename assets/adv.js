@@ -110,6 +110,10 @@ function reco(){
   var nav=[];Object.keys(SEC).forEach(function(k,i){var sc=SEC[k],on=!!st[k],left=L.filter(function(li){return (li.dataset.st==k||li.closest('.advch')===sc)&&!li.querySelector('input').checked}).length;
    var past=on&&(sc!==last||!left);sc.classList.toggle('past',past);sc.classList.toggle('open',past&&left>0&&!sc.dataset.uf);
    var fr=sc.querySelector('.advfold .fr'),fk=sc.querySelector('.advfold .fk');if(fr)fr.textContent=left?' · 남은 '+left:'';if(fk)fk.hidden=left>0;
+   var lf=sc.querySelector('.advleft');if(lf)lf.remove();   // 1/2 제이: 남은 N = 뭐가 남았는지 그 에피에서 바로 보이게 (일지에서 캐릭터를 골라야 보이던 것 포함)
+   var D=ADVCHK.pre(bk.dataset.adv||''),R=past&&left&&D?L.filter(function(li){return li.dataset.st==k&&li.closest('.advch')!==sc&&!li.querySelector('input').checked}):[];
+   if(R.length){lf=document.createElement('div');lf.className='advleft';lf.innerHTML='<b>🎯 이 에피에 남은 것</b>'+R.map(function(li){var q=D.it[li.dataset.n];return '<label class="advq"><input type="checkbox" data-qk="'+bk.dataset.adv+':'+q.k+'"> <span><b>'+q.l+'</b>'+(q.r?' → '+q.r:'')+'</span></label>'}).join('');
+    var at=sc.querySelector('.advtodo')||sc.querySelector('.advmapw');at.after(lf)}
    nav.push(on?'<button type="button" data-ep="'+k+'" class="'+(left?'left':'ok')+'" title="'+sc.dataset.nm+'">'+(i+1)+' '+(left?'<b>남은 '+left+'</b>':'✅')+'</button>':'<span>'+(i+1)+' 🔒</span>')});
   [].forEach.call(bk.querySelectorAll('.advepn'),function(e){e.innerHTML=nav.join('')});
   [].forEach.call(bk.querySelectorAll('.advgap'),function(x){x.remove()});   // 1/2 제이: 뒤 에피만 체크 → 가운데 에피가 사라져 보이던 것

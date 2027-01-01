@@ -1094,3 +1094,5 @@ html.advlock,html.advlock body{overflow:hidden}
 .aul.hide{display:none}.sec.alld:after{content:'✅ 다 했습니다';display:block;padding:8px 2px;font-size:14px;opacity:.75}
 .advepn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.advepn>*{border:1px solid #ffffff2e;border-radius:99px;padding:6px 11px;background:#ffffff12;color:inherit;font-size:13px;font:inherit;font-size:13px}.advepn button{cursor:pointer}.advepn .left{border-color:var(--adv);font-weight:700}.advepn .left b{color:var(--adv)}.advepn span{opacity:.45}
 .advfold .fk[hidden]{display:none}
+
+.advleft{margin:10px 0;padding:10px 12px;border:1px solid var(--adv);border-radius:10px}.advleft>b{display:block;margin-bottom:4px}
