@@ -262,7 +262,7 @@ def page(key,slug,color,tyo):
             elif ENM(kt,sk):G.append(f'💀 일반 몹 · {ENM(kt,sk)[0]}분부터 나옴 (버티면 무기에 잡힘)')
         if kt and not sk and not KST.get(kt):G.append('🟡 이 적이 나오는 장 확인 필요 (플레이하면서 알려 주세요)')
         elif kt and not sk and KST.get(kt):
-            wh=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if kt in (m.get('bosses') or [])] or EMIN(kt,s_)) for i_,s_ in enumerate(stages)]
+            wh=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if kt in (m.get('bosses') or []) or 'BOSS_'+kt in (m.get('bosses') or [])] or EMIN(kt,s_)) for i_,s_ in enumerate(stages)]   # 1/1 럭키 확인: 보스 모양(BOSS_킴코)도 인정 · 런앤건 20분에 해금
             wh=[(n_,ms) for n_,ms in wh if ms]   # 12/30 제이: 장 안 정해진 처치 = 나오는 에피 · 분
             if not wh:   # 1/1 제이: 일반 몹 = 처음 나오는 분부터 (킴코 = 런앤건 16분부터 · 화면에서 못 찾아도 버티면 잡힘)
                 we=[(i_+1,ENM(kt,s_)[0]) for i_,s_ in enumerate(stages) if ENM(kt,s_)]
