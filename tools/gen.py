@@ -80,10 +80,12 @@ def _mord(o):   # 12/25 제이: 지도 목록 순서 = 이벤트형(관 · 번�
 _VID=json.loads((D/'videos.json').read_text(encoding='utf-8'))   # 12/26 제이: 영상 목록
 def RSW(k,lb):   # 🧭 추천 ON/OFF (11/27 럭키: 칸마다 맨 위 · 처음엔 본편만 ON) + 바로 아래 정렬 · 찾기
     od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>'
-    return f'<div class="rsw{" rsbg" if k in RSAPP else ""}" data-grp="{k}"{(f' style="--rsbg:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{RSAPP[k]}/header.jpg)"') if k in RSAPP else ""}><span>🧭 <b>{lb} 추천</b>{(f'<em class="rsen">{RSEN[k]}</em>') if k in RSEN else ''}<small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어가요</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
+    return f'<div class="rsw{" rsbg" if k in RSAPP else ""}" data-grp="{k}"{(f' style="--rsbg:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{RSAPP[k]}/header.jpg)"') if k in RSAPP else ""}><span>🧭 <b>{lb} 추천</b>{(f'<em class="rsen">{RSEN[k]}</em>') if k in RSEN else ''}<small>켜면 왼쪽 아래 🧭 추천 해금에 이 칸이 들어갑니다</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="{lb} 추천 켜기"><i></i></button></div><div class="lctl">{od}<input class="lfind" type="search" placeholder="🔍 번호·이름으로 찾기" autocomplete="off"></div>'
 def GBAR(lb,n,ns=0):   # 12/6 럭키: DLC 칸 탭 줄 + 미해금만 보기 (본편 #fGrp 와 같은 모양) · 12/9 🤫 비밀 칩
     return f'<div class="fbar fgx"><button type="button" class="on" data-gx="">전체</button><button type="button" data-gx="1">{esc(lb)} {n}</button>'+(f'<button type="button" data-gx="s">🤫 비밀 {ns}</button>' if ns else '')+'<label class="only"><input type="checkbox" class="onlyLeft"> 미해금만 보기</label></div>'
 _SECJ=json.loads((R/'data/vs/secrets.json').read_text(encoding='utf-8'));_DPJ=json.loads((R/'data/vs/dlc/pages.json').read_text(encoding='utf-8'))
+_HINT=json.loads((R/'data/vs/secret_hints.json').read_text(encoding='utf-8'))   # 1/2 제이: 비밀 = ① 문구 → ② 해석 → ③ 공략 → ④ 나무
+def hintp(i):return f'<p class="shint"><b>🔎 해석</b> {esc(_HINT[i]).replace("&quot;",chr(34))}</p>' if i in _HINT else ''
 def _DRL(g):   # 12/9 제이: DLC 🤫 비밀 = 게임 수수께끼만 (주문 · 히든은 나중에)
     rows=_DPJ[g]['sec'] if g in _DPJ else next((x['rows'] for x in _SECJ if x['key']==g),[])
     return [r for r in rows if r['kind']=='riddle']
@@ -93,7 +95,7 @@ def _DSB(g):
     if not rd:return f'<!--SPLX:{g}-->'   # 12/14 제이: 비밀 페이지 → 해금 목록으로 합침 · 주문만 있는 DLC
     def row(r):
         rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',r['id'],txt=r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{(f"<!--EDB:{r['id']}-->") if g=='ed' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
+        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',r['id'],txt=r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>'+hintp(r['id'])) if rw else '')}{(f"<!--EDB:{r['id']}-->") if g=='ed' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}<div class="advpre clpre" data-c="s-{esc(r['id'])}" hidden></div></div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
     return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div><!--SPL:{g}-->'+chr(10).join(row(r) for r in rd)+'</div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
@@ -202,7 +204,7 @@ def _chipify0(h,g='b'):
 _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">([^<]*)</span>')
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
-OYEOK_N={('base','Survive20MinutesInSpace54'):[('스페이스 24로','스페이스 54에서')],('base','CastForbiddenBox'):[('fobiddenbox','forbiddenbox')],('base','EvolveOfGaea'):[('가에야의 시선을 진화','협동 농장에서 20분 동안 생존 (진화 아님)')],('sec','tp_draculamega'):[('전능을 증명하세요','드라큘라로 한 판에 적 10만 처치 (한글 문구가 올록스 메가 비밀과 똑같이 들어가 있음)')],('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','TrioChallenge'):[('시코바를 처치','시코바는 장애물 코스 경주로 이기기 (영어 원문: Beat Cicova at the obstacle course)')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')],('og',12):[('불의 무기','총기')],('ac',9):[('리치 로켓','천체 부스터')],('ac',10):[('리치 로켓','천체 부스터')]}
+OYEOK_N={('sec','tp_cavetroll'):[('3,000,000명의 조커','동굴 트롤 6,000마리')],('base','Survive20MinutesInSpace54'):[('스페이스 24로','스페이스 54에서')],('base','CastForbiddenBox'):[('fobiddenbox','forbiddenbox')],('base','EvolveOfGaea'):[('가에야의 시선을 진화','협동 농장에서 20분 동안 생존 (진화 아님)')],('sec','tp_draculamega'):[('전능을 증명하세요','드라큘라로 한 판에 적 10만 처치 (한글 문구가 올록스 메가 비밀과 똑같이 들어가 있음)')],('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','TrioChallenge'):[('시코바를 처치','시코바는 장애물 코스 경주로 이기기 (영어 원문: Beat Cicova at the obstacle course)')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')],('og',12):[('불의 무기','총기')],('ac',9):[('리치 로켓','천체 부스터')],('ac',10):[('리치 로켓','천체 부스터')]}
 def oyeok(g,n,L=None,txt=None,ch=None):
     # 1/1 제이: 오역 표기 통일 = 원문은 그대로 + 아랫줄 "↳ 🔤 바른 이름: 고친 문장" (아이콘 · ADV와 같은 모양)
     L=L or OYEOK_N.get((g,n))
@@ -252,11 +254,14 @@ for _g in DLCU.values():   # 12/23 제이: 원문에 '지도'가 빠진 지도 �
 for _g in DLCU.values():   # 12/25 제이: 빡빡한 하이웨이 스테이지는 9번(C-U-레이저 진화)이 염 (stageToUnlock FB_HIGHWAY) → 10번 관은 9번 다음
     for _r in _g['rows']:
         if _r['k']=='og-FB_10_Find__Coffin' and ['og-FB_09_EvolveLaser'] not in _r.setdefault('need',[]):_r['need'].append(['og-FB_09_EvolveLaser'])
+for _r in DLCU['cv']['rows']:   # 1/2: 흑단석과 진홍석 = 레기온이 떨굼 · 비밀 유물보다 먼저 얻어짐 (세이브) → 블랙 디스크만 먼저
+    if _r['k']=='cv-TP_Relic_EbonyCrimsonStone':_r['need']=[['cv-TP_Relic_BlackDisk']]
+    if _r['k']=='cv-TP_Relic_LibrarianCard':_r['need']=[['cv-TP_Relic_PileOfSecrets']]
 NEEDI=_needinfo()
 # 💡 본편 공략 한 줄 (확인된 것만 · 11/27)
 _BATD='📍 박쥐 드래곤 나오는 곳: <a href="/vs/map.html#m-forest"><b>광기의 숲</b></a> 위쪽 가운데 · <b>일 몰리제</b> 위쪽 · 일시정지 지도에 <b>?</b> 표시가 있어서 찾기 쉬움'   # 12/7
-BTIP={'BuyGlassMask':['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> 시작에서 <b>9시(왼쪽)로 한참</b> 달리면 상인 크산티아 (1분 반쯤 · 럭키 확인) · <b>10,000골드</b> · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열림<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 상인이 사라져요 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나와요'],
-      'FindYellowSign':['📍 <b>달빛</b>에서 15분 → 트리나크리아 보스 → <b>Holy Forbidden</b>으로 이동 → 거기서 획득','⚠ 시간 제한 켜고 · 비밀 캐릭터 말고 · 노란색 신호를 얻을 때까지 15분마다 다시 보내져요','🏃 추천: <b>이동 속도 빠르고 잘 안 죽는 캐릭터</b>로 달리기 · 예: <span class="pop" data-pop="CH_CROCI">크로치 프리토</span> (이속 +30% · 부활 +1) · 럭키 추천','🔁 가다 죽어도 괜찮음 · 한 번 들어간 뒤엔 스테이지 선택에 <b>Hidden Ground</b>(Holy Forbidden)로 떠서 바로 다시 들어감 (럭키 확인)']}
+BTIP={'BuyGlassMask':['🛒 <a href="/vs/map.html#m-sinking"><b>달빛</b></a> 시작에서 <b>9시(왼쪽)로 한참</b> 달리면 상인 크산티아 (1분 반쯤 · 럭키 확인) · <b>10,000골드</b> · 달빛은 <a href="#b-Unlock4Hypers">#77</a>(하이퍼 4개)로 열림<a class="ucrop wide" href="/assets/vs/u/moon_merchant.jpg"><img src="/assets/vs/u/moon_merchant.jpg" alt="달빛 상인 크산티아" loading="lazy"></a>','⚠ 상인 창을 닫으면 그 판에선 상인이 사라집니다 → 살 건 한 번에 · 사면 모든 스테이지에 상인이 나옵니다'],
+      'FindYellowSign':['📍 <b>달빛</b>에서 15분 → 트리나크리아 보스 → <b>Holy Forbidden</b>으로 이동 → 거기서 획득','⚠ 시간 제한 켜고 · 비밀 캐릭터 말고 · 노란색 신호를 얻을 때까지 15분마다 다시 보내집니다','🏃 추천: <b>이동 속도 빠르고 잘 안 죽는 캐릭터</b>로 달리기 · 예: <span class="pop" data-pop="CH_CROCI">크로치 프리토</span> (이속 +30% · 부활 +1) · 럭키 추천','🔁 가다 죽어도 괜찮음 · 한 번 들어간 뒤엔 스테이지 선택에 <b>Hidden Ground</b>(Holy Forbidden)로 떠서 바로 다시 들어감 (럭키 확인)']}
 for _t,_d in DLCU.items():
     for _u in _d['rows']:NEEDI[_u['k']]=(f"{_d['name'].split(' ')[0]}{_u['n']}",_u['rw'])
 def need_attr(u):
@@ -273,7 +278,7 @@ def need_note(u,here):
 # 🦇 12/8 럭키: 캐슬 보스 처치 해금 공략 = 구역 · 출발 포탈 · 길 지도 조각 (tools/proto/cvzonemap.py → assets/vs/cv/u/zN_bNN.jpg)
 _CVM2=json.loads((R/'data/vs/cv/map.json').read_text(encoding='utf-8'));_CVZ2=json.loads((R/'data/vs/cv/zones.json').read_text(encoding='utf-8'))['zones']
 _CVZ7=json.loads((R/'data/vs/cv/zones7.json').read_text(encoding='utf-8'))['zones'];_ZM7=json.loads((R/'data/vs/cv/zmap.json').read_text(encoding='utf-8'))['zones']
-_BUL={3:4,4:5,6:6,12:12,13:8,21:3,22:7,23:9,24:12,25:20,26:16,27:14}   # 해금 번호 → 보스 번호
+_BUL={3:4,4:5,6:6,12:12,13:8,21:3,22:7,23:9,24:12,25:20,26:16,27:14,29:30,30:18,31:25}   # 해금 번호 → 보스 번호 · 1/2 유물 3개 = 보스가 떨굼 (위키 · 세이브 순서와 맞음)
 CVBDROP={'TP_EARTH1':2,'TP_ICE1':13,'TP_WIND1':11,'TP_ELEC1':19,'TP_ACID1':17,'TP_EVIL1':23,'TP_HOLY1':15}   # 12/9 보스 드랍 무기 (위키 · 게임 데이터엔 없음) · 뼈는 모름
 _GKN={'T1':'종마 게이트','T2':'스콜피온 게이트','T3':'카프라 게이트','T4':'킹스 게이트','T5':'거대 뱀 게이트','T6':'비스트 게이트','BD':'블랙 디스크','PS':'켜켜이 쌓인 비밀'}
 _GST=['T1','T2','T3','T4','BD','T6','T5','PS']   # 12/10 제이: 진행 순 (블랙 디스크 → 거대 뱀·비스트 → 비밀)
@@ -297,6 +302,12 @@ for _b in _CVM2['bosses']:   # 12/9 제이: 지도 보스 누르면 우화집 �
     _dr=[x for x in [_b.get('drop')]+[w for w,n in CVBDROP.items() if n==_b['no']] if x]
     items[_k]['cbx']={'dr':[x if x in items else 'DW_'+x for x in _dr if x in items or 'DW_'+x in items],
       'ul':[[f"🦇{u['n']} "+' · '.join(u['rw']),'/vs/unlocks.html#'+u['k']] for u in _ul]}
+for _k,_v in {'Survive20MinutesWithCurse':['⬆️ 메인 메뉴 → 파워업 → <b>저주</b>를 1단계 올리고 출발 (+10%)'],
+ 'ObtainAllRelics':['📜 이 유물 10개를 다 모으면 됨 → <a href="#b-FindGrimoire">그림 그리모어</a> · <a href="#b-FindMagicBanger">매직 뱅어</a> · <a href="#b-FindMilkyWayMap">은하수 지도</a> · <a href="#b-FindGouda">괴물 도감</a> · <a href="#b-FindSorceressTears">마녀의 눈물</a> · <a href="#b-FindRandomazzo">란도마조</a> · <a href="#b-BuyGlassMask">유리 가면</a> · <a href="#b-FindYellowSign">노란색 신호</a> · <a href="#b-FindForbiddenScroll">모르베인의 금지된 두루마리</a> · <a href="#b-FindGGospel">위대한 복음</a>'],
+ 'EvolveAll':['✨ <a href="/vs/evo.html"><b>진화 페이지</b></a>에서 아직 안 만든 진화 확인 → 기본 진화 · 합체 진화 전부 · 여러 판 나눠서 해도 됨'],
+ 'CompleteCollection':['📦 게임 컬렉션 화면에서 ? 칸 확인 → 대부분 아직 안 만든 <a href="/vs/evo.html"><b>진화</b></a>','🎆 마지막 칸은 보통 <b>위대한 기념제</b> → 얻은 판에서 직접 집어야 칸이 참'],
+ 'See50Items':['📦 새 스킬 · 패시브 · 유물 · 진화를 얻을 때마다 한 칸 → 따로 안 해도 하다 보면 됨'],
+ 'Recover1000HP':['🍗 치킨 · 붉은 심장으로 회복 → 여러 판 합쳐서'],'Earn5000CoinsInASingleRun':['💰 돌가면(탐욕)을 들고 금화 · 상자 챙기기']}.items():BTIP.setdefault(_k,[]).extend(_v)
 DTIP={}
 DTIP['ms-MOON17_EvolveBubbles']=['<span class="pop" data-pop="DW_BUBBLES"><img class="ic" src="/assets/vs/dlc/ms/w_bubbles.png" alt="">밀레 볼레 블루</span> 얻기 · 🛒 상인 1000골드 · 🍬 사탕 상자에서도 나옴']   # 12/22 제이: 상인이 팖 · 미앙 판 사탕 상자에서도
 _LUN='👤 스피리토소 → 📍 바닥 드롭'
@@ -398,6 +409,11 @@ def dgal(k):
 for _k,_t in {'cv-TP_Maria_unlock':'💡 무한 모드를 끄고 샤노아 · 쥬스트로 각각 30분 (사신에게 죽으면 완료)',
               'cv-TP_Richter_EvoBeasts':'💡 아이언 실드 + 파마산 보호구 → 수호 방패 · 리히터가 해금되면 다음은 <a href="#cv-TP_Relic_BlackDisk">27 데스 결투</a>',
               'cv-TP_Selector_FamiliarForge':'💡 블랙 디스크 전: 헥터로 레벨 10 (고유 능력 = 10레벨마다 사역마)'}.items():DTIP.setdefault(_k,[]).append(_t)
+_LT='🎁 정해진 자리 없음 → 촛대 · 화로 같은 <b>빛나는 물건</b>을 부수면 가끔 나옴 · 🍀 <b>행운</b>이 높을수록 잘 나옴 · 여러 판 합쳐서'
+for _k in ['cv-TP_Sonia_HeartRefresh','cv-TP_Hector_KarmaCoins','cv-TP_Charlotte_Mirrors','og-FB_17_Find__Barrier','og-FB_20_Find__Rapid','og-FB_23_Find__Grenade']:DTIP.setdefault(_k,[]).append(_LT)
+DTIP['cv-TP_Relic_LibrarianCard']=['💀 <b>트렌트</b>가 떨굼 · 얻으면 마스터 사서가 모든 스테이지에 나옴']
+DTIP['cv-TP_Relic_PileOfSecrets']=['💀 <b>벨제레제벌브</b>가 떨굼 · 드라큘라를 얻고 <b>게이트를 전부 연 뒤</b>에 방이 열림']
+DTIP['cv-TP_Relic_EbonyCrimsonStone']=['💀 <b>레기온 군단</b>이 떨굼']
 for _u in DLCU['cv']['rows']:
     for _x in _bdtip(_u):DTIP.setdefault(_u['k'],[]).append(_x)
 for _n,_b in _BUL.items():
@@ -405,6 +421,7 @@ for _n,_b in _BUL.items():
     _z=next(z for z in _CVZ7 if _b in z['bosses']);_cd=_z7txt(_z['z'],_bo['ph'])   # 12/10 제이: 7구역 하나로 통일
     _rt={'fromn':_ZM7[_z['z']-1]['from']}   # 12/9 제이 7구역
     if _b==16:_rt={'fromn':'거대 뱀 게이트 포탈'}   # 12/20 제이: 엘리고르 = 비스트 게이트 주는 보스 → 🌀5 에서 초록 미로로 걸어서
+    if _b==30:_rt={'fromn':'시작 자리 (아래쪽 숲)'}   # 1/2 트렌트 = 시작 자리 남쪽 숲
     _f=f'assets/vs/cv/u/z{_z["z"]}_b{_b:02d}.jpg'   # 12/8 럭키: 구역 지도 + 대상 하늘색 박스
     if not _u or not (R/_f).exists():continue
     DTIP.setdefault(_u['k'],[]).append(f'📍 <a href="/vs/map.html#cz{_z["z"]}"><b>{_z["z"]-1}구역</b></a> ({esc(_cd)}) · 🌀 <b>{esc(_rt["fromn"])}</b>에서 출발 → <b>{_b}번 {esc(_bo["n"])}</b>'
@@ -845,7 +862,7 @@ for i,u in enumerate(BU,1):
     if len(mates)>1:   # 자기 혼자면 '한 판에 같이' 안 붙임 (11/29)
         ev=items.get(u['grp'],{}).get('e') or ''
         _ek=(name2id.get(ev.split('→')[-1].strip()) if ev and '→' in ev else None)
-        gl='<div class="gmate"><b>🔗 한 판에 같이</b>'+''.join(f'<div><a href="#b-{x["id"]}">#{x["gi"]}</a> {link_names(x["text_fix"])}</div>' for x in sorted(mates,key=lambda x:x['ord']))+(f'<div>{recipe(_ek)}</div>' if _ek and recipe(_ek) else (f'<div>✨ {link_names(ev)}</div>' if ev else ''))+'</div>'
+        gl='<div class="gmate"><b>🔗 한 판에 같이</b>'+''.join(f'<div>{"▸ <b>이 줄</b> · " if x is u else f'<a href="#b-{x["id"]}" aria-label="그 줄로 가기">▸ 보기</a> '}{link_names(x["text_fix"])}</div>' for x in sorted(mates,key=lambda x:x['ord']))+(f'<div>{recipe(_ek)}</div>' if _ek and recipe(_ek) else (f'<div>✨ {link_names(ev)}</div>' if ev else ''))+'</div>'
     gl+=''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))
     q=(f'<div class="fix">게임 원문: {esc(u["text"])}</div>' if u['text_fix']!=u['text'] else '')
     rw=' · '.join(link_names(r) for r in u['reward'])
@@ -1016,9 +1033,9 @@ MAPED=f'''<div class="coffins"><h2>⚰️ 관 위치</h2><ul>{cofbox}</ul></div>
 </section>
 {chr(10).join(zs)}
 <section class="zone" id="z9"><h2>💀 <b class="hb">숨은 오우거</b> · 정션 남쪽 멀리</h2>
-<p>해금 조건은 <b class="hb pop" data-pop="EB_EME_BOSS_OGRE">숨은 오우거</b> 1마리 처치입니다. <b>게이트(포탈)에 들어가지 말고, 정션에서 남쪽으로 날아가세요.</b> 이동 속도가 빠르면 빈 공간도 지나갈 수 있어요.</p>
-<p>일시정지 지도에 <b>💀 해골 표시</b>가 방향을 알려줘요. 일반은 <b>남쪽(6시)</b> · <b>인버스는 맵이 돌아가서 북쪽(12시)</b> · 위 🔄 버튼으로 바꿔 보세요. 잡으면 <b>🎁 에메랄드 휴거</b>를 떨궈요 (→ 💎40).</p>
-<p class="note">게임 데이터에도 정션 훨씬 아래에 <span class="pop" data-pop="EB_EME_SUSPICIOUS_OGRE">수상한 오우거</span> 자리가 있어요.</p>
+<p>해금 조건은 <b class="hb pop" data-pop="EB_EME_BOSS_OGRE">숨은 오우거</b> 1마리 처치입니다. <b>게이트(포탈)에 들어가지 말고, 정션에서 남쪽으로 날아가세요.</b> 이동 속도가 빠르면 빈 공간도 지나갈 수 있습니다.</p>
+<p>일시정지 지도에 <b>💀 해골 표시</b>가 방향을 알려줍니다. 일반은 <b>남쪽(6시)</b> · <b>인버스는 맵이 돌아가서 북쪽(12시)</b> · 위 🔄 버튼으로 바꿔 보세요. 잡으면 <b>🎁 에메랄드 휴거</b>를 떨궈요 (→ 💎40).</p>
+<p class="note">게임 데이터에도 정션 훨씬 아래에 <span class="pop" data-pop="EB_EME_SUSPICIOUS_OGRE">수상한 오우거</span> 자리가 있습니다.</p>
 {chr(10).join(ogr)}
 </section>
 </div>
@@ -1293,7 +1310,7 @@ _YS='<span class="ysn">🔒 먼저: <a href="/vs/unlocks.html#b-FindYellowSign">
 for _sid in ('KissMe','SlumsFlowers','EdgeOfTheWorld','KillThaReapa','CheeseAccident','PureHeart'):
     if _sid in STIP:STIP[_sid]=_YS+STIP[_sid]
 if 'FeedTheCrows' in STIP:STIP['FeedTheCrows']+='<br>🟣 협동 농장 왼쪽 끝 · 흙길 옆 옥수수 밭 (게임 화면 · 럭키)<span class="ucrop"><img src="/assets/vs/u/coop_corn.png" alt="협동 농장 옥수수 자리" loading="lazy"></span>'   # 12/19 제이 스샷
-if 'KissMe' in STIP:STIP['KissMe']+='<br>🟣 이렇게 생긴 그림자가 나와요 (게임 그림 · 네스프리토를 검게)<img class="shd" src="/assets/vs/u/shadow_nesuferit.png" alt="그림자 네스프리토" loading="lazy">'   # 12/6 럭키
+if 'KissMe' in STIP:STIP['KissMe']+='<br>🟣 이렇게 생긴 그림자가 나옵니다 (게임 그림 · 네스프리토를 검게)<img class="shd" src="/assets/vs/u/shadow_nesuferit.png" alt="그림자 네스프리토" loading="lazy">'   # 12/6 럭키
 if 'CheeseAccident' in STIP:STIP['CheeseAccident']+='<br>💬 다니다 보면 나옴 · 펜신 파차나 광기의 구르브로 끌어와도 됨'
 if _pi:STIP['MaFaiPianooo']=STIP.get('MaFaiPianooo','')+'<br>'+f'🟣 <a href="/vs/map.html#m-library"><b>화려한 도서관</b></a> <b>반전 모드</b> · 피아노는 시작에서 {_inv(_clock(_pi["xm"],_pi["ym"]))} (일반 지도와 180도 반대)'+(f'<a class="ucrop" href="/vs/map.html#m-library"><img src="{_CROP["MaFaiPianooo"]["img"]}" alt="반전 도서관 피아노 위치" loading="lazy"></a>' if 'MaFaiPianooo' in _CROP else '')
 _SPG=set()   # 공략 페이지 있는 비밀 (아래에서 채움)
@@ -1302,9 +1319,11 @@ def _sline(r):   # 12/6 럭키: 목록은 한 줄 설명
     return ' · '.join(r['rw'])+' 해금'
 def srow(r):   # 12/6 럭키: 수수께끼 = 한 줄 → 공략 페이지 · 주문은 /vs/secret/spells.html
     if r['kind']=='riddle':
-        rw=' · '.join(r['rw'])
-        return f'''<details class="ul slink" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통">
-<summary><input type="checkbox" aria-label="비밀 체크"><a class="tt" href="/vs/secret/{r['id'].lower()}.html">{esc(r['d'])}{oyeok('sec',r['id'],txt=r['d'])}{('<small class="srw">🎁 '+esc(rw)+'</small>') if rw else ''}</a><span class="k">📖 공략 →</span></summary></details>'''
+        rw=' · '.join(link_names(x) for x in r['rw']);i=r['id']
+        gal=''.join(f'<figure class="sshot"><img src="/assets/vs/s/{f}" alt="{esc(c)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f,c in SHOT.get(i,[]))
+        return f'''<details class="ul" data-id="s-{esc(i)}" data-type="수수께끼" data-scope="공통">
+<summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',i,txt=r['d'])}</span><span class="k">🧩 수수께끼</span></summary>
+<div class="bdy">{('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else ''}{hintp(i)}{('<p class="guide">'+STIP[i].replace(_YS,'')+'</p>') if i in STIP else ''}<div class="advpre clpre" data-c="s-{esc(i)}" hidden></div>{('<div class="sgal">'+gal+'</div>') if gal else ''}<p class="sback"><a href="/vs/secret/{i.lower()}.html">📖 이 비밀만 따로 보기</a></p></div></details>'''   # 1/2 제이: 본편 비밀도 DLC처럼 상자로 펼침 (페이지는 검색용)
     t={'spell':'주문','mod':'모드'}[r['kind']]
     rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
     ds=r['d'].replace(' (게임 데이터엔 설명 없음 · 위키 참고)','') if r['d'] else ''
@@ -1342,7 +1361,7 @@ desc: 뱀파이어 서바이벌 비밀 공략 · {_r['d']} · 보상 {' · '.joi
 <div class="spage" id="ulist" data-group="secret">
 <h1>🧩 {esc(_r['d'])}</h1>{oyeok('sec',_sid,txt=_r['d'])}
 <details class="ul" data-id="s-{esc(_sid)}" open><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">☑ 풀었으면 체크</span><span class="k">🧩 수수께끼</span></summary>
-<div class="bdy">{('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''}{('<p class="guide">'+STIP[_sid]+'</p>') if _sid in STIP else '<p class="guide">공략 준비 중 ❓</p>'}</div></details>
+<div class="bdy">{('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''}{hintp(_sid)}{('<p class="guide">'+STIP[_sid]+'</p>') if _sid in STIP else '<p class="guide">공략 준비 중 ❓</p>'}</div></details>
 {('<h2>📷 럭키 플레이 캡처</h2><div class="sgal">'+_gal+'</div>') if _gal else ''}
 <p class="sback"><a href="/vs/unlocks.html#s-{esc(_sid)}">← 해금 목록으로</a></p>
 </div>
@@ -1380,7 +1399,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_frozenshade':([],'은색 리볼버 + 카로마의 마나 → 주얼 건 진화 + 록 라이엇 + 돌가면 → 젬마 토르포 진화 (둘 다 들기) → 🌀5 포탈 (거대 뱀 게이트) → 동쪽으로 이동 → 해골 마크(#29 요아힘) 위쪽 입구에서 아래로 입장 → 그 방에서 프로즌 셰이드 처치',0,[],[]),   # 12/15 제이
  'tp_succubus':([],'악몽(헥스 진화) → 서큐버스 보스 처치',0,[],['TP_EVIL1', 'CURSE']),
  'tp_keremet':(['TP_CHARLOTTE_AND_JONATHAN','TP_JONATHAN_AND_CHARLOTTE'],'조나단 · 샬롯 둘이 함께 가마솥을 비움 → 케레멧 보스 처치 · 두 캐릭터가 없으면 스텔라 & 로레타 해금하면 같이 풀림',0,[],[]),   # 12/15 제이 · gamejay
- 'tp_sniper':([],'원반 진화 → 발터 보스 근처 스나이퍼 대량 처치',0,[],['TP_DISCUS1']),
+ 'tp_sniper':([],'아마라릭 스나이퍼가 많이 나오는 곳 = 탑 구역 6 · 8 · 12 · 13 · 15 · 17 · 22분 · 어떤 무기로 몇 마리인지는 아직 모름',1,[],[]),
  'tp_blackmore':(['TP_BARLOWE'],'🌀3 포탈 → 로드맵 따라 이동 → 🚪 무늬 벽 통과 → 블랙모어 처치',0,[],[]),
  'tp_malphas':(['TP_QUINCY'],'25분에 나오는 말파스 처치',0,[],[]),
  'tp_death':(['TP_RICHTER'],'시계탑(합체)을 들고 데스 결투 진입',0,[],[]),
@@ -1409,7 +1428,7 @@ _CVSEC={   # 12/12 제이: 성 비밀 공략 (claude/cv_secrets.md) · ch=그 �
  'tp_chaos':([],'나머지 비밀 전부 해금',0,[],[]),
 }
 _CVSR=json.loads((D/'cv/secret_raw.json').read_text(encoding='utf-8'))   # 비밀 보상 키 (12/13 · 보상을 다 가지면 추천 X)
-_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':('img',5),'tp_frozenshade':('img',6),'tp_sniper':28,'tp_brauner':('z',7,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1),'abouttimeyoushowedup':11,'platonicpartners':5}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
+_CVLOC={'tp_stella':21,'tp_soleil':31,'tp_dmitri':20,'tp_joachim':29,'tp_walter':28,'tp_carmilla':22,'tp_olrox':27,'tp_succubus':26,'tp_keremet':17,'tp_blackmore':10,'tp_galamoth':24,'tp_death':14,'tp_axearmor':('img',5),'tp_frozenshade':('img',6),'tp_brauner':('z',7,'TP_BRAUNERSPAINTING'),'tp_ferryman':('img',1),'abouttimeyoushowedup':11,'platonicpartners':5}   # 12/13 제이: 보스 잡는 비밀 = 보스 위치 · 브라우너 = 2구역 피 묻은 그림
 _CVGIMG={g['to']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'to' in g}
 _CVGIMG.update({int(k):v for k,v in json.loads((D/'cv/gauto.json').read_text(encoding='utf-8')).items()})   # 12/15 제이: 보스 비밀 전부 확대 지도 (가장 가까운 포탈에서)
 _CVGSEC={g['sec']:g['out'] for g in json.loads((D/'cv/doors.json').read_text(encoding='utf-8'))['guides'] if 'sec' in g}   # 12/14 자리로 가는 공략 그림 (페리맨)
@@ -1528,7 +1547,7 @@ _blk=f'''<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 �
 _up=R/'_src/vs/unlocks.html';_ut=_up.read_text(encoding='utf-8').replace('<!--SECROWS-->',_blk).replace('<!--SECN-->',str(len(_rd)))
 for _r in _DRL('cv'):   # 12/14 제이: 해금 목록 성 비밀도 보상 체크 목록 + 공략 한 줄
     _rw=' · '.join(link_names(x) for x in _r['rw'] if x!='게임 효과(모드)')
-    _ut=_ut.replace(f"<!--CVB:{_r['id']}-->",(_swl(_r['id']) or (('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''))+_cvsg(_r))
+    _ut=_ut.replace(f"<!--CVB:{_r['id']}-->",(_swl(_r['id']) or (('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''))+hintp(_r['id'])+_cvsg(_r))
 for _r in _DRL('ed'):_ut=_ut.replace(f"<!--EDB:{_r['id']}-->",_edsg(_r))   # 12/21 디오라마 비밀 공략 한 줄
 def _splp(g):n=len(_spsec.get(g) or []);return f'<p class="smore spgo"><a href="/vs/secret/spells.html#sp-{g}">🔑 주문 · 모드 {n}개 · 스포일러 페이지 →</a></p>' if n else ''
 for _g in list(_spsec)+list(DLCP)+['base','ed']:
@@ -1710,7 +1729,7 @@ def scard(s):
     u=f"https://store.steampowered.com/app/{s['id']}/"
     return f'''<a class="sg" href="{u}" target="_blank" rel="noopener"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/{s['id']}/header.jpg" alt="{esc(s['n'])}" loading="lazy" referrerpolicy="no-referrer"><span class="sgd">-{s['d']}%</span><div class="sgb"><b>{esc(s['n'])}</b><small>{esc(s['g'])}</small><p>{esc(s['desc'])}</p><p class="sgp"><s>₩{s['p0']}</s> <b>₩{s['p1']}</b></p></div></a>'''
 SALEH=f'''<section id="salebox" data-end="{SALE['end']}"><h2 class="fh">🔥 {esc(SALE['name'])} · 90% 이상 할인</h2>
-<p class="sub">유명 게임만 골랐어요 · 가격은 <b>한국 스팀 상점</b> 기준 · 세일 끝 <b>2027년 1월 5일 새벽 3시</b> (한국 시간) · 사기 전에 상점에서 한 번 더 확인해 주세요</p>
+<p class="sub">유명 게임만 골랐습니다 · 가격은 <b>한국 스팀 상점</b> 기준 · 세일 끝 <b>2027년 1월 5일 새벽 3시</b> (한국 시간) · 사기 전에 상점에서 한 번 더 확인해 주세요</p>
 <div class="sgl">{"".join(scard(s) for s in SALE['games'])}</div>
 <script>(function(){{var b=document.getElementById('salebox');if(b&&Date.now()>Date.parse(b.dataset.end))b.style.display='none'}})()</script></section>''' if SALE.get('games') else ''
 (R/'_src/review').mkdir(parents=True,exist_ok=True)
@@ -1718,7 +1737,7 @@ SALEH=f'''<section id="salebox" data-end="{SALE['end']}"><h2 class="fh">🔥 {es
 desc: 이번주 에픽게임즈 무료게임 · 남은 시간 · 다음 주 무료게임 미리보기 · 스팀 세일 90% 할인 유명 게임 · 매주 금요일 갱신.
 <div class="crumb"><a href="/">홈</a> › <a href="/review/">리뷰</a> › 게임 소식</div>
 <h1>🎮 게임 소식</h1>
-<p class="sub">기간 안에 받으면 <b>계속 내 것</b> · 시간은 한국 시간 · 에픽은 매주 <b>금요일 새벽 1시</b>에 바뀌어요 · 매주 금요일 아침 갱신</p>
+<p class="sub">기간 안에 받으면 <b>계속 내 것</b> · 시간은 한국 시간 · 에픽은 매주 <b>금요일 새벽 1시</b>에 바뀝니다 · 매주 금요일 아침 갱신</p>
 <div id="freebox">
 <h2 class="fh" data-k="now">🟢 지금 무료</h2><div class="fgl" data-k="now"></div>
 <h2 class="fh" data-k="next">⏳ 곧 무료</h2><div class="fgl" data-k="next"></div>
@@ -1961,69 +1980,69 @@ HOW=f'''title: 🧭 사용법 · 체크하면 뭐가 좋나요?
 desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 하나로 추천 해금 · 캐릭터 · 진화 · 컬렉션이 내 진행에 맞춰 바뀝니다 · 모바일은 직접 체크 · PC 스팀판은 세이브 파일로 자동.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 사용법</div>
 <h1>🧭 사용법</h1>
-<p class="sub">해금을 <b>☑ 체크</b>하면 사이트 전체가 <b>내 진행 상황</b>에 맞춰 바뀌어요 · 체크는 이 기기 브라우저에만 저장돼요 (로그인 없음)</p>
+<p class="sub">해금을 <b>☑ 체크</b>하면 사이트 전체가 <b>내 진행 상황</b>에 맞춰 바뀝니다 · 체크는 이 기기 브라우저에만 저장됩니다 (로그인 없음)</p>
 
 <a class="freehome" href="/vs/videos.html"><b>📺 사용법 영상으로 보기</b><span>해금 → DLC 선택 → 추천 스위치 ON → 왼쪽 아래 🧭 추천 해금</span><i>›</i></a>
 
-<h2>✨ 체크하면 이렇게 돼요</h2>
+<h2>✨ 체크하면 이렇게 됩니다</h2>
 <div class="howgrid">
-<section class="howc"><h3>🧭 다음 판에 뭘 할지 골라 줘요</h3>
+<section class="howc"><h3>🧭 다음 판에 뭘 할지 골라 줍니다</h3>
 <div class="hdemo"><div class="hrc"><b>보니 블레어 · 기본 · 🌍 일반</b><span>🗡️ 시작 스킬 펀치</span><ul><li>💎7 펀치 레벨을 6에 맞추세요 <em class="st">🗡️ 시작 스킬</em></li><li>💎8 펀치를 완전히 진화시키세요 <em class="st">🗡️ 시작 스킬</em></li><li>💎33 <span class="binv">🔄 인버스</span> 아발론에서 아이언 메이든 처치</li></ul></div></div>
-<p>체크한 걸 보고 <b>한 판에 같이 노릴 수 있는 해금</b>을 캐릭터 + 스킨으로 묶어 줘요. 왼쪽 아래 <b>🧭</b> 버튼.</p></section>
-<section class="howc"><h3>🔓 게임처럼 다음 해금이 열려요</h3>
+<p>체크한 걸 보고 <b>한 판에 같이 노릴 수 있는 해금</b>을 캐릭터 + 스킨으로 묶어 줍니다. 왼쪽 아래 <b>🧭</b> 버튼.</p></section>
+<section class="howc"><h3>🔓 게임처럼 다음 해금이 열립니다</h3>
 <div class="hdemo two"><div><small>체크 전</small><ul class="hul"><li>☐ 💎2 첫 번째 관을 찾아서 여세요</li><li class="hlk">🔒 아직 숨은 해금 12개</li></ul></div><div><small>체크 후</small><ul class="hul"><li class="hok">☑ 💎2 첫 번째 관을 찾아서 여세요</li><li>☐ 💎3 플뢰레 레벨을 6에 맞추세요</li><li>☐ 💎5 스플래셔 레벨을 6에…</li></ul></div></div>
 <p>먼저 필요한 해금을 체크해야 다음 줄이 보여요. 스포일러 걱정 없이 게임 화면이랑 똑같이.</p></section>
-<section class="howc"><h3>🧛 캐릭터 · ✨ 진화 · 📦 컬렉션이 회색으로 나뉘어요</h3>
+<section class="howc"><h3>🧛 캐릭터 · ✨ 진화 · 📦 컬렉션이 회색으로 나뉩니다</h3>
 <div class="hdemo two"><div><small>체크 전 (아직 미해금)</small><div class="htiles">{_dt(_ec[0])}{_dt(_ec[1],' locked')}{_dt(_ec[2],' locked')}</div></div><div><small>체크 후</small><div class="htiles">{_dt(_ec[0])}{_dt(_ec[1])}{_dt(_ec[2],' locked')}</div></div></div>
 <div class="hdemo"><small>✨ 진화 줄</small>{_ev('locked')}{_ev('')}</div>
-<p>해금 안 된 캐릭터 · 재료가 아직인 진화는 <b>회색 + 🔒</b>. 뭘 먼저 풀어야 하는지 한눈에 보여요. 체크를 하나도 안 했으면 전부 원래 색이에요.</p></section>
+<p>해금 안 된 캐릭터 · 재료가 아직인 진화는 <b>회색 + 🔒</b>. 뭘 먼저 풀어야 하는지 한눈에 보여요. 체크를 하나도 안 했으면 전부 원래 색입니다.</p></section>
 <section class="howc"><h3>💾 PC 스팀판은 세이브로 한 번에</h3>
 <div class="hdemo"><small>세이브를 넣으면 실제로 진화한 것까지 금테</small>{_ev('got')}{_ev('miss')}</div>
-<p>세이브 파일을 넣으면 해금 체크가 자동으로 채워지고, <b>진화한 것 · 모은 것 · 잡은 몹</b>까지 표시돼요.</p></section>
+<p>세이브 파일을 넣으면 해금 체크가 자동으로 채워지고, <b>진화한 것 · 모은 것 · 잡은 몹</b>까지 표시됩니다.</p></section>
 </div>
 
 <h2>👣 따라 하기</h2>
 <div class="howgrid">
-<section class="howc"><h3>📱 모바일 게임으로 할 때</h3><p class="note">모바일 게임은 세이브 파일을 꺼낼 수 없어서 직접 체크해요</p><ol>
+<section class="howc"><h3>📱 모바일 게임으로 할 때</h3><p class="note">모바일 게임은 세이브 파일을 꺼낼 수 없어서 직접 체크합니다</p><ol>
 <li><a href="/vs/unlocks.html">🔓 해금</a>에서 게임 해금 화면을 보면서 끝낸 걸 <b>☑ 체크</b> (DLC는 왼쪽 탭에서)</li>
 <li>왼쪽 아래 <b>🧭 추천 해금</b> → 🟢 쉬움 · 🟡 보통 · 🔥 지옥 중 고르기</li>
 <li>추천 카드의 <b>캐릭터 + 스킨</b>으로 게임 시작 · 줄을 누르면 공략 · 미니 지도</li>
 <li>판이 끝나면 해낸 걸 <b>☑</b> → 추천이 다음 판으로 바뀜</li>
 <li>가끔 <b>🔖 저장</b> → 링크를 카톡 나에게 보내 두면 체크가 날아갈 걱정 없음</li></ol></section>
 <section class="howc"><h3>🖥️ PC 스팀판으로 할 때</h3><ol>
-<li>왼쪽 아래 <b>💾</b> → 세이브 파일 고르기 (처음엔 위치 안내가 떠요) · 화면 아무 데나 끌어다 놓아도 돼요</li>
+<li>왼쪽 아래 <b>💾</b> → 세이브 파일 고르기 (처음엔 위치 안내가 뜹니다) · 화면 아무 데나 끌어다 놓아도 됩니다</li>
 <li>해금 체크 + 금테 표시가 한 번에 채워짐</li>
-<li>폰으로 공략을 보고 싶으면 <b>🔖</b> → PC 화면의 QR을 폰 기본 카메라로 찍기 <span class="note">(사이트 체크만 옮겨요 · 게임 진행이 옮겨지는 건 아니에요)</span></li>
+<li>폰으로 공략을 보고 싶으면 <b>🔖</b> → PC 화면의 QR을 폰 기본 카메라로 찍기 <span class="note">(사이트 체크만 옮겨요 · 게임 진행이 옮겨지는 건 아닙니다)</span></li>
 <li>게임을 하고 나면 💾 다시 → 최신으로</li></ol>
 </section>
 </div>
 
 <h2>🔖 체크 저장 · 불러오기</h2>
-<p class="sub">체크는 이 브라우저에만 있어서 <b>기록을 지우거나 폰을 바꾸면 사라져요</b> · 왼쪽 아래 <b>🔖</b>에서 <b>코드를 복사</b>해 두세요 · 숫자 배지(+5)가 뜨면 저장한 뒤로 체크가 늘었다는 뜻</p>
+<p class="sub">체크는 이 브라우저에만 있어서 <b>기록을 지우거나 폰을 바꾸면 사라집니다</b> · 왼쪽 아래 <b>🔖</b>에서 <b>코드를 복사</b>해 두세요 · 숫자 배지(+5)가 뜨면 저장한 뒤로 체크가 늘었다는 뜻</p>
 <div class="howgrid">
 <section class="howc"><h3>💾 저장</h3><ol>
 <li>왼쪽 아래 <b>🔖</b> 누르기</li><li><b>📋 코드 복사</b></li><li><b>메모장</b>이나 카톡 <b>나와의 채팅</b>에 붙여 두기</li></ol><p class="note">PC ↔ 폰으로 옮길 땐 아래 <b>📱 QR · 링크</b>를 펼치기</p></section>
 <section class="howc"><h3>📥 불러오기</h3><ol>
 <li>🔖 → <b>📥 불러오기</b></li><li>저장해 둔 <b>코드 붙여넣기</b> → <b>📥 불러오기</b></li><li>QR 이미지 · 링크로 저장했으면 아래 <b>📱</b> 칸을 펼치기 · <b>PC → 폰</b>은 폰 카메라로 PC 화면 QR 찍기</li></ol>
-<p class="note">불러오면 지금 체크는 불러온 걸로 바뀌어요</p></section>
+<p class="note">불러오면 지금 체크는 불러온 걸로 바뀝니다</p></section>
 </div>
 
 <h2>🔍 표시 뜻</h2>
 <table class="howt"><tr><td>🟢 🟡 🔥</td><td>추천 난이도 · 쉬움 / 보통 / 지옥 (한 판에 노리는 개수와 어려움)</td></tr>
-<tr><td>🗡️ 시작 스킬</td><td>그 캐릭터 · 스킨이 처음부터 들고 있는 스킬이라 확실해요</td></tr>
-<tr><td>🎲 상자 운</td><td>레벨업 · 상자에서 그 스킬이 나와 줘야 해요</td></tr>
-<tr><td><span class="binv">🔄 인버스</span></td><td>인버스(반전) 모드에서만 해금 · 맵이 180° 돌아가 있어요</td></tr>
+<tr><td>🗡️ 시작 스킬</td><td>그 캐릭터 · 스킨이 처음부터 들고 있는 스킬이라 확실합니다</td></tr>
+<tr><td>🎲 상자 운</td><td>레벨업 · 상자에서 그 스킬이 나와 줘야 합니다</td></tr>
+<tr><td><span class="binv">🔄 인버스</span></td><td>인버스(반전) 모드에서만 해금 · 맵이 180° 돌아가 있습니다</td></tr>
 <tr><td>🔒 회색</td><td>아직 해금 안 됨 (☑ 체크 또는 💾 세이브 기준)</td></tr>
 <tr><td>금테</td><td>💾 세이브 기준 진화함 · 모음 · 잡음</td></tr>
-<tr><td>🔖 +5</td><td>저장한 뒤로 체크가 5개 늘었어요 · 🔖 눌러 다시 저장</td></tr>
+<tr><td>🔖 +5</td><td>저장한 뒤로 체크가 5개 늘었습니다 · 🔖 눌러 다시 저장</td></tr>
 <tr><td>💎7</td><td>에메랄드 디오라마 해금 7번 (게임 순서)</td></tr></table>
 
 <h2>❔ 자주 묻는 것</h2>
-<details class="faq"><summary>체크가 사라졌어요</summary><p>체크는 이 기기 브라우저에만 저장돼요. 브라우저 기록 · 사이트 데이터를 지우거나 다른 브라우저로 열면 비어 보여요. 🔖로 복사해 둔 코드(또는 링크·QR)가 있으면 그걸로 되살릴 수 있어요.</p></details>
-<details class="faq"><summary>PC 체크를 폰에서도 보고 싶어요</summary><p>PC에서 🔖 → 폰 기본 카메라로 PC 화면의 QR을 찍으면 돼요. 링크를 카톡으로 보내서 폰에서 눌러도 돼요.</p></details>
-<details class="faq"><summary>처음부터 다시 하고 싶어요 (초기화)</summary><p>왼쪽 아래 <b>🔖</b> → <b>📥 불러오기</b> 탭 맨 아래 <b>🗑️ 내 체크 초기화</b>를 두 번 누르면 돼요. 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있어요. 잠깐 처음 상태만 보고 싶으면 브라우저 <b>시크릿 탭</b>으로 열어도 돼요.</p></details>
-<details class="faq"><summary>모바일 게임 세이브는 못 넣나요?</summary><p>모바일 게임은 세이브 파일을 밖으로 꺼낼 수 없어서 ☑ 직접 체크해요. 체크만 해도 추천 · 🔒 표시는 똑같이 돼요.</p></details>
-<details class="faq"><summary>DLC를 안 샀어요</summary><p>왼쪽 탭에서 본편 · 산 DLC만 보면 돼요. 추천은 체크한 것 기준이라 안 산 DLC는 신경 안 써도 돼요.</p></details>
+<details class="faq"><summary>체크가 사라졌어요</summary><p>체크는 이 기기 브라우저에만 저장됩니다. 브라우저 기록 · 사이트 데이터를 지우거나 다른 브라우저로 열면 비어 보여요. 🔖로 복사해 둔 코드(또는 링크·QR)가 있으면 그걸로 되살릴 수 있습니다.</p></details>
+<details class="faq"><summary>PC 체크를 폰에서도 보고 싶어요</summary><p>PC에서 🔖 → 폰 기본 카메라로 PC 화면의 QR을 찍으면 돼요. 링크를 카톡으로 보내서 폰에서 눌러도 됩니다.</p></details>
+<details class="faq"><summary>처음부터 다시 하고 싶어요 (초기화)</summary><p>왼쪽 아래 <b>🔖</b> → <b>📥 불러오기</b> 탭 맨 아래 <b>🗑️ 내 체크 초기화</b>를 두 번 누르면 돼요. 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있습니다. 잠깐 처음 상태만 보고 싶으면 브라우저 <b>시크릿 탭</b>으로 열어도 됩니다.</p></details>
+<details class="faq"><summary>모바일 게임 세이브는 못 넣나요?</summary><p>모바일 게임은 세이브 파일을 밖으로 꺼낼 수 없어서 ☑ 직접 체크합니다. 체크만 해도 추천 · 🔒 표시는 똑같이 됩니다.</p></details>
+<details class="faq"><summary>DLC를 안 샀어요</summary><p>왼쪽 탭에서 본편 · 산 DLC만 보면 돼요. 추천은 체크한 것 기준이라 안 산 DLC는 신경 안 써도 됩니다.</p></details>
 <div class="ad" data-slot="end"></div>
 '''
 (R/'_src/vs/howto.html').write_text(HOW,encoding='utf-8')
@@ -2422,6 +2441,7 @@ def _clpre():
         if u['id']=='FindRandomazzoT06':c=[z for z in c if 'b-FindRandomazzo' not in z.get('r',[])]
         hy={'Unlock3Hypers':1,'Unlock2Hypers':2,'Unlock3Hypers_Correct':3,'Unlock4Hypers':4,'Unlock5Hypers':5}.get(u['id'])
         if hy:c=[{'n':f'하이퍼 {hy}개','i':'','h':hy,'r':['b-DefeatBossMadForest','b-DefeatBossLibrary','b-DefeatBossPlant','b-DefeatBossTower','b-DefeatBossChapel']}]
+        if u['id']=='ObtainAllRelics':c=[{'n':'일반 유물 10개','i':items.get('RELIC_GRIMOIRE',{}).get('i',''),'h':10,'r':['b-'+x['id'] for x in BU if x['gi'] in range(43,53)]}]   # 1/2: 에우다이모니아 = 일반 유물 전부
         n_,i_=rwd(u)
         if root:n_,i_=items[root]['n'],items[root].get('i') or i_
         l_={'EvolveJavelin':'산타 재블린 진화'}.get(u['id']) or lab(lab(u['text_fix']))
@@ -2441,7 +2461,7 @@ def _clpre_dlc(it):   # 1/2 제이 ㄱㄱ: DLC 전부 · 본편과 같은 나무
         if m['k']=='FOSCARI2':continue   # 봉인 푼 뒤에만 가는 맵
         for o in m['o']:FL.setdefault(m['g'],set()).add(o['t'])
     FL['ed']={q['id'] for q in MP['pins'] if q.get('kind')=='item'}
-    EV2={'DW_TP_CONFODERE2':['DW_TP_CONFODERE1']}
+    EV2={'DW_TP_CONFODERE2':['DW_TP_CONFODERE1'],'HEAVENSWORD':['CROSS','LUCK']}
     def K(w):return 'DW_'+w if 'DW_'+w in items else w
     def raw(w):return w[3:] if w.startswith('DW_') else w
     def nm(k):return items.get(k,{}).get('n',k).rstrip('.')
@@ -2450,7 +2470,8 @@ def _clpre_dlc(it):   # 1/2 제이 ㄱㄱ: DLC 전부 · 본편과 같은 나무
         w=raw(k);x=items.get(k) or items.get(K(w)) or {};b={'n':x.get('n',w).rstrip('.'),'i':x.get('i') or ''}
         if k in EV2:return {**b,'t':'진화','k':[z for z in (mat(y,me,g) for y in EV2[k]) if z]}   # 두 번 진화 (콘포데레)
         dr=BRC['drop'].get(g,{});f=dr.get('f',{})
-        if k in FL.get(g,()) or w in f and not f[w]:return {**b,'f':1,'t':'맵에서 줍기'}
+        # 이 넷은 해금해야 바닥에 놓임 (플레이 확인)
+        if w not in('PRAYERS','BMN_DODECAHEDRON','BOCCE','PEARLMAGATAMA') and (k in FL.get(g,()) or w in f and not f[w]):return {**b,'f':1,'t':'맵에서 줍기'}
         if w in dr.get('bn',{}) and not dr['bn'][w]:return {**b,'f':1,'t':dr['bb'][w].split(' ',1)[1].split(' (')[0]+' 드랍'}
         r=[z for z in LK.get(w,[]) if z!=me];q=[]
         if str(x.get('t','')).startswith('스킬') or k.startswith('DW_'):
@@ -2478,7 +2499,7 @@ def _clpre_dlc(it):   # 1/2 제이 ㄱㄱ: DLC 전부 · 본편과 같은 나무
         def add(o):
             o=[z for z in dict.fromkeys(o) if z!=k]
             if o and not any(z.get('r')==o and 'n' not in z for z in c):c.append({'r':o})
-        for z in ([] if k in('ms-MOON24_FindPearlMagatama','fs-FOSC21_DefeatBossAbyss') else r.get('ch') or []):   # 펄 마가타마 = 문스펠산 바닥에도 있음 · 심연의 제네비 = 잡는 보스 (고르는 캐릭터 아님)
+        for z in ([] if k=='fs-FOSC21_DefeatBossAbyss' else r.get('ch') or []):   # 펄 마가타마 = 문스펠산 바닥에도 있음 · 심연의 제네비 = 잡는 보스 (고르는 캐릭터 아님)
             if z in CH and CH[z]['need']:add(CH[z]['need'])
         if r.get('chx'):add([y for z in r['chx'] for y in CH[z]['need']])
         for z in r.get('nd') or []:
@@ -2506,6 +2527,10 @@ def _clpre_dlc(it):   # 1/2 제이 ㄱㄱ: DLC 전부 · 본편과 같은 나무
             for w in ([r['w']] if isinstance(r.get('w'),str) else r.get('w') or []):
                 z=mat(K(w),k,g)
                 if z:c.append(z)
+        for w in list(r.get('it') or [])+(['PEARLMAGATAMA'] if k=='ms-MOON25_EvolveFestiveWinds' else []):   # 들고 있어야 하는 것 (벨벳 십이면체는 해금 전에도 얻어져서 뺌 · 세이브)
+            if w=='PEARLMAGATAMA' and k not in LK.get(w,[]):
+                z=mat(K(w),k,g)
+                if z:c.append(z)
         if k=='cv-TP_Selector_FamiliarForge':c=[{'n':'사역마 대장간','i':i_,'s':[['헥터',CH['TP_HECTOR']['need'],'헥터로 레벨 10'],['',[_RK['BD']],'2구역에서 줍기']]}]
         if r.get('ln') and NO.get(k)==103:c+=[{'r':LK[w]} for w in r['ln'] if w in LK]
         if g=='cv':
@@ -2515,11 +2540,49 @@ def _clpre_dlc(it):   # 1/2 제이 ㄱㄱ: DLC 전부 · 본편과 같은 나무
             if z:gt=_z7need(z['z'],1 if NO[k]==49 else 0)
             m=re.match(r'(종마|전갈|카프라) (?:게이트|문)를? ?을? ?연 후',tx)
             if NO[k] in(2,7,15):gt=[{2:'T1',7:'T2',15:'T3'}[NO[k]]]
+            if NO[k]==30:add(['cv-TP_Dracula_FindCoffin3']);gt=['T6']
             for x in ([z_ for z_ in gt if z_ in('BD','PS')]+[z_ for z_ in gt if z_ not in('BD','PS')][-1:]):add([_RK[x]])
         for x in need:
             if not any(any(y in z.get('r',[]) for y in x) for z in c):add(x)
         l_=re.sub(r'\s+',' ',lab2(tx))
         it[k]={'l':l_,'n':n_ or l_,'i':i_,'c':c};new.append(k)
+    # 🤫 비밀 84개 (1/2 제이 ㄱㄱ)
+    C2S={v['characterToUnlock']:'s-'+k for k,v in _CVSR.items() if isinstance(v.get('characterToUnlock'),str)}
+    SHOPW={w for v in _CVSR.values() for w in (v.get('weaponListToUnlock') or [])}
+    BX={x['id']:x for x in BRC['secs']};DS={i:x for v in BRC['dsecs'].values() for x in v for i in x.get('ids',[x['id']])}
+    XT={'Master16':{},'KillThaReapa':{'need':[['b-FindYellowSign']],'w':['LANCET']},'SpamSpamSpam':{'need':[['s-UppercutReaper']]},
+        'UnderTheCoffin':{'need':[[f'b-FindCoffinStage{n}' for n in range(1,6)]]},'WestwoodsPreorder':{'need':[['b-Survive20MinutesInWestwoods'],['b-FindMasquerade']]},
+        'FeedTheCrows':{'st':['COOP'],'w':['SILF2']},'TrioChallenge':{'st':['EX_SCUTUM']},'KillBatDragonScutum':{'need':[['s-TrioChallenge'],['b-BuyGreenEyesVizard']]},
+        'PureHeart':{'w':['SILF','SILF2']},'MaFaiPianooo':{'w':['SILF','SILF2']}}
+    for g,rs in (('base',_rd),('cv',_DRL('cv')),('ed',_DRL('ed'))):
+        for r in rs:
+            k='s-'+r['id'];x=dict(BX.get(k) or DS.get(k) or {});y=XT.get(r['id'],{}) if g=='base' else {};c=[]
+            need=list(x.get('need',[]))+y.get('need',[])
+            if r['id'] in _CVDUP and not x:x=dict(DS.get('s-'+_CVDUP[r['id']],{}));need=list(x.get('need',[]))
+            for z in x.get('st',[])+y.get('st',[]):
+                if z in ST and ST[z]['need']:need.append(ST[z]['need'])
+            o=[]
+            for z in x.get('ch',[]):
+                o+=CH[z]['need'] if z in CH else [C2S[z]] if z in C2S else []
+            if o:need.append(o)
+            if g=='cv' and isinstance(_CVLOC.get(r['id']),int):
+                b=_CVLOC[r['id']];gt=[a for a in _z7need(_CVZB.get(b,1),_CB7[b]['ph']) if a not in('BD','PS')][-1:]
+                need+=[[_RK[a]] for a in gt]
+            for w in x.get('w',[])+y.get('w',[]):
+                z={'n':nm(K(w)),'i':items.get(K(w),{}).get('i') or '','f':1,'t':'사서에게 사기'} if w in SHOPW and w not in LK else mat(K(w),k,'ed' if g=='ed' else g)
+                if z:c.append(z)
+            for z in need:
+                z=[a for a in dict.fromkeys(z) if a!=k]
+                if z and not any(a.get('r')==z and 'n' not in a for a in c):c.append({'r':z})
+            n_,i_='',''
+            for w in r.get('rw') or []:
+                cat,_,q=w.partition(' ')
+                if cat=='캐릭터':
+                    cu=_CVSR.get(r['id'],{}).get('characterToUnlock');kk='DC_'+cu if isinstance(cu,str) and 'DC_'+cu in items else next((a for a in items if a.startswith('CH_') and items[a].get('n') and (items[a]['n']==q or q in items[a]['n'])),None)
+                    n_,i_=(items[kk]['n'] if kk else q),(items.get(kk,{}).get('i') or '')
+                else:n_,i_=q,items.get(_DLCN.get((g,q)) or name2id.get(q),{}).get('i') or ''
+                break
+            l_=r['d'].rstrip('.');it[k]={'l':'🤫 비밀 · '+(l_ if len(l_)<34 else l_[:32]+'…'),'n':n_ or l_,'i':i_,'c':c};new.append(k)
     # 다른 재료를 따라가면 어차피 거치는 것은 뺌 (디스크 구매 등)
     memo={}
     def imp(k,sn=()):

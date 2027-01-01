@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=c44177a2">
+<link rel="stylesheet" href="/assets/site.css?v=c60fd328">
 </head><body>
 <header class="bar">
  <a class="brand" href="/"><img src="/assets/logo.svg" alt="">LucKey's Lab</a>
@@ -61,7 +61,7 @@
 <div class="crumb"><a href="/">홈</a> › 뱀파이어 서바이벌</div>
 <h1>🧛 뱀파이어 서바이벌</h1>
 <p class="sub">해금 조건 · 맵 · 컬렉션 · 캐릭터를 게임 데이터로 정리합니다.</p>
-<a class="freehome" href="/vs/howto.html"><b>🧭 처음이면 사용법부터</b><span>☑ 체크 하나로 추천 해금 · 🔒 표시가 내 진행에 맞춰져요</span><i>›</i></a>
+<a class="freehome" href="/vs/howto.html"><b>🧭 처음이면 사용법부터</b><span>☑ 체크 하나로 추천 해금 · 🔒 표시가 내 진행에 맞춰집니다</span><i>›</i></a>
 <h2>콘텐츠</h2>
 <p class="sub">들어가면 왼쪽에서 본편 · DLC를 골라요 · 고른 탭은 다른 콘텐츠로 가도 그대로</p>
 <div class="tiles">
@@ -81,5 +81,5 @@ var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=lo
 fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})
 /* 12/28 제이: 우리 카운터(Cloudflare luckeys-counter · tools/cf_counter.js) · 오늘 = 한국 새벽 5시 초기화 · 전체 = 고트카운터 마지막 값 1241 + 우리 카운터 누적 방문자 · 관리자(?me=1)는 안 셈 */})()</script></footer>
-<script src="/assets/site.js?v=c44177a2" defer></script>
+<script src="/assets/site.js?v=c60fd328" defer></script>
 </body></html>

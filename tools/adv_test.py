@@ -36,7 +36,7 @@ HIDE1={'ADV_LMS_001'}   # 12/29 제이: 문스펠 에피1 = 오로치마리오 1
 PUB=['ADV_SHEMOON_001','ADV_POES_001','ADV_IMEL_001','ADV_BMN_001','ADV_LMS_001','ADV_TIDES_001','ADV_FBLOOD_001','ADV_EMER_001','ADV_OTC_001'];PUBT=[];MAPOK=set(PUB)   # 1/1 제이: 지도 검증 끝난 세계 = 🟡 안 붙임 · 12/29 공개 (지도 검증 끝)
 STARTW={'PEARLMAGATAMA':'GEKKOJIN'}   # 12/30 제이: 문스펠 #8 펄 마가타마 = 게코진 시작 템 → 게코진 해금 뒤에 원정일지
 EARLY={'FS001_ACH012':'📖 에피1 '+'세계를 먹는 자에서 30분까지 버티면 해금 (옆의 쥬느비에브 동료 · 럭키 확인)'}   # 12/30 제이: 캐릭터 해금 전에 동료로 풀리는 것 → 처음부터 일지
-OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨','CHAL_ACH016':'🔫 피에라 데 투펠로 + 에잇 더 스패로우 → 피에라지 만들기 · 두 총 다 처음부터 레벨업에 나옴','CHAL_ACH010':'⬆️ 에피6 · 시험관의 고난에서 레벨 80'}   # 12/30 제이: 말장난 비밀 해금 풀이
+OVR={'IMEL_ACH006':'💀 30분이 되면 종식자 등장 → 처치','SHEMOON_ACH005':'🍗 부활, 귀환에서 몰려나오는 닭 떼를 계속 처치','OTC_001_ACH078':'✨ 합체: 하얀 비둘기 + 검은 비둘기 → 둘 다 최고 레벨로 보물상자','OTC_001_ACH080':'✨ 진화: 월계수 + 좌 메탈리오 + 우 메탈리오 → 전부 최고 레벨로 보물상자','FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨','CHAL_ACH016':'🔫 피에라 데 투펠로 + 에잇 더 스패로우 → 피에라지 만들기 · 두 총 다 처음부터 레벨업에 나옴','CHAL_ACH010':'⬆️ 에피6 · 시험관의 고난에서 레벨 80'}   # 12/30 제이: 말장난 비밀 해금 풀이
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
 NOTE={'ADV_OTC_001_006_Sunken':['🟡 이 지도는 게임 데이터로 그렸고 게임 화면과 비교하는 중입니다'],'ADV_OTC_001_007_Ecclesia':['💬 바닥에 진화 재료(스킬 · 패시브)가 모여 있는 맵입니다 · 생존이 남은 캐릭터로 오면 진화까지 한 판에 하기 좋습니다','🟡 지도는 게임 화면과 비교하는 중입니다 (바닥 장비가 더 있음)'],'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵입니다. 반지 4개 위치는 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멉니다) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노입니다. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩입니다.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
@@ -164,6 +164,10 @@ def wkey(w):
     return ''
 def wico(w):
     k=wkey(w);it=IT.get(k,{});return it.get('i'),it.get('n',w),k,it.get('t','')
+# 1/2 제이 플레이 스샷: 마지막 이벤트 순서
+GAL31=[('왕좌의 방 25분 · 리히터로 뱀파이어 킬러 휘두르기 → 시계탑 계단으로 이동 · 왼쪽 위로 올라가기'),('해골 벽 방의 관 열기'),('드라큘라 합류'),('데스 등장'),('성 지붕에서 거대한 데스와 결투 · 레벨 1 · 무기는 채찍만'),('큰 낫 피하기 · 보석 모아 레벨 올리기'),('버티면 동료들이 하나씩 합류'),('전원 집합 → 총공격'),('데스 격파')]
+GALX={'OTC_001_ACH031':'<div class="gshot"><p class="gst">📖 마지막 이벤트 · 데스 결투</p>'+''.join(f'<figure><img loading="lazy" src="/assets/vs/adv/otc31/{i}.jpg" alt="{c}"><figcaption>{i}. {c}</figcaption></figure>' for i,c in enumerate(GAL31,1))+'</div>'}
+OVR['OTC_001_ACH031']='⏱️ 왕좌의 방 25분 → 리히터로 뱀파이어 킬러 휘두르기 → 관 열기 → 데스 결투'
 def chip(k,ic,n):return (f'<span class="pop" data-pop="{k}">' if k else '<span>')+(f'<img class="ic" src="{ic}" alt="">' if ic else '')+esc(n)+'</span>'
 def cchip(c):return chip(ckey(c),cimg(c),cname(c))
 def snum(st):
@@ -614,7 +618,7 @@ def page(key,slug,color,tyo):
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{'' if t in EARLY else u.get("requiredCharacter","")}" data-min="{'' if t in EARLY else u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-need="{" ".join(NEED[i][0])}"'+(' data-main="1"' if i in MAIN else '')+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
-                f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<div class="advpre" data-p="{key}:{i}" hidden></div>')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
+                f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<div class="advpre" data-p="{key}:{i}" hidden></div>')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+GALX.get(t,'')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-pk="{pk}"><input type="checkbox" data-k="{key}:{t}"> '
                 f'<span class="rt"{(" data-pop=" + chr(34) + pk + chr(34)) if pk else ""}><b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</span><span class="arw">🎁 {" · ".join(rw)}'

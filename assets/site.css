@@ -1114,3 +1114,7 @@ html.advlock,html.advlock body{overflow:hidden}
 .tn.root img{filter:none;opacity:1}.tw.up{max-height:min(74vh,680px)}
 @media (max-width:480px){.tw.side .tk,.tw.side .tk.one{margin-left:5px;padding-left:7px}.tn{padding:6px 7px;gap:7px}.tn img,.tn .tq{width:28px;height:28px}.tn b,.tn small{overflow-wrap:anywhere}.tw.side .tk .tk .tk .tk .tk .tk .tk{margin-left:2px;padding-left:4px}}
 .tw{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sub) 55%,transparent) transparent}
+
+.shint{margin:6px 0;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,#9B6BFF 12%,transparent);border-left:3px solid #9B6BFF}.shint b{margin-right:4px}.bdy .sgal{margin-top:10px}
+@media (prefers-color-scheme:light){.oyk,.tt .tfix{color:#8a5200}.oyk b,.tt .tfix .pop{color:#6b3d00}.gshot{background:rgba(0,0,0,.05)}.gshot .gst{color:#8a5200}}
+.aul .gshot img{max-width:520px}

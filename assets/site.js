@@ -320,23 +320,23 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   var hhmm=function(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
   var stool=document.getElementById('savetool');
   if(stool){var msg=stool.querySelector('.msg');
-    var show=function(r){msg.innerHTML='✅ '+(r.name?'「'+esc(r.name)+'」 ':'')+'세이브를 읽어 체크했어요'+(r.mod?' · 게임 저장 '+hhmm(r.mod):'')+'<br>🔓 <a href="/vs/unlocks.html">본편 해금 '+r.nb+' / '+r.tb+'</a> · 💎 <a href="/vs/unlocks.html#sec-ed">디오라마 해금 '+r.ne+' / '+r.te+'</a> · 🌙 <a href="/vs/unlocks.html#ms">다른 DLC 해금 '+r.nd+' / '+r.td+'</a>'+(r.na?' · 🧭 <a href="/vs/adv/unlocks.html">어드벤처 해금 '+r.na+'개</a>':'')+' · 🤫 <a href="/vs/unlocks.html#base">비밀 '+r.ns+' / '+r.ts+'</a><br><button type="button" class="tqr fgbtn">🔖 저장 · 폰으로 보내기</button> <small>링크·QR로 저장 · 폰 카메라로 찍으면 폰에서도 같은 체크</small>'};
-    var fail=function(){msg.textContent='⚠ 세이브 파일을 못 읽었어요. SaveData 파일이 맞는지 확인해 주세요.'};
+    var show=function(r){msg.innerHTML='✅ '+(r.name?'「'+esc(r.name)+'」 ':'')+'세이브를 읽어 체크했습니다'+(r.mod?' · 게임 저장 '+hhmm(r.mod):'')+'<br>🔓 <a href="/vs/unlocks.html">본편 해금 '+r.nb+' / '+r.tb+'</a> · 💎 <a href="/vs/unlocks.html#sec-ed">디오라마 해금 '+r.ne+' / '+r.te+'</a> · 🌙 <a href="/vs/unlocks.html#ms">다른 DLC 해금 '+r.nd+' / '+r.td+'</a>'+(r.na?' · 🧭 <a href="/vs/adv/unlocks.html">어드벤처 해금 '+r.na+'개</a>':'')+' · 🤫 <a href="/vs/unlocks.html#base">비밀 '+r.ns+' / '+r.ts+'</a><br><button type="button" class="tqr fgbtn">🔖 저장 · 폰으로 보내기</button> <small>링크·QR로 저장 · 폰 카메라로 찍으면 폰에서도 같은 체크</small>'};
+    var fail=function(){msg.textContent='⚠ 세이브 파일을 못 읽었습니다. SaveData 파일이 맞는지 확인해 주세요.'};
     var rd=function(f){if(!f)return;f.text().then(SAVE.apply).then(show).catch(fail)};
     stool.querySelector('input').addEventListener('change',function(e){rd(e.target.files[0]);e.target.value=''});   // 같은 파일을 다시 골라도 읽히게
     stool.addEventListener('dragover',function(e){e.preventDefault();stool.classList.add('over')});
     stool.addEventListener('dragleave',function(){stool.classList.remove('over')});
     stool.addEventListener('drop',function(e){e.preventDefault();stool.classList.remove('over');rd(e.dataTransfer.files[0])});
     var cb=document.getElementById('saveconn');
-    if(cb){if(!window.showOpenFilePicker){cb.disabled=true;cb.textContent='📌 연결은 크롬·엣지(PC)에서만 돼요'}
+    if(cb){if(!window.showOpenFilePicker){cb.disabled=true;cb.textContent='📌 연결은 크롬·엣지(PC)에서만 됩니다'}
       cb.addEventListener('click',function(){window.showOpenFilePicker({multiple:false}).then(function(hs){var h=hs[0];return SAVE.setH(h).then(function(){return h.getFile()})})
-        .then(function(f){return f.text().then(SAVE.apply).then(function(r){try{localStorage.setItem('ll_savemod',f.lastModified)}catch(e){}r.mod=f.lastModified;show(r);msg.innerHTML+='<br>📌 연결했어요. 이제 위쪽 띠의 🔄 버튼이나, 사이트로 돌아올 때 자동으로 최신 세이브를 읽어요.'})}).catch(function(e){if(e&&e.name!=='AbortError')fail()})});
+        .then(function(f){return f.text().then(SAVE.apply).then(function(r){try{localStorage.setItem('ll_savemod',f.lastModified)}catch(e){}r.mod=f.lastModified;show(r);msg.innerHTML+='<br>📌 연결했습니다. 이제 위쪽 띠의 🔄 버튼이나, 사이트로 돌아올 때 자동으로 최신 세이브를 읽습니다.'})}).catch(function(e){if(e&&e.name!=='AbortError')fail()})});
       SAVE.getH().then(function(h){if(h){var i=document.getElementById('saveinfo');if(i)i.textContent='📌 연결된 세이브: '+h.name}})}}
   // 사이트로 돌아올 때(탭 다시 보기) 연결된 세이브가 바뀌었으면 자동으로 다시 읽기
   // 🔄 세이브 버튼 (버튼 모음 빈 칸) · 연결된 세이브가 있을 때만 · 크롬이 다시 허락을 원하면 "!" 표시
   var sbtn=null,gap=document.querySelector('.dock .dk-gap');
   var sflash=function(t){if(!sbtn)return;sbtn.querySelector('i').textContent=t;sbtn.classList.add('msg');clearTimeout(sbtn._t);sbtn._t=setTimeout(function(){sbtn.classList.remove('msg')},3500)};
-  var loadFile=function(f){if(!f)return;sflash('⏳');f.text().then(SAVE.apply).then(function(r){sflash('✅ 세이브 로드 · 본편 '+r.nb+'/'+r.tb+' · 💎 '+r.ne+'/'+r.te+' · 다른 DLC '+r.nd+'/'+r.td+(r.na?' · 🧭 어드벤처 '+r.na:''));toast('✅ 세이브 로드 완료 · <button type="button" class="tqr">🔖 저장 · 폰으로 보내기</button>')}).catch(function(){sflash('⚠ 세이브 파일이 아니에요')})};
+  var loadFile=function(f){if(!f)return;sflash('⏳');f.text().then(SAVE.apply).then(function(r){sflash('✅ 세이브 로드 · 본편 '+r.nb+'/'+r.tb+' · 💎 '+r.ne+'/'+r.te+' · 다른 DLC '+r.nd+'/'+r.td+(r.na?' · 🧭 어드벤처 '+r.na:''));toast('✅ 세이브 로드 완료 · <button type="button" class="tqr">🔖 저장 · 폰으로 보내기</button>')}).catch(function(){sflash('⚠ 세이브 파일이 아닙니다')})};
   var isPC=matchMedia('(hover:hover) and (pointer:fine)').matches;   // 폰·태블릿엔 세이브 로드 안 보이게 (11/26 럭키)
   if(gap&&isPC&&/^\/vs\//.test(location.pathname)){
     sbtn=document.createElement('button');sbtn.type='button';sbtn.className='dk dk-save';sbtn.title='💾 세이브 파일 로드';sbtn.innerHTML='💾<i></i><input type="file" hidden>';gap.parentNode.replaceChild(sbtn,gap);
@@ -344,10 +344,10 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     // 처음 💾 누를 때만 사용 방법 안내 (💾 옆 ? 로 다시 보기)
     var PATH='C:\\Program Files (x86)\\Steam\\userdata';
     var guide=function(){var g=document.createElement('div');g.className='sguide';
-      g.innerHTML='<div class="sgc"><button type="button" class="sgx" aria-label="닫기">✕</button><h3>💾 세이브 파일 로드</h3><p>게임 세이브를 넣으면 해금 체크가 한 번에 채워져요.</p>'+
+      g.innerHTML='<div class="sgc"><button type="button" class="sgx" aria-label="닫기">✕</button><h3>💾 세이브 파일 로드</h3><p>게임 세이브를 넣으면 해금 체크가 한 번에 채워집니다.</p>'+
         '<h4>① 세이브 위치</h4><p><code>'+PATH+'</code> <button type="button" class="sgcp">📋 복사</button><br>→ 숫자 폴더 → <b>1794680</b> → <b>remote</b> → <b>SaveData</b> (슬롯 번호: SaveData, SaveData2 …)</p>'+
         '<h4>② 빠르게 가기</h4><p>파일 열기 창 아래 <b>"파일 이름"</b> 칸에 붙여넣고 <b>엔터</b>를 치면 그 폴더로 바로 가요.</p>'+
-        '<h4>③ 알아두기</h4><p>· 지금 체크는 <b>세이브 기준으로 바뀌어요</b><br>· 🧭 어드벤처 체크는 더하기만 (폰에서 깬 체크는 그대로)<br>· 다음부터는 창이 마지막 폴더를 기억해서 더 빨라요<br>· 파일은 이 브라우저 안에서만 읽어요</p>'+
+        '<h4>③ 알아두기</h4><p>· 지금 체크는 <b>세이브 기준으로 바뀝니다</b><br>· 🧭 어드벤처 체크는 더하기만 (폰에서 깬 체크는 그대로)<br>· 다음부터는 창이 마지막 폴더를 기억해서 더 빨라요<br>· 파일은 이 브라우저 안에서만 읽습니다</p>'+
         '<button type="button" class="sggo">📂 파일 고르기</button></div>';
       document.body.appendChild(g);var cl=function(){g.remove()};
       g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.sgx'))cl();
@@ -437,7 +437,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   document.addEventListener('click',function(e){if(e.target.closest('.tqr')){e.preventDefault();sendQR()}});
   // 🔖 독 버튼 (뱀서 페이지 · PC·폰 모두) · 저장 뒤로 체크가 바뀌면 작은 숫자로 "다시 저장" 알림
   var bkb=null,bkBadge=function(){if(!bkb)return;var n=nChk(),bk=null;try{bk=JSON.parse(localStorage.getItem('ll_bk')||'null')}catch(e){}
-    var d=bk?n-bk.n:(n>=10?n:0),i=bkb.querySelector('b');i.textContent=d?(d>0?'+'+d:d):'';bkb.title=d?'🔖 저장한 뒤로 체크가 바뀌었어요 · 다시 저장':'🔖 내 체크 저장 · 불러오기'};
+    var d=bk?n-bk.n:(n>=10?n:0),i=bkb.querySelector('b');i.textContent=d?(d>0?'+'+d:d):'';bkb.title=d?'🔖 저장한 뒤로 체크가 바뀌었습니다 · 다시 저장':'🔖 내 체크 저장 · 불러오기'};
   // 💰 12/21 제이: 캐릭터 구입 체크 (사야 하는 캐릭터만 · ll_buy · 세이브 BoughtCharacters 도 산 걸로)
   (function(){var K='ll_buy';function get(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
     function has(id){var g=get();if(id in g)return !!g[id];/* 12/25 제이: 손으로 누른 게 세이브보다 우선 (0 = 안 샀음) */try{var X=JSON.parse(localStorage.getItem('ll_extra')||'null');return !!(X&&((X.bc&&X.bc.indexOf(id)>=0)||(X.oc&&X.oc.indexOf(id)>=0)))}catch(e){return false}}
@@ -505,12 +505,12 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     fbB.addEventListener('click',function(){fload().then(function(j){var st=fstate(j);
       var card=function(g,k){var t=k==='cur'?'⏰ '+left(Date.parse(g.end)-st.now)+' 남음':'⏳ '+KST(g.start)+'부터';
         return '<a class="fmini" href="'+g.url+'" target="_blank" rel="noopener"><img src="'+g.img+'" alt="" referrerpolicy="no-referrer"><span><b>'+esc(g.title)+'</b><small>'+t+'</small></span><i>받기 ›</i></a>'};
-      modal('<h3>🎁 이번주 무료게임</h3>'+(st.cur.length?'<p class="fmh">🟢 지금 무료 · 받으면 계속 내 것</p>'+st.cur.map(function(g){return card(g,'cur')}).join(''):'<p>지금 무료인 게임이 없어요</p>')+
+      modal('<h3>🎁 이번주 무료게임</h3>'+(st.cur.length?'<p class="fmh">🟢 지금 무료 · 받으면 계속 내 것</p>'+st.cur.map(function(g){return card(g,'cur')}).join(''):'<p>지금 무료인 게임이 없습니다</p>')+
         (st.nx.length?'<p class="fmh">⏳ 곧 무료</p>'+st.nx.map(function(g){return card(g,'nx')}).join(''):'')+'<p><a class="fgbtn" href="/review/free.html">전체 보기 ›</a></p>');
       try{localStorage.setItem('ll_freeseen',String(Date.now()))}catch(e){}fbB.classList.remove('new')})})}
   // 받는 쪽: 주소에 #s=코드 → 바로 반영 후 주소에서 지움
   if(/[#&]s=/.test(location.hash)){var hc=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-    SYNC.take(hc).then(function(n){toast('📥 저장한 체크를 불러왔어요 · ☑ '+n+'개')}).catch(function(){toast('⚠ 코드가 잘못됐어요')})}
+    SYNC.take(hc).then(function(n){toast('📥 저장한 체크를 불러왔습니다 · ☑ '+n+'개')}).catch(function(){toast('⚠ 코드가 잘못됐습니다')})}
   // 🔖 내 체크 저장 · 불러오기 (11/26 럭키: 모바일 유저가 링크·QR 이미지로 백업 → 링크 누르기 / QR 사진 고르기 / 코드 붙여넣기로 복구)
   var nChk=function(){try{return Object.keys(JSON.parse(localStorage.getItem('ll_chk')||'{}')).length}catch(e){return 0}};
   var loadJS=function(src,name){return window[name]?Promise.resolve(window[name]):new Promise(function(ok,no){var sc=document.createElement('script');sc.src=src+'?v='+VER;sc.onload=function(){ok(window[name])};sc.onerror=no;document.head.appendChild(sc)})};
@@ -520,7 +520,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     var show=function(t){[].forEach.call(g.querySelectorAll('[data-bt]'),function(e){e.classList.toggle('on',e.dataset.bt===t)})};
     g.querySelector('.bktabs').addEventListener('click',function(e){var b=e.target.closest('[data-bt]');if(b)show(b.dataset.bt)});
     var n=nChk(),bk=null;try{bk=JSON.parse(localStorage.getItem('ll_bk')||'null')}catch(e){}
-    if(!n){ps.innerHTML='<p>아직 ☑ 체크한 게 없어요. <a href="/vs/unlocks.html">🔓 해금</a>에서 체크하고 오세요.</p>'}
+    if(!n){ps.innerHTML='<p>아직 ☑ 체크한 게 없습니다. <a href="/vs/unlocks.html">🔓 해금</a>에서 체크하고 오세요.</p>'}
     else SYNC.make().then(function(r){var url=location.origin+'/vs/unlocks.html#s='+r.code;
       var share=!isPC&&!!navigator.share;
       var qrb='<div class="qrbox"><img alt="체크 저장 QR"></div><div class="bkbtn"><button type="button" class="fgbtn bkcp">🔗 링크 복사</button><button type="button" class="fgbtn bkimg">🖼️ QR 이미지 저장</button></div><p class="note">아이폰은 QR 그림을 꾹 눌러 <b>사진에 저장</b> · 이미지는 다운로드 폴더(갤러리)에 저장</p>';
@@ -530,7 +530,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
         '<p class="note">복사한 코드를 <b>메모장</b>이나 카톡 <b>나와의 채팅</b>에 붙여 두기 → 불러올 땐 📥 불러오기 탭에 붙여넣기 · 체크를 더 하면 다시 복사</p>'+
         '<details class="bkmore"><summary>📱 PC ↔ 폰으로 옮길 때 (QR · 링크) ▾</summary>'+(share?'<button type="button" class="bkshare">📤 링크 보내기 <small>카톡 → 나와의 채팅</small></button>':'')+qrb+'<p class="note">PC 화면의 QR은 폰 기본 카메라로 찍으면 바로 들어감 · 링크는 누르기만 하면 불러와짐</p></details>';
       ps.querySelector('.bkcc').onclick=function(e){var bt=e.target;(navigator.clipboard?navigator.clipboard.writeText(r.code):Promise.reject()).then(function(){bt.textContent='✅ 복사됨';done();toast('📋 코드 복사 · 메모장이나 카톡에 붙여 두기')}).catch(function(){bt.textContent='코드를 길게 눌러 복사';var rg=document.createRange();rg.selectNodeContents(ps.querySelector('.sccode'));var sl=getSelection();sl.removeAllRanges();sl.addRange(rg)})};
-      if(share)ps.querySelector('.bkshare').onclick=function(){navigator.share({title:"LucKey's Lab 체크 저장",text:"🔖 뱀서 체크 저장 ("+KST(Date.now())+" · ☑ "+r.n+"개) · 누르면 불러와져요",url:url}).then(function(){done();toast('📤 보냈어요')}).catch(function(){})};
+      if(share)ps.querySelector('.bkshare').onclick=function(){navigator.share({title:"LucKey's Lab 체크 저장",text:"🔖 뱀서 체크 저장 ("+KST(Date.now())+" · ☑ "+r.n+"개) · 누르면 불러옵니다",url:url}).then(function(){done();toast('📤 보냈습니다')}).catch(function(){})};
       ps.querySelector('.sccode').textContent=r.code;
       var done=function(){try{localStorage.setItem('ll_bk',JSON.stringify({t:Date.now(),n:r.n}))}catch(e){}bkBadge()};
       loadJS('/assets/qrcode.min.js','qrcode').then(function(qrcode){var q=qrcode(0,'M');q.addData(url);q.make();
@@ -544,16 +544,16 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       ps.querySelector('.bkcp').onclick=function(e){var b=e.target;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){b.textContent='✅ 복사됨 · 카톡 나에게 붙여넣기';done()}).catch(function(){b.textContent='코드를 길게 눌러 복사'})}});
     var last=+(localStorage.getItem('ll_sync')||0);
     pl.innerHTML='<p>저장해 둔 코드로 불러오기 · <b>지금 체크는 불러온 걸로 바뀜</b></p><div class="bkcode"><input class="scin" placeholder="📋 코드 붙여넣기 (링크도 OK)" autocomplete="off"><button type="button" class="fgbtn scgo">📥 불러오기</button></div>'+'<details class="bkmore"><summary>📱 QR 이미지 · 링크로 저장했으면 ▾</summary><ol class="bkol"><li><b>🔗 링크</b> → 그 링크를 누르면 끝</li><li><b>🖼️ QR 이미지</b> → <label class="fgbtn bkpick">QR 사진 고르기<input type="file" accept="image/*" hidden></label><br><small>갤러리에서 저장한 QR 사진 고르기 · 카메라는 안 씀</small></li></ol></details>'+
-      '<p class="note">'+(last?'마지막으로 불러온 때: '+KST(last):'아직 불러온 적 없어요')+(bk?' · 마지막 저장: '+KST(bk.t)+' (☑ '+bk.n+'개)':'')+'</p><p class="bkmsg"></p>'+'<div class="bkrst"><button type="button" class="bkrb">🗑️ 내 체크 초기화</button><small>체크 · 세이브 표시 · 추천 범위를 처음 상태로 · 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있어요</small></div>';
-    var msg=pl.querySelector('.bkmsg'),take=function(v){SYNC.take(v).then(function(n){g.remove();toast('📥 불러왔어요 · ☑ '+n+'개');bkBadge()}).catch(function(){msg.textContent='⚠ 코드를 못 읽었어요'})};
+      '<p class="note">'+(last?'마지막으로 불러온 때: '+KST(last):'아직 불러온 적 없습니다')+(bk?' · 마지막 저장: '+KST(bk.t)+' (☑ '+bk.n+'개)':'')+'</p><p class="bkmsg"></p>'+'<div class="bkrst"><button type="button" class="bkrb">🗑️ 내 체크 초기화</button><small>체크 · 세이브 표시 · 추천 범위를 처음 상태로 · 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있습니다</small></div>';
+    var msg=pl.querySelector('.bkmsg'),take=function(v){SYNC.take(v).then(function(n){g.remove();toast('📥 불러왔습니다 · ☑ '+n+'개');bkBadge()}).catch(function(){msg.textContent='⚠ 코드를 못 읽었습니다'})};
     pl.querySelector('.scgo').onclick=function(){var v=pl.querySelector('.scin').value;if(v)take(v)};
-    var rb=pl.querySelector('.bkrb');rb.onclick=function(){if(!rb.classList.contains('arm')){rb.classList.add('arm');rb.textContent='⚠ 정말 지울까요? 한 번 더 누르면 지워져요';setTimeout(function(){if(rb.isConnected){rb.classList.remove('arm');rb.textContent='🗑️ 내 체크 초기화'}},5000);return}
+    var rb=pl.querySelector('.bkrb');rb.onclick=function(){if(!rb.classList.contains('arm')){rb.classList.add('arm');rb.textContent='⚠ 정말 지울까요? 한 번 더 누르면 지워집니다';setTimeout(function(){if(rb.isConnected){rb.classList.remove('arm');rb.textContent='🗑️ 내 체크 초기화'}},5000);return}
       ['ll_chk','ll_extra','ll_bk','ll_sync','ll_saveinfo','ll_savemod','ll_rgrp'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
-      g.remove();toast('🗑️ 초기화했어요 · 처음 상태예요');try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}setTimeout(function(){location.reload()},900)};
+      g.remove();toast('🗑️ 초기화했습니다 · 처음 상태예요');try{document.dispatchEvent(new CustomEvent('llchk',{detail:'save'}))}catch(e){}setTimeout(function(){location.reload()},900)};
     pl.querySelector('.bkpick input').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;msg.textContent='⏳ 사진 읽는 중…';
       loadJS('/assets/jsqr.min.js','jsQR').then(function(jsQR){var im=new Image();im.onload=function(){var sc=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;
         var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height),q=jsQR(d.data,c.width,c.height);URL.revokeObjectURL(im.src);
-        if(q&&/[#&]s=/.test(q.data))take(q.data);else msg.textContent='⚠ 이 사진에서 저장 QR을 못 찾았어요'};im.src=URL.createObjectURL(f)}).catch(function(){msg.textContent='⚠ 읽기 실패'})};
+        if(q&&/[#&]s=/.test(q.data))take(q.data);else msg.textContent='⚠ 이 사진에서 저장 QR을 못 찾았습니다'};im.src=URL.createObjectURL(f)}).catch(function(){msg.textContent='⚠ 읽기 실패'})};
     show(tab||(n?'save':'load'))};
   var sendQR=function(){bookmark('save')};
   // 🔄 지도 일반/인버스 토글 (인버스 = 180° 회전) · ?inv=1 로 들어오면 인버스로
@@ -576,7 +576,7 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
   if(q)q.addEventListener('input',function(){var v=q.value.trim().replace(/\s/g,'');if(!v){res.innerHTML='';return}
     load().then(function(I){var out=[];PAGES.forEach(function(p){if(p[0].replace(/\s/g,'').indexOf(v)>=0)out.push('<a href="'+p[1]+'">📄 '+esc(p[0])+'</a>')});
       Object.keys(I).forEach(function(k){var it=I[k];if(out.length<30&&it.n.replace(/\s/g,'').indexOf(v)>=0)out.push('<span class="pop" data-pop="'+k+'">'+(it.i?'<img class="ic" src="'+it.i+'" alt="">':'')+esc(it.n)+'<small>'+esc(it.t)+'</small></span>')});
-      res.innerHTML=out.join('')||'<span>찾는 게 없어요</span>'})});
+      res.innerHTML=out.join('')||'<span>찾는 게 없습니다</span>'})});
 })();
 
 // 🗺️ 본편 지도 크게 보기 (11/29)
