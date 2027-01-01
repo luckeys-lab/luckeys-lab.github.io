@@ -114,5 +114,7 @@
           var y=el('button','','✅ 괜찮음'),x=el('button','','🗑️ 삭제');y.onclick=function(){api('/adm',{act:'show',id:c.id}).then(function(){p.remove();load(0)})};x.onclick=function(){api('/adm',{act:'del',id:c.id}).then(function(){p.remove();load(0)})};p.appendChild(y);p.appendChild(x);o.appendChild(p)});
         if(!n)o.appendChild(el('p','','살펴볼 글이 없습니다'));o.appendChild(out)})}}
 
-  sync();fetch(W+'/counts').then(function(r){return r.json()}).then(function(r){if(!r.err)CNT=r;lab()}).catch(function(){});
+  // 주소 끝 #cmt = 댓글창 바로 열기 (알림 띠 · 진행 현황)
+  function hopen(){if(location.hash!=='#cmt')return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}ctop();show(true)}addEventListener('hashchange',hopen);
+  sync();hopen();fetch(W+'/counts').then(function(r){return r.json()}).then(function(r){if(!r.err)CNT=r;lab()}).catch(function(){});
 })();

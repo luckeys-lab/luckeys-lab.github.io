@@ -464,10 +464,10 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
       [].forEach.call(tiles,function(t){var id=t.dataset.ch;if(!NB[id]||t.querySelector('.buyt'))return;var b=document.createElement('button');b.type='button';b.className='buyt'+(has(id)?' on':'');b.dataset.buy=id;b.title='구입 체크 · '+NB[id]+' 골드';b.textContent='💰';
         b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(id,!has(id))});t.appendChild(b)})}).catch(function(){})})();
   // 📢 알림 띠 = 사이트에 하나만 · 제일 새 소식 (1/2 제이 · 바꿀 때 NID 도 같이 바꾸기 · ✕ 누르면 다음 소식까지 안 뜸)
-  (function(){var NID='n0102',GO='/vs/adv/',TX='<b>Adventure 세계 9개 전부 공개</b> · 이야기 · 해금 · 지도';if(!/^\/vs\//.test(location.pathname)||location.pathname===GO)return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
+  (function(){var NID='n0102b',GO=(/^\/vs\/adv\//.test(location.pathname)?'/vs/adv/':'/vs/')+'unlocks.html#cmt',TX='<b>🎍 새해 복 많이 받으세요!</b> 💬 댓글창을 열었습니다';if(!/^\/vs\//.test(location.pathname))return;try{if(localStorage.getItem('ll_notice')===NID)return}catch(e){}
     var b=document.createElement('div');b.className='ntc';b.innerHTML='<a class="ntc-h" href="'+GO+'"><span class="ntc-i">📢</span><span class="ntc-t">'+TX+'</span><span class="ntc-m">›</span></a><button type="button" class="ntc-x" aria-label="알림 닫기">✕</button>';
     document.body.appendChild(b);document.documentElement.classList.add('hasntc');var x=function(){try{localStorage.setItem('ll_notice',NID)}catch(e){}};
-    b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();document.documentElement.classList.remove('hasntc');x()});b.querySelector('a').addEventListener('click',x)})();
+    b.querySelector('.ntc-x').addEventListener('click',function(){b.remove();document.documentElement.classList.remove('hasntc');x()});b.querySelector('a').addEventListener('click',function(e){x();var f=document.querySelector('.cmfab');if(f){e.preventDefault();b.remove();document.documentElement.classList.remove('hasntc');f.click()}})})();
   // 🆕 12/17 제이: 새 업데이트 표시 (data/vs/new.json) · 페이지 위 "새것만 보기"
   (function(){if(!/^\/vs\//.test(location.pathname))return;fetch('/data/vs/new.json?v='+VER).then(function(r){return r.json()}).then(function(N){
     var K={};N.keys.forEach(function(k){K[k]=1});var n=0;

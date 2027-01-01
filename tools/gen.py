@@ -2823,7 +2823,12 @@ _PGL=[('2027-01-02',[('☰','new','위쪽 바 새로: 🔍 검색 · 🧭 추천
         ('🔎','fix','클래식 해금 501개를 게임 원본(1.17.129)과 맞춤','/vs/unlocks.html'),
         ('🧭','fix','추천 해금: 지금 할 수 있는 것만 · 여러 판 걸리는 것은 아래로 접기','/vs/unlocks.html'),
         ('🌳','new','해금마다 먼저 할 것 나무','/vs/unlocks.html'),
-        ('🧭','new','어드벤처 9개 세계 전부 공개','/vs/adv/')]),
+        ('🧭','new','어드벤처 9개 세계 전부 공개','/vs/adv/'),
+        ('💬','new','댓글창: 해금 페이지에서 세계마다 하나씩','/vs/unlocks.html#cmt'),
+        ('🏠','new','홈 · 뱀서 첫 화면 새로: Classic / Adventure로 나눔','/vs/'),
+        ('🖼️','new','해금 · 지도 · 캐릭터 · 컬렉션 · 진화 화면 통일',''),
+        ('🔑','new','비밀 주문 339개를 DLC별 탭으로','/vs/secret/spells.html'),
+        ('🔓','fix','모두 해금 버튼 하나로 · 되돌리기','/vs/unlocks.html')]),
       ('2026-12-30',[('☰','new','메뉴 정리: 공통 · 🏰 Classic · 🧭 Adv',''),
         ('🧭','new','어드벤처 해금 · 캐릭터 · 컬렉션 · 지도 페이지','/vs/adv/unlocks.html'),
         ('🌙','new','어드벤처 문스펠 공개 (7장 지도 확인)','/vs/adv/moonspell.html'),
@@ -2877,7 +2882,7 @@ _PGH=f'''title: 공략 진행 현황
 desc: LucKey's Lab 뱀파이어 서바이벌 공략 진행 현황 · 본편 · DLC별 완성도 · 검수 남은 해금 · 업데이트 기록.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 진행 현황</div>
 <h1>📊 공략 진행 현황</h1>
-<div class="pgpin">📌 <b>최신</b> · 12월 17일 · 1.17 비거스 디스커스 업데이트를 반영했습니다 · <a href="/vs/update-1-17.html">1.17 정리 보기 →</a></div>
+<div class="pgpin">🎍 <b>새해 복 많이 받으세요!</b> · 1월 2일 · 💬 댓글창을 열었습니다. 사이트 화면도 새로 정리했습니다 · <a href="/vs/unlocks.html#cmt">댓글 쓰러 가기 →</a></div>
 <section class="tsec"><h2>전체 완성도 {_PG["all"]["pct"]}%</h2>{_bar(_PG["all"]["pct"])}
 <p class="note">레벨 · 생존 · 진화처럼 방법만 알면 되는 해금은 기본 공략으로 완성 · 위치 · 특정 보스 · 캐릭터 지정 · 비밀은 직접 플레이로 검수한 뒤 완성으로 셉니다</p></section>
 <section class="tsec"><h2>구분별</h2><div class="pgl">'''+''.join(f'<details class="pgi"><summary><span class="pgn">{esc(_g[k]["name"])}</span>{_bar(_g[k]["pct"])}<small>검수 남음 {_g[k]["left"]}</small></summary><ul>'+''.join(f'<li><a href="/vs/unlocks.html#{x["k"]}">{x["w"]}</a> {_pgt(x)}</li>' for x in _g[k]['items'])+('<li>✅ 다 끝났습니다</li>' if not _g[k]['items'] else '')+'</ul></details>' for k in _ord if k in _g)+f'''</div></section>
