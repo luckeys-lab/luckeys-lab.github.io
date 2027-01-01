@@ -126,6 +126,7 @@ BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써�
 MISS=[]
 GRAPH={}
 EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시뇨라 로시 = 빨간 그림자 폭탄 이벤트 · 데이터 확인)
+GPRE={'FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
 KOK={'FB_SIMONDO'}   # 1/1 럭키 확인: 에피3에서 해금됨 → 🟡 뗌
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
@@ -425,6 +426,7 @@ def page(key,slug,color,tyo):
                 if gl:pl='<br>'.join(f'<span class="bd">{g}</span>' for g in gl)
             if t in EARLY:pl=f'<span class="bd">{EARLY[t]}</span>'
             if t in OVR:pl=f'<span class="bd">{esc(OVR[t])}</span>'
+            if t in GPRE:pl=f'<span class="bd">{GPRE[t]()}</span>'+('<br>' if pl else '')+pl   # 1/1 제이: 같은 관 = 같이 풀림 (헷갈리는 문구 풀어 줌)
             uc_=p.get('characterToUnlock','')   # 1/1 제이: 보상으로 합류하는 상인이 파는 재료 = 맵엔 못 만남 → 🏪 시장(평면 바자회)
             if uc_ and f'🛒 상인 <span class="pop" data-pop="MER_{uc_}"' in pl:
                 pl=pl.replace(f'🛒 상인 <span class="pop" data-pop="MER_{uc_}"',f'맵엔 안 나옴 → 🏪 시장(평면 바자회) 🛒 <span class="pop" data-pop="MER_{uc_}"')
