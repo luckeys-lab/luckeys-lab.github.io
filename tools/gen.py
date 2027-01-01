@@ -336,7 +336,7 @@ DTIP['fs-FOSC18_Defeat6kFairy']=['📍 요정의 호수 아래 숨겨진 입구 
 DTIP['ms-MOON16_DefeatBossRuins']=['⏱ 25분 스테이지 보스 → <img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><a href="/vs/bestiary.html#ms"><img class="ic" src="/assets/vs/ms/e/ms_orochimario.png" alt="">오로치마리오</a> 처치']   # 12/22 제이: 위키 확인 · 25분 보스 · 1판 그대로
 
 # ⏱ 12/25 제이: 25분 보스 카드 (DLC 공통) · 줄의 "⏱ 25분 스테이지 보스"를 누르면 팝업 · 소스 stageData minute 25 bosses
-DTIP['bm-BMN21_DefeatBaal']=['📍 시작에서 9시 방향 → 바알타사르']   # 12/26 제이 확인 (정확한 자리는 일시정지 지도 캡처 받으면 해골)
+DTIP['bm-BMN21_DefeatBaal']=['📍 시작에서 9시 방향 → 🌀 순간이동 타기 → 복도처럼 생긴 맨 위층 → 바알타사르']   # 12/26 제이 확인 (정확한 자리는 일시정지 지도 캡처 받으면 해골)
 DTIP['bm-BMN19_DefeatAllBosses']=['💀 한 판에 보스 4마리 다 처치','<a class="mmap" href="/vs/map.html#m-bmn_bloodmoon" title="지도"><img src="/assets/vs/map/d/bm.png" alt="붉은 달 장원 지도" loading="lazy"><span class="mp hit" style="left:66.1%;top:42.7%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>애쉬타르</b></span><span class="mp hit" style="left:59.2%;top:9.3%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>사르곤</b></span><span class="mp hit" style="left:20.5%;top:30.9%"><img class="ic" src="/assets/vs/cv/boss_skull.png" alt=""><b>신도단</b></span></a>']   # 12/26 제이: 보스마다 위치 (게임 BossSpawn)
 _B25=[('ms-MOON16_DefeatBossRuins','ms','MS_OROCHIMARIO','문스펠산',''),('fs-FOSC20_DefeatBossLake','fs','FS_BOSS_AGAEA','Foscari 호수',''),
       ('em-CHAL19_DefeatBoss25','em','CHAL_ANIMEXXL','Polus 레플리카','🔥 화력 갖추고 일찍 잡기 · 🃏 아르카나 게임 킬러로 레벨 낮게 유지하면 체력도 낮아짐 🟡'),('og-FB_29_DefeatBoss','og','BOSS_FB_TAKA','갈루가 정글',''),
