@@ -25,7 +25,7 @@ for dk,n,tt,k,bdy in rows:
       if nm in plain and nm not in stage_names:add('3 이름 칩 없음',f'{tag} | {nm}')
   if fw and not kill and re.search(r'Evolve|Union|진화|연합',p.get('description','')+txt) and '✨ 진화:' not in bdy:add('4 진화 공식 못 찾음',tag)
   if u.get('foundCoffin') and '관 위치' not in bdy:add('5 관 위치 없음 (지도 없음/관 핀 없음)',tag)
-  if kill and '나오는 시간' not in bdy:add('6 처치 대상 시간 없음 (이벤트 보스?)',f'{tag} | {kill}')
+  if kill and not re.search('나오는 시간|나오는 곳|보스 자리|만날 수 있음|💀 [^<]*=',bdy):add('6 처치 대상 시간 없음 (이벤트 보스?)',f'{tag} | {kill}')
   for w in (p or {}).get('weaponToUnlock') and [p['weaponToUnlock']] or []:
     pass
   if fw and not kill and '<img' not in tt and 'tfix' not in tt:add('9 제목 아이콘 누락 (오역? → adv_test TFIX)',f'{tag} | {fw}')   # 1/1 제이: 오역 = 원문 + 🔤 바른 이름

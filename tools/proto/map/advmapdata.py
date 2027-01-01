@@ -72,7 +72,7 @@ VROW={'ADV_IME_4_Tower'}   # 12/29 위아래만 반복 (빛과 어둠 4장 갈�
 NOYEL={'ADV_SHEMOON_003','ADV_IME_6_Magna'}   # 12/28 제이: 빙하기 3장은 금 · 은 · 메탈 반지 안 나옴 (🟡 앞 장에서 이미 주워서?)
 # 12/30 제이: 숨은 값(배수) 있는데 반복 맵으로 안 그린 13개 → 한꺼번에 · 같은 템도 다 찍음(100퍼만 남았으니) · 금은 메탈 반지는 멀리(±7~9) 있어서 뺌 · 한 방향만 배수면 그 방향 한 줄
 NEWM=['ADV_M005FROZENLAKE', 'ADV_M006TANUKIFOREST', 'ADV_FB_002_Bullet', 'ADV_FB_004_OperationGun', 'ADV_FB_005_RunAndGun', 'ADV_OTC_001_001_Woods', 'ADV_OTC_001_002_Entrance', 'ADV_OTC_001_003_Library', 'ADV_OTC_001_004_Clock', 'ADV_OTC_001_005_Throne', 'ADV_OTC_001_006_Sunken', 'ADV_OTC_001_008_Infinite', 'ADV_CHAL_003_Ejected']
-MULT=set(MULT)|set(NEWM);KEEPALL|=set(NEWM);NOYEL|=set(NEWM)
+MULT=set(MULT)|set(NEWM);KEEPALL|=set(NEWM)   # 1/1 제이: 작전 총기 2장 게임에 금 · 은 반지 있음 → 반복 맵도 반지 살림 (메탈 반지 LEFT · RIGHT는 아직 뺌)
 def _mv(o,k):return int(float(o['props'].get(k,0) or 0))
 for sk in MULT:
     bk=next((b for b,v in BASE.items() if sk in v),None);src=T/(f'base_{bk}' if bk else sk)   # 본편 맵 쓰는 장은 base_ 렌더 + 그 장 묶음
@@ -81,7 +81,7 @@ for sk in MULT:
     d=json.load(open(f));im=Image.open(str(src)+'.png').convert('RGB')
     bb=ImageChops.difference(im,Image.new('RGB',im.size,(12,16,30))).getbbox();l,t,r,b=bb;im=im.crop(bb)
     ob=[o for o in d['objs'] if o['go'].count('/')>=3 and KEEP.get(o['name']) and not (o['go'].split('/')[2].startswith('ADV') and o['go'].split('/')[2]!=sk)]
-    if sk in NEWM:ob=[o for o in ob if not o['type'] in ('LEFT','RIGHT','GOLD','SILVER') and _ch(o)>=1]   # 검증 끝난 맵은 그대로
+    if sk in NEWM:ob=[o for o in ob if not o['type'] in ('LEFT','RIGHT') and _ch(o)>=1]   # 검증 끝난 맵은 그대로
     mx=max([abs(_mv(o,k)) for o in ob if KEEP.get(o['name'])!='boss' for k in ('xMultiplier','yMultiplier')]+[1]);N=2*mx+3;c=N//2   # 보스 자리는 판 크기에 안 넣음 (가장자리에 붙임)
     _h=sk in HROW or (sk in NEWM and not any(_mv(o,'yMultiplier') for o in ob));_v=sk in VROW or (sk in NEWM and not any(_mv(o,'xMultiplier') for o in ob))
     NR=1 if _h else N;NC=1 if _v else N

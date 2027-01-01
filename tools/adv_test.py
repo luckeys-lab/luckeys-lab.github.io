@@ -124,6 +124,7 @@ def zoomviz(sk,q,lab,ico,icp=''):
 MRCX={'ADV_FB_':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브로조 경도 나옴
 BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써클을 밟으면 나옴'}   # 1/1 보스 자리 한마디 (럭키 확인)
 MISS=[]
+GRAPH={}
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
 #  (세계, 번호): (원문 속 이름, 바른 이름, 아이콘 키 — 무기/아이템 키 or 'C:'캐릭터)
@@ -288,6 +289,80 @@ def page(key,slug,color,tyo):
         for nm,k in SNM:
             if nm and nm in txt:return k   # 데이터엔 장이 없지만 문구에 장 이름이 있으면 그 장
         return ''
+    # 1/1 제이: 🧭 해금 순서도 — 해금 하나 = "필요한 것" 묶음 (🗺️ 장 · 🧛 캐릭터 · ⚔️ 스킬/패시브 · 💀 적 · 🏪 바자회 · ⏱ 시간)
+    #  토큰 s:장 / c:캐릭터 · "a|b" = 둘 중 하나 · 확실도 ✅ 데이터 / 👀 럭키 확인 / 🟡 추론 / ❓ 못 찾음
+    base_={wkey(w) or w for w in a.get('WEAPON_DATA',[])}|set(a.get('WEAPON_DATA',[]))
+    rwd_={p_.get('characterToUnlock') for p_ in P if p_.get('characterToUnlock')}
+    def avail(w,d=0):   # → (AND 묶음 [토큰 "a|b"...], 확실도) · None = 못 찾음 · 진화 무기면 재료 따라감 (피눈물 = 채찍 + 검은 심장)
+        if w in STARTW:return ['c:'+STARTW[w]],'👀'
+        if w in base_ or (wkey(w) or w) in base_:return [],'✅'
+        o=[]
+        for m in sold.get(w,[])+sold.get(wkey(w) or w,[]):
+            if m in mstage:o.append('s:'+mstage[m])
+            if m in rwd_:o.append('c:'+m)
+        for k_ in stages:
+            if any(x['k'] in('it','rel') and x['t'] and (x['t']==w or wkey(x['t'])==(wkey(w) or w)) for x in AM.get(k_,{}).get('pins',[])):o.append('s:'+k_);break
+        if o:return ['|'.join(dict.fromkeys(o))],'✅'
+        W_=wkey(w) or w;ev=next((e for e in IT.get(W_,{}).get('ev',[]) or [] if (wkey(e[1]) or e[1])==W_),None) or REV.get(W_) or REV.get(w)
+        if ev and d<3:
+            g=[];cf_='✅'
+            for x in ev[0]:
+                r,c2=avail(x,d+1)
+                if r is None:return None,'❓'
+                g+=[z for z in r if z not in g]
+                if c2!='✅':cf_=c2 if c2!='🍬' or cf_=='✅' else cf_
+            return g,cf_
+        if wico(w)[3].startswith('스킬'):return [],'🍬'   # 맵 · 상인에 없는 무기 = 사탕 상자 · 레벨업으로 (처음부터)
+        return None,'❓'
+    def need(p,i):
+        u=p['adventureUnlockData'];t=u['Type'];N=[];cf='✅';nt=[]
+        def add(x,c='✅',why=''):
+            nonlocal cf
+            if x and x not in N:N.append(x)
+            if why:nt.append(why)
+            if c!='✅' and (cf=='✅' or c=='❓' or (c=='🟡' and cf=='👀')):cf=c
+        if rst(p):add('s:'+rst(p),why='🗺️ '+ko(f'stageLang/{{{rst(p)}}}stageName',rst(p)))
+        if t in EARLY:add('',c='👀',why='👀 럭키 확인 (동료로 먼저 가능)')
+        elif u.get('requiredCharacter') and u['requiredCharacter']!=c['startingCharacter']:add('c:'+u['requiredCharacter'],why='🧛 '+cname(u['requiredCharacter']))
+        fc=u.get('foundCoffin')
+        if fc and not rst(p):
+            k_=next((k_ for k_ in stages if any(x['k']=='cof' and x.get('t')==fc for x in AM.get(k_,{}).get('pins',[]))),'')
+            if k_:add('s:'+k_,why='⚰️ 관 = '+ko(f'stageLang/{{{k_}}}stageName',k_))
+            else:add('',c='❓',why='❓ 관이 있는 장 못 찾음')
+        kt=u.get('requiredEnemyKillType')
+        if kt and not rst(p):
+            if KST.get(kt):add('s:'+KST[kt],c='🟡' if kt in KSTX else '✅',why='💀 '+EN.get(kt,kt)+' = '+ko(f'stageLang/{{{KST[kt]}}}stageName',KST[kt])+(' 🟡' if kt in KSTX else ''))
+            else:add('',c='❓',why='❓ '+EN.get(kt,kt)+' 나오는 장 못 찾음')
+        fw=u.get('foundWeaponType')
+        if fw and not kt:
+            W_=wkey(fw) or fw;evs=IT.get(W_,{}).get('ev',[]) or [];ev=next((e for e in evs if (wkey(e[1]) or e[1])==W_),None) or REV.get(W_) or REV.get(fw)
+            mats=ev[0] if (ev and re.search(r'Evolve|Union|Unite|진화|연합',p.get('description',''),re.I)) else [fw]
+            for x in mats:
+                o,c_=avail(x)
+                if o is None:add('',c='❓',why='❓ '+wico(x)[1]+' 얻는 곳 못 찾음')
+                elif c_=='🍬':nt.append('🍬 '+wico(x)[1]+' = 사탕 상자 · 레벨업')
+                elif o:
+                    for g_ in o:
+                        zs=g_.split('|');add(g_,c=c_ if c_!='🍬' else '✅',why=('⚔️ ' if len(zs)==1 else '⚔️ (하나만) ')+wico(x)[1]+' ← '+' / '.join(('🗺️ '+ko(f'stageLang/{{{z[2:]}}}stageName',z[2:])) if z[0]=='s' else ('🧛 '+cname(z[2:])+('' if z[2:]==STARTW.get(x) else ' 🏪 바자회')) for z in zs))
+        if t in AFTER:add('s:'+AFTER[t],c='👀',why='👀 '+ko(f'stageLang/{{{AFTER[t]}}}stageName',AFTER[t])+' 열린 뒤 (럭키 확인)')
+        mn=u.get('requiredMinute')
+        if mn and rst(p):
+            tl=(S[rst(p)][0].get('mods') or {}).get('TimeLimit')
+            if tl and int(tl)//60<int(mn):add('',c='❓',why=f'❌ 장 제한 {int(tl)//60}분 < {mn}분')
+        if t in RND:nt.append('🎲 '+RND[t])
+        if cf=='❓' and (t in AFTER or t in OVR or t in EARLY):cf='👀';nt=[x for x in nt if not x.startswith('❓')]+['👀 손으로 정한 공략 있음']
+        return N,cf,nt
+    NEED={i:need(p_,i) for i,p_ in enumerate(P,1)}
+    MAIN=set()
+    MSEC={}   # 지도 아래 = 다음 맵 여는 해금만 (갈림길이면 여는 것 다 · 장 조건 없으면 바로 앞 장에)
+    for n_,sk_ in enumerate(stages):
+        for i,p_ in enumerate(P,1):
+            if rst(p_)==sk_ and p_.get('stageToUnlock') in stages and p_.get('stageToUnlock')!=sk_:MSEC.setdefault(sk_,[]).append(i);MAIN.add(i)
+    for n_,sk_ in enumerate(stages[1:],1):
+        if not any(P[i-1].get('stageToUnlock')==sk_ for i in MAIN):
+            for i,p_ in enumerate(P,1):
+                if p_.get('stageToUnlock')==sk_:MSEC.setdefault(stages[n_-1],[]).append(i);MAIN.add(i);break
+    GRAPH[key]={'stages':stages,'items':{i:{'t':P[i-1]['adventureUnlockData']['Type'],'need':NEED[i][0],'cf':NEED[i][1],'why':NEED[i][2],'main':i in MAIN,'txt':ko(f'progressLang/{{{P[i-1]["adventureUnlockData"]["Type"]}}}description',P[i-1]['description']),'us':P[i-1].get('stageToUnlock',''),'uc':P[i-1].get('characterToUnlock','')} for i in NEED}}
     def row(p,i,cl=False):
         u=p['adventureUnlockData'];t=u['Type'];txt=ko(f'progressLang/{{{t}}}description',p['description'])
         rw=[]
@@ -379,7 +454,7 @@ def page(key,slug,color,tyo):
                             ic__=wico(q__['t'])[0];vz=zoomviz(k__,q__,wico(q__['t'])[1],f'<img class="ic" src="{ic__}" alt="">' if ic__ else '📍',ic__ or '');break
                 if vz:pl+=f'<span class="bd advzv">{vz}</span>'
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{'' if t in EARLY else u.get("requiredCharacter","")}" data-min="{'' if t in EARLY else u.get("requiredMinute","")}" '
-                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}"'+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
+                f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-need="{" ".join(NEED[i][0])}"'+(' data-main="1"' if i in MAIN else '')+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
                 f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
@@ -399,16 +474,16 @@ def page(key,slug,color,tyo):
         tl=(st.get('mods') or {}).get('TimeLimit');tlm=int(tl)//60 if tl else 0
         cofc=next((p.get('characterToUnlock','') for p in P if p['adventureUnlockData'].get('foundCoffin') and rst(p)==sk),'')
         mph=mapbox(sk,st,nm,cofc)
-        todo=[(i,p) for i,p in enumerate(P,1) if rst(p)==sk]
+        todo=[(i,P[i-1]) for i in sorted(MSEC.get(sk,[]))] if key in STORY else [(i,p) for i,p in enumerate(P,1) if rst(p)==sk]   # 1/1 제이: 이야기 모드 = 지도 아래엔 다음 맵 해금만 · 나머지 원정 일지
         used|={i for i,_ in todo}
-        join=[p['characterToUnlock'] for _,p in todo if p.get('characterToUnlock')]
+        join=[p['characterToUnlock'] for p in P if rst(p)==sk and p.get('characterToUnlock')]
         jh=''.join(f'<div class="advjoin"><img src="{cimg(j)}" alt=""><div><small>합류</small><b>{esc(cname(j))}</b><span>{esc(ko(f"characterLang/{{{j}}}description"))}</span></div></div>' for j in join)
         nt=''.join(f'<p class="advnote">{esc(x)}</p>' for x in NOTE.get(sk,[]))
         ch_html.append(f'''<section class="advch" id="ch{n}" data-sk="{sk}" data-nm="{esc(nm)}" data-tl="{tlm}"{(' data-bg="/assets/vs/adv/story/'+sk+'.svg" style="--sbg:url(/assets/vs/adv/story/'+sk+'.svg)"') if (R/'assets/vs/adv/story'/(sk+'.svg')).exists() else ''}>
 {(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} ✅<span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · 🏁 엔딩') if sk in ENDING else ((' · ⏱️ '+str(tlm)+'분') if tlm else '')}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
 {'' if sk in ENDING else '<details class="advmapw"><summary>🗺️ 지도</summary>'+mph+'</details>'}
-'''+(f'<div class="advtodo"><b>{('🏁 엔딩 · 가는 곳이 없어서 🎲 랜덤 이벤트로만 해금 가능') if sk in ENDING else ('🎯 이 장에서'+((" · "+esc(tip)) if tip else ""))}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
+'''+(f'<div class="advtodo"><b>{('🏁 엔딩 · 가는 곳이 없어서 🎲 랜덤 이벤트로만 해금 가능') if sk in ENDING else (('🚪 다음 에피 열기' if key in STORY else '🎯 이 장에서')+((" · "+esc(tip)) if tip else ""))}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
     rest=[(i,p) for i,p in enumerate(P,1) if i not in used]
     sc=c.get('startingCharacter');sk0=(c.get('completionSkinsReward') or [{}])[0].get('skin','')
     skin=' '.join(x for x in (ko(f'skinLang/{{{sk0}}}prefix'),cname(sc)) if x)
@@ -459,7 +534,8 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
         st_=S[sk][0];nm_=ko(f'stageLang/{{{sk}}}stageName',st_.get('stageName'))
         rr=[(i,p) for i,p in enumerate(P,1) if rst(p)==sk]
         if rr:ug.append(f'<div class="sec"><h3>{esc(slabel(st_))} · {esc(nm_)} <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rr)+'</div>')
-    if rest:ug.append('<div class="sec"><h3>🎯 언제든 <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rest)+'</div>')
+    rest_u=[(i,p) for i,p in rest if not rst(p)]   # 1/1 이야기 모드 rest = 장 해금도 포함 → 해금 페이지는 장 없는 것만
+    if rest_u:ug.append('<div class="sec"><h3>🎯 언제든 <small class="sc"></small></h3>'+''.join(row(p,i,True) for i,p in rest_u)+'</div>')
     hdr=(f'<div class="awh" style="--adv:{color}"><img src="{cimg(sc)}" alt=""><div><h2>{esc(title)}</h2>{oy}'
          f'<p class="advmeta">📜 {len(stages)}장 · 🔓 해금 {len(P)}개 · 🧛 캐릭터 {len(a["CHARACTER_DATA"])}명 · 💰 시작 {c["startingCoins"]:,} · <a href="/vs/test/{slug}.html">📖 이야기로 보기</a></p></div><b class="awc"></b></div>')
     UNL.append((key,title,color,f'<section class="aw sec cpt" id="t-{slug[4:]}" data-tab="{slug[4:]}" data-lb="{WI[key][0]} {WI[key][1]}" style="--tc:{color}" data-adv="{key}">{hdr}{"".join(ug)}</section>'))
@@ -546,6 +622,26 @@ for m,v in MER.items():
     if m in MST:x.append('🗺️ 맵에서 만남: '+' · '.join(f'{WI[k][0]} {n}장 {nm}' for k,n,nm in MST[m]))
     _IT['MER_'+m]={'n':cname(m),'t':'🧭 어드벤처 상인','i':cimg(m),'d':'💬 '+ko(f'adventureLang/adv_merc_{m}',''),'x':x,'nl':1}
 _IT['MER_COMMON']={'n':'마스터 사서 · 트라우저','t':'🏰 클래식 상인 · 어드벤처에도 나옴','i':'/assets/vs/cv/c/tp_librarian.png','d':'어드벤처 맵에선 시작 근처 같은 자리에 나오는 공통 상인 (지도 📚 핀)','x':['📚 마스터 사서 = 캐슬바니아(OTC) 해금 · 트라우저 = 본편 해금 · 둘이 같은 자리','🏰 클래식에선 판 안에서 만나는 상인'],'nl':1}
+json.dump(GRAPH,open(D/'adv/graph.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+# 1/1 제이: 🧪 해금 순서도 (확인용 · 공개 X) · 맨 위 = 럭키가 볼 🟡 · ❓ 목록만
+_CF={'✅':'데이터 확정','👀':'럭키 확인','🟡':'추론','❓':'못 찾음'}
+_q=[];_sec=[]
+for w_ in W:
+    g_=GRAPH.get(w_[0]);ic_,nm_=WI[w_[0]]
+    if not g_:continue
+    rows_=[]
+    for i_,x_ in sorted(g_['items'].items()):
+        if x_['cf'] in('🟡','❓'):_q.append(f'<li>{ic_} {esc(nm_)} <b>#{i_}</b> {esc(x_["txt"])}<br><small>'+' · '.join(esc(z) for z in x_['why'] if z[0] in '🟡❓❌' or '🟡' in z)+'</small></li>')
+        rows_.append(f'<tr class="{"gm" if x_["main"] else ""}"><td>#{i_}</td><td>{x_["cf"]}</td><td>{"🚪 " if x_["main"] else ""}{esc(x_["txt"])}</td><td><small>{"<br>".join(esc(z) for z in x_["why"]) or "처음부터"}</small></td></tr>')
+    _sec.append(f'<details class="gw"><summary>{ic_} {esc(nm_)} · 해금 {len(g_["items"])}개</summary><table class="gt"><tr><th>#</th><th>확실도</th><th>해금</th><th>필요한 것 (다 갖추면 원정 일지에)</th></tr>{"".join(rows_)}</table></details>')
+(R/'_src/vs/test/adv-graph.html').write_text(f"""title: 🧪 테스트 · 어드벤처 해금 순서도
+desc: 테스트 페이지 · 어드벤처 해금 순서도 (확인용).
+<div class="crumb"><a href="/">홈</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 해금 순서도</div>
+<h1>🧭 해금 순서도</h1>
+<p class="advsm">해금 하나 = 필요한 것(🗺️ 장 · 🧛 캐릭터 · ⚔️ 스킬/패시브 · 💀 적)의 묶음 · 다 갖춰지면 원정 일지에 나와요 · 🚪 = 지도 아래 (다음 맵 여는 해금) · 확실도 ✅ {_CF['✅']} · 👀 {_CF['👀']} · 🟡 {_CF['🟡']} · ❓ {_CF['❓']}</p>
+<h2>👀 럭키가 볼 것 ({len(_q)})</h2><ul class="gq">{''.join(_q)}</ul>
+<h2>🗺️ 세계별</h2>{''.join(_sec)}
+""",encoding='utf-8')
 json.dump(_IT,open(D/'items.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 COL.append(('MARKET','시장','#e8c25a',f'<section class="aw sec cpt" id="t-market" data-tab="market" data-lb="🏪 시장" style="--tc:#e8c25a"><div class="sec"><h3>🏪 시장 <small>상인 {len(MER)}명</small></h3><p class="advsm">모든 상인은 세계별 시장에 있고, 판매 목록은 어디서 만나도 같아요. 이름 옆 아이콘 = 그 상인이 있는 세계 · 맵에서 만나는 상인은 🗺️ 지도에서 확인하세요.</p>{_mk}</div></section>'))
 def tabs(L):   # 12/28 제이: 클래식 해금 페이지 DLC 탭과 같은 모양(.cp · .cpside · .cpt-b) · 탭 기억 = ll_tabadv

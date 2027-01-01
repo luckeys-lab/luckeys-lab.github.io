@@ -1,0 +1,3096 @@
+{
+ "ADV_POES_001": {
+  "stages": [
+   "ADV_POE_1_Acres",
+   "ADV_POE_2_Forest",
+   "ADV_POE_3_Woods",
+   "ADV_POE_4_Orchard",
+   "ADV_POE_5_Garden",
+   "ADV_POE_6_Molise"
+  ],
+  "items": {
+   "1": {
+    "t": "POES_ACH001",
+    "need": [
+     "s:ADV_POE_1_Acres"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 이전 광기의 숲"
+    ],
+    "main": true,
+    "txt": "광기의 숲에서 10분 동안 생존하세요.",
+    "us": "ADV_POE_2_Forest",
+    "uc": ""
+   },
+   "2": {
+    "t": "POES_ACH002",
+    "need": [
+     "s:ADV_POE_2_Forest"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 거친 각성"
+    ],
+    "main": true,
+    "txt": "거친 각성에서 15분 동안 생존하세요.",
+    "us": "ADV_POE_3_Woods",
+    "uc": "TATANKA"
+   },
+   "3": {
+    "t": "POES_ACH003",
+    "need": [
+     "s:ADV_POE_3_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 위험한 숲"
+    ],
+    "main": true,
+    "txt": "위태로운 숲에서 관을 여세요.",
+    "us": "ADV_POE_4_Orchard",
+    "uc": "DOMMARIO"
+   },
+   "4": {
+    "t": "POES_ACH004",
+    "need": [
+     "s:ADV_POE_4_Orchard"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 썩은 과수원"
+    ],
+    "main": true,
+    "txt": "썩은 과수원에서 지바 나무를 처치하세요.",
+    "us": "ADV_POE_5_Garden",
+    "uc": ""
+   },
+   "5": {
+    "t": "POES_ACH005",
+    "need": [
+     "s:ADV_POE_5_Garden"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 마늘 천국"
+    ],
+    "main": true,
+    "txt": "마늘 낙원에서 레벨 50에 도달하세요",
+    "us": "ADV_POE_6_Molise",
+    "uc": ""
+   },
+   "6": {
+    "t": "POES_ACH006",
+    "need": [
+     "s:ADV_POE_6_Molise"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 은퇴",
+     "🎲 몰리사니 떼"
+    ],
+    "main": false,
+    "txt": "은퇴에서 3000 몰리사니 3000마리를 처치하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "7": {
+    "t": "POES_ACH007",
+    "need": [
+     "s:ADV_POE_2_Forest|c:ASSUNTA"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ (하나만) 채찍 ← 🗺️ 거친 각성 / 🧛 지아순타 벨파에제 🏪 바자회"
+    ],
+    "main": false,
+    "txt": "채찍을 찾으세요.",
+    "us": "",
+    "uc": "ANTONIO"
+   },
+   "8": {
+    "t": "POES_ACH008",
+    "need": [
+     "s:ADV_POE_2_Forest|c:ASSUNTA"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ (하나만) 마법 지팡이 ← 🗺️ 거친 각성 / 🧛 지아순타 벨파에제 🏪 바자회"
+    ],
+    "main": false,
+    "txt": "마법 지팡이를 진화시키세요.",
+    "us": "",
+    "uc": "IMELDA"
+   },
+   "9": {
+    "t": "POES_ACH009",
+    "need": [
+     "s:ADV_POE_2_Forest|c:ASSUNTA"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ (하나만) 룬 트레이서 ← 🗺️ 거친 각성 / 🧛 지아순타 벨파에제 🏪 바자회"
+    ],
+    "main": false,
+    "txt": "룬트레이서를 찾으세요.",
+    "us": "",
+    "uc": "PASQUALINA"
+   },
+   "10": {
+    "t": "POES_ACH010",
+    "need": [
+     "s:ADV_POE_2_Forest|c:ASSUNTA"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ (하나만) 단검 ← 🗺️ 거친 각성 / 🧛 지아순타 벨파에제 🏪 바자회"
+    ],
+    "main": false,
+    "txt": "칼을 찾으세요.",
+    "us": "",
+    "uc": "GENNARO"
+   },
+   "11": {
+    "t": "POES_ACH014",
+    "need": [
+     "s:ADV_POE_2_Forest"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 거친 각성"
+    ],
+    "main": false,
+    "txt": "거친 각성에서 관을 찾으세요.",
+    "us": "",
+    "uc": "PUGNALA"
+   },
+   "12": {
+    "t": "POES_ACH011",
+    "need": [
+     "s:ADV_POE_2_Forest|c:ASSUNTA",
+     "s:ADV_POE_2_Forest|c:GENNARO|s:ADV_POE_1_Acres"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ (하나만) 성스러운 바람 ← 🗺️ 거친 각성 / 🧛 지아순타 벨파에제 🏪 바자회",
+     "⚔️ (하나만) 피눈물 ← 🗺️ 거친 각성 / 🧛 지아순타 벨파에제 🏪 바자회",
+     "⚔️ (하나만) 피눈물 ← 🗺️ 거친 각성 / 🧛 젠나로 벨파에제 🏪 바자회 / 🗺️ 이전 광기의 숲"
+    ],
+    "main": false,
+    "txt": "성스러운 바람을 진화시키거나 붉은장비 덩굴을 찾으세요.",
+    "us": "",
+    "uc": "ASSUNTA"
+   },
+   "13": {
+    "t": "POES_ACH012",
+    "need": [
+     "s:ADV_POE_2_Forest|c:GENNARO|s:ADV_POE_1_Acres",
+     "s:ADV_POE_2_Forest"
+    ],
+    "cf": "👀",
+    "why": [
+     "⚔️ (하나만) 붉은 심장 ← 🗺️ 거친 각성 / 🧛 젠나로 벨파에제 🏪 바자회 / 🗺️ 이전 광기의 숲",
+     "👀 거친 각성 열린 뒤 (럭키 확인)"
+    ],
+    "main": false,
+    "txt": "마늘을 진화시키세요.",
+    "us": "",
+    "uc": "PEPPINO"
+   },
+   "14": {
+    "t": "POES_ACH013",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_IMEL_001": {
+  "stages": [
+   "ADV_IME_1_Chapel",
+   "ADV_IME_2_Library",
+   "ADV_IME_3_Forest",
+   "ADV_IME_4_Tower",
+   "ADV_IME_5_Stair",
+   "ADV_IME_6_Magna"
+  ],
+  "items": {
+   "1": {
+    "t": "IMEL_ACH001",
+    "need": [
+     "s:ADV_IME_1_Chapel"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 심오한 전통"
+    ],
+    "main": true,
+    "txt": "심오한 지식에서 10분 동안 생존하세요",
+    "us": "ADV_IME_2_Library",
+    "uc": ""
+   },
+   "2": {
+    "t": "IMEL_ACH002",
+    "need": [
+     "s:ADV_IME_2_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 화려한 도서관",
+     "⚔️ 빈 책 ← 🗺️ 화려한 도서관"
+    ],
+    "main": true,
+    "txt": "빈 고서를 찾아 마법 지팡이를 진화시키세요.",
+    "us": "ADV_IME_3_Forest",
+    "uc": ""
+   },
+   "3": {
+    "t": "IMEL_ACH003",
+    "need": [
+     "s:ADV_IME_3_Forest"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 광기의 숲"
+    ],
+    "main": true,
+    "txt": "광기의 숲에서 푸냘라 프로볼라의 관을 여세요.",
+    "us": "ADV_IME_4_Tower",
+    "uc": "PUGNALA"
+   },
+   "4": {
+    "t": "IMEL_ACH004",
+    "need": [
+     "s:ADV_IME_4_Tower"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 갈로의 탑"
+    ],
+    "main": true,
+    "txt": "갈로의 탑에서 크로치 프리토의 관을 엽니다.",
+    "us": "ADV_IME_5_Stair",
+    "uc": "CROCI"
+   },
+   "5": {
+    "t": "IMEL_ACH005",
+    "need": [
+     "s:ADV_IME_5_Stair",
+     "s:ADV_IME_2_Library|s:ADV_IME_5_Stair"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 피에라 데 투펠로 ← 🗺️ 아스트랄 계단",
+     "⚔️ 에잇 더 스패로우 ← 🗺️ 아스트랄 계단",
+     "⚔️ (하나만) 티라미수 ← 🗺️ 화려한 도서관 / 🗺️ 아스트랄 계단"
+    ],
+    "main": true,
+    "txt": "피에라 데 투펠로와 에잇 더 스패로우를 진화시키세요.",
+    "us": "ADV_IME_6_Magna",
+    "uc": ""
+   },
+   "6": {
+    "t": "IMEL_ACH006",
+    "need": [
+     "s:ADV_IME_6_Magna"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 마그나 예배당"
+    ],
+    "main": false,
+    "txt": "마그나 예배당에서 종식자를 물리치세요.",
+    "us": "",
+    "uc": ""
+   },
+   "7": {
+    "t": "IMEL_ACH007",
+    "need": [
+     "s:ADV_IME_1_Chapel"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 심오한 전통"
+    ],
+    "main": false,
+    "txt": "심오한 전통에서 시스터 클레리씨의 관을 여세요.",
+    "us": "",
+    "uc": "GERMANA"
+   },
+   "8": {
+    "t": "IMEL_ACH008",
+    "need": [
+     "s:ADV_IME_1_Chapel"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 심오한 전통",
+     "⚔️ 성경 ← 🗺️ 심오한 전통"
+    ],
+    "main": false,
+    "txt": "심오한 전통에서 성경을 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "9": {
+    "t": "IMEL_ACH016",
+    "need": [
+     "s:ADV_IME_2_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 화려한 도서관"
+    ],
+    "main": false,
+    "txt": "화려한 도서관에서 지오반나 그라나의 관을 여세요.",
+    "us": "",
+    "uc": "GIOVANNA"
+   },
+   "10": {
+    "t": "IMEL_ACH009",
+    "need": [],
+    "cf": "❓",
+    "why": [
+     "❓ SHADERED 나오는 장 못 찾음"
+    ],
+    "main": false,
+    "txt": "시뇨라 로시 12명이 폭발하기 전에 처치하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "11": {
+    "t": "IMEL_ACH010",
+    "need": [
+     "s:ADV_IME_4_Tower"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 갈로의 탑",
+     "⚔️ 마나의 노래 ← 🗺️ 갈로의 탑"
+    ],
+    "main": false,
+    "txt": "갈로의 탑에서 마나의 노래를 찾으세요.",
+    "us": "",
+    "uc": "POPPEA"
+   },
+   "12": {
+    "t": "IMEL_ACH011",
+    "need": [
+     "s:ADV_IME_4_Tower"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 갈로의 탑"
+    ],
+    "main": false,
+    "txt": "갈로의 탑에서 마법의 거울로 들어가 콘체타의 관을 여세요.",
+    "us": "",
+    "uc": "CONCETTA"
+   },
+   "13": {
+    "t": "IMEL_ACH012",
+    "need": [
+     "s:ADV_IME_5_Stair"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 아스트랄 계단",
+     "⚔️ 피에라 데 투펠로 ← 🗺️ 아스트랄 계단"
+    ],
+    "main": false,
+    "txt": "아스트랄 계단에서 피에라 데 투펠로를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "14": {
+    "t": "IMEL_ACH013",
+    "need": [
+     "s:ADV_IME_5_Stair"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 아스트랄 계단",
+     "⚔️ 에잇 더 스패로우 ← 🗺️ 아스트랄 계단"
+    ],
+    "main": false,
+    "txt": "아스트랄 계단에서 에잇 더 스패로우를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "15": {
+    "t": "IMEL_ACH014",
+    "need": [
+     "s:ADV_IME_5_Stair"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 아스트랄 계단"
+    ],
+    "main": false,
+    "txt": "아스트랄 계단에서 야타 카발로의 관을 여세요.",
+    "us": "",
+    "uc": "CAVALLO"
+   },
+   "16": {
+    "t": "IMEL_ACH017",
+    "need": [
+     "s:ADV_IME_6_Magna"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 마그나 예배당"
+    ],
+    "main": false,
+    "txt": "마그나 예배당에서 지아순타의 관을 여세요.",
+    "us": "",
+    "uc": "ASSUNTA"
+   },
+   "17": {
+    "t": "IMEL_ACH015",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_SHEMOON_001": {
+  "stages": [
+   "ADV_SHEMOON_001",
+   "ADV_SHEMOON_002",
+   "ADV_SHEMOON_003",
+   "ADV_SHEMOON_004",
+   "ADV_SHEMOON_005"
+  ],
+  "items": {
+   "1": {
+    "t": "SHEMOON_ACH001",
+    "need": [
+     "s:ADV_SHEMOON_001"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 빙하기"
+    ],
+    "main": true,
+    "txt": "빙하기에서 관을 여세요.",
+    "us": "ADV_SHEMOON_002",
+    "uc": "MORTACCIO"
+   },
+   "2": {
+    "t": "SHEMOON_ACH002",
+    "need": [
+     "s:ADV_SHEMOON_002"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 아이스크림"
+    ],
+    "main": true,
+    "txt": "아이스크림에서 관을 여세요.",
+    "us": "ADV_SHEMOON_003",
+    "uc": "MARIA"
+   },
+   "3": {
+    "t": "SHEMOON_ACH003",
+    "need": [
+     "s:ADV_SHEMOON_003"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 불타는 환영"
+    ],
+    "main": true,
+    "txt": "불타는 환영에서 관을 여세요.",
+    "us": "ADV_SHEMOON_004",
+    "uc": "PAVONE"
+   },
+   "4": {
+    "t": "SHEMOON_ACH004",
+    "need": [
+     "s:ADV_SHEMOON_004"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 순수한 마음"
+    ],
+    "main": true,
+    "txt": "순수한 마음에서 관을 여세요.",
+    "us": "ADV_SHEMOON_005",
+    "uc": "CRISTINA"
+   },
+   "5": {
+    "t": "SHEMOON_ACH005",
+    "need": [
+     "s:ADV_SHEMOON_005"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 부활, 귀환"
+    ],
+    "main": false,
+    "txt": "닭 30000마리를 굽습니다.",
+    "us": "",
+    "uc": ""
+   },
+   "6": {
+    "t": "SHEMOON_ACH006",
+    "need": [
+     "c:PAVONE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 코스모 파보네"
+    ],
+    "main": false,
+    "txt": "코스모 파보네로 10분 생존하세요.",
+    "us": "",
+    "uc": "EXDASH"
+   },
+   "7": {
+    "t": "SHEMOON_ACH007",
+    "need": [
+     "c:PAVONE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 코스모 파보네"
+    ],
+    "main": false,
+    "txt": "코스모 파보네로 20분 생존하세요.",
+    "us": "",
+    "uc": "PANINI"
+   },
+   "8": {
+    "t": "SHEMOON_ACH008",
+    "need": [
+     "c:PAVONE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 코스모 파보네"
+    ],
+    "main": false,
+    "txt": "코스모 파보네로 30분 생존하세요.",
+    "us": "",
+    "uc": "SMITH"
+   },
+   "9": {
+    "t": "SHEMOON_ACH009",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "쉬문 이타로 40레벨을 달성하세요.",
+    "us": "",
+    "uc": "YOLO"
+   },
+   "10": {
+    "t": "SHEMOON_ACH010",
+    "need": [
+     "s:ADV_SHEMOON_005"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 불의 지팡이 ← 🗺️ 부활, 귀환"
+    ],
+    "main": false,
+    "txt": "불의 지팡이를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "11": {
+    "t": "SHEMOON_ACH011",
+    "need": [
+     "s:ADV_SHEMOON_005"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 팔찌 ← 🗺️ 부활, 귀환"
+    ],
+    "main": false,
+    "txt": "팔찌를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "12": {
+    "t": "SHEMOON_ACH012",
+    "need": [
+     "s:ADV_SHEMOON_005"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 성수 ← 🗺️ 부활, 귀환"
+    ],
+    "main": false,
+    "txt": "성수를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "13": {
+    "t": "SHEMOON_ACH013",
+    "need": [
+     "s:ADV_SHEMOON_003"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 검은 드릴 ← 🗺️ 불타는 환영"
+    ],
+    "main": false,
+    "txt": "검은 드릴을 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "14": {
+    "t": "SHEMOON_ACH014",
+    "need": [
+     "s:ADV_SHEMOON_005"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 파마산 보호구 ← 🗺️ 부활, 귀환"
+    ],
+    "main": false,
+    "txt": "파마산 보호구를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "15": {
+    "t": "SHEMOON_ACH015",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_LMS_001": {
+  "stages": [
+   "ADV_M001CASTLEGROUNDS",
+   "ADV_M002SHRINESVALLEY",
+   "ADV_M003FORBIDDENPEAK",
+   "ADV_M004HIDDENCAVE",
+   "ADV_M005FROZENLAKE",
+   "ADV_M006TANUKIFOREST",
+   "ADV_M007MOONSPELL"
+  ],
+  "items": {
+   "1": {
+    "t": "MS001_ACH001",
+    "need": [
+     "s:ADV_M001CASTLEGROUNDS"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 캐슬 그라운드"
+    ],
+    "main": true,
+    "txt": "캐슬 그라운드에서 1분 동안 생존하세요.",
+    "us": "ADV_M002SHRINESVALLEY",
+    "uc": ""
+   },
+   "2": {
+    "t": "MS001_ACH002",
+    "need": [
+     "s:ADV_M002SHRINESVALLEY"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 신전의 계곡"
+    ],
+    "main": true,
+    "txt": "신전의 계곡에서 멘야의 관을 여세요.",
+    "us": "ADV_M003FORBIDDENPEAK",
+    "uc": "MENYA"
+   },
+   "3": {
+    "t": "MS001_ACH003",
+    "need": [
+     "s:ADV_M003FORBIDDENPEAK"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 금지된 봉우리"
+    ],
+    "main": true,
+    "txt": "금지된 봉우리에서 슈토의 관을 여세요.",
+    "us": "ADV_M004HIDDENCAVE",
+    "uc": "SYUUTO"
+   },
+   "4": {
+    "t": "MS001_ACH004",
+    "need": [
+     "s:ADV_M004HIDDENCAVE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 숨겨진 동굴"
+    ],
+    "main": true,
+    "txt": "숨겨진 동굴에서 강력한 슈토를 물리치세요.",
+    "us": "ADV_M005FROZENLAKE",
+    "uc": "MEGASYUUTO"
+   },
+   "5": {
+    "t": "MS001_ACH005",
+    "need": [
+     "s:ADV_M005FROZENLAKE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 얼어붙은 호수"
+    ],
+    "main": true,
+    "txt": "얼어붙은 호수에서 매드온나 총 3000마리를 물리치세요.",
+    "us": "ADV_M006TANUKIFOREST",
+    "uc": "ONNA"
+   },
+   "6": {
+    "t": "MS001_ACH006",
+    "need": [
+     "s:ADV_M006TANUKIFOREST"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 타누키의 숲"
+    ],
+    "main": true,
+    "txt": "타누키의 숲에서 10분 동안 생존하세요.",
+    "us": "ADV_M007MOONSPELL",
+    "uc": "MCCOY"
+   },
+   "7": {
+    "t": "MS001_ACH007",
+    "need": [
+     "s:ADV_M007MOONSPELL"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 문스펠 산"
+    ],
+    "main": false,
+    "txt": "오로치마리오를 물리치세요.",
+    "us": "",
+    "uc": ""
+   },
+   "8": {
+    "t": "MS001_ACH015",
+    "need": [
+     "c:GEKKOJIN"
+    ],
+    "cf": "👀",
+    "why": [
+     "⚔️ 펄 마가타마 ← 🧛 게코진"
+    ],
+    "main": false,
+    "txt": "펄 마가타마를 찾으세요.",
+    "us": "",
+    "uc": "SPIRITOSA"
+   },
+   "9": {
+    "t": "MS001_ACH008",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "밀레 볼레 블루를 찾으세요.",
+    "us": "",
+    "uc": "TONY"
+   },
+   "10": {
+    "t": "MS001_ACH009",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "은색 바람을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "11": {
+    "t": "MS001_ACH010",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "사계절을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "12": {
+    "t": "MS001_ACH011",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "밤 소환을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "13": {
+    "t": "MS001_ACH012",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "신기루 로브를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "14": {
+    "t": "MS001_ACH016",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "밀레 볼레 블루를 진화시키세요.",
+    "us": "",
+    "uc": "SPIRITOSO"
+   },
+   "15": {
+    "t": "MS001_ACH017",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "루나마이트, 루나사이트, 루나브라이트를 연합하세요.",
+    "us": "",
+    "uc": "GEKKOJIN"
+   },
+   "16": {
+    "t": "MS001_ACH018",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "미앙 문스펠로 축제의 바람을 진화시키세요.",
+    "us": "",
+    "uc": "MEGAMIANG"
+   },
+   "17": {
+    "t": "MS001_ACH013",
+    "need": [
+     "c:MENYA"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 멘야 문스펠"
+    ],
+    "main": false,
+    "txt": "멘야 문스펠로 30분 생존하세요.",
+    "us": "",
+    "uc": "MEGAMENYA"
+   },
+   "18": {
+    "t": "MS001_ACH014",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_TIDES_001": {
+  "stages": [
+   "ADV_FOSCARI_001",
+   "ADV_FOSCARI_002",
+   "ADV_FOSCARI_003",
+   "ADV_FOSCARI_004",
+   "ADV_FOSCARI_005",
+   "ADV_FOSCARI_006",
+   "ADV_FOSCARI_007"
+  ],
+  "items": {
+   "1": {
+    "t": "FS001_ACH001",
+    "need": [
+     "s:ADV_FOSCARI_001"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 세계를 먹는 자"
+    ],
+    "main": true,
+    "txt": "썩어가는 구울로 쥬느비에브가 \"세계를 먹는 자\"에서 그림자 시종을 진화시키도록 도와주세요.",
+    "us": "ADV_FOSCARI_002",
+    "uc": "LUMINAIRE"
+   },
+   "2": {
+    "t": "FS001_ACH002",
+    "need": [
+     "s:ADV_FOSCARI_002",
+     "c:LUMINAIRE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 호수의 수호자",
+     "🧛 루미네어 포스카리"
+    ],
+    "main": true,
+    "txt": "루미네어로 제한 시간 내에 \"호수의 수호자\"에서 프리즈마틱 미사일을 진화시키세요.",
+    "us": "ADV_FOSCARI_003",
+    "uc": "KEIRA"
+   },
+   "3": {
+    "t": "FS001_ACH003",
+    "need": [
+     "s:ADV_FOSCARI_003",
+     "c:KEIRA"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 교활한 검객",
+     "🧛 케이타 무오르트"
+    ],
+    "main": true,
+    "txt": "케이타로 \"교활한 검객\"에서 30레벨을 달성하세요.",
+    "us": "ADV_FOSCARI_004",
+    "uc": "VICTOR"
+   },
+   "4": {
+    "t": "FS001_ACH004",
+    "need": [
+     "s:ADV_FOSCARI_004",
+     "c:VICTOR"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 백전불패의 챔피언",
+     "🧛 마루토 컷츠"
+    ],
+    "main": true,
+    "txt": "마루토로 \"백전불패의 챔피언\"에서 30레벨을 달성하세요.",
+    "us": "ADV_FOSCARI_005",
+    "uc": "ELEANOR"
+   },
+   "5": {
+    "t": "FS001_ACH005",
+    "need": [
+     "s:ADV_FOSCARI_005",
+     "c:ELEANOR"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 스타 제자",
+     "🧛 엘리노어 유지론"
+    ],
+    "main": true,
+    "txt": "엘리노어로 \"스타 제자\"에서 30레벨을 달성하세요.",
+    "us": "ADV_FOSCARI_006",
+    "uc": ""
+   },
+   "6": {
+    "t": "FS001_ACH006",
+    "need": [
+     "s:ADV_FOSCARI_006",
+     "c:ELEANOR"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ Foscari의 물결",
+     "🧛 엘리노어 유지론"
+    ],
+    "main": true,
+    "txt": "엘리노어, 마루토, 케이타로 구성된 파티원과 함께 \"Tides of the Foscari\"에서 30분 동안 살아남으세요.",
+    "us": "ADV_FOSCARI_007",
+    "uc": ""
+   },
+   "7": {
+    "t": "FS001_ACH007",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "마법주문 두루마리, 마법주문 유창본, 마법주문 전능본을 통합하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "8": {
+    "t": "FS001_ACH008",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "에스키치버를 진화시킵니다.",
+    "us": "",
+    "uc": ""
+   },
+   "9": {
+    "t": "FS001_ACH009",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "섬광의 화살을 진화시킵니다.",
+    "us": "",
+    "uc": ""
+   },
+   "10": {
+    "t": "FS001_ACH010",
+    "need": [
+     "s:ADV_FOSCARI_003"
+    ],
+    "cf": "✅",
+    "why": [
+     "💀 가에야의 아바타 = 교활한 검객"
+    ],
+    "main": false,
+    "txt": "가에야의 아바타가 하는 심판에서 살아남으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "11": {
+    "t": "FS001_ACH014",
+    "need": [
+     "s:ADV_FOSCARI_006"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ Foscari의 물결"
+    ],
+    "main": false,
+    "txt": "Foscari의 물결에서 금지된 관을 찾으세요.",
+    "us": "",
+    "uc": "CTRPCAKE"
+   },
+   "12": {
+    "t": "FS001_ACH011",
+    "need": [
+     "s:ADV_FOSCARI_007",
+     "c:CTRPCAKE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 진정한 공포",
+     "🧛 새미"
+    ],
+    "main": false,
+    "txt": "진정한 공포로 “진정한 공포”에서 모든 것을 집어삼키세요.",
+    "us": "",
+    "uc": "GENEVIEVE"
+   },
+   "13": {
+    "t": "FS001_ACH012",
+    "need": [],
+    "cf": "👀",
+    "why": [
+     "👀 럭키 확인 (동료로 먼저 가능)"
+    ],
+    "main": false,
+    "txt": "쥬느비에브로 30분 생존하세요.",
+    "us": "",
+    "uc": "MEGAGENEVIEVE"
+   },
+   "14": {
+    "t": "FS001_ACH013",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_EMER_001": {
+  "stages": [
+   "ADV_CHAL_001_Meeting",
+   "ADV_CHAL_002_Security",
+   "ADV_CHAL_003_Ejected",
+   "ADV_CHAL_004_Ghosted",
+   "ADV_CHAL_005_Science",
+   "ADV_CHAL_006_Trouble"
+  ],
+  "items": {
+   "1": {
+    "t": "CHAL_ACH001",
+    "need": [
+     "s:ADV_CHAL_001_Meeting"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 회의 소집"
+    ],
+    "main": true,
+    "txt": "신고를 진화시키세요!",
+    "us": "ADV_CHAL_002_Security",
+    "uc": ""
+   },
+   "2": {
+    "t": "CHAL_ACH002",
+    "need": [
+     "s:ADV_CHAL_002_Security"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 의심스러운 보안"
+    ],
+    "main": true,
+    "txt": "보안이 의심되는 기술자를 적발하세요.",
+    "us": "ADV_CHAL_003_Ejected",
+    "uc": "C1_ENGINEER"
+   },
+   "3": {
+    "t": "CHAL_ACH003",
+    "need": [
+     "s:ADV_CHAL_003_Ejected"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 방출됨"
+    ],
+    "main": true,
+    "txt": "방출에서 우주 오리 3000마리를 처치하세요.",
+    "us": "ADV_CHAL_004_Ghosted",
+    "uc": ""
+   },
+   "4": {
+    "t": "CHAL_ACH004",
+    "need": [
+     "s:ADV_CHAL_004_Ghosted"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 잠수타지 마"
+    ],
+    "main": true,
+    "txt": "잠수타지 마에서 유령을 찾으세요.",
+    "us": "ADV_CHAL_005_Science",
+    "uc": "C1_GHOST"
+   },
+   "5": {
+    "t": "CHAL_ACH005",
+    "need": [
+     "s:ADV_CHAL_005_Science"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 우주 암석"
+    ],
+    "main": true,
+    "txt": "우주 암석에서 과학자를 찾으세요.",
+    "us": "ADV_CHAL_006_Trouble",
+    "uc": "C1_SCIENTIST"
+   },
+   "6": {
+    "t": "CHAL_ACH006",
+    "need": [
+     "s:ADV_CHAL_006_Trouble"
+    ],
+    "cf": "✅",
+    "why": [
+     "💀 확신의 희번득 = 시험관의 고난"
+    ],
+    "main": false,
+    "txt": "긴급 미팅에서 확신의 희번득을 처치하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "7": {
+    "t": "CHAL_ACH007",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "샤프 메롱을 진화시키거나 진화한 버전을 획득하세요.",
+    "us": "",
+    "uc": "C1_IMPOSTOR"
+   },
+   "8": {
+    "t": "CHAL_ACH008",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "파편 파괴를 진화시키거나 진화한 버전을 획득하세요.",
+    "us": "",
+    "uc": "C1_GUARDIAN"
+   },
+   "9": {
+    "t": "CHAL_ACH009",
+    "need": [
+     "s:ADV_CHAL_001_Meeting"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 회의 소집"
+    ],
+    "main": false,
+    "txt": "회의 소집에서 20분 동안 생존하세요",
+    "us": "",
+    "uc": "C1_SHAPESHIFTER"
+   },
+   "10": {
+    "t": "CHAL_ACH010",
+    "need": [
+     "s:ADV_CHAL_006_Trouble"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 시험관의 고난"
+    ],
+    "main": false,
+    "txt": "긴급 회의에서 레벨80을 달성하세요.",
+    "us": "",
+    "uc": "C1_MEGAIMPOSTOR"
+   },
+   "11": {
+    "t": "CHAL_ACH019",
+    "need": [],
+    "cf": "👀",
+    "why": [
+     "👀 손으로 정한 공략 있음"
+    ],
+    "main": false,
+    "txt": "의심스러워 보이는 적 총 6000마리를 처치하세요.",
+    "us": "",
+    "uc": "C1_HORSE"
+   },
+   "12": {
+    "t": "CHAL_ACH011",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "행운의 카드긁기를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "13": {
+    "t": "CHAL_ACH012",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "과학 암석을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "14": {
+    "t": "CHAL_ACH013",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "오락가락 환풍구를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "15": {
+    "t": "CHAL_ACH014",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "생명 징후 스캔을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "16": {
+    "t": "CHAL_ACH015",
+    "need": [
+     "c:GENNARO"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 팔 보호대 ← 🧛 젠나로 벨파에제 🏪 바자회"
+    ],
+    "main": false,
+    "txt": "단검을 진화시키세요.",
+    "us": "",
+    "uc": "GENNARO"
+   },
+   "17": {
+    "t": "CHAL_ACH016",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "총 한 쌍을 찾으세요.",
+    "us": "",
+    "uc": "PUGNALA"
+   },
+   "18": {
+    "t": "CHAL_ACH017",
+    "need": [
+     "s:ADV_CHAL_003_Ejected"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚰️ 관 = 방출됨"
+    ],
+    "main": false,
+    "txt": "암브로조 경을 구출하세요.",
+    "us": "",
+    "uc": "AMBROGIO"
+   },
+   "19": {
+    "t": "CHAL_ACH018",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_FBLOOD_001": {
+  "stages": [
+   "ADV_FB_001_Attack",
+   "ADV_FB_002_Bullet",
+   "ADV_FB_003_NeoCity",
+   "ADV_FB_004_OperationGun",
+   "ADV_FB_005_RunAndGun",
+   "ADV_FB_006_Alien"
+  ],
+  "items": {
+   "1": {
+    "t": "FB_ACH001",
+    "need": [
+     "s:ADV_FB_001_Attack"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 격렬한 공격"
+    ],
+    "main": true,
+    "txt": "격렬한 공격에서 메탈 에일리언을 찾아 파괴하세요.",
+    "us": "ADV_FB_002_Bullet",
+    "uc": ""
+   },
+   "2": {
+    "t": "FB_ACH002",
+    "need": [
+     "s:ADV_FB_002_Bullet"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 총알 바이터"
+    ],
+    "main": true,
+    "txt": "총알 바이터에서 15분 동안 생존하세요",
+    "us": "ADV_FB_003_NeoCity",
+    "uc": ""
+   },
+   "3": {
+    "t": "FB_ACH003",
+    "need": [
+     "s:ADV_FB_003_NeoCity"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 네오 시티 카오스"
+    ],
+    "main": true,
+    "txt": "10분 후 네오 시티 카오스에서 M78을 처치하세요.",
+    "us": "ADV_FB_004_OperationGun",
+    "uc": ""
+   },
+   "4": {
+    "t": "FB_ACH004",
+    "need": [
+     "s:ADV_FB_004_OperationGun"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 작전: 건 시티"
+    ],
+    "main": true,
+    "txt": "작전: 건시티에서 10분 후 빅봇 고르데아를 처치하세요.",
+    "us": "ADV_FB_005_RunAndGun",
+    "uc": ""
+   },
+   "5": {
+    "t": "FB_ACH005",
+    "need": [
+     "s:ADV_FB_005_RunAndGun"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 런앤건"
+    ],
+    "main": true,
+    "txt": "런앤건에서 새로운 아군을 찾아보세요.",
+    "us": "ADV_FB_006_Alien",
+    "uc": ""
+   },
+   "6": {
+    "t": "FB_ACH006",
+    "need": [
+     "s:ADV_FB_006_Alien"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 에일리언 리벤전스"
+    ],
+    "main": false,
+    "txt": "25분 후 에일리언 리벤전스에서 타카를 처치하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "7": {
+    "t": "FB_ACH007",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "무기 강화를 찾으세요.",
+    "us": "",
+    "uc": "FB_LANCE"
+   },
+   "8": {
+    "t": "FB_ACH008",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "장총을 진화시키세요.",
+    "us": "",
+    "uc": "FB_LUCIA"
+   },
+   "9": {
+    "t": "FB_ACH009",
+    "need": [
+     "s:ADV_FB_001_Attack"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 격렬한 공격"
+    ],
+    "main": false,
+    "txt": "격렬한 공격에서 아리아나를 찾으세요.",
+    "us": "",
+    "uc": "FB_ARIANA"
+   },
+   "10": {
+    "t": "FB_ACH010",
+    "need": [
+     "s:ADV_FB_001_Attack"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 격렬한 공격"
+    ],
+    "main": false,
+    "txt": "격렬한 공격에서 20분 동안 생존하세요",
+    "us": "",
+    "uc": "FB_BRADFANG"
+   },
+   "11": {
+    "t": "FB_ACH011",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "귀소 실패를 진화시키세요.",
+    "us": "",
+    "uc": "FB_STANLEY"
+   },
+   "12": {
+    "t": "FB_ACH012",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "칼날 석궁을 진화시키세요.",
+    "us": "",
+    "uc": "FB_SHEENA"
+   },
+   "13": {
+    "t": "FB_ACH013",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "소닉 블룸을 진화시키세요.",
+    "us": "",
+    "uc": "FB_BROWNY"
+   },
+   "14": {
+    "t": "FB_ACH014",
+    "need": [
+     "s:ADV_FB_005_RunAndGun"
+    ],
+    "cf": "✅",
+    "why": [
+     "💀 킴코 = 런앤건"
+    ],
+    "main": false,
+    "txt": "킴코를 처치하세요.",
+    "us": "",
+    "uc": "FB_NEWT"
+   },
+   "15": {
+    "t": "FB_ACH015",
+    "need": [
+     "s:ADV_FB_003_NeoCity"
+    ],
+    "cf": "✅",
+    "why": [
+     "💀 큰 퍼지 주먹 = 네오 시티 카오스"
+    ],
+    "main": false,
+    "txt": "네오 시티 북동쪽에서 큰 퍼지 주먹을 처치하세요.",
+    "us": "",
+    "uc": "FB_COLONEL"
+   },
+   "16": {
+    "t": "FB_ACH027",
+    "need": [
+     "s:ADV_FB_005_RunAndGun"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 런앤건"
+    ],
+    "main": false,
+    "txt": "런앤건에서 프로보텍터를 찾으세요.",
+    "us": "",
+    "uc": "FB_PROBO"
+   },
+   "17": {
+    "t": "FB_ACH016",
+    "need": [
+     "s:ADV_FB_002_Bullet"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 총알 바이터"
+    ],
+    "main": false,
+    "txt": "총알 바이터에서 지아순타를 구출하세요.",
+    "us": "",
+    "uc": "ASSUNTA"
+   },
+   "18": {
+    "t": "FB_ACH017",
+    "need": [
+     "s:ADV_FB_003_NeoCity"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 네오 시티 카오스"
+    ],
+    "main": false,
+    "txt": "네오 시티 카오스에서 라마를 구출하세요.",
+    "us": "",
+    "uc": "LAMA"
+   },
+   "19": {
+    "t": "FB_ACH018",
+    "need": [
+     "s:ADV_FB_004_OperationGun"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 작전: 건 시티"
+    ],
+    "main": false,
+    "txt": "작전: 건 시티에서 돔마리오를 구출하세요.",
+    "us": "",
+    "uc": "DOMMARIO"
+   },
+   "20": {
+    "t": "FB_ACH019",
+    "need": [
+     "s:ADV_FB_006_Alien"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 에일리언 리벤전스"
+    ],
+    "main": false,
+    "txt": "에일리언 리벤전스에서 크로치를 구출하세요.",
+    "us": "",
+    "uc": "CROCI"
+   },
+   "21": {
+    "t": "FB_ACH020",
+    "need": [
+     "s:ADV_FB_003_NeoCity"
+    ],
+    "cf": "🟡",
+    "why": [
+     "💀 시몬도 벨몬트 = 네오 시티 카오스 🟡"
+    ],
+    "main": false,
+    "txt": "시몬도를 처치하세요.",
+    "us": "",
+    "uc": "FB_SIMONDO"
+   },
+   "22": {
+    "t": "FB_ACH021",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "단총을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "23": {
+    "t": "FB_ACH022",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "스프레드 샷을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "24": {
+    "t": "FB_ACH023",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "C-U-레이저를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "25": {
+    "t": "FB_ACH024",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "총기를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "26": {
+    "t": "FB_ACH025",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "다이버 광산을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "27": {
+    "t": "FB_ACH026",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "메탈 크로우를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "28": {
+    "t": "FB_ACH028",
+    "need": [
+     "s:ADV_FB_006_Alien"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 에일리언 리벤전스"
+    ],
+    "main": false,
+    "txt": "에일리언 리벤전스에서 레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_OTC_001": {
+  "stages": [
+   "ADV_OTC_001_001_Woods",
+   "ADV_OTC_001_002_Entrance",
+   "ADV_OTC_001_003_Library",
+   "ADV_OTC_001_004_Clock",
+   "ADV_OTC_001_005_Throne",
+   "ADV_OTC_001_006_Sunken",
+   "ADV_OTC_001_007_Ecclesia",
+   "ADV_OTC_001_008_Infinite"
+  ],
+  "items": {
+   "1": {
+    "t": "OTC_001_ACH001",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 5에 도달하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "2": {
+    "t": "OTC_001_ACH002",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 10에 도달하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "3": {
+    "t": "OTC_001_ACH003",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 15에 도달하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "4": {
+    "t": "OTC_001_ACH004",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 속임수의 숲"
+    ],
+    "main": true,
+    "txt": "속임수의 숲에서 레벨 20에 도달하세요.",
+    "us": "ADV_OTC_001_002_Entrance",
+    "uc": ""
+   },
+   "5": {
+    "t": "OTC_001_ACH005",
+    "need": [
+     "s:ADV_OTC_001_002_Entrance"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 캐슬 회랑"
+    ],
+    "main": true,
+    "txt": "진입 회랑에서 레벨 40에 도달하세요.",
+    "us": "ADV_OTC_001_003_Library",
+    "uc": ""
+   },
+   "6": {
+    "t": "OTC_001_ACH006",
+    "need": [
+     "s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 기나긴 서고"
+    ],
+    "main": true,
+    "txt": "기나긴 서고에서 레벨 60에 도달하세요.",
+    "us": "ADV_OTC_001_004_Clock",
+    "uc": ""
+   },
+   "7": {
+    "t": "OTC_001_ACH007",
+    "need": [
+     "s:ADV_OTC_001_004_Clock"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 시계탑"
+    ],
+    "main": true,
+    "txt": "시계탑에서 레벨 80에 도달하세요.",
+    "us": "ADV_OTC_001_005_Throne",
+    "uc": ""
+   },
+   "8": {
+    "t": "OTC_001_ACH008",
+    "need": [
+     "c:ANTONIO|s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 연금술 채찍 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 티라미수 ← 🧛 안토니오 벨파에제 🏪 바자회 / 🗺️ 왕좌의 방"
+    ],
+    "main": true,
+    "txt": "연금술 채찍을 진화시키세요.",
+    "us": "ADV_OTC_001_006_Sunken",
+    "uc": ""
+   },
+   "9": {
+    "t": "OTC_001_ACH009",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 침몰한 도시"
+    ],
+    "main": true,
+    "txt": "침몰한 도시에서 브라큐우라를 처치하세요.",
+    "us": "ADV_OTC_001_007_Ecclesia",
+    "uc": ""
+   },
+   "10": {
+    "t": "OTC_001_ACH010",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken",
+     "c:TP_MARIAA",
+     "s:ADV_OTC_001_004_Clock",
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 침몰한 도시",
+     "🧛 마리아 라넷드",
+     "⚔️ 시곗바늘 ← 🗺️ 시계탑",
+     "⚔️ 은 반지 ← 🗺️ 속임수의 숲",
+     "⚔️ 금 반지 ← 🗺️ 속임수의 숲"
+    ],
+    "main": true,
+    "txt": "침몰한 도시에서 마리아와 함께 시곗바늘을 진화시키세요.",
+    "us": "ADV_OTC_001_008_Infinite",
+    "uc": ""
+   },
+   "11": {
+    "t": "OTC_001_ACH011",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "속임수의 숲에서 500의 적을 처치하세요.",
+    "us": "",
+    "uc": "TP_GRANT"
+   },
+   "12": {
+    "t": "OTC_001_ACH012",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "속임수의 숲에서 1분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "13": {
+    "t": "OTC_001_ACH013",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "트레버로 2분 동안 생존하세요.",
+    "us": "",
+    "uc": "TP_SYPHA"
+   },
+   "14": {
+    "t": "OTC_001_ACH014",
+    "need": [
+     "c:TP_SYPHA"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 사이파 벨네이드"
+    ],
+    "main": false,
+    "txt": "사이파로 5분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "15": {
+    "t": "OTC_001_ACH015",
+    "need": [
+     "c:TP_GRANT"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 그랜트 다이너스티"
+    ],
+    "main": false,
+    "txt": "그랜트로 5분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "16": {
+    "t": "OTC_001_ACH016",
+    "need": [
+     "c:TP_ALUCARD"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 알루카드"
+    ],
+    "main": false,
+    "txt": "알루카드로 5분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "17": {
+    "t": "OTC_001_ACH017",
+    "need": [
+     "c:TP_MARIAA"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 마리아 라넷드"
+    ],
+    "main": false,
+    "txt": "마리아로 10분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "18": {
+    "t": "OTC_001_ACH018",
+    "need": [
+     "c:TP_LEON"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 레온 벨몬드"
+    ],
+    "main": false,
+    "txt": "레온으로 10분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "19": {
+    "t": "OTC_001_ACH019",
+    "need": [
+     "c:TP_JOHN"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 존 모리스"
+    ],
+    "main": false,
+    "txt": "존으로 15분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "20": {
+    "t": "OTC_001_ACH020",
+    "need": [
+     "c:TP_CHARLOTTE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 살럿 올린"
+    ],
+    "main": false,
+    "txt": "샬롯으로 15분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "21": {
+    "t": "OTC_001_ACH021",
+    "need": [
+     "c:TP_SIMON"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 시몬 벨몬드"
+    ],
+    "main": false,
+    "txt": "시몬으로 20분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "22": {
+    "t": "OTC_001_ACH022",
+    "need": [
+     "c:TP_CHRISTOPHER"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 크리스토퍼 벨몬드"
+    ],
+    "main": false,
+    "txt": "크리스토퍼로 20분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "23": {
+    "t": "OTC_001_ACH023",
+    "need": [
+     "c:TP_JUSTE"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 쥬스트 벨몬드"
+    ],
+    "main": false,
+    "txt": "쥬스트로 25분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "24": {
+    "t": "OTC_001_ACH024",
+    "need": [
+     "c:TP_SONIA"
+    ],
+    "cf": "✅",
+    "why": [
+     "🧛 소니아 벨몬드"
+    ],
+    "main": false,
+    "txt": "소니아로 25분 동안 생존하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "25": {
+    "t": "OTC_001_ACH025",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "속임수의 숲에서 25분 만에 베히모스를 처치하세요",
+    "us": "",
+    "uc": ""
+   },
+   "26": {
+    "t": "OTC_001_ACH026",
+    "need": [
+     "s:ADV_OTC_001_002_Entrance"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 캐슬 회랑"
+    ],
+    "main": false,
+    "txt": "캐슬 회랑에서 25분 만에 카밀라를 처치하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "27": {
+    "t": "OTC_001_ACH027",
+    "need": [
+     "s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "기나긴 서고에서 25분 만에 크리처를 처치하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "28": {
+    "t": "OTC_001_ACH028",
+    "need": [
+     "s:ADV_OTC_001_004_Clock"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 시계탑"
+    ],
+    "main": false,
+    "txt": "25분에 시계탑에서 말파스를 물리치세요.",
+    "us": "",
+    "uc": ""
+   },
+   "29": {
+    "t": "OTC_001_ACH029",
+    "need": [
+     "s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "25분에 왕좌의 방에서 서큐버스를 물리치세요.",
+    "us": "",
+    "uc": ""
+   },
+   "30": {
+    "t": "OTC_001_ACH030",
+    "need": [
+     "s:ADV_OTC_001_007_Ecclesia"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 에클레시아"
+    ],
+    "main": false,
+    "txt": "15분에 에클레시아에서 강시를 물리치세요.",
+    "us": "",
+    "uc": ""
+   },
+   "31": {
+    "t": "OTC_001_ACH031",
+    "need": [
+     "s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "타이머가 25분일 때, 왕좌의 방에서 리히터로 뱀파이어 킬러를 휘두르세요",
+    "us": "",
+    "uc": "TP_DRACULA"
+   },
+   "32": {
+    "t": "OTC_001_ACH032",
+    "need": [
+     "s:ADV_OTC_001_002_Entrance"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 캐슬 회랑",
+     "⚔️ 돌가면 ← 🗺️ 캐슬 회랑"
+    ],
+    "main": false,
+    "txt": "진입 회랑에서 돌가면을 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "33": {
+    "t": "OTC_001_ACH033",
+    "need": [
+     "s:ADV_OTC_001_003_Library",
+     "c:IMELDA|s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 기나긴 서고",
+     "⚔️ (하나만) 빈 책 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "기나긴 서고에서 빈 고서를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "34": {
+    "t": "OTC_001_ACH034",
+    "need": [
+     "s:ADV_OTC_001_004_Clock"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 시계탑",
+     "⚔️ 시곗바늘 ← 🗺️ 시계탑"
+    ],
+    "main": false,
+    "txt": "시계탑에서 시곗바늘을 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "35": {
+    "t": "OTC_001_ACH035",
+    "need": [
+     "s:ADV_OTC_001_005_Throne",
+     "c:ANTONIO|s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 왕좌의 방",
+     "⚔️ (하나만) 티라미수 ← 🧛 안토니오 벨파에제 🏪 바자회 / 🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "왕좌의 방에서 티리자수를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "36": {
+    "t": "OTC_001_ACH036",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 아르마 디오 ← 🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "아르마 디오를 찾으세요.",
+    "us": "",
+    "uc": ""
+   },
+   "37": {
+    "t": "OTC_001_ACH037",
+    "need": [],
+    "cf": "✅",
+    "why": [
+     "🍬 아이언 볼 = 사탕 상자 · 레벨업"
+    ],
+    "main": false,
+    "txt": "아이언볼을 진화시키세요.",
+    "us": "",
+    "uc": "TP_JONATHAN"
+   },
+   "38": {
+    "t": "OTC_001_ACH038",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_004_Clock"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 투창 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 주문 속박기 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 시계탑"
+    ],
+    "main": false,
+    "txt": "재블린을 진화시키세요.",
+    "us": "",
+    "uc": "TP_ERIC"
+   },
+   "39": {
+    "t": "OTC_001_ACH039",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 손 수류탄 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 촛대 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "손 수류탄을 진화시키세요.",
+    "us": "",
+    "uc": "TP_JULIUS"
+   },
+   "40": {
+    "t": "OTC_001_ACH040",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 색즉시공 채찍 = 사탕 상자 · 레벨업",
+     "⚔️ 검은 심장 ← 🗺️ 침몰한 도시"
+    ],
+    "main": false,
+    "txt": "색즉시공 채찍을 진화시키세요.",
+    "us": "",
+    "uc": "TP_YOKO"
+   },
+   "41": {
+    "t": "OTC_001_ACH041",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "속임수의 숲에서 관을 찾아 여세요.",
+    "us": "",
+    "uc": "TP_ALUCARD"
+   },
+   "42": {
+    "t": "OTC_001_ACH042",
+    "need": [
+     "s:ADV_OTC_001_002_Entrance"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 캐슬 회랑"
+    ],
+    "main": false,
+    "txt": "진입 회랑에서 관을 찾아 여세요.",
+    "us": "",
+    "uc": "TP_JOHN"
+   },
+   "43": {
+    "t": "OTC_001_ACH043",
+    "need": [
+     "s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "기나긴 서고에서 관을 찾아 여세요.",
+    "us": "",
+    "uc": "TP_CHARLOTTE"
+   },
+   "44": {
+    "t": "OTC_001_ACH044",
+    "need": [
+     "s:ADV_OTC_001_004_Clock"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 시계탑"
+    ],
+    "main": false,
+    "txt": "시계탑에서 관을 찾아 여세요.",
+    "us": "",
+    "uc": "TP_MARIAA"
+   },
+   "45": {
+    "t": "OTC_001_ACH045",
+    "need": [
+     "s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "왕좌의 방에서 관을 찾아 여세요.",
+    "us": "",
+    "uc": "TP_SOMA"
+   },
+   "46": {
+    "t": "OTC_001_ACH046",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 침몰한 도시"
+    ],
+    "main": false,
+    "txt": "침몰한 도시에서 관을 찾아 여세요.",
+    "us": "",
+    "uc": "TP_SONIA"
+   },
+   "47": {
+    "t": "OTC_001_ACH047",
+    "need": [
+     "s:ADV_OTC_001_007_Ecclesia"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 에클레시아"
+    ],
+    "main": false,
+    "txt": "에클레시아에서 관을 찾아서 여세요.",
+    "us": "",
+    "uc": "TP_SHANOA"
+   },
+   "48": {
+    "t": "OTC_001_ACH048",
+    "need": [
+     "s:ADV_OTC_001_008_Infinite"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 진정한 무한 회랑"
+    ],
+    "main": false,
+    "txt": "진정한 무한 회랑에서 관을 찾아 여세요.",
+    "us": "",
+    "uc": "TP_RICHTER"
+   },
+   "49": {
+    "t": "OTC_001_ACH049",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "속임수의 숲에서 트렌트를 처치하세요.",
+    "us": "",
+    "uc": "TP_SIMON"
+   },
+   "50": {
+    "t": "OTC_001_ACH050",
+    "need": [
+     "s:ADV_OTC_001_002_Entrance"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 캐슬 회랑"
+    ],
+    "main": false,
+    "txt": "캐슬 회랑에서 빅 배트를 처치하세요.",
+    "us": "",
+    "uc": "TP_CHRISTOPHER"
+   },
+   "51": {
+    "t": "OTC_001_ACH051",
+    "need": [
+     "s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "기나긴 서고에서 자이언트 메두사 헤드를 처치하세요.",
+    "us": "",
+    "uc": "TP_JUSTE"
+   },
+   "52": {
+    "t": "OTC_001_ACH052",
+    "need": [
+     "s:ADV_OTC_001_004_Clock"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 시계탑"
+    ],
+    "main": false,
+    "txt": "시계탑에서 게고스를 처치하세요.",
+    "us": "",
+    "uc": "TP_LEON"
+   },
+   "53": {
+    "t": "OTC_001_ACH053",
+    "need": [
+     "s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "왕좌의 방에서 파라노이아를 처치하세요.",
+    "us": "",
+    "uc": "ANTONIO"
+   },
+   "54": {
+    "t": "OTC_001_ACH054",
+    "need": [
+     "s:ADV_OTC_001_007_Ecclesia"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 에클레시아"
+    ],
+    "main": false,
+    "txt": "에클레시아에서 엘리고르를 처치하세요.",
+    "us": "",
+    "uc": "PORTA"
+   },
+   "55": {
+    "t": "OTC_001_ACH055",
+    "need": [
+     "s:ADV_OTC_001_008_Infinite"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 진정한 무한 회랑"
+    ],
+    "main": false,
+    "txt": "진정한 무한 회랑에서 제피르를 처치하세요.",
+    "us": "",
+    "uc": "TP_HECTOR"
+   },
+   "56": {
+    "t": "OTC_001_ACH056",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "드래곤 워터 채찍을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "57": {
+    "t": "OTC_001_ACH057",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_004_Clock"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 아이스 팡 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 주문 속박기 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 시계탑"
+    ],
+    "main": false,
+    "txt": "아이스 팡을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "58": {
+    "t": "OTC_001_ACH058",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 곡선 단검 = 사탕 상자 · 레벨업",
+     "⚔️ 팔 보호대 ← 🗺️ 침몰한 도시"
+    ],
+    "main": false,
+    "txt": "곡선 단검을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "59": {
+    "t": "OTC_001_ACH059",
+    "need": [],
+    "cf": "✅",
+    "why": [
+     "🍬 알루카트 스워브 = 사탕 상자 · 레벨업"
+    ],
+    "main": false,
+    "txt": "알루카트 스워브를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "60": {
+    "t": "OTC_001_ACH060",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 알루카드 창 = 사탕 상자 · 레벨업",
+     "⚔️ 날개 ← 🗺️ 침몰한 도시"
+    ],
+    "main": false,
+    "txt": "알루카드 창을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "61": {
+    "t": "OTC_001_ACH061",
+    "need": [],
+    "cf": "✅",
+    "why": [
+     "🍬 레이징 파이어 = 사탕 상자 · 레벨업"
+    ],
+    "main": false,
+    "txt": "레이징 파이어를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "62": {
+    "t": "OTC_001_ACH062",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 풀구르 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 복제 반지 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "풀구르를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "63": {
+    "t": "OTC_001_ACH063",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 소닉 채찍 = 사탕 상자 · 레벨업",
+     "⚔️ 미치광이의 두개골 ← 🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "소닉 채찍을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "64": {
+    "t": "OTC_001_ACH064",
+    "need": [
+     "s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 윈드 채찍 = 사탕 상자 · 레벨업",
+     "⚔️ 왕관 ← 🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "윈드 채찍을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "65": {
+    "t": "OTC_001_ACH065",
+    "need": [
+     "s:ADV_OTC_001_002_Entrance"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 제트 블랙 채찍 = 사탕 상자 · 레벨업",
+     "⚔️ 돌가면 ← 🗺️ 캐슬 회랑"
+    ],
+    "main": false,
+    "txt": "제트 블랙 채찍을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "66": {
+    "t": "OTC_001_ACH066",
+    "need": [
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 수호 방패 = 사탕 상자 · 레벨업",
+     "⚔️ 붉은 심장 ← 🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "수호 방패를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "67": {
+    "t": "OTC_001_ACH067",
+    "need": [],
+    "cf": "✅",
+    "why": [
+     "🍬 플래티넘 채찍 = 사탕 상자 · 레벨업"
+    ],
+    "main": false,
+    "txt": "플래티넘 채찍을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "68": {
+    "t": "OTC_001_ACH068",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 비부티 채찍 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 촛대 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "비부티 채찍을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "69": {
+    "t": "OTC_001_ACH069",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 철퇴 = 사탕 상자 · 레벨업",
+     "⚔️ 검은 심장 ← 🗺️ 침몰한 도시"
+    ],
+    "main": false,
+    "txt": "철퇴를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "70": {
+    "t": "OTC_001_ACH070",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 수리검 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 빈 책 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "수리검을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "71": {
+    "t": "OTC_001_ACH071",
+    "need": [
+     "c:ANTONIO|s:ADV_OTC_001_007_Ecclesia"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 원반 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 파마산 보호구 ← 🧛 안토니오 벨파에제 🏪 바자회 / 🗺️ 에클레시아"
+    ],
+    "main": false,
+    "txt": "원반을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "72": {
+    "t": "OTC_001_ACH072",
+    "need": [
+     "s:ADV_OTC_001_002_Entrance"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 록 라이엇 = 사탕 상자 · 레벨업",
+     "⚔️ 돌가면 ← 🗺️ 캐슬 회랑"
+    ],
+    "main": false,
+    "txt": "록 라이엇을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "73": {
+    "t": "OTC_001_ACH073",
+    "need": [],
+    "cf": "✅",
+    "why": [
+     "🍬 볼 콘포데레 = 사탕 상자 · 레벨업"
+    ],
+    "main": false,
+    "txt": "콘포데레를 완전히 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "74": {
+    "t": "OTC_001_ACH074",
+    "need": [
+     "c:ANTONIO|s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 와인 잔 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 티라미수 ← 🧛 안토니오 벨파에제 🏪 바자회 / 🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "와인 잔을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "75": {
+    "t": "OTC_001_ACH075",
+    "need": [
+     "s:ADV_OTC_001_006_Sunken"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 채찍 = 사탕 상자 · 레벨업",
+     "⚔️ 검은 심장 ← 🗺️ 침몰한 도시"
+    ],
+    "main": false,
+    "txt": "채찍을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "76": {
+    "t": "OTC_001_ACH076",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_003_Library"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 마법 지팡이 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 빈 책 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 기나긴 서고"
+    ],
+    "main": false,
+    "txt": "마법 지팡이를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "77": {
+    "t": "OTC_001_ACH077",
+    "need": [
+     "c:IMELDA|s:ADV_OTC_001_005_Throne"
+    ],
+    "cf": "✅",
+    "why": [
+     "🍬 번개 반지 = 사탕 상자 · 레벨업",
+     "⚔️ (하나만) 복제 반지 ← 🧛 이멜다 벨파에제 🏪 바자회 / 🗺️ 왕좌의 방"
+    ],
+    "main": false,
+    "txt": "번개 반지를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "78": {
+    "t": "OTC_001_ACH078",
+    "need": [],
+    "cf": "✅",
+    "why": [
+     "🍬 파괴자 = 사탕 상자 · 레벨업"
+    ],
+    "main": false,
+    "txt": "파괴자를 획득하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "79": {
+    "t": "OTC_001_ACH079",
+    "need": [
+     "s:ADV_OTC_001_004_Clock",
+     "s:ADV_OTC_001_001_Woods"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 무한 회랑 ← 🗺️ 시계탑",
+     "⚔️ 무한 회랑 ← 🗺️ 속임수의 숲"
+    ],
+    "main": false,
+    "txt": "무한 회랑을 획득하세요.",
+    "us": "",
+    "uc": "IMELDA"
+   },
+   "80": {
+    "t": "OTC_001_ACH080",
+    "need": [],
+    "cf": "❓",
+    "why": [
+     "❓ 진홍의 망토 얻는 곳 못 찾음"
+    ],
+    "main": false,
+    "txt": "진홍의 망토를 획득하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "81": {
+    "t": "OTC_001_ACH081",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 100에 도달하세요.",
+    "us": "OTC_ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ },
+ "ADV_BMN_001": {
+  "stages": [
+   "ADV_BMN_001",
+   "ADV_BMN_002",
+   "ADV_BMN_003",
+   "ADV_BMN_004",
+   "ADV_BMN_005",
+   "ADV_BMN_006",
+   "ADV_BMN_007"
+  ],
+  "items": {
+   "1": {
+    "t": "BMN001_ACH001",
+    "need": [
+     "s:ADV_BMN_001"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 비애의 숲"
+    ],
+    "main": true,
+    "txt": "비애의 숲에서 15분간 생존하세요.",
+    "us": "ADV_BMN_002",
+    "uc": "CALOGERO"
+   },
+   "2": {
+    "t": "BMN001_ACH002",
+    "need": [
+     "s:ADV_BMN_002"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 파멸의 장원"
+    ],
+    "main": true,
+    "txt": "파멸의 장원에서 20분간 생존하세요.",
+    "us": "ADV_BMN_003",
+    "uc": "ASHTART"
+   },
+   "3": {
+    "t": "BMN001_ACH003",
+    "need": [
+     "s:ADV_BMN_003"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 파멸의 성배"
+    ],
+    "main": true,
+    "txt": "몰락의 성배에서 사르곤을 처치하세요.",
+    "us": "ADV_BMN_004",
+    "uc": "SARGON"
+   },
+   "4": {
+    "t": "BMN001_ACH004",
+    "need": [
+     "s:ADV_BMN_004"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 사악한 미로"
+    ],
+    "main": true,
+    "txt": "사악한 미궁에서 신도단을 처치하세요.",
+    "us": "ADV_BMN_005",
+    "uc": "CONGREGATION"
+   },
+   "5": {
+    "t": "BMN001_ACH005",
+    "need": [
+     "s:ADV_BMN_005"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 환영의 세계"
+    ],
+    "main": true,
+    "txt": "환영의 세계에서 메갈로 바알타사르를 처치하세요.",
+    "us": "ADV_BMN_006",
+    "uc": "BAALTHASAR"
+   },
+   "6": {
+    "t": "BMN001_ACH006",
+    "need": [
+     "s:ADV_BMN_006"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 1665호실"
+    ],
+    "main": true,
+    "txt": "1665호실에서 관을 여세요.",
+    "us": "ADV_BMN_007",
+    "uc": "NAMELESSFOOL"
+   },
+   "7": {
+    "t": "BMN001_ACH007",
+    "need": [
+     "s:ADV_BMN_007"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 신과의 대면"
+    ],
+    "main": false,
+    "txt": "신과의 대면에서 5분 생존하세요.",
+    "us": "",
+    "uc": "KUJATA"
+   },
+   "8": {
+    "t": "BMN001_ACH009",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "주홍색 바늘을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "9": {
+    "t": "BMN001_ACH010",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "아셸라를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "10": {
+    "t": "BMN001_ACH011",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "불태우리를 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "11": {
+    "t": "BMN001_ACH012",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "공허의 비명을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "12": {
+    "t": "BMN001_ACH013",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "암흑의 천공을 진화시키세요.",
+    "us": "",
+    "uc": ""
+   },
+   "13": {
+    "t": "BMN001_ACH008",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "파이어폴, 파이어볼, 파이어월을 연합하세요.",
+    "us": "",
+    "uc": ""
+   },
+   "14": {
+    "t": "BMN001_ACH014",
+    "need": [
+     "s:ADV_BMN_002"
+    ],
+    "cf": "✅",
+    "why": [
+     "🗺️ 파멸의 장원"
+    ],
+    "main": false,
+    "txt": "파멸의 장원에서 관을 여세요.",
+    "us": "",
+    "uc": "NAMELESSSAINT"
+   },
+   "15": {
+    "t": "BMN001_ACH015",
+    "need": [
+     "c:NAMELESSFOOL"
+    ],
+    "cf": "✅",
+    "why": [
+     "⚔️ 벨벳 십이면체 ← 🧛 이름 없는 바보 🏪 바자회"
+    ],
+    "main": false,
+    "txt": "벨벳 십이면체를 찾으세요.",
+    "us": "",
+    "uc": "JAMANJATO"
+   },
+   "16": {
+    "t": "BMN001_ACH016",
+    "need": [
+     "s:ADV_BMN_003"
+    ],
+    "cf": "✅",
+    "why": [
+     "💀 사르곤 = 파멸의 성배"
+    ],
+    "main": false,
+    "txt": "사르곤을 두 번 처치하세요.",
+    "us": "",
+    "uc": "MEGASARGON"
+   },
+   "17": {
+    "t": "BMN001_ACH017",
+    "need": [
+     "s:ADV_BMN_005"
+    ],
+    "cf": "✅",
+    "why": [
+     "💀 바알타사르 = 환영의 세계"
+    ],
+    "main": false,
+    "txt": "바알타무트를 두 번 처치하세요.",
+    "us": "",
+    "uc": "MEGABAALTHASAR"
+   },
+   "18": {
+    "t": "BMN001_ACH018",
+    "need": [],
+    "cf": "✅",
+    "why": [],
+    "main": false,
+    "txt": "레벨 80에 도달하세요.",
+    "us": "ADV_BAZAAR",
+    "uc": ""
+   }
+  }
+ }
+}

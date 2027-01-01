@@ -1040,3 +1040,4 @@ html.advlock,html.advlock body{overflow:hidden}
 .tt .tfix{display:block;margin-top:3px;font-size:.88em;color:var(--mut,#9aa);font-weight:normal}
 .tt .tfix .pop{color:var(--gold2,#e6c36a)}
 .advtip{margin:14px 0;padding:10px 12px;border-left:3px solid var(--gold2,#e6c36a);background:var(--soft);border-radius:6px;font-size:13.5px;line-height:1.6}
+.gt{width:100%;border-collapse:collapse;font-size:13px}.gt td,.gt th{border-bottom:1px solid var(--line,#333);padding:5px 6px;vertical-align:top;text-align:left}.gt tr.gm td{background:var(--soft)}.gq li{margin:6px 0}.gw{margin:8px 0}.gw>summary{cursor:pointer;font-weight:bold;padding:6px 0}
