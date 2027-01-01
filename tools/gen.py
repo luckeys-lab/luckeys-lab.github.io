@@ -2065,7 +2065,8 @@ def _bsc(c):
     s+=2*len(c.get('mods',[]))+2*len(c.get('evo',[]))+len(c.get('items',[]))+(1 if c.get('kill') else 0)
     return max(s,1)
 _MS=json.loads((D/'base_speed.json').read_text(encoding='utf-8'))   # 캐릭터 이동 속도 (vs_cards base/character.json moveSpeed)
-BOVR={'FindYellowSign':{'st':['SINKING'],'sec':900,'nl':0}}   # 달빛 15분 → Holy Forbidden (11/27)
+BOVR={'FindYellowSign':{'st':['SINKING'],'sec':900,'nl':0},'FindAStoneMask':{'st':['LIBRARY','SINKING']},'FindAnArmaDio':{'st':['EX_MAZERELLA']}}   # 1/2 제이: 맵 바닥에만 있는 것 = 그 맵이 열려야 (돌가면 · 아르마 디오)
+_=None   # 달빛 15분 → Holy Forbidden (11/27)
 # ⭐ 12/2 럭키 애용 아르카나 우선순위 (추천 순서): 5 초반(마늘·체력) → 4 우박·볼레로 → 3 나머지 ⭐ → 2 추가 다음 → 1 그 밖 · 그루브는 맨 뒤(펜신 파차가 더 빨리 열림)
 _AKT=[(5,('푸른 강철의 의지','블러드 아스트로노미아','치유의 사라반드')),(4,('미래에서 온 우박','달빛 볼레로')),(3,('게임 킬러','신성한 혈통','진주의 왈츠','근원','사악한 계절','황금 디스코','고요한 옛 성역')),(2,('크리스탈의 곡소리','운명의 계승자','미친 달의 부름')),(0,('광기의 그루브',))]
 def _akw(u):
@@ -2075,6 +2076,8 @@ def _akw(u):
         if any(n in r for r in rs for n in ns):return w
     return 1
 BRC={'rows':{},'chars':[],'stages':[],'invk':'b-ObtainGraciasMirror','lock':{k:v for k,v in LMAP.items() if not k.startswith(('CH_','ED_'))},'cum':[]}
+BRC['cst']={};_KSP={k:[w['k'] for w in v['where']] for k,v in json.loads((D/'kill_spawns.json').read_text(encoding='utf-8')).items() if v['where']}
+_KSP['Defeat1000SelfDestructEnemies']=['LIBRARY','TOWER']   # 1/2 제이: 자폭 몹 = 도서관부터
 BRC['selfch']=['LEM_INFERNO1','LEM_FIBONACCI1','LEM_BANANA1','LEM_PLANETS1','BMN006_SCREAM1']   # 12/25 제이: 안테 챔버 무기 = 그 캐릭터(짐보→카니오→치코트→페르케오) 시작 무기 · 필드 아님
 for u in BU:   # 유물도 "이걸 주는 해금"을 체크해야 있는 것 (예: 레벨 50 조건의 란도마조)
     for r in u['reward']:
@@ -2089,6 +2092,7 @@ for u in BU:
     if _fst:
         BRC['rows'][k]={'g':'base','ak':_akw(u),'ch':[],'st':_fst,'nl':0,'w':[],'it':[],'inv':False,'rk':0,'sc':3,'sec':0};continue
     if c.get('kind')=='누적':BRC['cum'].append(k)
+    if c.get('kind')=='누적' and u['id'] in _KSP:BRC['cst'][k]=_KSP[u['id']]   # 그 몹이 나오는 맵이 열려야
     if c.get('kind')!='한판':continue
     st=list(c.get('stage',[]))
     if not st:st=[sid for nm,sid in _stbyname if nm in u['text_fix']][:1]   # 문구에 스테이지 이름이 있으면 그 스테이지 (예: 라이케움에서 …)
@@ -2131,6 +2135,7 @@ for _p in _CVM['pins']:
 BRC['drop']={'cv':{'f':_CVF,'b':['TP_EARTH1','TP_ICE1','TP_WIND1','TP_ELEC1','TP_ACID1','TP_EVIL1','TP_HOLY1','BONE']}}
 BRC['drop']['cv']['bn']={w:[_RK[x] for x in _z7need(_Z7[n],_CB7[n]['ph'])] for w,n in CVBDROP.items()}   # 12/10 제이: 보스 드랍도 그 보스를 잡을 수 있어야 (구역 게이트 · ⚫/📜 단계) · 풀구르 = 19 크리처 = 블랙 디스크
 BRC['drop']['cv']['bb']={w:f"{n}번 {_CB7[n]['n']} ({_Z7[n]-1}구역)" for w,n in CVBDROP.items()}   # 12/9 제이: 드랍하는 보스 · 구역
+for _k in ('10','20','40','80'):BRC['rows']['b-Banish'+_k+'Items']['nd']=['b-See60Items']   # 1/2: 무기 지우기 = 파워업 '지우기'(#112 컬렉션 60개 보상)가 있어야
 BRC['bsec']=['b-'+u['id'] for u in BU if BCO.get(u['id'],{}).get('kind')=='비밀' and 'b-'+u['id'] not in BRC['rows']]
 # 12/2 럭키: 진화 해금에 재료 무기가 비어 있어서 잠긴 재료(예: 팔찌 = #35 갈로·디바노)를 못 거름 → 진화 레시피에서 재료 채우기
 def _mats(k,seen=None):
