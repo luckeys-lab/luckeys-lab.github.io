@@ -87,7 +87,7 @@ def cname(c):
     n=' '.join(x for x in (p,n,s) if x);return n or citem(c).get('n') or c
 
 # 1/1 제이: 찾기 해금 = 클래식처럼 글 + 🔍 확대 그림(노란 동그라미) + 🗺️ 미니 지도 (한 세계 먼저 → 확인 후 전체)
-ZOOMW={'ADV_IMEL_001'}
+ZOOMW={w[0] for w in W}   # 1/1 제이: 빛과 어둠 확인 → 전체
 from PIL import Image as _I, ImageDraw as _D
 def zoomviz(sk,q,lab,ico,icp=''):
     m=AM.get(sk)
