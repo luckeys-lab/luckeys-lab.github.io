@@ -858,7 +858,7 @@ for i,u in enumerate(BU,1):
     extra=''
     brows.append((u['group']!='추가',u['ord'],f'''<details class="ul" data-id="b-{u['id']}" data-grp="{'main' if u['group']!='추가' else 'extra'}" data-type="{t}" data-scope="{scope}" data-gi="{i}" data-ord="{u['ord']}"{need_attr(u)}>
 <summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'],chipify(esc(title)))}<span class="tt">{chipify(esc(title))}{oyeok('base',u['id'],txt=title,ch=lambda z:chipify(esc(z)))}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
-<div class="bdy"><p class="rw">🎁 보상 → {rw}</p>{q}<p>{mode}{badge}</p>{gl}{need_note(u,'/vs/unlocks.html')}</div></details>'''))
+<div class="bdy"><p class="rw">🎁 보상 → {rw}</p>{q}<p>{mode}{badge}</p>{gl}<div class="advpre clpre" data-c="b-{u['id']}" hidden></div></div></details>'''))   # 1/2 제이: 🔒 먼저 줄 → ☑️ 먼저 할 것 카드 (본편 먼저)
 _bm=[h for m,o,h in sorted([x for x in brows if x[0]],key=lambda x:x[1])];_be=[h for m,o,h in sorted([x for x in brows if not x[0]],key=lambda x:x[1])];brows=_bm+_be
 btypes=sorted({bty(u['type']) for u in BU},key=lambda t:(t=='기타',-sum(1 for u in BU if bty(u['type'])==t)))
 bfb=''.join(f'<button type="button" data-f="{t}">{ICON2.get(t,"")} {t} {sum(1 for u in BU if bty(u["type"])==t)}</button>' for t in btypes)
@@ -2298,6 +2298,67 @@ for _x in BRC['dx'].get('bm',[]):   # 12/26 제이: 블러드문 점검
 for _r in ['bm-BMN11_GetFireBallToLevel6','bm-BMN12_GetFireWallToLevel6']:
     if _r in BRC['rows']:BRC['rows'][_r]['w']=[];BRC['rows'][_r]['ch']=['SARGON']   # 12/26 제이: 처음부터 안 나옴 = 사르곤 전용
 (D/'breco.json').write_text(json.dumps(BRC,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+# ── ☑️ 먼저 할 것 (1/2 제이 · 클래식 본편 먼저 → 확인 후 DLC) · 안 깬 선행 중 제일 먼저 할 것 하나만 · 계산 = assets/site.js CLPRE ──
+def _clpre():
+    CH={c['c']:c for c in BRC['chars'] if '~' not in c['c']};ST={x['s']:x for x in BRC['stages']};LK=BRC['lock'];RW=BRC['rows']
+    SNM=sorted(((x['sn'],x['s']) for x in BRC['stages']),key=lambda z:-len(z[0]))
+    def lab(t):
+        t=t.strip().rstrip('.')
+        for a_,b_ in [(r'에 도달(?:합니다|하세요)?$|에 도달$',' 달성'),(r'(?<=\d) 도달$',' 달성'),(r' ?(?:동안 )?(?:생존합니다|생존하세요|생존하기|살아남으세요)(?:\. \(.*\))?$',' 생존'),(r'(?<=분)을 생존$',' 생존'),(r'마리룰','마리를'),(r' 처치합니다$',' 처치'),(r'[을를] (?:달성합니다|달성하세요)$',' 달성'),(r'을 레벨 7에 맞추세요$',' 레벨 7까지'),(r'의 레벨을 7까지$| 레벨을 7까지$',' 레벨 7까지'),(r'[을를] \d+개 찾으세요$',lambda m_:' '+re.search(r'\d+',m_.group(0)).group(0)+'개 찾기'),(r' 획득하기$',' 얻기'),(r'[을를] 완료하세요$| 한 번 완료하세요$',' 완료'),(r'[을를] (?:발동하세요|발동시키세요)$',' 발동'),(r'[을를]? ?발견$',' 찾기'),(r'[을를] (?:찾습니다|찾으세요)$',' 찾기'),(r'[을를] 찾아 구매하세요$|[을를] 발견해 구매합니다$',' 사기'),(r'[을를] 획득합니다$| 획득$',' 얻기'),(r'[을를] 찾아서 열기$',' 열기'),(r'[을를] 진화시키세요$',' 진화'),(r'[을를] 쓰러뜨리기$',' 처치'),(r'[을를] (?:처치하세요|처치합니다)$',' 처치'),(r'[을를] 완성합니다$',' 완성'),(r'[을를] (?:지웁니다|지우세요)$',' 지우기'),(r'까지 올리세요$|까지 올리기$','까지'),(r'[을를] 잠금 해제합니다$| 잠금 해제$',' 열기'),(r'[을를] 주우세요$',' 줍기')]:t=re.sub(a_,b_,t)
+        return re.sub(r'\s+',' ',t)
+    def wg(w,me):   # 스킬 = 해금 or 그 스킬로 시작하는 캐릭터 · [] = 처음부터
+        l=[z for z in LK.get(w,[]) if z!=me]
+        if w not in LK:return []
+        o=list(l)
+        for c in CH.values():
+            if w in c['w'][:1]:
+                if not c['need']:return []
+                o+=[z for z in c['need'] if z!=me]
+        return list(dict.fromkeys(o)) if l or o else []
+    def mats(k,seen=()):
+        out=[]
+        for nm in _RCP.get(k,[]):
+            i_=name2id.get(nm)
+            if not i_ or i_ in seen:continue
+            out+=mats(i_,seen+(k,)) if i_ in _RCP else [i_]
+        return out
+    it={}
+    for i,u in enumerate(BU,1):
+        k='b-'+u['id'];r=RW.get(k) or {};g=[]
+        def add(o,c=0):
+            o=[z for z in dict.fromkeys(o) if z!=k]
+            if o and not any(x['t']==o for x in g):g.append({'t':o,**({'c':c} if c else {})})
+        ss=list(r.get('st') or [])
+        if not r:   # 추천 데이터에 없는 줄 (관 · 보스 · 누적) = 문장 속 맵 이름
+            hit=next((s_ for n_,s_ in SNM if n_ in u['text_fix']),None)
+            if hit:ss=[hit]
+        if ss and all(s_ in ST and ST[s_]['need'] for s_ in ss):add([z for s_ in ss for z in ST[s_]['need']])
+        cs=[c for c in (r.get('ch') or []) if c in CH]
+        if cs and all(CH[c]['need'] for c in cs):add([z for c in cs for z in CH[c]['need']])
+        for x in u.get('need',[]):add(x)
+        if r.get('inv'):add([BRC['invk']])
+        W_=list(r.get('w') or []);I_=[]
+        for x in r.get('it') or []:
+            if x in _RCP:
+                for y in mats(x):(W_ if items.get(y,{}).get('t','').startswith('스킬') else I_).append(y)
+            else:I_.append(x)
+        for w in dict.fromkeys(W_):add(wg(w,k))
+        for x in dict.fromkeys(I_):
+            l=LK.get(x,[])
+            if l and k not in l:add(l)
+        if u['id']=='EvolveWind':add(wg('VENTO',k))
+        if u['id']=='FindRandomazzoT06':g=[x for x in g if x['t']!=['b-FindRandomazzo']]   # 같은 걸 줍는 해금
+        hy={'Unlock3Hypers':1,'Unlock2Hypers':2,'Unlock3Hypers_Correct':3,'Unlock4Hypers':4,'Unlock5Hypers':5}.get(u['id'])
+        if hy:g=[{'t':['b-DefeatBossMadForest','b-DefeatBossLibrary','b-DefeatBossPlant','b-DefeatBossTower','b-DefeatBossChapel'],'c':hy}]
+        rw=u['reward'] if isinstance(u['reward'],list) else [u['reward']]
+        it[k]={'l':esc({'EvolveJavelin':'산타 재블린 진화'}.get(u['id']) or lab(lab(u['text_fix']))),'r':'' if all(x.startswith('골드') or '{' in x for x in rw) else ' · '.join(link_names(x) for x in rw),'g':g}
+    KS=set(it)
+    for v in it.values():
+        for x in v['g']:x['t']=[z for z in x['t'] if z in KS or z.split('-')[0]!='b']
+    return it
+_CP=_clpre();_uf=R/'_src/vs/unlocks.html';_ut=_uf.read_text(encoding='utf-8')
+_uf.write_text(_ut.rstrip('\n')+'\n<script type="application/json" id="clprej">'+json.dumps(_CP,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>\n',encoding='utf-8')
+
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'rwh':' · '.join(link_names(r) for r in u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}

@@ -215,7 +215,23 @@ window.LLREF=function(rowSel,run){var P={},b=document.createElement('button');b.
     rows.forEach(function(r){var c=r.querySelector('summary input');c.checked=!!S[r.dataset.id];
       c.addEventListener('click',function(e){e.stopPropagation()});
       c.addEventListener('change',function(){if(c.checked&&window.LLBUY)LLBUY.ask(r.dataset.id,c);try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}FAB.tick(r.dataset.id);/* 1/2 창 여러 개: 최신 목록 다시 읽고 이 줄만 */if(c.checked)S[r.dataset.id]=1;else delete S[r.dataset.id];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply(true)})});
-    var FAB=LLREF('#ulist .ul',function(){reread();apply()});
+    /* 1/2 제이: ☑️ 먼저 할 것 (클래식 본편) · 안 깬 선행 중 제일 먼저 할 것 하나만 · 체크 = 원래 줄과 같음 · 정리는 🔄 갱신 */
+    var CPJ=document.getElementById('clprej'),CP0=CPJ?JSON.parse(CPJ.textContent):null;
+    function clfill(bx){if(!CP0)return;var me=bx.dataset.c;if(!CP0[me])return;
+      var sat=function(g){if(g.c)return g.t.filter(function(t){return S[t]}).length>=g.c;return g.t.some(function(t){return S[t]})},memo={};
+      function first(k,seen){if(seen[k]||!CP0[k])return null;if(memo[k])return memo[k];var s2={};for(var x in seen)s2[x]=1;s2[k]=1;var res=null,gs=CP0[k].g;
+        for(var i=0;i<gs.length;i++){if(sat(gs[i]))continue;var r=best(gs[i].t,s2);if(!r)return null;if(!res)res={n:r.n,d:0};res.d+=r.d}
+        return memo[k]=res?{n:res.n,d:res.d+1}:{n:k,d:1}}
+      function best(ts,seen){var b=null;ts.forEach(function(t){if(S[t])return;var r=first(t,seen);if(r&&(!b||r.d<b.d))b=r});return b}
+      var h='',dup={},m={};m[me]=1;
+      if(!S[me])CP0[me].g.forEach(function(g){if(sat(g))return;var r=best(g.t,m);if(!r||dup[r.n])return;dup[r.n]=1;var q=CP0[r.n];
+        h+='<label class="advq"><input type="checkbox" data-ck="'+r.n+'"> <span><b>'+q.l+'</b>'+(q.r?' → '+q.r:'')+(g.c?' <small>('+g.t.filter(function(t){return S[t]}).length+' / '+g.c+')</small>':'')+'</span></label>'});
+      bx.innerHTML=h?'<div class="advqh">🔒 먼저 할 것</div>'+h:'';bx.hidden=!h}
+    function clopen(){if(CP0)[].forEach.call(list.querySelectorAll('.ul[open] .clpre'),clfill)}
+    list.addEventListener('toggle',function(e){var d=e.target;if(d.open&&d.classList&&d.classList.contains('ul')){var b=d.querySelector('.clpre');if(b)clfill(b)}},true);
+    list.addEventListener('change',function(e){var i=e.target;if(!i.dataset||!i.dataset.ck)return;var k=i.dataset.ck,rw=list.querySelector('.ul[data-id="'+k+'"]'),m=rw&&rw.querySelector('summary input');i.closest('.advq').classList.toggle('done',i.checked);
+      if(m){m.checked=i.checked;m.dispatchEvent(new Event('change'))}});
+    var FAB=LLREF('#ulist .ul',function(){reread();apply();clopen()});
     function reread(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(x){}rows.forEach(function(rw){rw.querySelector('summary input').checked=!!S[rw.dataset.id]})}
     addEventListener('storage',function(e){if(e.key===KEY){reread();apply(true)}});
     [].forEach.call(document.querySelectorAll('.onlyLeft, #onlyLeft'),function(o){var l=o.closest('label');if(!l)return;var b=document.createElement('button');b.type='button';b.className='ulref';b.textContent='🔄 갱신';b.title='체크한 것 정리 · 다시 계산';l.after(b);b.addEventListener('click',function(e){e.stopPropagation();/* 거르기 칩으로 잡히지 않게 */FAB.go()})});
