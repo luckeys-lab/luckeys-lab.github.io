@@ -352,10 +352,12 @@
    },
    "10": {
     "t": "IMEL_ACH009",
-    "need": [],
-    "cf": "❓",
+    "need": [
+     "s:ADV_IME_2_Library"
+    ],
+    "cf": "✅",
     "why": [
-     "❓ SHADERED 나오는 장 못 찾음"
+     "💀 SHADERED = 화려한 도서관"
     ],
     "main": false,
     "txt": "시뇨라 로시 12명이 폭발하기 전에 처치하세요.",

@@ -125,6 +125,7 @@ MRCX={'ADV_FB_':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브
 BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써클을 밟으면 나옴'}   # 1/1 보스 자리 한마디 (럭키 확인)
 MISS=[]
 GRAPH={}
+EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시뇨라 로시 = 빨간 그림자 폭탄 이벤트 · 데이터 확인)
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
 #  (세계, 번호): (원문 속 이름, 바른 이름, 아이콘 키 — 무기/아이템 키 or 'C:'캐릭터)
@@ -206,8 +207,8 @@ def page(key,slug,color,tyo):
             if kt_ and kt_ not in KST and kt_ in js:KST[kt_]=sk_
     # 1/1 제이: 원정 일지 늦게 나올 애들 (작전 총기 #15 큰 퍼지 주먹 · #21 시몬도) → 찾는 순서 ② 이벤트 이름 ③ 해금 문장 속 장 이름 ④ 손으로 (KSTX)
     def EMIN(kt,sk):   # 그 적 이름이 들어간 이벤트가 나오는 분 (FB_BIGFUZZ_POINTER = 큰 퍼지 주먹 15분)
-        b=kt.split('_')[-1]
-        return [m.get('minute') for m in S.get(sk,[]) if len(b)>=4 and any(b in e.get('eventType','') for e in (m.get('events') or []))]
+        b=EVX.get(kt) or kt.split('_')[-1]
+        return sorted({m.get('minute') for m in S.get(sk,[]) if len(b)>=4 and any(b in e.get('eventType','') for e in (m.get('events') or []))})
     for sk_ in stages:
         for p_ in P:
             kt_=p_['adventureUnlockData'].get('requiredEnemyKillType')
