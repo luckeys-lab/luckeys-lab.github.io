@@ -6,7 +6,7 @@ CLS=[('🔓','해금','/vs/unlocks.html','체크 · 먼저 할 것 · 추천'),(
 ADV=[('📖','이야기','/vs/adv/','세계 9개 · 에피소드별 공략'),('🔓','해금','/vs/adv/unlocks.html','세계별 목록 · 체크'),('🗺️','지도','/vs/adv/maps.html','에피소드별 지도'),('🧛','캐릭터','/vs/adv/chars.html','합류하는 때'),('✨','진화','/vs/evo.html','Classic과 같은 조합'),('📦','컬렉션','/vs/adv/collection.html','세계별 무기 · 상인')]
 COM=[('❓','사용법','/vs/howto.html','처음이면 여기부터'),('📌','공통 팁','/vs/tips.html','알아 두면 빨라지는 것'),('🎬','영상 공략','/vs/videos.html','사용법 · 블러드문'),('📰','1.17 업데이트','/vs/update-1-17.html','비거스 디스커스'),('📊','진행 현황','/vs/progress.html','공략 확인 · 업데이트 기록')]
 REV=[]   # 뱀서 리뷰 글 (첫 글이 생기면 여기에 · 비어 있으면 안 보임)
-BAR={'cls':CLS[:4],'adv':ADV[:5]}
+BAR={'cls':CLS,'adv':ADV}   # 1/2 08:13 제이: 대문 카드와 똑같이 여섯 개 (좁으면 뒤쪽부터 숨음)
 AF='<span class="fl">Adventure</span><span class="sh">Adv</span>'
 SHARED='/vs/evo.html'
 up=lambda u:'<i class="nw">↗</i>' if u==SHARED else ''
@@ -26,7 +26,7 @@ def menu(rel):
     return '<a class="gmh" href="/vs/">🧛 뱀파이어 서바이벌 <span>›</span></a>'+''.join(f'<div class="gm">{t}</div>{chips(L)}' for t,L in G)
 def frame(h,rel):
     h=h.replace('{{BAR}}',bar(rel)).replace('{{MENU}}',menu(rel)).replace('{{SIDE}}',side(rel) or '-')
-    if rel in('vs/unlocks.html','vs/adv/unlocks.html'):h=h.replace('</head>','<link rel="expect" href="#pgend" blocking="render">\n</head>',1)   # 다 읽힌 뒤 한 번에 그리기
+    if rel in('vs/unlocks.html','vs/adv/unlocks.html') or rel in FR2:h=h.replace('</head>','<link rel="expect" href="#pgend" blocking="render">\n</head>',1)   # 다 읽힌 뒤 한 번에 그리기
     return h.replace('<div id="dkReco"></div>','') if side(rel)!='cls' else h
 # 본문: 경로 · 제목 · 전환 스위치
 PAIR={'vs/unlocks.html':'/vs/adv/unlocks.html','vs/map.html':'/vs/adv/maps.html','vs/chars.html':'/vs/adv/chars.html','vs/collection.html':'/vs/adv/collection.html'}
@@ -113,6 +113,46 @@ def body(t,rel):
     if rel in('vs/unlocks.html','vs/adv/unlocks.html','vs/chars.html','vs/collection.html','vs/bestiary.html','vs/map.html','vs/evo.html'):
         t=re.sub(r'(<div class="crl">|<div class="crumb">)',lambda m:TPROW('unlocks' in rel)+m.group(1),t,count=1)
     if rel in('vs/unlocks.html','vs/adv/unlocks.html'):t+=EARLY   # 1/2 탭 · 높이를 스크립트보다 먼저 맞춤 (깜빡임 · 밀림 막기)
+    return t
+# ── 1/2 08:16 제이: 지도 · 캐릭터 · 컬렉션 (+ 우화집 · 진화)도 같은 틀 — 막대 · 정렬 줄은 해금에만
+NOTE={'maps':'👆 지도의 그림을 클릭하면 설명이 나옵니다','chars':'👆 캐릭터를 클릭하면 능력치가 나옵니다','collection':'👆 그림을 클릭하면 설명이 나옵니다','bestiary':'👆 이야기를 클릭하면 게임 속 글이 나옵니다','evo':'✨ 스킬 최고 레벨 + 재료 → 보물상자에서 진화'}
+FR2={'vs/map.html':'maps','vs/chars.html':'chars','vs/collection.html':'collection','vs/bestiary.html':'bestiary','vs/evo.html':'evo','vs/adv/maps.html':'maps','vs/adv/chars.html':'chars','vs/adv/collection.html':'collection'}
+def frame2(t,rel):
+    B=_bans();k=FR2[rel];A=rel.startswith('vs/adv/')
+    a,b=t.split('<div class="cpw">',1);a=a.replace('<span class="cpc"></span>','',1);a=re.sub(r'<p class="sub(?: cpsub)?">.*?</p>','',a,flags=re.S).rstrip()+f'\n<p class="sub cpsub">{NOTE[k]}</p>\n'
+    P=re.split(r'(?=<(?:div|section) class="(?:aw )?sec cpt" id="t-)',b);o=[P[0]]
+    for s in P[1:]:
+        m=re.match(r'<(?:div|section)[^>]*data-tab="(\w+)" data-lb="([^"]*)"[^>]*>',s);g,lb=m.groups();hd=m.group(0);s=s[m.end():]
+        if A:
+            s=re.sub(r'^\s*<div class="awh".*?<b class="awc"></b></div>','',s,flags=re.S)
+            u=B[A2G[g]] if g in A2G else (f'/assets/vs/adv/ban/{g}.jpg' if g in('garlic','lightdark','iceage') else BASEBAN)
+            ban=bnr(u,lb,f'<a class="bnb" href="/vs/adv/{g}.html">📖 이야기</a>' if g!='market' else '',' own' if u[0]=='/' else '')
+        else:ban=bnr(B.get(g,BASEBAN),lb,f'<a class="bnb" href="/vs/unlocks.html#{"base" if g=="extra" else g}">🔓 해금</a>' if k!='evo' else '')
+        nv=''
+        if k=='maps':
+            if A:
+                L=[];n=[0]
+                def hs(x):
+                    n[0]+=1;q=re.sub('<[^>]+>','',x.group(1)).split(' · ');L.append((f'e-{g}-{n[0]}',' · '.join(q[:2]).replace('제 ','')));return f'<div class="sec amap" id="e-{g}-{n[0]}"><h3>{x.group(1)}</h3>'
+                s=re.sub(r'<div class="sec amap"><h3>(.*?)</h3>',hs,s,flags=re.S)
+                s=re.sub(r'(</section>)',r'<p class="note">⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 🟪 아르카나 상자 · 장비는 100% 나오는 것만</p>\1',s,count=1)
+            elif g=='cv':L=[('cvmap','전체')]+[(f'cz{i+1}',f'{i} 구역') for i in range(7)]+[('m-castle','보스 · 장비')]
+            elif g=='ed':L=[('z7','정션')]+[(f'z{i}',n) for i,n in enumerate(('미야코시','풀크라','그렐론','아발론','요미','프로비던스'),1)]+[('z9','숨은 오우거')]
+            else:
+                q=re.search(r'<p class="secnav">(.*?)</p>',s,re.S);L=re.findall(r'href="#([^"]+)">(.*?)</a>',q.group(1),re.S) if q else []
+            for i,_ in L:assert f'id="{i}"' in s,(g,i)
+            s=re.sub(r'<p class="secnav">.*?</p>','',s,count=1,flags=re.S);nv='<nav class="mnav" aria-label="지도 바로가기">'+''.join(f'<a href="#{i}">{n}</a>' for i,n in L)+'</nav>'
+        if k=='evo':s=re.sub(r'^\s*<p class="sub">[^<]*?진화 (\d+) · 기본 스킬[^<]*</p>',r'<h3>진화 \1</h3>',s)
+        elif not(k=='chars' and g=='ed'):s=re.sub(r'^\s*<p class="sub">.*?</p>','',s,count=1,flags=re.S)
+        elif k=='chars':s=re.sub(r'^\s*<p class="sub">.*?</p>','',s,count=1,flags=re.S)
+        o.append(hd+ban+nv+s)
+    return a+'\n<div class="cpw">'+''.join(o)
+_body1=body
+def body(t,rel):
+    t=_body1(t,rel)
+    if rel in FR2:
+        if rel.startswith('vs/adv/'):t=t.replace('<div class="crl">',TPROW(False)+'<div class="crl">',1)
+        t=frame2(t,rel)+EARLY
     return t
 EARLY="""<script>(function(){var D=document,P=D.querySelector('.cp');if(!P)return;var h=decodeURIComponent(location.hash.slice(1)),k='',q=function(x){return x&&/^[\\w-]+$/.test(x)?P.querySelector('.cpt[data-tab="'+x+'"]'):null},c=q(h);
 if(!c&&h){var r=[].filter.call(P.querySelectorAll('details.ul[data-id]'),function(e){return e.dataset.id===h})[0];c=r&&r.closest('.cpt')}
