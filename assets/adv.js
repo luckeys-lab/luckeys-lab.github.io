@@ -73,9 +73,9 @@ function confetti(ov){   // 3) 금화 · 폭죽 2~3초
  var em=['🪙','🪙','🪙','✨','🎉','💰'];for(var i=0;i<46;i++){var c=document.createElement('i');c.className='advcf';c.textContent=em[i%em.length];
   c.style.left=Math.random()*100+'%';c.style.animationDelay=(Math.random()*0.9)+'s';c.style.animationDuration=(1.6+Math.random()*1.2)+'s';c.style.fontSize=(16+Math.random()*16)+'px';ov.appendChild(c)}}
 function reco(){
- var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
+ var bx=bk.querySelector('.advreco');if(!bx)return;var st={},ch={},un={};st[bx.dataset.s0]=1;ch[bx.dataset.c0]=1;
  var L=[].slice.call(bk.querySelectorAll('.advch [data-n]'));
- L.forEach(function(li){if(li.querySelector('input').checked){if(li.dataset.us)st[li.dataset.us]=1;if(li.dataset.uc)ch[li.dataset.uc]=1}});
+ L.forEach(function(li){if(li.querySelector('input').checked){un[li.querySelector('input').dataset.k.split(':')[1]]=1;if(li.dataset.us)st[li.dataset.us]=1;if(li.dataset.uc)ch[li.dataset.uc]=1}});
  var ok=[];L.forEach(function(li){var d=li.dataset,done=li.querySelector('input').checked,can=(!d.st||st[d.st])&&(!d.ch||ch[d.ch]);
   li.classList.toggle('lock',!done&&!can);li.classList.toggle('now',!done&&can);if(!done&&can)ok.push(li)});
  if(STORY){var last=null;Object.keys(SEC).forEach(function(k){var on=!!st[k];SEC[k].hidden=!on;if(on)last=SEC[k]});
@@ -100,7 +100,7 @@ function reco(){
  ok.forEach(function(li){var d=li.dataset;if(free(li))return;if(d.ch)(byCh[d.ch]=byCh[d.ch]||[]).push(li);else if(d.st)(bySt[d.st]=bySt[d.st]||[]).push(li)});
  if(STORY){var h1=!!bx.dataset.hide1&&Object.keys(SEC).filter(function(k){return st[k]}).length<2;[].forEach.call(bx.querySelectorAll('.advrl,.advlg'),function(e){e.hidden=h1});   // 목록만 숨김 · 🔄 갱신 버튼은 남김
   // 1/1 제이: 해금 순서도 = 필요한 것(data-need: s:장 · c:캐릭터 · a|b 하나만) 다 갖춰지면 원정 일지 · 게임 번호순 · 지도 아래(다음 맵 해금)는 빼고
-  var has=function(z){return z.split('|').some(function(x){return x.slice(0,2)=='s:'?st[x.slice(2)]:x.slice(0,2)=='c:'?ch[x.slice(2)]:1})};
+  var has=function(z){return z.split('|').some(function(x){return x.slice(0,2)=='s:'?st[x.slice(2)]:x.slice(0,2)=='c:'?ch[x.slice(2)]:x.slice(0,2)=='u:'?un[x.slice(2)]:1})};
   var jl=ok.filter(function(li){var d=li.dataset;if(d.main)return false;if(d.need!==undefined)return (d.need?d.need.split(' ').every(has):true)&&(!d.af||st[d.af])&&(!d.acx||ch[d.acx]);return (free(li)||d.ch&&d.ch!=c0&&!d.st)&&(!d.af||st[d.af])&&(!d.acx||ch[d.acx])}).sort(function(a,b){return a.dataset.n-b.dataset.n});
   // 12/28 제이: 열외 칸 = 아직 안 열린 장의 해금인데 랜덤 이벤트로 먼저 풀릴 수 있는 것
   var rx=L.filter(function(li){var d=li.dataset;return d.rnd&&!li.querySelector('input').checked&&d.st&&!st[d.st]});

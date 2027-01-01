@@ -131,6 +131,8 @@ MISS=[]
 GRAPH={}
 EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시뇨라 로시 = 빨간 그림자 폭탄 이벤트 · 데이터 확인)
 GPRE={'FB_ACH028':lambda:'🏪 작전 총기는 여기서 레벨 80을 찍어야 평면 바자회가 열립니다 (다른 세계는 어느 장이든 처음 레벨 80) · 바자회 상인 물건이 필요한 해금은 맨 마지막에','FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
+CHARW={'ADV_OTC_001'}   # 1/1 제이: 무기 = 그 무기로 시작하는 캐릭터가 합류해야 나옴 (사탕 상자 짐작 X) · 캐슬 먼저 → 확인 후 전체
+NOWOK={'SILF3'}   # 파괴자 = 처음부터 됨 (1/1 제이)
 KOK={'FB_SIMONDO'}   # 1/1 럭키 확인: 에피3에서 해금됨 → 🟡 뗌
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
@@ -235,6 +237,27 @@ def page(key,slug,color,tyo):
         kt_=u.get('requiredEnemyKillType')
         if not kt_ or rst(p):return ''
         return KST.get(kt_,'')
+    _nk=lambda w:(w or '').replace('DW_','',1)
+    SWC={};RWU={}
+    if key in CHARW:
+        for c_ in a.get('CHARACTER_DATA',[]):
+            w_=_nk(citem(c_).get('sw'))
+            if w_:SWC.setdefault(w_,c_)
+        for n_,p_ in enumerate(P,1):
+            if p_.get('weaponToUnlock'):RWU.setdefault(_nk(p_['weaponToUnlock']),[]).append((n_,p_['adventureUnlockData']['Type']))
+    UCN={p_.get('characterToUnlock'):n_ for n_,p_ in enumerate(P,1) if p_.get('characterToUnlock')}
+    BSW={_nk(w) for w in a.get('WEAPON_DATA',[])}
+    def srcline(x,me):   # 공략 줄: 무기 = 누구로 시작 · 패시브 = 몇 번 보상
+        k=_nk(x)
+        if k not in SWC and k not in BSW and k not in RWU:   # 중간 단계 무기 (볼 콘포데레) → 그 재료
+            e_=REV.get(x) or REV.get(wkey(x) or x)
+            k=next((_nk(y) for y in (e_[0] if e_ else []) if _nk(y) in SWC),k)
+        if k in SWC:
+            c_=SWC[k];nm=cname(c_);ro='로' if (ord(nm[-1])-0xAC00)%28 in(0,8) else '으로'
+            return '🧛 '+chip(ckey(c_),cimg(c_),esc(nm))+ro+' 시작'+(f' (#{UCN[c_]}에서 합류)' if c_ in UCN else '')
+        if k in BSW:return ''
+        L=[n_ for n_,t_ in RWU.get(k,[]) if t_!=me]
+        return wchip(x)+' 🎁 '+' · '.join(f'#{n_}' for n_ in L)+' 보상' if L else ''
     def guide(u,en,sk):
         G=[];w=None if u.get('requiredEnemyKillType') else u.get('foundWeaponType')
         if w and re.search(r'Evolve|Union|Unite|진화|연합',en,re.I):
@@ -251,6 +274,10 @@ def page(key,slug,color,tyo):
                         sub_=' ('+wchip(x)+' = '+' + '.join(wchip(y) for y in sub[0])+')';mats+=list(sub[0])
                     else:mats.append(x)
                 G.append('✨ 진화: '+' + '.join(wchip(x) for x in ev[0])+to+sub_)
+                if key in CHARW:
+                    for x in dict.fromkeys(mats):
+                        l_=srcline(x,u['Type'])
+                        if l_:G.append(l_)
                 for x in dict.fromkeys(mats):
                     if x not in sold:continue   # 12/28 제이: 기본 무기 · 패시브라도 파는 상인 있으면 표시 (#8 빈 책)
                     G.append(wchip(x)+' 🛒 상인 '+' · '.join(mchip(m) for m in sold[x]))
@@ -311,6 +338,9 @@ def page(key,slug,color,tyo):
         if w in STARTW:return ['c:'+STARTW[w]],'👀'
         if w in base_ or (wkey(w) or w) in base_:return [],'✅'
         o=[]
+        if key in CHARW:
+            if _nk(w) in SWC:o.append('c:'+SWC[_nk(w)])
+            o+=['u:'+t_ for _,t_ in RWU.get(_nk(w),[]) if t_!=ME[0]]
         for m in sold.get(w,[])+sold.get(wkey(w) or w,[]):
             if m in mstage:o.append('s:'+mstage[m])
             if m in rwd_:o.append('c:'+m)
@@ -328,8 +358,9 @@ def page(key,slug,color,tyo):
             return g,cf_
         if wico(w)[3].startswith('스킬'):return [],'🍬'   # 맵 · 상인에 없는 무기 = 사탕 상자 · 레벨업으로 (처음부터)
         return None,'❓'
+    ME=['']
     def need(p,i):
-        u=p['adventureUnlockData'];t=u['Type'];N=[];cf='✅';nt=[]
+        u=p['adventureUnlockData'];t=u['Type'];ME[0]=t;N=[];cf='✅';nt=[]
         def add(x,c='✅',why=''):
             nonlocal cf
             if x and x not in N:N.append(x)
@@ -350,6 +381,7 @@ def page(key,slug,color,tyo):
         fw=u.get('foundWeaponType')
         if fw and not kt:
             W_=wkey(fw) or fw;evs=IT.get(W_,{}).get('ev',[]) or [];ev=next((e for e in evs if (wkey(e[1]) or e[1])==W_),None) or REV.get(W_) or REV.get(fw)
+            if fw in NOWOK:return N,'👀',nt+['👀 플레이 확인 (처음부터 됨)']
             mats=ev[0] if (ev and re.search(r'Evolve|Union|Unite|진화|연합',p.get('description',''),re.I)) else [fw]
             for x in mats:
                 o,c_=avail(x)
@@ -357,7 +389,7 @@ def page(key,slug,color,tyo):
                 elif c_=='🍬':nt.append('🍬 '+wico(x)[1]+' = 사탕 상자 · 레벨업')
                 elif o:
                     for g_ in o:
-                        zs=g_.split('|');add(g_,c=c_ if c_!='🍬' else '✅',why=('⚔️ ' if len(zs)==1 else '⚔️ (하나만) ')+wico(x)[1]+' ← '+' / '.join(('🗺️ '+ko(f'stageLang/{{{z[2:]}}}stageName',z[2:])) if z[0]=='s' else ('🧛 '+cname(z[2:])+('' if z[2:]==STARTW.get(x) else ' 🏪 바자회')) for z in zs))
+                        zs=g_.split('|');add(g_,c=c_ if c_!='🍬' else '✅',why=('⚔️ ' if len(zs)==1 else '⚔️ (하나만) ')+wico(x)[1]+' ← '+' / '.join(('🗺️ '+ko(f'stageLang/{{{z[2:]}}}stageName',z[2:])) if z[0]=='s' else '🎁 #'+str(next(n_ for n_,p_ in enumerate(P,1) if p_['adventureUnlockData']['Type']==z[2:]))+' 보상' if z[0]=='u' else ('🧛 '+cname(z[2:])+('' if z[2:] in(STARTW.get(x),SWC.get(_nk(x))) else ' 🏪 바자회')) for z in zs))
         if t in AFTER:add('s:'+AFTER[t],c='👀',why='👀 '+ko(f'stageLang/{{{AFTER[t]}}}stageName',AFTER[t])+' 열린 뒤 (플레이 확인)')
         mn=u.get('requiredMinute')
         if mn and rst(p):
