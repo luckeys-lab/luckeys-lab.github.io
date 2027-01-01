@@ -33,12 +33,12 @@ EN.update({'TP_ADV_BOSS_'+k[4:]:v['n'] for k,v in IT.items() if k.startswith('CV
 # 12/29 제이: 다 끝내고 🔄 갱신하면 엔딩 (유화 작성 · 게임엔 엔딩 문구 없음)
 ENDTXT={'ADV_SHEMOON_001': '불새의 불꽃이 얼음 위로 번지자, 얼어붙은 세상이 천천히 숨을 내쉬었습니다. 모르타치오의 뼈는 여전히 덜그럭거렸지만, 이번엔 웃음소리처럼 들렸죠. 그리고 그날 저녁, 오래도록 비어 있던 식탁 위에 따끈한 로스트 치킨이 올랐습니다.', 'ADV_POES_001': '포는 결국 은퇴 생활 사흘 만에 의자에서 일어났습니다. "쉬는 것도 일이네." 그는 투덜대며 마늘 한 자루를 어깨에 멨죠. 세상은 여전히 악취가 났고, 우리의 영웅도 여전히 악취가 났습니다. 그래서 딱 좋았습니다.', 'ADV_IMEL_001': '마그나 예배당의 종이 멈추었을 때, 이멜다는 비로소 알았습니다. 진짜 적은 천국도 지옥도 아닌, 한쪽만 옳다고 믿는 마음이었다는 걸. 푸냘라가 총을 내려놓았고, 두 자매는 처음으로 아무것도 쏘지 않은 밤을 보냈습니다.', 'ADV_LMS_001': '여덟 개의 머리가 모두 쓰러지고, 문스펠 산 위로 다시 달이 떠올랐습니다. 슈토는 여전히 가끔 오니로 변했고, 타누키들은 여전히 꼬리를 흔들었죠. 미앙은 그걸로 됐다고 생각했습니다. 고향이란, 원래 좀 시끄러운 곳이니까요.', 'ADV_EMER_001': '표본실의 콩 생물은 무사히 우주로 방출되었습니다. 실종된 크루원들도 하나둘 돌아왔지만, 누가 처음부터 거짓말을 했는지는 끝내 아무도 몰랐죠. 레드는 보고서 맨 아래에 한 줄을 적었습니다. "다음 회의는 메신저로."', 'ADV_FBLOOD_001': '알 산란지가 불길에 휩싸이고, 본부에서 마침내 무전이 들어왔습니다. "수고했다, 콘트라 유닛. 그런데… 대통령의 사촌의 조카의 개는?" 그 순간, 헬기 문틈으로 꼬리 하나가 신나게 흔들리고 있었습니다.', 'ADV_TIDES_001': '그리고 그들은 모두 살았습니다. 행복하게. 오래도록. 영원히. …라고 적힌 책장을, 누군가 조용히 넘겼습니다. 호수는 오늘도 잔잔했고, 다음 장은 아직 아무도 읽지 않았습니다.', 'ADV_OTC_001': '무한 회랑의 끝에서, 시간과 죽음이 동시에 멈춰 섰습니다. 채찍을 든 손이 떨렸지만, 벨몬트의 후손은 끝내 놓지 않았죠. 성은 다시 무너졌습니다. 언젠가 또 일어나겠지만, 그때도 누군가는 채찍을 들 겁니다.', 'ADV_BMN_001': '붉은 달이 저물고, 저택의 뒤틀린 복도에도 고요가 찾아왔습니다. 신과 마주하고도 살아남은 블러드문 일족은 깨달았습니다. 그들이 찾던 유산은 성배도, 왕관도 아닌, 끝까지 함께 걸어온 서로였다는 것을.'}
 HIDE1={'ADV_LMS_001'}   # 12/29 제이: 문스펠 에피1 = 오로치마리오 1분 전투판 → 에피1만 열려 있을 땐 원정일지 숨김
-PUB=['ADV_SHEMOON_001','ADV_POES_001','ADV_IMEL_001','ADV_BMN_001','ADV_LMS_001','ADV_TIDES_001','ADV_FBLOOD_001','ADV_EMER_001'];PUBT=[];MAPOK=set(PUB)   # 1/1 제이: 지도 검증 끝난 세계 = 🟡 안 붙임 · 12/29 공개 (지도 검증 끝)
+PUB=['ADV_SHEMOON_001','ADV_POES_001','ADV_IMEL_001','ADV_BMN_001','ADV_LMS_001','ADV_TIDES_001','ADV_FBLOOD_001','ADV_EMER_001','ADV_OTC_001'];PUBT=[];MAPOK=set(PUB)   # 1/1 제이: 지도 검증 끝난 세계 = 🟡 안 붙임 · 12/29 공개 (지도 검증 끝)
 STARTW={'PEARLMAGATAMA':'GEKKOJIN'}   # 12/30 제이: 문스펠 #8 펄 마가타마 = 게코진 시작 템 → 게코진 해금 뒤에 원정일지
 EARLY={'FS001_ACH012':'📖 에피1 '+'세계를 먹는 자에서 30분까지 버티면 해금 (옆의 쥬느비에브 동료 · 럭키 확인)'}   # 12/30 제이: 캐릭터 해금 전에 동료로 풀리는 것 → 처음부터 일지
 OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨','CHAL_ACH016':'🔫 피에라 데 투펠로 + 에잇 더 스패로우 → 피에라지 만들기 · 두 총 다 처음부터 레벨업에 나옴','CHAL_ACH010':'⬆️ 에피6 · 시험관의 고난에서 레벨 80'}   # 12/30 제이: 말장난 비밀 해금 풀이
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
-NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵입니다. 반지 4개 위치는 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멉니다) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노입니다. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩입니다.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
+NOTE={'ADV_OTC_001_006_Sunken':['🟡 이 지도는 게임 데이터로 그렸고 게임 화면과 비교하는 중입니다'],'ADV_OTC_001_007_Ecclesia':['🟡 이 지도는 게임 데이터로 그렸고 게임 화면과 비교하는 중입니다'],'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵입니다. 반지 4개 위치는 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멉니다) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노입니다. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩입니다.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 AM=json.load(open(D/'adv/maps.json')) if (D/'adv/maps.json').exists() else {}
 BM={m['k']:m for m in json.load(open(D/'base_map.json'))}
@@ -130,7 +130,7 @@ BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써�
 MISS=[]
 GRAPH={}
 EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시뇨라 로시 = 빨간 그림자 폭탄 이벤트 · 데이터 확인)
-GPRE={'FB_ACH028':lambda:'🏪 작전 총기는 여기서 레벨 80을 찍어야 평면 바자회가 열립니다 (다른 세계는 어느 장이든 처음 레벨 80) · 바자회 상인 물건이 필요한 해금은 맨 마지막에','FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
+GPRE={'FB_ACH028':lambda:'🏪 작전 총기는 여기서 레벨 80을 찍어야 평면 바자회가 열립니다 (다른 세계는 어느 장이든 처음 레벨 80) · 바자회 상인 물건이 필요한 해금은 맨 마지막에','FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 「프로보텍터」 해금과 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 「새로운 아군」 해금과 같은 관 (열면 같이 풀림)'}
 CHARW={'ADV_OTC_001'}   # 1/1 제이: 무기 = 그 무기로 시작하는 캐릭터가 합류해야 나옴 (사탕 상자 짐작 X) · 캐슬 먼저 → 확인 후 전체
 PICKX={'TP_RICHTER':[31]}   # 그 캐릭터로 해야 하는 나머지 (왕좌의 방 25분 · 뱀파이어 킬러)
 NOTL={'ADV_OTC_001_008_Infinite'}   # 1/2 데이터엔 2분인데 게임에선 계속됨 (53분 플레이 확인) → ⏱️ 표시 안 함
@@ -257,6 +257,7 @@ def page(key,slug,color,tyo):
         for c_ in a.get('CHARACTER_DATA',[]):
             w_=_nk(citem(c_).get('sw'))
             if w_:SWC.setdefault(w_,c_)
+    if 1:
         for n_,p_ in enumerate(P,1):
             if p_.get('weaponToUnlock'):RWU.setdefault(_nk(p_['weaponToUnlock']),[]).append((n_,p_['adventureUnlockData']['Type']))
     UCN={p_.get('characterToUnlock'):n_ for n_,p_ in enumerate(P,1) if p_.get('characterToUnlock')}
@@ -293,7 +294,7 @@ def page(key,slug,color,tyo):
                         l_=srcline(x,u['Type'])
                         if l_:G.append(l_)
                 for x in dict.fromkeys(mats):
-                    if x not in sold or key in CHARW and (_nk(x) in BSW or any(t_!=u['Type'] for _,t_ in RWU.get(_nk(x),[]))):continue   # 1/2 캐슬 = 가진 재료 · 보상으로 얻는 재료는 상인 줄 안 씀 · 12/28 제이: 기본 무기 · 패시브라도 파는 상인 있으면 표시 (#8 빈 책)
+                    if x not in sold or (_nk(x) in BSW or any(t_!=u['Type'] for _,t_ in RWU.get(_nk(x),[]))):continue   # 1/2 캐슬 = 가진 재료 · 보상으로 얻는 재료는 상인 줄 안 씀 · 12/28 제이: 기본 무기 · 패시브라도 파는 상인 있으면 표시 (#8 빈 책)
                     G.append(wchip(x)+' 🛒 상인 '+' · '.join(mchip(m) for m in sold[x]))
         elif w:G+=where(w)
         if u.get('foundCoffin') and not sk and LOC.get('@cofc:'+u['foundCoffin']):G.append('⚰️ 관 위치: '+LOC['@cofc:'+u['foundCoffin']][0]+' (🗺️ 지도)')
@@ -455,13 +456,13 @@ def page(key,slug,color,tyo):
         for d_ in ch_:d_['n']+=[n_ for n_,c_ in on_.items() if c_==d_['c'] and n_ not in d_['n']]
         PICK='<script type="application/json" class="advpick">'+json.dumps({'ch':ch_,'cd':cd_,'on':on_,'st':star_},ensure_ascii=False).replace('</','<\\/')+'</script>'
     PREJ=''
-    if key in CHARW:   # 1/2 제이: ☑️ 먼저 할 것 = 없는 재료 · 합류 전 · 안 열린 에피만 (assets/advchk.js fill)
+    if 1:   # 1/2 제이: 전체 세계 · ☑️ 먼저 할 것 = 없는 재료 · 합류 전 · 안 열린 에피만 (assets/advchk.js fill)
         def _lab(i_,p_):
             t_=ko(f'progressLang/{{{p_["adventureUnlockData"]["Type"]}}}description',p_['description']).strip().rstrip('.')
             if (key,i_) in TFIX:
                 a_,b_,_k=TFIX[(key,i_)];t_=t_.replace(a_,b_)
-            for a_,b_ in [(r'타이머가 (\d+)분일 때, (.+?)에서 (.+?) 뱀파이어 킬러를 휘두르세요',r'\2에서 \3 뱀파이어 킬러 휘두르기 (\1분)'),(r'(\d+)분 만에 (.+?)[을를] 처치하세요',r'\2 처치 (\1분)'),(r'^(\d+)분에 (.+?)에서 (.+?)[을를] 물리치세요',r'\2에서 \3 처치 (\1분)'),(r' 동안 생존하세요',' 생존'),(r'관을 찾아서? 여세요','관 열기'),(r'500의 적을 처치하세요','적 500마리 처치'),(r'[을를] 완전히 진화시키세요',' 끝까지 진화'),(r'[을를] 진화시키세요',' 진화'),(r'[을를] 처치하세요',' 처치'),(r'[을를] (?:찾으세요|획득하세요)',' 얻기'),(r'에 도달하세요',' 달성'),(r'^레벨 ','레벨 ')]:t_=re.sub(a_,b_,t_)
-            return t_
+            for a_,b_ in [(r'타이머가 (\d+)분일 때, (.+?)에서 (.+?) 뱀파이어 킬러를 휘두르세요',r'\2에서 \3 뱀파이어 킬러 휘두르기 (\1분)'),(r'(\d+)분 만에 (.+?)[을를] 처치하세요',r'\2 처치 (\1분)'),(r'^(\d+)분에 (.+?)에서 (.+?)[을를] 물리치세요',r'\2에서 \3 처치 (\1분)'),(r'처치하세요$','처치'),(r'관을 찾아서? 여세요','관 열기'),(r'3000 몰리사니','몰리사니'),(r'관을 (?:여세요|찾으세요)|관을 엽니다','관 열기'),(r'분(?:간| 동안|)? (?:생존하세요|살아남으세요)','분 생존'),(r'에서 살아남으세요','에서 생존'),(r'[을를] 물리치세요',' 처치'),(r'[을를] 진화시킵니다',' 진화'),(r'[을를] (?:연합|통합)하세요',' 연합'),(r'[을를] 구출하세요',' 구출'),(r'[을를] 달성하세요',' 달성'),(r'[을를] 찾아 파괴하세요',' 파괴'),(r'[을를] 적발하세요',' 적발'),(r'[을를] 찾아보세요',' 찾기'),(r'[을를] 진화시키도록 도와주세요',' 진화'),(r'[을를] 굽습니다',' 굽기'),(r'[을를] 집어삼키세요',' 집어삼키기'),(r'500의 적을 처치하세요','적 500마리 처치'),(r'[을를] 완전히 진화시키세요',' 끝까지 진화'),(r'[을를] 진화시키세요',' 진화'),(r'[을를] 처치하세요',' 처치'),(r'[을를] (?:찾으세요|획득하세요)',' 얻기'),(r'에 도달하세요',' 달성'),(r'^레벨 ','레벨 ')]:t_=re.sub(a_,b_,t_)
+            return re.sub(r'[을를] 처치$',' 처치',t_)
         by_={};it_j={}
         for i_,p_ in enumerate(P,1):
             u_=p_['adventureUnlockData'];ME[0]=u_['Type'];by_.setdefault('u:'+u_['Type'],[]).append(i_)
@@ -472,13 +473,20 @@ def page(key,slug,color,tyo):
                 W_=wkey(fw) or fw;ev=next((e for e in IT.get(W_,{}).get('ev',[]) or [] if (wkey(e[1]) or e[1])==W_),None) or REV.get(W_) or REV.get(fw)
                 evo=ev and re.search('evolve',p_.get('description',''),re.I)
                 for x in (ev[0] if evo else []):
-                    o_=avail(x)[0] or [];drop|=set(o_)
-                    for g_ in o_:
-                        T_=g_.split('|');own=[z for z in T_ if z[0]=='u' or z[0]=='c' and z[2:]==SWC.get(_nk(x))]
-                        if own and len(own)<len(T_):
-                            ms=sold.get(x,[])+([] if (wkey(x) or x)==x else sold.get(wkey(x),[]))
-                            mg.append([0 if wico(x)[3].startswith('스킬') else 1,{'t':own,'b':[z for z in T_ if z not in own and any(z=='c:'+m and m in rwd_ or z=='s:'+mstage.get(m,'-') for m in ms)],'m':'🛒 상인 '+' · '.join(mchip(m) for m in dict.fromkeys(ms)) if ms else ''}])
-                        else:mg.append([0 if wico(x)[3].startswith('스킬') else 1,{'t':T_}])
+                    o_=avail(x)[0] or [];drop|=set(o_);sk__=0 if wico(x)[3].startswith('스킬') else 1
+                    if _nk(x) in BSW or not _nk(x).startswith('TP_') and key in CHARW and not o_:continue
+                    if x in STARTW:
+                        mg+=[[sk__,{'t':g_.split('|')}] for g_ in o_];continue
+                    rwd=['u:'+t_ for _,t_ in RWU.get(_nk(x),[]) if t_!=u_['Type']]
+                    own=rwd+(['c:'+SWC[_nk(x)]] if _nk(x) in SWC and _nk(x).startswith('TP_') else [])
+                    T_=[z for g_ in o_ for z in g_.split('|')]
+                    if own:
+                        ms=sold.get(x,[])+([] if (wkey(x) or x)==x else sold.get(wkey(x),[]))
+                        mg.append([sk__,{'t':own,'b':[z for z in T_ if z not in own and any(z=='c:'+m and m in rwd_ or z=='s:'+mstage.get(m,'-') for m in ms)],'m':'🛒 상인 '+' · '.join(mchip(m) for m in dict.fromkeys(ms)) if ms else ''}])
+                    else:mg+=[[sk__,{'t':g_.split('|')}] for g_ in o_]
+            me_='c:'+(p_.get('characterToUnlock') or '-')   # 자기 보상으로 오는 캐릭터한테 사는 재료 = 선행 아님 (긴급회의 단검 → 바자회)
+            for z in mg:z[1]['t']=[t_ for t_ in z[1]['t'] if t_!=me_]
+            mg=[z for z in mg if z[1]['t']]
             mg.sort(key=lambda z:z[0])
             oth=[{'t':z.split('|')} for z in NEED[i_][0] if z not in drop]
             rw_=(cchip(p_['characterToUnlock']) if p_.get('characterToUnlock') else '')
@@ -598,7 +606,7 @@ def page(key,slug,color,tyo):
             return (f'<details class="ul aul" data-n="{i}" data-st="{rst(p)}" data-ch="{'' if t in EARLY else u.get("requiredCharacter","")}" data-min="{'' if t in EARLY else u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-need="{" ".join(NEED[i][0])}"'+(' data-main="1"' if i in MAIN else '')+(f' data-af="{AFTER.get(t) or KAF(u,p)}"' if (t in AFTER or KAF(u,p)) else '')+(f' data-rnd="{RND[t]}"' if t in RND else '')+(f' data-acx="{STARTW[u.get("foundWeaponType")]}"' if u.get('foundWeaponType') in STARTW else '')+f'><summary><input type="checkbox" aria-label="해금 체크" data-k="{key}:{t}">'
                 f'<span class="n">#{i}</span><span class="tt">{t2}</span><span class="k">{hi}</span></summary>'
-                f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<div class="advpre" data-p="{key}:{i}" hidden></div>' if key in CHARW else '')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
+                f'<div class="bdy">'+(f'<p>{pl}</p>' if pl else '')+(f'<div class="advpre" data-p="{key}:{i}" hidden></div>')+(f'<p class="arwd">🎁 보상 → {" · ".join(rw)}</p>' if rw else '')+'</div></details>')
         return (f'<li data-n="{i}" data-st="{rst(p)}" data-ch="{u.get("requiredCharacter","")}" data-min="{u.get("requiredMinute","")}" '
                 f'data-us="{p.get("stageToUnlock","")}" data-uc="{p.get("characterToUnlock","")}" data-pk="{pk}"><input type="checkbox" data-k="{key}:{t}"> '
                 f'<span class="rt"{(" data-pop=" + chr(34) + pk + chr(34)) if pk else ""}><b>#{i}</b> <span class="advhow" title="{esc(ht)}">{hi}</span> {esc(txt)}</span><span class="arw">🎁 {" · ".join(rw)}'
@@ -727,14 +735,13 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 {title}.
 UNL=[];CHR=[];COL=[];MAPP=[];MER={};MST={}
 tiles=[page(*w) for w in W]
 (R/'_src/vs/adv/index.html').write_text(f'''title: 🧭 어드벤처 · 이야기로 보는 공략
-desc: 뱀파이어 서바이벌 어드벤처 공략 · 에피소드별 이야기 · 해금 · 지도 · 원정 일지 · 빙하기 · 마늘 천국 · 빛과 어둠 · 블러드문 · 문스펠 · 포스카리.
+desc: 뱀파이어 서바이벌 어드벤처 공략 · 에피소드별 이야기 · 해금 · 지도 · 원정 일지 · 빙하기 · 마늘 천국 · 빛과 어둠 · 블러드문 · 문스펠 · 포스카리 · 긴급회의 · 작전 총기 · 캐슬바니아.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 🧭 어드벤처</div>
 <h1>🧭 어드벤처</h1>
 <p class="advsm">동화책처럼 에피소드를 하나씩 넘기며 해금하는 공략입니다. 해금을 체크하고 🔄 갱신하면 다음 에피소드가 열립니다. 지도는 게임 화면과 맞춰 본 것만 올렸습니다.</p>
 <p class="awnav"><a href="/vs/adv/unlocks.html">🔓 해금</a> <a href="/vs/adv/chars.html">🧛 캐릭터</a> <a href="/vs/adv/collection.html">📦 컬렉션</a> <a href="/vs/adv/maps.html">🗺️ 지도</a></p>
 <div class="advtiles">{''.join(PUBT)}</div>
 <p class="advtip">💡 <b>어드벤처도 할 생각이라면 DLC를 처음 시작할 때 먼저 하면 좋습니다.</b> 어드벤처를 하는 동안 진화 · 처치 수 · 생존 같은 <b>클래식 해금도 같이 풀립니다</b> (작전 총기 한 판에 29개). 관 찾기처럼 클래식 맵에서만 되는 해금은 따로 해야 합니다 · 어드벤처는 플레이 시간이 꽤 길어서 안 해도 괜찮습니다.</p>
-<p class="advsm">🛠️ 다른 어드벤처는 지도 확인이 끝나는 대로 하나씩 추가됩니다.</p>
 ''',encoding='utf-8')
 (R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
