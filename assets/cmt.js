@@ -18,7 +18,7 @@
   // 댓글창
   var dim=el('div','cmdim'),box=el('section','cmbox');box.setAttribute('aria-label','댓글');
   box.innerHTML='<div class="cmh"><b class="cmw"></b><small class="cmt"></small><button type="button" class="cmk" hidden title="관리자">🔑</button><button type="button" class="cmx" aria-label="닫기">✕</button></div>'
-    +'<div class="cml"><details class="cmnt" hidden><summary></summary><p></p></details><div class="cmn"><b>📌 댓글 규칙</b><ol><li>욕설 · 비난 금지</li><li>광고 · 링크 금지</li><li>공략이 틀렸으면 꼭 알려 주세요!</li></ol><small>규칙을 어긴 글은 지워지고, 반복되면 글쓰기가 막힙니다.</small></div>'
+    +'<div class="cml"><details class="cmnt" hidden><summary></summary><p></p></details><div class="cmn"><b>📌 댓글 규칙</b><ol><li>욕설 · 비난 금지</li><li>광고 · 링크 금지</li><li>공략이 틀렸으면 해금 번호와 함께 꼭 알려 주세요!</li></ol><small>규칙을 어긴 글은 지워지고, 반복되면 글쓰기가 막힙니다.</small></div>'
     +'<div class="cms"><button type="button" data-s="new" class="on">최신순</button><button type="button" data-s="top">인기순</button></div><div class="cmi"></div><button type="button" class="cmm" hidden>더보기</button></div>'
     +'<form class="cmf"><div class="cmto" hidden></div><textarea rows="1" maxlength="500" placeholder="댓글 달기…" aria-label="댓글"></textarea><div class="cmf2"><input class="cmnk" maxlength="12" placeholder="별명" aria-label="별명" autocomplete="off"><input class="cmpw" type="text" inputmode="numeric" maxlength="8" placeholder="숫자 비밀번호" aria-label="숫자 비밀번호 (글을 지울 때 씀)" autocomplete="off"><button type="submit">올리기</button></div><div class="cmts"></div><p class="cme" role="alert" hidden></p></form>';
   D.body.appendChild(dim);D.body.appendChild(box);
