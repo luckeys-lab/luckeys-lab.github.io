@@ -1042,3 +1042,4 @@ html.advlock,html.advlock body{overflow:hidden}
 .advtip{margin:14px 0;padding:10px 12px;border-left:3px solid var(--gold2,#e6c36a);background:var(--soft);border-radius:6px;font-size:13.5px;line-height:1.6}
 .gt{width:100%;border-collapse:collapse;font-size:13px}.gt td,.gt th{border-bottom:1px solid var(--line,#333);padding:5px 6px;vertical-align:top;text-align:left}.gt tr.gm td{background:var(--soft)}.gq li{margin:6px 0}.gw{margin:8px 0}.gw>summary{cursor:pointer;font-weight:bold;padding:6px 0}
 .advnt{margin-top:4px;font-size:12.5px;opacity:.9}
+.advovb h2{display:block;text-align:center}.advovb h2:before{display:none}   /* 1/1 제이: 인트로 · 엔딩 · 완주 제목 가운데 (기본 h2 = 왼쪽 금색 막대 · flex) */
