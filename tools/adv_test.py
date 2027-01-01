@@ -208,6 +208,8 @@ def page(key,slug,color,tyo):
             kt_=p_['adventureUnlockData'].get('requiredEnemyKillType')
             if kt_ and kt_ not in KST and kt_ in js:KST[kt_]=sk_
     # 1/1 제이: 원정 일지 늦게 나올 애들 (작전 총기 #15 큰 퍼지 주먹 · #21 시몬도) → 찾는 순서 ② 이벤트 이름 ③ 해금 문장 속 장 이름 ④ 손으로 (KSTX)
+    def ENM(kt,sk):   # 일반 몹으로 나오는 분
+        return sorted({m.get('minute') for m in S.get(sk,[]) if kt in (m.get('enemies') or [])})
     def EMIN(kt,sk):   # 그 적 이름이 들어간 이벤트가 나오는 분 (FB_BIGFUZZ_POINTER = 큰 퍼지 주먹 15분)
         b=EVX.get(kt) or kt.split('_')[-1]
         return sorted({m.get('minute') for m in S.get(sk,[]) if len(b)>=4 and any(b in e.get('eventType','') for e in (m.get('events') or []))})
@@ -257,10 +259,15 @@ def page(key,slug,color,tyo):
         if kt and sk in S:
             mins=[m.get('minute') for m in S[sk] if kt in (m.get('bosses') or [])] or EMIN(kt,sk)
             if mins:G.append('💀 나오는 시간: '+' · '.join(f'{x}분' for x in mins))
+            elif ENM(kt,sk):G.append(f'💀 일반 몹 · {ENM(kt,sk)[0]}분부터 나옴 (버티면 무기에 잡힘)')
         if kt and not sk and not KST.get(kt):G.append('🟡 이 적이 나오는 장 확인 필요 (플레이하면서 알려 주세요)')
         elif kt and not sk and KST.get(kt):
             wh=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if kt in (m.get('bosses') or [])] or EMIN(kt,s_)) for i_,s_ in enumerate(stages)]
             wh=[(n_,ms) for n_,ms in wh if ms]   # 12/30 제이: 장 안 정해진 처치 = 나오는 에피 · 분
+            if not wh:   # 1/1 제이: 일반 몹 = 처음 나오는 분부터 (킴코 = 런앤건 16분부터 · 화면에서 못 찾아도 버티면 잡힘)
+                we=[(i_+1,ENM(kt,s_)[0]) for i_,s_ in enumerate(stages) if ENM(kt,s_)]
+                wb=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if 'BOSS_'+kt in (m.get('bosses') or [])]) for i_,s_ in enumerate(stages)];wb=[(n_,ms) for n_,ms in wb if ms]
+                if we:G.append('💀 일반 몹 · '+' · '.join(f'에피{n_} {m_}분부터' for n_,m_ in we)+' (버티면 무기에 잡힘)'+(' · 보스 모양으로는 '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wb)+' 🟡' if wb else ''));return G
             G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 럭키 확인 필요)' if kt in KSTX and kt not in KOK else ''))
         return G
     GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
