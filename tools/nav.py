@@ -81,7 +81,7 @@ A2G={'moonspell':'ms','foscari':'fs','emergency':'em','guns':'og','otc':'cv','bl
 OWNBAN=True   # 새 배너 3장 (assets/vs/adv/ban · tools/proto/banners.py) · 1/2 08:10 제이 OK
 STEAM='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'
 BASEBAN=STEAM+'1794680/2ca07b690dde645771125ed9d9206c4c5fde4dd4/header.jpg'
-TPROW=lambda allb:f'<div class="tprow"><button type="button" class="onlynew" disabled>🆕 {VER17} 새것만 <b>0</b></button>'+('<button type="button" class="allchk">☑ 모두 해금</button>' if allb else '')+'</div>'
+TPROW=lambda allb,new=True:'<div class="tprow">'+(f'<button type="button" class="onlynew" disabled>🆕 {VER17} 새것만 <b>0</b></button>' if new else '')+('<button type="button" class="allchk">☑ 모두 해금</button>' if allb else '')+'</div>'
 def _bans():
     h=(R/'_src/vs/unlocks.html').read_text(encoding='utf-8');return {g:u for g,u in re.findall(r'<div class="rsw rsbg" data-grp="(\w+)" style="--rsbg:url\(([^)]*)\)"',h)}
 def bnr(url,name,act,cls='',attr=''):return f'<div class="bnr{cls}"{attr} style="--bn:url({url})"><b class="bnt">{name}</b>{act}</div>'
@@ -111,7 +111,7 @@ def body(t,rel):
     t=_body0(t,rel)
     if rel in('vs/unlocks.html','vs/adv/unlocks.html'):t=unlock(t,rel)
     if rel in('vs/unlocks.html','vs/adv/unlocks.html','vs/chars.html','vs/collection.html','vs/bestiary.html','vs/map.html','vs/evo.html'):
-        t=re.sub(r'(<div class="crl">|<div class="crumb">)',lambda m:TPROW('unlocks' in rel)+m.group(1),t,count=1)
+        t=re.sub(r'(<div class="crl">|<div class="crumb">)',lambda m:TPROW('unlocks' in rel,not rel.startswith('vs/adv/'))+m.group(1),t,count=1)
     if rel in('vs/unlocks.html','vs/adv/unlocks.html'):t+=EARLY   # 1/2 탭 · 높이를 스크립트보다 먼저 맞춤 (깜빡임 · 밀림 막기)
     return t
 # ── 1/2 08:16 제이: 지도 · 캐릭터 · 컬렉션 (+ 우화집 · 진화)도 같은 틀 — 막대 · 정렬 줄은 해금에만
@@ -151,7 +151,7 @@ _body1=body
 def body(t,rel):
     t=_body1(t,rel)
     if rel in FR2:
-        if rel.startswith('vs/adv/'):t=t.replace('<div class="crl">',TPROW(False)+'<div class="crl">',1)
+        if rel.startswith('vs/adv/'):t=t.replace('<div class="crl">',TPROW(False,False)+'<div class="crl">',1)
         t=frame2(t,rel)+EARLY
     return t
 EARLY="""<script>(function(){var D=document,P=D.querySelector('.cp');if(!P)return;var h=decodeURIComponent(location.hash.slice(1)),k='',q=function(x){return x&&/^[\\w-]+$/.test(x)?P.querySelector('.cpt[data-tab="'+x+'"]'):null},c=q(h);

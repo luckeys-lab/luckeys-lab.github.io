@@ -1243,3 +1243,4 @@ a.nbb{text-decoration:none}.nbb:hover,.nui .nbar .rfab:hover{background:#ffffff1
 @media (max-width:1040px){.nbl a:nth-child(n+6){display:none}}@media (max-width:940px){.nbl a:nth-child(n+5){display:none}}
 .cpt-b .cn,.cpt-b .acn{display:block;height:15px;min-height:15px;line-height:15px}
 @media (max-width:720px){.cp .cpside{box-sizing:border-box;height:83px;align-items:stretch}}
+.tprow .allchk{margin-left:auto}
