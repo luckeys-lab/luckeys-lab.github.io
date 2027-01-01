@@ -5,7 +5,7 @@
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
   function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e}
   var adm=ls('ll_me')&&ls('ll_cadm')||'',CNT={},sort='new',w='',off=0,tag=null,reply=0,open=false,pushed=false,seq=0;
-  function world(){var b=D.querySelector('.cpt-b.on[data-tab]')||D.querySelector('.cpt-b[data-tab]');return b?{k:(ADV?'a-':'')+b.dataset.tab,n:(b.querySelector('b')||b).textContent.trim(),c:getComputedStyle(b).getPropertyValue('--tc')}:null}
+  function world(){var b=D.querySelector('.cpt-b.on[data-tab]')||D.querySelector('.cpt-b[data-tab]');var i=b&&b.querySelector('i');return b?{i:i&&i.cloneNode(true),k:(ADV?'a-':'')+b.dataset.tab,n:(b.querySelector('b')||b).textContent.trim(),c:getComputedStyle(b).getPropertyValue('--tc')}:null}
   function api(p,b){var h={};if(b)h['Content-Type']='application/json';if(b&&adm)h.Authorization='Bearer '+adm;
     return fetch(W+p,{method:b?'POST':'GET',headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()}).catch(function(){return {err:'연결이 안 됩니다. 잠시 뒤에 다시 해 주세요'}}).then(function(r){if(r.out&&adm){adm='';ls('ll_cadm',null);paint()}return r})}
   var paint=function(){};
@@ -13,11 +13,11 @@
 
   // 떠 있는 💬
   var fab=el('button','cmfab');fab.setAttribute('aria-label','댓글');fab.appendChild(el('i','','💬'));var fn=el('span','','댓글');fab.appendChild(fn);D.body.appendChild(fab);H.classList.add('hascm');
-  function lab(){var n=CNT[w]||0;fn.textContent=n?n:'첫 댓글';if(ttl)ttl.textContent='💬 댓글'+(n?' '+n:'')}
+  function lab(){var n=CNT[w]||0;fn.textContent=n?n:'첫 댓글';if(ttl)ttl.textContent='댓글'+(n?' '+n:'')}
 
   // 댓글창
   var dim=el('div','cmdim'),box=el('section','cmbox');box.setAttribute('aria-label','댓글');
-  box.innerHTML='<div class="cmh"><b class="cmt"></b><small class="cmw"></small><button type="button" class="cmk" hidden title="관리자">🔑</button><button type="button" class="cmx" aria-label="닫기">✕</button></div>'
+  box.innerHTML='<div class="cmh"><b class="cmw"></b><small class="cmt"></small><button type="button" class="cmk" hidden title="관리자">🔑</button><button type="button" class="cmx" aria-label="닫기">✕</button></div>'
     +'<div class="cml"><details class="cmnt" hidden><summary></summary><p></p></details><div class="cmn"><b>📌 댓글 규칙</b><ol><li>욕설 · 비난 금지</li><li>광고 · 링크 금지</li><li>공략이 틀렸으면 꼭 알려 주세요!</li></ol><small>규칙을 어긴 글은 지워지고, 반복되면 글쓰기가 막힙니다.</small></div>'
     +'<div class="cms"><button type="button" data-s="new" class="on">최신순</button><button type="button" data-s="top">인기순</button></div><div class="cmi"></div><button type="button" class="cmm" hidden>더보기</button></div>'
     +'<form class="cmf"><div class="cmto" hidden></div><textarea rows="1" maxlength="500" placeholder="댓글 달기…" aria-label="댓글"></textarea><div class="cmf2"><input class="cmnk" maxlength="12" placeholder="별명" aria-label="별명" autocomplete="off"><input class="cmpw" type="text" inputmode="numeric" maxlength="8" placeholder="숫자 비밀번호" aria-label="숫자 비밀번호 (글을 지울 때 씀)" autocomplete="off"><button type="submit">올리기</button></div><div class="cmts"></div><p class="cme" role="alert" hidden></p></form>';
@@ -35,7 +35,7 @@
   // 폰 자판이 올라오면 그 위로
   if(window.visualViewport){var vv=visualViewport,kb=function(){H.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 
-  function sync(force){var x=world();if(!x)return;var ch=x.k!==w;if(ch){w=x.k;box.style.setProperty('--tc',x.c);$('.cmw').textContent=(ADV?'⚔️ ':'')+x.n;setTag(null);setRe(0)}lab();if(open&&(ch||force))load(0)}
+  function sync(force){var x=world();if(!x)return;var ch=x.k!==w;if(ch){w=x.k;box.style.setProperty('--tc',x.c);var cw=$('.cmw');cw.textContent=(ADV?'⚔️ ':'');if(x.i)cw.appendChild(x.i);cw.appendChild(D.createTextNode(x.n));ta.placeholder=x.n+'에 댓글 달기…';setTag(null);setRe(0)}lab();if(open&&(ch||force))load(0)}
   // 📢 공지: 첫 줄 = 제목 · 처음 볼 때만 펼침, 그다음엔 한 줄
   var nts=0;function note(x){var d=$('.cmnt');d.hidden=!x;if(!x||x.ts===nts)return;nts=x.ts;var i=x.t.indexOf('\n');d.querySelector('summary').textContent='📢 '+(i<0?x.t:x.t.slice(0,i));d.querySelector('p').textContent=i<0?'':x.t.slice(i+1).trim();d.classList.toggle('one',i<0);d.open=ls('ll_cnt')!==String(x.ts);ls('ll_cnt',String(x.ts))}
   function load(o){var my=++seq;off=o;if(!o){list.innerHTML='';list.appendChild(el('p','cmz','불러오는 중…'))}more.hidden=true;
