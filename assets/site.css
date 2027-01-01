@@ -1113,3 +1113,4 @@ html.advlock,html.advlock body{overflow:hidden}
 
 .tn.root img{filter:none;opacity:1}.tw.up{max-height:min(74vh,680px)}
 @media (max-width:480px){.tw.side .tk,.tw.side .tk.one{margin-left:5px;padding-left:7px}.tn{padding:6px 7px;gap:7px}.tn img,.tn .tq{width:28px;height:28px}.tn b,.tn small{overflow-wrap:anywhere}}
+.tw{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sub) 55%,transparent) transparent}
