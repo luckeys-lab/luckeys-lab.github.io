@@ -60,7 +60,7 @@ def mapbox(sk,st,nm,cofc=''):
                 c_=q.get('t') or cofc or st.get('cff','');ps.append(pin('bcof',x,y,'<i class="bcofi">⚰️</i>',ckey(c_) if c_ else '','관'+(' · '+cname(c_) if c_ else '')))
             elif q['k']=='mrc':
                 ps.append(pin('bmer bmrc',x,y,'<img src="/assets/vs/cv/c/tp_librarian.png" alt="">','MER_COMMON','공통 상인 · 마스터 사서(캐슬 해금) · 트라우저(본편 해금)도 같은 자리'))
-                if key in MRCX:ps.append(pin('bmer',round(x+2.6,1),y,f'<img src="{cimg(MRCX[key])}" alt=""><b>🛒</b>','MER_'+MRCX[key],'상인 · '+cname(MRCX[key])+' (사서 옆 · 럭키 확인)'))   # 12/27 제이: 사서 아이콘만
+                if (mx_:=next((v for k,v in MRCX.items() if sk.startswith(k)),None)):ps.append(pin('bmer',round(x+2.6,1),y,f'<img src="{cimg(mx_)}" alt=""><b>🛒</b>','MER_'+mx_,'상인 · '+cname(mx_)+' (사서 옆 · 럭키 확인)'))   # 12/27 제이: 사서 아이콘만
             elif q['k']=='boss':ps.append(pin('bboss',x,y,'💀',ckey(q['t']) if q['t'] else '','지역 보스 소환 자리 · '+esc(EN.get(q['t'],q['t']))+(' (가운데 회색 제단 왼쪽의 작은 빨간 써클을 밟으면 나옴)' if q['t']=='BMN_BOSS_SARGON' else '')))
             elif q['k']=='tel':ps.append(pin('btel',x,y,'🌀','','보스 순간이동 자리 · '+esc(EN.get(q['t'],q['t']))))
             elif q['k']=='mer':ps.append(pin('bmer',x,y,f'<img src="{cimg(q["t"])}" alt=""><b>{"⬇️" if q.get("far")=="남쪽" else "⬆️" if q.get("far")=="북쪽" else "🛒"}</b>','MER_'+q['t'],'상인 · '+cname(q['t'])+(f' ({q["far"]}으로 지도 밖 멀리 · 시작에서 쭉 내려가기)' if q.get('far')=='남쪽' else f' ({q["far"]}으로 지도 밖 멀리)' if q.get('far') else '')))
@@ -121,7 +121,7 @@ def zoomviz(sk,q,lab,ico,icp=''):
             f'<a class="mmap" href="/vs/test/adv-maps.html" title="지도"><img src="/assets/vs/adv/z/{sk.lower()}_mini.png" alt="{nm} 지도" loading="lazy">'
             +(f'<span class="mp dim" style="left:{st_["x"]}%;top:{st_["y"]}%">⭐</span>' if st_ else '')
             +f'<span class="mp hit" style="left:{q["x"]}%;top:{q["y"]}%">{ico}</span><i>📍 {nm}</i></a>')
-MRCX={'ADV_FBLOOD_001':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브로조 경도 나옴
+MRCX={'ADV_FB_':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브로조 경도 나옴
 CIMGX={'C1_GHOST':'/assets/vs/dlc/em/w_c1_shrink_ghostt.png','C1_IMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png','C1_MEGAIMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png'}   # 12/31 제이: 그림 깨짐 → 미니 그림으로 (🟡 원래 캐릭터 그림은 PC에서)
 def cimg(c):return citem(c).get('i') or CIMGX.get(c) or f'/assets/vs/c/{c.lower()}.png'
 def wkey(w):
