@@ -117,10 +117,10 @@ def zoomviz(sk,q,lab,ico,icp=''):
         im=_I.open(src).convert('RGB');im.thumbnail((280,280));im.save(mf,optimize=True)
     st_=next((x for x in m['pins'] if x['k']=='st'),None)
     nm=esc(ko(f'stageLang/{{{sk}}}stageName',S[sk][0].get('stageName')))
-    return (f'<a class="ucrop" href="{m["img"]}"><img src="/assets/vs/adv/z/{tag}.png" alt="{nm} {lab} 위치" loading="lazy"></a>'
-            f'<a class="mmap" href="/vs/test/adv-maps.html" title="지도"><img src="/assets/vs/adv/z/{sk.lower()}_mini.png" alt="{nm} 지도" loading="lazy">'
+    return (f'<span class="ucrop"><img src="/assets/vs/adv/z/{tag}.png" alt="{nm} {lab} 위치" loading="lazy"></span>'   # 1/1 제이: 그림 파일 링크는 의미 없음 → 링크 없이
+            f'<span class="mmap"><img src="/assets/vs/adv/z/{sk.lower()}_mini.png" alt="{nm} 지도" loading="lazy">'
             +(f'<span class="mp dim" style="left:{st_["x"]}%;top:{st_["y"]}%">⭐</span>' if st_ else '')
-            +f'<span class="mp hit" style="left:{q["x"]}%;top:{q["y"]}%">{ico}</span><i>📍 {nm}</i></a>')
+            +f'<span class="mp hit" style="left:{q["x"]}%;top:{q["y"]}%">{ico}</span><i>📍 {nm}</i></span>')
 MRCX={'ADV_FB_':'AMBROGIO'}   # 1/1 제이: 작전 총기 = 사서 옆에 암브로조 경도 나옴
 CIMGX={'C1_GHOST':'/assets/vs/dlc/em/w_c1_shrink_ghostt.png','C1_IMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png','C1_MEGAIMPOSTOR':'/assets/vs/dlc/em/w_c1_shrink_impost.png'}   # 12/31 제이: 그림 깨짐 → 미니 그림으로 (🟡 원래 캐릭터 그림은 PC에서)
 def cimg(c):return citem(c).get('i') or CIMGX.get(c) or f'/assets/vs/c/{c.lower()}.png'
