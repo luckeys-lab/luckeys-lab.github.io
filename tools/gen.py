@@ -93,7 +93,7 @@ def _DSB(g):
     if not rd:return f'<!--SPLX:{g}-->'   # 12/14 제이: 비밀 페이지 → 해금 목록으로 합침 · 주문만 있는 DLC
     def row(r):
         rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
-        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',r['id'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{(f"<!--EDB:{r['id']}-->") if g=='ed' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
+        return f'''<details class="ul" data-grp="secret" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통"><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">{esc(r['d'])}{oyeok('sec',r['id'],txt=r['d'])}</span><span class="k">🧩 수수께끼{' · 📚' if r.get('pile') else ''}</span></summary><div class="bdy">{(f"<!--CVB:{r['id']}-->") if g=='cv' else (('<p class="rw">🎁 보상 → '+rw+'</p>') if rw else '')}{(f"<!--EDB:{r['id']}-->") if g=='ed' else ''}{'<p class="note">📚 켜켜히 쌓인 비밀 유물이 있어야 나옵니다</p>' if r.get('pile') else ''}</div></details>'''   # 12/14 성 = 보상 체크 목록 + 공략 (아래 _ut 에서 채움)
     return f'<div class="secblk" data-grp="secret"><div class="lhd sh">🤫 비밀 · 🧩 수수께끼 {len(rd)}</div><!--SPL:{g}-->'+chr(10).join(row(r) for r in rd)+'</div>'
 def redir(path,target,dh):
     """옛 주소 → 새 주소 (검색·링크 보존 · ?inv · #해시 그대로)"""
@@ -201,10 +201,21 @@ _POPCH=re.compile(r'<span class="pop" data-pop="(CH_[A-Z0-9_]+|DC_[A-Z0-9_]+)">(
 def popchips(h):return _POPCH.sub(lambda mm:chip(mm.group(1)) if mm.group(1) in items and items[mm.group(1)].get('i') else mm.group(0),h)
 # 12/9 제이: 오역 = 게임 원문 그대로 + 바로 아래 칸에 "오역: 원문 이름 → 컬렉션 이름"
 OYEOK_N={('sec','tp_draculamega'):[('전능을 증명하세요','드라큘라로 한 판에 적 10만 처치 (한글 문구가 올록스 메가 비밀과 똑같이 들어가 있음)')],('base','DefeatBatDragons'):[('박쥐 드래곤 1마리','광기의 숲의 박쥐 드래곤 (1.17부터 · 한글 문구가 옛날 그대로)')],('base','FindAntipyretic'):[('안티파이레틱','해열제')],('base','Dark_07Cannone'):[('캐노네 라도나','칸노네 라돈나')],('base','Dark_15Challenge'):[('문고라이트','달빛')],('sec','FeedTheCrows'):[('까마귀','검은 비둘기')],('sec','TrioChallenge'):[('시코바를 처치','시코바는 장애물 코스 경주로 이기기 (영어 원문: Beat Cicova at the obstacle course)')],('sec','tp_keremet'):[('2분','2명')],('sec','tp_malphas'):[('벨몬드','모리스')],('cv',55):[('트레버 벨몬드','랄프 C 벨몬드')],('cv',90):[('알버스','네이선 그레이브스')],('og',4):[('란스 빈','렌스 빈')],('og',8):[('루치아','루시아')],('og',27):[('콜로넬 바하멋','바하무트')],('bm',2):[('말리스 블러드문','맬리스 블러드문')],('base','ReachLV99WithGiovanna'):[('지오바나','지오반나')],('base','ReachLV100WithOsole'):[("오' 솔레미오","오'솔레 미오")],('cv',5):[('수룡 채찍','드래곤 워터 채찍')],('cv',17):[('재블린','투창')],('cv',63):[('조블린','투창')],('cv',20):[('수호자의 방패','수호 방패')],('cv',65):[('디스커스','원반')],('cv',92):[('시네스트로 쿠스토스','시니스트로 쿠스토스')],('og',16):[('칼날 석궁','블레이드 석궁')],('og',28):[('메탈 크로우','메탈 클로')],('og',12):[('불의 무기','총기')],('ac',9):[('리치 로켓','천체 부스터')],('ac',10):[('리치 로켓','천체 부스터')]}
-def oyeok(g,n,L=None):
+def oyeok(g,n,L=None,txt=None,ch=None):
+    # 1/1 제이: 오역 표기 통일 = 원문은 그대로 + 아랫줄 "↳ 🔤 바른 이름: 고친 문장" (아이콘 · ADV와 같은 모양)
     L=L or OYEOK_N.get((g,n))
     if not L:return ''
-    return '<small class="oyk">오역: '+' · '.join(f'{esc(a)} → <b>{esc(b)}</b>' for a,b in L)+'</small>'
+    import html as _h
+    txt=_h.unescape(txt) if txt else txt
+    if txt and all(a in txt for a,_ in L) and not any('(' in b or len(b)>18 for _,b in L):   # 설명형(괄호 · 긴 말)은 짧게 "원문 → 바른 말"
+        fx=txt
+        for a,b in L:
+            jb=(ord(b[-1])-0xAC00)%28 if '가'<=b[-1]<='힣' else 0
+            i=fx.find(a);fx=fx[:i]+'\x01'+fx[i+len(a):]
+            fx=re.sub('\x01(을|를|이|가|은|는|과|와|으로|로)',lambda m:'\x01'+(('으로' if jb and jb!=8 else '로') if m.group(1) in('으로','로') else {'을':'을를','를':'을를','이':'이가','가':'이가','은':'은는','는':'은는','과':'과와','와':'과와'}[m.group(1)][0 if jb else 1]),fx)
+            fx=fx.replace('\x01',b,1)
+        return '<small class="oyk">↳ 🔤 바른 이름: '+(ch(fx) if ch else esc(fx))+'</small>'
+    return '<small class="oyk">↳ 🔤 '+('바른 뜻' if any('(' in b or len(b)>18 for _,b in L) else '바른 이름')+': '+' · '.join(f'{esc(a)} → <b>{esc(b)}</b>' for a,b in L)+'</small>'
 def dlc_rw(x,g):
     """12/8 럭키: DLC 보상은 그 DLC 이름 전체로 먼저 (연금술 채찍 ≠ 본편 채찍) · 아이콘은 이름 앞"""
     p_,_,nm=x.partition(' ');k=_DLCN.get((g,nm))
@@ -846,7 +857,7 @@ for i,u in enumerate(BU,1):
     title=u['text_fix']
     extra=''
     brows.append((u['group']!='추가',u['ord'],f'''<details class="ul" data-id="b-{u['id']}" data-grp="{'main' if u['group']!='추가' else 'extra'}" data-type="{t}" data-scope="{scope}" data-gi="{i}" data-ord="{u['ord']}"{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'],chipify(esc(title)))}<span class="tt">{chipify(esc(title))}{oyeok('base',u['id'])}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{i}</span>{uicons('b-'+u['id'],chipify(esc(title)))}<span class="tt">{chipify(esc(title))}{oyeok('base',u['id'],txt=title,ch=lambda z:chipify(esc(z)))}{extra}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {rw}</p>{q}<p>{mode}{badge}</p>{gl}{need_note(u,'/vs/unlocks.html')}</div></details>'''))
 _bm=[h for m,o,h in sorted([x for x in brows if x[0]],key=lambda x:x[1])];_be=[h for m,o,h in sorted([x for x in brows if not x[0]],key=lambda x:x[1])];brows=_bm+_be
 btypes=sorted({bty(u['type']) for u in BU},key=lambda t:(t=='기타',-sum(1 for u in BU if bty(u['type'])==t)))
@@ -876,7 +887,7 @@ for _t,_d in DLCU.items():
         t=CATL[u['cat']];cb=' · '.join(esc(c) for c in u['char'])
         _o=DRECO.get(_t,{}).get(u['k']);_oa=f' data-gi="{u["n"]}" data-ord="{_o[0]}"' if _o else ''
         rr.append(f'''<details class="ul" data-id="{u['k']}" data-type="{t}" data-scope="{'전용' if u['char'] else '공통'}"{_oa}{need_attr(u)}>
-<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'],chipify(esc(u['text']),_t))}<span class="tt">{chipify(esc(u['text']),_t)}{oyeok(_t,u['n'])}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
+<summary><input type="checkbox" aria-label="해금 체크"><span class="n">{ic}{u['n']}</span>{uicons(u['k'],chipify(esc(u['text']),_t))}<span class="tt">{chipify(esc(u['text']),_t)}{oyeok(_t,u['n'],txt=u['text'],ch=lambda z:chipify(esc(z),_t))}</span><span class="k">{CATI.get(t,'')} {t}</span></summary>
 <div class="bdy"><p class="rw">🎁 보상 → {' · '.join(dlc_rw(x,_t) for x in u['rw'])}</p><p>{('<span class="bd bd-own">전용 · '+cb+'</span>') if cb else '<span class="bd">공통</span>'}</p>{need_note(u,'/vs/unlocks.html')}{''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(u['k'],[]))}{_lnbox(u['k'])}{dgal(u['k'])}</div></details>''')
     _od='<span class="lord"><button type="button" data-o="game">🎮 게임 순서</button><button type="button" data-o="rec">🧭 추천 순서</button></span>' if _t in DRECO else ''
     _lb=_d['name']
@@ -1275,7 +1286,7 @@ def srow(r):   # 12/6 럭키: 수수께끼 = 한 줄 → 공략 페이지 · 주
     if r['kind']=='riddle':
         rw=' · '.join(r['rw'])
         return f'''<details class="ul slink" data-id="s-{esc(r['id'])}" data-type="수수께끼" data-scope="공통">
-<summary><input type="checkbox" aria-label="비밀 체크"><a class="tt" href="/vs/secret/{r['id'].lower()}.html">{esc(r['d'])}{oyeok('sec',r['id'])}{('<small class="srw">🎁 '+esc(rw)+'</small>') if rw else ''}</a><span class="k">📖 공략 →</span></summary></details>'''
+<summary><input type="checkbox" aria-label="비밀 체크"><a class="tt" href="/vs/secret/{r['id'].lower()}.html">{esc(r['d'])}{oyeok('sec',r['id'],txt=r['d'])}{('<small class="srw">🎁 '+esc(rw)+'</small>') if rw else ''}</a><span class="k">📖 공략 →</span></summary></details>'''
     t={'spell':'주문','mod':'모드'}[r['kind']]
     rw=' · '.join(link_names(x) for x in r['rw'] if x!='게임 효과(모드)')
     ds=r['d'].replace(' (게임 데이터엔 설명 없음 · 위키 참고)','') if r['d'] else ''
@@ -1311,7 +1322,7 @@ for _r in [r for g in SEC if g['key']=='base' for r in g['rows'] if r['kind']=='
 desc: 뱀파이어 서바이벌 비밀 공략 · {_r['d']} · 보상 {' · '.join(_r['rw'])} · 준비물 · 순서 · 플레이 캡처.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/unlocks.html">해금</a> › 비밀 공략</div>
 <div class="spage" id="ulist" data-group="secret">
-<h1>🧩 {esc(_r['d'])}</h1>{oyeok('sec',_sid)}
+<h1>🧩 {esc(_r['d'])}</h1>{oyeok('sec',_sid,txt=_r['d'])}
 <details class="ul" data-id="s-{esc(_sid)}" open><summary><input type="checkbox" aria-label="비밀 체크"><span class="tt">☑ 풀었으면 체크</span><span class="k">🧩 수수께끼</span></summary>
 <div class="bdy">{('<p class="rw">🎁 보상 → '+_rw+'</p>') if _rw else ''}{('<p class="guide">'+STIP[_sid]+'</p>') if _sid in STIP else '<p class="guide">공략 준비 중 ❓</p>'}</div></details>
 {('<h2>📷 럭키 플레이 캡처</h2><div class="sgal">'+_gal+'</div>') if _gal else ''}
@@ -2169,7 +2180,7 @@ for _k in ['fs-FOSC03_GetStreamToLevel6','fs-FOSC04_GetStrikeToLevel6','fs-FOSC0
     if _k in BRC['rows']:BRC['rows'][_k]['ch']=['ELEANOR']
 if 'ms-MOON24_FindPearlMagatama' in BRC['rows']:BRC['rows']['ms-MOON24_FindPearlMagatama']['ch']=['GEKKOJIN']   # 12/22 제이: 펄 마가타마 = 게코진이 처음부터 들고 있음
 for _k,_v in _CVB['lock'].items():BRC['lock'].setdefault(_k,[]).extend(x for x in _v if x not in BRC['lock'].get(_k,[]))
-BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n']),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
+BRC['dx']={g:[{'id':u['k'],'n':u['n'],'t':chipify(esc(u['text']),g)+oyeok(g,u['n'],txt=u['text'],ch=lambda z:chipify(esc(z),g)),'rw':' · '.join(dlc_rw(r,g) for r in u['rw'])} for u in DLCU[g]['rows'] if u['k'] not in BRC['rows']] for g in DLCU}   # 12/9 제이: 카드에 안 들어간 DLC 누적·특수 → 🔥 지옥에서 ➕ 버튼으로
 _EDU=json.loads((D/'ed/unlocks.json').read_text(encoding='utf-8'))['unlocks']   # 12/20 제이: 새 추천 창에 💎 디오라마 일반 해금도 (없으면 비밀만 혼자 뜸)
 for _x in BRC['dx'].get('ms',[]):
     if _x['id']=='ms-MOON25_EvolveFestiveWinds':_x['nd']=['ms-MOON22_UniteLunarWeapons']   # 12/22 제이: 게코진 생기면 22번이랑 같이
@@ -2287,7 +2298,7 @@ for _r in ['bm-BMN11_GetFireBallToLevel6','bm-BMN12_GetFireWallToLevel6']:
 _rb=json.loads((D/'ed/rbar.json').read_text(encoding='utf-8'))
 for u in BU:
     _rb['b-'+u['id']]={'n':u['gi'],'t':u['text_fix'],'th':chipify(esc(u['text_fix'])),'rw':' · '.join(u['reward']),'rwh':' · '.join(link_names(r) for r in u['reward']),'need':u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in BTIP.get(u['id'],[]))}
-for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0])+oyeok(_u['k'].split('-')[0],_u['n']),'rw':' · '.join(_u['rw']),'rwh':' · '.join(dlc_rw(r,_u['k'].split('-')[0]) for r in _u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
+for _u in [x for _d in DLCU.values() for x in _d['rows']]:_rb[_u['k']]={'n':_u['n'],'t':_u['text'],'th':chipify(esc(_u['text']),_u['k'].split('-')[0])+oyeok(_u['k'].split('-')[0],_u['n'],txt=_u['text'],ch=lambda z:chipify(esc(z),_u['k'].split('-')[0])),'rw':' · '.join(_u['rw']),'rwh':' · '.join(dlc_rw(r,_u['k'].split('-')[0]) for r in _u['rw']),'need':_u.get('need',[]),'g':''.join(f'<p class="guide">{x}</p>' for x in DTIP.get(_u['k'],[]))}
 # 12/22 제이: 찾기 줄 = 필드 위치 지도 (전체 DLC) · 아이템 자리가 맵 데이터에 있는 것만 · 이미 위치 그림 있는 줄은 그대로
 _FIX={}
 for _m in json.loads((D/'base_map.json').read_text(encoding='utf-8'))+json.loads((D/'dlc/maps.json').read_text(encoding='utf-8')):

@@ -1043,3 +1043,4 @@ html.advlock,html.advlock body{overflow:hidden}
 .gt{width:100%;border-collapse:collapse;font-size:13px}.gt td,.gt th{border-bottom:1px solid var(--line,#333);padding:5px 6px;vertical-align:top;text-align:left}.gt tr.gm td{background:var(--soft)}.gq li{margin:6px 0}.gw{margin:8px 0}.gw>summary{cursor:pointer;font-weight:bold;padding:6px 0}
 .advnt{margin-top:4px;font-size:12.5px;opacity:.9}
 .advovb h2{display:block;text-align:center}.advovb h2:before{display:none}   /* 1/1 제이: 인트로 · 엔딩 · 완주 제목 가운데 (기본 h2 = 왼쪽 금색 막대 · flex) */
+.oyk,.tt .tfix{display:block;font-size:12.5px;color:#e8a33d;margin-top:3px;font-weight:400}.tt .tfix .pop{color:#ffd27a}   /* 1/1 제이: 오역 표기 통일 (클래식 · ADV 같은 모양) */

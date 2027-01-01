@@ -37,7 +37,7 @@ STARTW={'PEARLMAGATAMA':'GEKKOJIN'}   # 12/30 제이: 문스펠 #8 펄 마가타
 EARLY={'FS001_ACH012':'📖 에피1 '+'세계를 먹는 자에서 30분까지 버티면 해금 (옆의 쥬느비에브 동료 · 럭키 확인)'}   # 12/30 제이: 캐릭터 해금 전에 동료로 풀리는 것 → 처음부터 일지
 OVR={'FS001_ACH011':'💀 새미로 진정한 공포에서 10만 마리 처치','CHAL_ACH019':'💀 호옥시나 = 쓰레기통 · 장난감 블록 · 치킨 너겟 · 눈덩이로 위장한 적 · 에피1 · 2 · 5 · 6 맵 곳곳 + 에피1 15~26분 · 에피3 15분 너겟 골렘 · 가까이 가야 공격됨 · 🟡 여러 판 합쳐서 6000','CHAL_ACH016':'🔫 피에라 데 투펠로 + 에잇 더 스패로우 → 피에라지 만들기 (럭키 확인) · 두 총 다 맵엔 안 나옴 → 🏪 시장(평면 바자회) 🛒 푸냘라 프로볼라 (어드벤처에서 레벨 80 찍으면 바자회 열림)'}   # 12/30 제이: 말장난 비밀 해금 풀이
 STORY={w[0] for w in W}   # 12/29 제이: 정리된 이야기 모드 전체 적용 (처음 마늘 · 빙하기)   # 12/26 제이: 이야기 모드(장이 하나씩 열림 · 갱신 버튼) · 빙하기 먼저 보고 basic 정해서 전체 적용 · 12/28 마늘 천국 추가
-NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵이에요. 반지 4개 위치는 럭키 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멀어요) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노예요. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩이에요.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
+NOTE={'ADV_POE_6_Molise':['🗺️ 일 몰리제는 배경 그림 한 장짜리 맵입니다. 반지 4개 위치는 게임 스샷 기준 (🟡 실제 거리는 지도보다 훨씬 멉니다) · 큰 식물들은 장식이 아니라 잡아야 하는 몰리사노입니다. · 🎲 #6을 랜덤 이벤트로 먼저 깨면 은퇴는 바로 엔딩입니다.']}   # 12/27 빙하기 1장 상인 = 데이터(화이트아웃 맵 안 ADV_SHEMOON_001 묶음 · 이멜다)로 지도 핀
 MAPS={'WHITEOUT':'whiteout','CHAPEL':'chapel','COOP':'coop','FOREST':'forest','LIBRARY':'library','TOWER':'tower','ASTRALSTAIR':'astralstair'}
 AM=json.load(open(D/'adv/maps.json')) if (D/'adv/maps.json').exists() else {}
 BM={m['k']:m for m in json.load(open(D/'base_map.json'))}
@@ -126,7 +126,7 @@ BNOTE={'BMN_BOSS_SARGON':' · 가운데 회색 제단 왼쪽 작은 빨간 써�
 MISS=[]
 GRAPH={}
 EVX={'SHADERED':'SHADE_BOMB_RED'}   # 1/1 적 이름 ≠ 이벤트 이름 (시뇨라 로시 = 빨간 그림자 폭탄 이벤트 · 데이터 확인)
-GPRE={'FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
+GPRE={'FB_ACH028':lambda:'🏪 작전 총기는 여기서 레벨 80을 찍어야 평면 바자회가 열립니다 (다른 세계는 어느 장이든 처음 레벨 80) · 바자회 상인 물건이 필요한 해금은 맨 마지막에','FB_ACH005':lambda:'⚰️ '+cchip('FB_PROBO')+'의 관을 찾으세요 · 🔗 #16이랑 같은 관 (열면 같이 풀림)','FB_ACH027':lambda:'🔗 #5 새로운 아군이랑 같은 관 (열면 같이 풀림)'}
 KOK={'FB_SIMONDO'}   # 1/1 럭키 확인: 에피3에서 해금됨 → 🟡 뗌
 KSTX={'FB_SIMONDO':'ADV_FB_003_NeoCity'}   # 1/1 🟡 데이터에 없음 · 우화집: 네오 시티 폐차장 출신 → 네오 시티 열린 뒤 (럭키 확인 필요)
 # 1/1 제이: 게임 속 오역 · 다른 이름 → 제목은 원문 그대로 (검색용) + 아랫줄 "🔤 바른 이름" (아이콘)
@@ -268,7 +268,7 @@ def page(key,slug,color,tyo):
                 we=[(i_+1,ENM(kt,s_)[0]) for i_,s_ in enumerate(stages) if ENM(kt,s_)]
                 wb=[(i_+1,[m.get('minute') for m in S.get(s_,[]) if 'BOSS_'+kt in (m.get('bosses') or [])]) for i_,s_ in enumerate(stages)];wb=[(n_,ms) for n_,ms in wb if ms]
                 if we:G.append('💀 일반 몹 · '+' · '.join(f'에피{n_} {m_}분부터' for n_,m_ in we)+' (버티면 무기에 잡힘)'+(' · 보스 모양으로는 '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wb)+' 🟡' if wb else ''));return G
-            G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 럭키 확인 필요)' if kt in KSTX and kt not in KOK else ''))
+            G.append('💀 나오는 곳: '+' · '.join(f'에피{n_} '+'·'.join(f'{x}분' for x in ms) for n_,ms in wh) if wh else '💀 '+esc(ko(f'stageLang/{{{KST[kt]}}}stageName',S[KST[kt]][0].get('stageName')))+'에서 만날 수 있음'+(' 🟡 (우화집 기준 · 플레이 확인 필요)' if kt in KSTX and kt not in KOK else ''))
         return G
     GRND={'POES_ACH006':'🎲 랜덤 이벤트 (몰리사니 떼)가 나오면 다른 장에서도 해금 가능 · 먼저 깨면 은퇴는 바로 엔딩'}
     def how(u,en=''):
@@ -332,7 +332,7 @@ def page(key,slug,color,tyo):
             if why:nt.append(why)
             if c!='✅' and (cf=='✅' or c=='❓' or (c=='🟡' and cf=='👀')):cf=c
         if rst(p):add('s:'+rst(p),why='🗺️ '+ko(f'stageLang/{{{rst(p)}}}stageName',rst(p)))
-        if t in EARLY:add('',c='👀',why='👀 럭키 확인 (동료로 먼저 가능)')
+        if t in EARLY:add('',c='👀',why='👀 플레이 확인 (동료로 먼저 가능)')
         elif u.get('requiredCharacter') and u['requiredCharacter']!=c['startingCharacter']:add('c:'+u['requiredCharacter'],why='🧛 '+cname(u['requiredCharacter']))
         fc=u.get('foundCoffin')
         if fc and not rst(p):
@@ -341,7 +341,7 @@ def page(key,slug,color,tyo):
             else:add('',c='❓',why='❓ 관이 있는 장 못 찾음')
         kt=u.get('requiredEnemyKillType')
         if kt and not rst(p):
-            if KST.get(kt):add('s:'+KST[kt],c=('👀' if kt in KOK else '🟡') if kt in KSTX else '✅',why='💀 '+EN.get(kt,kt)+' = '+ko(f'stageLang/{{{KST[kt]}}}stageName',KST[kt])+(' 👀 럭키 확인' if kt in KOK else ' 🟡' if kt in KSTX else ''))
+            if KST.get(kt):add('s:'+KST[kt],c=('👀' if kt in KOK else '🟡') if kt in KSTX else '✅',why='💀 '+EN.get(kt,kt)+' = '+ko(f'stageLang/{{{KST[kt]}}}stageName',KST[kt])+(' 👀 플레이 확인' if kt in KOK else ' 🟡' if kt in KSTX else ''))
             else:add('',c='❓',why='❓ '+EN.get(kt,kt)+' 나오는 장 못 찾음')
         fw=u.get('foundWeaponType')
         if fw and not kt:
@@ -354,7 +354,7 @@ def page(key,slug,color,tyo):
                 elif o:
                     for g_ in o:
                         zs=g_.split('|');add(g_,c=c_ if c_!='🍬' else '✅',why=('⚔️ ' if len(zs)==1 else '⚔️ (하나만) ')+wico(x)[1]+' ← '+' / '.join(('🗺️ '+ko(f'stageLang/{{{z[2:]}}}stageName',z[2:])) if z[0]=='s' else ('🧛 '+cname(z[2:])+('' if z[2:]==STARTW.get(x) else ' 🏪 바자회')) for z in zs))
-        if t in AFTER:add('s:'+AFTER[t],c='👀',why='👀 '+ko(f'stageLang/{{{AFTER[t]}}}stageName',AFTER[t])+' 열린 뒤 (럭키 확인)')
+        if t in AFTER:add('s:'+AFTER[t],c='👀',why='👀 '+ko(f'stageLang/{{{AFTER[t]}}}stageName',AFTER[t])+' 열린 뒤 (플레이 확인)')
         mn=u.get('requiredMinute')
         if mn and rst(p):
             tl=(S[rst(p)][0].get('mods') or {}).get('TimeLimit')
@@ -494,7 +494,7 @@ def page(key,slug,color,tyo):
 {(f'<button type="button" class="advfold">📖 EPISODE {n} · {esc(nm)} ✅<span class="fr"></span></button>') if key in STORY else ''}<div class="advno">{('EPISODE '+str(n)) if key in STORY else esc(slabel(st))}{(' · 🏁 엔딩') if sk in ENDING else ((' · ⏱️ '+str(tlm)+'분') if tlm else '')}</div><h2>{esc(nm)}</h2>
 <p class="advstory">{esc(ds)}</p>{nt}
 {'' if sk in ENDING else '<details class="advmapw"><summary>🗺️ 지도</summary>'+mph+'</details>'}
-'''+(f'<div class="advtodo"><b>{('🏁 엔딩 · 가는 곳이 없어서 🎲 랜덤 이벤트로만 해금 가능') if sk in ENDING else (('🚪 다음 에피 열기' if key in STORY else '🎯 이 장에서')+((" · "+esc(tip)) if tip else ""))}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
+'''+(f'<div class="advtodo"><b>{('🏁 엔딩 · 가는 곳이 없어서 🎲 랜덤 이벤트로만 해금 가능') if sk in ENDING else ('🚪 다음 에피 열기' if key in STORY else ('🎯 이 장에서'+((" · "+esc(tip)) if tip else "")))}</b>{("<div>" if key in STORY else "<ul>")}{"".join(row(p,i) for i,p in todo)}{("</div>" if key in STORY else "</ul>")}</div>' if todo else '')+f'{jh}</section>')
     rest=[(i,p) for i,p in enumerate(P,1) if i not in used]
     sc=c.get('startingCharacter');sk0=(c.get('completionSkinsReward') or [{}])[0].get('skin','')
     skin=' '.join(x for x in (ko(f'skinLang/{{{sk0}}}prefix'),cname(sc)) if x)
@@ -503,7 +503,7 @@ def page(key,slug,color,tyo):
     if merch:
         mh='<details class="advcast"><summary>🛒 상인 '+str(len(merch))+'명 · 파는 물건</summary><p class="advsm">'+esc(ko('adventureLang/adv_adventureMerchantsPopup'))+'</p>'+''.join(
             f'<div class="advmer">{cchip(m)}<span>'+' '.join(chip(wico(w)[2],wico(w)[0],wico(w)[1]) for w in inv)+'</span></div>' for m,inv in merch.items())+'</details>'
-    oy=f'<p class="advoy">오역: {esc(tyo[0])} → {esc(tyo[1])}</p>' if tyo else ''
+    oy=f'<p class="advoy oyk">↳ 🔤 바른 이름: {esc(title.replace(tyo[0],tyo[1]))}</p>' if tyo else ''   # 1/1 제이: 오역 표기 통일
     # 1/1 제이: 🎒 처음부터 나오는 패시브 · 🛒 상인한테 사야 하는 패시브 (필요한 것만 사기)
     def _pc(w):
         i_,n_,k_,t_=wico(w);return f'<span class="pop" data-pop="{k_ or w}">'+(f'<img class="ic" src="{i_}" alt="">' if i_ else '')+esc(n_)+'</span>'
@@ -598,10 +598,10 @@ tiles=[page(*w) for w in W]
 desc: 뱀파이어 서바이벌 어드벤처 공략 · 에피소드별 이야기 · 해금 · 지도 · 원정 일지 · 빙하기 · 마늘 천국 · 빛과 어둠 · 블러드문 · 문스펠 · 포스카리.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 🧭 어드벤처</div>
 <h1>🧭 어드벤처</h1>
-<p class="advsm">동화책처럼 에피소드를 하나씩 넘기며 해금하는 공략이에요. 해금을 체크하고 🔄 갱신하면 다음 에피소드가 열립니다. 지도는 게임 화면과 맞춰 본 것만 올렸어요.</p>
+<p class="advsm">동화책처럼 에피소드를 하나씩 넘기며 해금하는 공략입니다. 해금을 체크하고 🔄 갱신하면 다음 에피소드가 열립니다. 지도는 게임 화면과 맞춰 본 것만 올렸습니다.</p>
 <p class="awnav"><a href="/vs/adv/unlocks.html">🔓 해금</a> <a href="/vs/adv/chars.html">🧛 캐릭터</a> <a href="/vs/adv/collection.html">📦 컬렉션</a> <a href="/vs/adv/maps.html">🗺️ 지도</a></p>
 <div class="advtiles">{''.join(PUBT)}</div>
-<p class="advtip">💡 <b>어드벤처도 할 생각이라면, DLC 처음에 먼저 해 보세요.</b> 어드벤처 하는 동안 진화 · 처치 수 · 생존 같은 <b>클래식 해금도 같이 풀려요</b> (럭키: 작전 총기 한 판에 29개 🤑). 관 찾기처럼 클래식 맵에서만 되는 해금은 따로 해야 해요 · 어드벤처는 플레이 시간이 꽤 길어서 안 해도 괜찮아요.</p>
+<p class="advtip">💡 <b>어드벤처도 할 생각이라면 DLC를 처음 시작할 때 먼저 하면 좋습니다.</b> 어드벤처를 하는 동안 진화 · 처치 수 · 생존 같은 <b>클래식 해금도 같이 풀립니다</b> (작전 총기 한 판에 29개). 관 찾기처럼 클래식 맵에서만 되는 해금은 따로 해야 합니다 · 어드벤처는 플레이 시간이 꽤 길어서 안 해도 괜찮습니다.</p>
 <p class="advsm">🛠️ 다른 어드벤처는 지도 확인이 끝나는 대로 하나씩 추가됩니다.</p>
 ''',encoding='utf-8')
 (R/'_src/vs/test/adv.html').write_text(f'''title: 🧪 테스트 · 어드벤처
@@ -612,7 +612,7 @@ desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 9개.
 <h2>🧭 추천 해금 · 이야기로 보기</h2>
 <p class="advsm">{esc(ko('adventureLang/adv_adventurePopup')).replace(chr(10),' ')}</p>
 <div class="advtiles">{"".join(tiles)}</div>
-<p class="advtip">💡 <b>어드벤처도 할 생각이라면, DLC 처음에 먼저 해 보세요.</b> 어드벤처 하는 동안 진화 · 처치 수 · 생존 같은 <b>클래식 해금도 같이 풀려요</b> (럭키: 작전 총기 한 판에 29개 🤑). 관 찾기처럼 클래식 맵에서만 되는 해금은 따로 해야 해요 · 어드벤처는 플레이 시간이 꽤 길어서 안 해도 괜찮아요.</p>
+<p class="advtip">💡 <b>어드벤처도 할 생각이라면 DLC를 처음 시작할 때 먼저 하면 좋습니다.</b> 어드벤처를 하는 동안 진화 · 처치 수 · 생존 같은 <b>클래식 해금도 같이 풀립니다</b> (작전 총기 한 판에 29개). 관 찾기처럼 클래식 맵에서만 되는 해금은 따로 해야 합니다 · 어드벤처는 플레이 시간이 꽤 길어서 안 해도 괜찮습니다.</p>
 ''',encoding='utf-8')
 print('ok',len(tiles))
 
@@ -635,7 +635,7 @@ for m,v in MER.items():
 _IT['MER_COMMON']={'n':'마스터 사서 · 트라우저','t':'🏰 클래식 상인 · 어드벤처에도 나옴','i':'/assets/vs/cv/c/tp_librarian.png','d':'어드벤처 맵에선 시작 근처 같은 자리에 나오는 공통 상인 (지도 📚 핀)','x':['📚 마스터 사서 = 캐슬바니아(OTC) 해금 · 트라우저 = 본편 해금 · 둘이 같은 자리','🏰 클래식에선 판 안에서 만나는 상인'],'nl':1}
 json.dump(GRAPH,open(D/'adv/graph.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 # 1/1 제이: 🧪 해금 순서도 (확인용 · 공개 X) · 맨 위 = 럭키가 볼 🟡 · ❓ 목록만
-_CF={'✅':'데이터 확정','👀':'럭키 확인','🟡':'추론','❓':'못 찾음'}
+_CF={'✅':'데이터 확정','👀':'플레이 확인','🟡':'추론','❓':'못 찾음'}
 _q=[];_sec=[]
 for w_ in W:
     g_=GRAPH.get(w_[0]);ic_,nm_=WI[w_[0]]
@@ -649,19 +649,19 @@ for w_ in W:
 desc: 테스트 페이지 · 어드벤처 해금 순서도 (확인용).
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 해금 순서도</div>
 <h1>🧭 해금 순서도</h1>
-<p class="advsm">해금 하나 = 필요한 것(🗺️ 장 · 🧛 캐릭터 · ⚔️ 스킬/패시브 · 💀 적)의 묶음 · 다 갖춰지면 원정 일지에 나와요 · 🚪 = 지도 아래 (다음 맵 여는 해금) · 확실도 ✅ {_CF['✅']} · 👀 {_CF['👀']} · 🟡 {_CF['🟡']} · ❓ {_CF['❓']}</p>
-<h2>👀 럭키가 볼 것 ({len(_q)})</h2><ul class="gq">{''.join(_q)}</ul>
+<p class="advsm">해금 하나 = 필요한 것(🗺️ 장 · 🧛 캐릭터 · ⚔️ 스킬/패시브 · 💀 적)의 묶음 · 다 갖춰지면 원정 일지에 나옵니다 · 🚪 = 지도 아래 (다음 맵 여는 해금) · 확실도 ✅ {_CF['✅']} · 👀 {_CF['👀']} · 🟡 {_CF['🟡']} · ❓ {_CF['❓']}</p>
+<h2>👀 확인할 것 ({len(_q)})</h2><ul class="gq">{''.join(_q)}</ul>
 <h2>🗺️ 세계별</h2>{''.join(_sec)}
 """,encoding='utf-8')
 json.dump(_IT,open(D/'items.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-COL.append(('MARKET','시장','#e8c25a',f'<section class="aw sec cpt" id="t-market" data-tab="market" data-lb="🏪 시장" style="--tc:#e8c25a"><div class="sec"><h3>🏪 시장 <small>상인 {len(MER)}명</small></h3><p class="advsm">모든 상인은 세계별 시장에 있고, 판매 목록은 어디서 만나도 같아요. 이름 옆 아이콘 = 그 상인이 있는 세계 · 맵에서 만나는 상인은 🗺️ 지도에서 확인하세요.</p>{_mk}</div></section>'))
+COL.append(('MARKET','시장','#e8c25a',f'<section class="aw sec cpt" id="t-market" data-tab="market" data-lb="🏪 시장" style="--tc:#e8c25a"><div class="sec"><h3>🏪 시장 <small>상인 {len(MER)}명</small></h3><p class="advsm">모든 상인은 세계별 시장에 있고, 판매 목록은 어디서 만나도 같습니다. 이름 옆 아이콘 = 그 상인이 있는 세계 · 맵에서 만나는 상인은 🗺️ 지도에서 확인하세요.</p>{_mk}</div></section>'))
 def tabs(L):   # 12/28 제이: 클래식 해금 페이지 DLC 탭과 같은 모양(.cp · .cpside · .cpt-b) · 탭 기억 = ll_tabadv
     return '<nav class="cpside" aria-label="어드벤처">'+''.join(f'<a class="cpt-b" href="#{SLUG[k]}" data-tab="{SLUG[k]}" style="--tc:{co}"><i>{WI[k][0]}</i><b>{WI[k][1]}</b><small class="acn"></small></a>' for k,t,co,_ in L)+'</nav>'
 def cp(ic,h1,sub,L):return f'<div class="cp" data-tk="adv"><div class="cphead"><span class="cpi">{ic}</span><h1>{h1}</h1><span class="cpn"></span><span class="cpc"></span></div><p class="sub cpsub">{sub}</p><div class="cpw">{tabs(L)}<div class="cpbody">{"".join(h for *_,h in L)}</div></div></div>'
 (R/'_src/vs/test/adv-unlocks.html').write_text(f'''title: 🧪 테스트 · 어드벤처 해금
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 해금 224개.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 해금</div>
-{cp("🔓","어드벤처 해금","9개 어드벤처 · 해금 224개 · 체크는 📖 이야기 페이지와 같이 저장돼요. 줄을 누르면 보상 · 방법이 펼쳐집니다.",UNL)}
+{cp("🔓","어드벤처 해금","9개 어드벤처 · 해금 224개 · 체크는 📖 이야기 페이지와 같이 저장됩니다. 줄을 누르면 보상 · 방법이 펼쳐집니다.",UNL)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
 (R/'_src/vs/test/adv-chars.html').write_text(f'''title: 🧪 테스트 · 어드벤처 캐릭터
@@ -675,14 +675,14 @@ print('base pages ok')
 (R/'_src/vs/test/adv-collection.html').write_text(f'''title: 🧪 테스트 · 어드벤처 컬렉션
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처별 사용 가능 무기 · 상인 구매.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 컬렉션</div>
-{cp("📦","어드벤처 컬렉션","어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있어요. 처음부터 · 해금 · 상인 · 판에서 찾기로 나눴습니다.",COL)}
+{cp("📦","어드벤처 컬렉션","어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있습니다. 처음부터 · 해금 · 상인 · 판에서 찾기로 나눴습니다.",COL)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
 
 (R/'_src/vs/test/adv-maps.html').write_text(f'''title: 🧪 테스트 · 어드벤처 지도
 desc: 테스트 페이지 · 뱀파이어 서바이벌 어드벤처 스테이지 지도.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/test/adv.html">어드벤처 (테스트)</a> › 지도</div>
-{cp("🗺️","어드벤처 지도","어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).",MAPP)}
+{cp("🗺️","어드벤처 지도","어드벤처 전용 맵은 게임 파일에서 직접 그렸고, 본편 맵을 다시 쓰는 장은 본편 지도에 핀만 얹었습니다. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 장비 (어드벤처에선 유물이 안 나와서 뺌).",MAPP)}
 <script src="/assets/advbase.js"></script>
 ''',encoding='utf-8')
 # 12/30 제이: 메뉴 🧭 Adv = 이야기 · 해금 · 캐릭터 · 컬렉션 · 지도 (공개된 세계만 탭)
@@ -691,10 +691,10 @@ def _pf(x):
     for k in PUB:x=x.replace(f'/vs/test/adv-{SLUG[k]}.html',f'/vs/adv/{SLUG[k]}.html')
     return x
 def _pl(L):return [e for e in L if e[0] in PUB or e[0]=='MARKET']
-for fn,ic,h1,sub,L,ds in [('unlocks','🔓','어드벤처 해금','공개된 어드벤처 해금 · 체크는 📖 이야기 페이지와 같이 저장돼요. 줄을 누르면 보상 · 방법이 펼쳐집니다.',UNL,'뱀파이어 서바이벌 어드벤처 해금 목록 · 보상 · 공략.'),
+for fn,ic,h1,sub,L,ds in [('unlocks','🔓','어드벤처 해금','공개된 어드벤처 해금 · 체크는 📖 이야기 페이지와 같이 저장됩니다. 줄을 누르면 보상 · 방법이 펼쳐집니다.',UNL,'뱀파이어 서바이벌 어드벤처 해금 목록 · 보상 · 공략.'),
     ('chars','🧛','어드벤처 캐릭터','어드벤처마다 따로 모으는 캐릭터와 합류 조건 · 🛒 상인으로 나오는 캐릭터는 파는 물건까지.',CHR,'뱀파이어 서바이벌 어드벤처 캐릭터와 합류 조건.'),
-    ('collection','📦','어드벤처 컬렉션','어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있어요. 🏪 시장 탭엔 상인별 파는 물건.',COL,'뱀파이어 서바이벌 어드벤처별 무기 · 패시브 · 시장 상인.'),
-    ('maps','🗺️','어드벤처 지도','게임 화면과 맞춰 본 지도만 올렸어요. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 🟪 아르카나 상자 · 장비 (100% 나오는 것만).',MAPP,'뱀파이어 서바이벌 어드벤처 스테이지 지도 · 관 · 상인 · 장비 위치.')]:
+    ('collection','📦','어드벤처 컬렉션','어드벤처마다 쓸 수 있는 무기 · 패시브가 따로 정해져 있습니다. 🏪 시장 탭엔 상인별 파는 물건.',COL,'뱀파이어 서바이벌 어드벤처별 무기 · 패시브 · 시장 상인.'),
+    ('maps','🗺️','어드벤처 지도','게임 화면과 맞춰 본 지도만 올렸습니다. ⭐ 시작 · ⚰️ 관 · 🛒 상인 · 📚 공통 상인 · 🟪 아르카나 상자 · 장비 (100% 나오는 것만).',MAPP,'뱀파이어 서바이벌 어드벤처 스테이지 지도 · 관 · 상인 · 장비 위치.')]:
     (R/f'_src/vs/adv/{fn}.html').write_text(_pf(f'''title: 🧭 {h1}
 desc: {ds}
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › <a href="/vs/adv/">🧭 어드벤처</a> › {h1[5:]}</div>
