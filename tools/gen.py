@@ -812,7 +812,8 @@ for _k,_v in items.items():
     if not _e or '→' not in _e:continue
     for _part in _e.split(' · ') if ' · ' in _e else [_e]:
         _l,_,_r=_part.partition('→');_rk=name2id.get(_r.strip())
-        if _rk and _rk not in _RCP:_RCP[_rk]=[x.strip() for x in _l.split('+')]
+        _ps=[x.strip() for x in _l.split('+') if x.strip()]
+        if _rk and len(_ps)>len(_RCP.get(_rk,[])):_RCP[_rk]=_ps   # 1/2 재료가 빠진 조합식(피눈물 → 붉은 장미 덩쿨) 말고 다 적힌 걸로
 for _k,_v in items.items():
     if _k not in _RCP and _v.get('f'):_RCP[_k]=[x.strip() for x in _v['f'][0].split('+')]
 def recipe(rk):   # [무기 아이콘] 무기 Lv 최대 + [패시브 아이콘] 패시브 → [결과 아이콘] 결과
