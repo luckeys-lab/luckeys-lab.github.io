@@ -41,7 +41,8 @@ def pins(d,n,grp=None,bb=None):
         kd=KEEP.get(o['name']);p=o['go'].split('/')
         if not kd or len(p)<4:continue
         if _ch(o)<1:continue   # 12/30 제이: 100% 나오는 것만 지도에 (확률 템은 뺌)
-        if p[2].startswith('ADV') and p[2]!=grp:continue          # 다른 어드벤처 묶음은 뺌
+        if p[2].startswith('ADV') and p[2]!=grp:continue   # 1/2: 자기 세계 묶음(Grid/ADV_BMN_002)까지 버려서 파멸의 장원 관이 빠졌던 것 → grp = 자기 이름
+                 # 다른 어드벤처 묶음은 뺌
         if n==3:
             l,t,r,b=bb;x=((o['x']-l)/(r-l)+1)/3*100;y=((o['y']-t)/(b-t)+1)/3*100
         else:x=o['x']/d['w']*100;y=o['y']/d['h']*100
@@ -50,7 +51,7 @@ def pins(d,n,grp=None,bb=None):
     return out
 for f in sorted(T.glob('ADV_*.json')):
     sk=f.stem;d=json.load(open(f));til=tiling(sk)
-    img,w,h,n=image(T/sk,sk.lower(),til);M[sk]={'img':img,'w':w,'h':h,'tile':n==3,'pins':pins(d,n,None,BB.get(str(T/sk)))}
+    img,w,h,n=image(T/sk,sk.lower(),til);M[sk]={'img':img,'w':w,'h':h,'tile':n==3,'pins':pins(d,n,sk,BB.get(str(T/sk)))}
 for b,sks in BASE.items():
     f=T/f'base_{b}.json'
     if not f.exists():continue
