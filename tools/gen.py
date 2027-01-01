@@ -2062,6 +2062,7 @@ desc: LucKey's Lab 뱀파이어 서바이벌 공략 사용법 · 해금 체크 �
 <details class="faq"><summary>처음부터 다시 하고 싶어요 (초기화)</summary><p>위쪽 <b>☰ 메뉴</b> → <b>🔖</b> → <b>📥 불러오기</b> 탭 맨 아래 <b>🗑️ 내 체크 초기화</b>를 두 번 누르면 돼요. 지우기 전에 💾 저장 탭에서 링크를 보내 두면 되살릴 수 있습니다. 잠깐 처음 상태만 보고 싶으면 브라우저 <b>시크릿 탭</b>으로 열어도 됩니다.</p></details>
 <details class="faq"><summary>모바일 게임 세이브는 못 넣나요?</summary><p>모바일 게임은 세이브 파일을 밖으로 꺼낼 수 없어서 ☑ 직접 체크합니다. 체크만 해도 추천 · 🔒 표시는 똑같이 됩니다.</p></details>
 <details class="faq"><summary>DLC를 안 샀어요</summary><p>왼쪽 탭에서 본편 · 산 DLC만 보면 돼요. 추천은 체크한 것 기준이라 안 산 DLC는 신경 안 써도 됩니다.</p></details>
+<p class="made">만든 곳: LucKey's Lab · 럭키 &amp; 유화</p>
 <div class="ad" data-slot="end"></div>
 '''
 (R/'_src/vs/howto.html').write_text(HOW,encoding='utf-8')

@@ -1,10 +1,12 @@
 // 1/2 LucKey's Lab 댓글 (Cloudflare Workers + D1 · 워커 luckeys-comments · D1 luckeys-comments · 방문자 카운터와 따로)
-// 비밀값(코드에 없음): SALT = 알아볼 수 없게 바꿀 때 쓰는 값 · TURNSTILE_SECRET = 사람 확인 · ADMIN = 관리자 비밀번호(제이가 직접 넣음 · 없으면 관리자 기능 꺼짐)
+// 비밀값(코드에 없음): SALT = 알아볼 수 없게 바꿀 때 쓰는 값 · TURNSTILE_SECRET = 사람 확인
+// 관리자 = 비밀번호 없이 기기 등록 (D1 devices): 브라우저가 열쇠를 만들어 /dev 로 보냄 → 바꾼 값 + 숫자 네 자리만 저장(ok 0) → 럭키가 말한 숫자를 D1에서 승인(ok 1) · 끊기 = 그 줄 지우기
+// 공지 = D1 notice 표 맨 마지막 줄 하나 (첫 줄이 제목) · 공개 글이라 그대로 보임
 // 아이피는 그대로 저장하지 않음 (SALT로 바꾼 값만) · 막는 낱말은 D1 words 표에만 (이 파일은 공개라 안 적음)
-// GET /list?w=세계&sort=new|top&off=0 · GET /counts · POST /add /del /like /report · POST /adm
+// GET /list?w=세계&sort=new|top&off=0 · GET /counts · POST /add /del /like /report · POST /dev · POST /adm
 const ORIGIN = 'https://luckeys-lab.github.io', HOSTS = ['luckeys-lab.github.io'];
 const WORLDS = ['base','ms','fs','em','og','cv','ed','ac','bm','a-garlic','a-lightdark','a-iceage','a-moonspell','a-foscari','a-emergency','a-guns','a-otc','a-bloodmoon'];
-const PAGE = 30, HIDE_AT = 3;
+const PAGE = 30, HIDE_AT = 3, WAIT = 36e5;   // WAIT = 기기 등록 숫자가 살아 있는 시간 (1시간)
 
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function mac(env, s) {
@@ -14,6 +16,7 @@ async function mac(env, s) {
 async function same(env, a, b) { const [x, y] = await Promise.all([mac(env, 'cmp' + a), mac(env, 'cmp' + b)]); let d = 0; for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i); return d === 0; }
 // 아이피 → 앞부분(IPv6는 /64)만 써서 바꾼 값
 function net(ip) { if (!ip.includes(':')) return ip; const [h, t = ''] = ip.split('::'), a = h.split(':').filter(Boolean), b = t.split(':').filter(Boolean); if (ip.includes('::')) while (a.length + b.length < 8) a.push('0'); return a.concat(b).slice(0, 4).join(':'); }
+const DKEY = /^[a-f0-9]{64}$/;
 const clean = (s, n) => String(s == null ? '' : s).normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '').trim().slice(0, n);
 
 const LINK = /https?:|www\s*\.|[a-z0-9-]{2,}\s*\.\s*(com|net|org|kr|io|me|gg|co|xyz|shop|site|link|info|top|app|ly|tv|club|online|store|cc)(?![a-z])|t\.me|open\.?kakao|카톡\s*(아이디|id)|텔레그램/i;
@@ -71,7 +74,8 @@ export default {
           const all = a.concat(re).map(x => x.id);
           for (let i = 0; i < all.length; i += 80) { const s = all.slice(i, i + 80); (await db.prepare(`SELECT cid FROM likes WHERE who = ? AND cid IN (${s.map(() => '?').join(',')})`).bind(who, ...s).all()).results.forEach(x => lk.add(x.cid)); }
         }
-        return out({ n, more, c: a.map(c => ({ ...pub(c, who, lk), r: re.filter(x => x.parent === c.id).map(x => pub(x, who, lk)) })) });
+        const nt = off ? null : await db.prepare('SELECT t, ts FROM notice ORDER BY id DESC LIMIT 1').first();
+        return out({ n, more, nt: nt && nt.t ? nt : undefined, c: a.map(c => ({ ...pub(c, who, lk), r: re.filter(x => x.parent === c.id).map(x => pub(x, who, lk)) })) });
       }
       if (req.method !== 'POST') return no('없는 주소', 404);
       if (o !== ORIGIN) return no('사이트에서만 쓸 수 있습니다', 403);
@@ -80,8 +84,21 @@ export default {
       let adm = false; const au = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
       if (au) {
         if (await over(db, who, 'adm', 600, 8)) return no('잠시 뒤에 다시 해 주세요', 429);
-        if (!env.ADMIN || env.ADMIN.length < 8 || !(await same(env, au, env.ADMIN))) { await mark(db, who, 'adm').run(); return no('관리자 비밀번호가 다릅니다', 403); }
+        if (!DKEY.test(au) || !(await db.prepare('SELECT 1 FROM devices WHERE h = ? AND ok = 1').bind(await mac(env, 'dev' + au)).first())) { await mark(db, who, 'adm').run(); return out({ err: '등록된 기기가 아닙니다', out: 1 }, 403); }
         adm = true;
+      }
+      // 기기 등록
+      if (u.pathname === '/dev') {
+        if (!DKEY.test(b.k)) return no('잘못된 요청');
+        const h = await mac(env, 'dev' + b.k), old = Date.now() - WAIT, d = await db.prepare('SELECT code, ok FROM devices WHERE h = ? AND (ok = 1 OR ts > ?)').bind(h, old).first();
+        if (b.act !== 'new') { if (await over(db, who, 'devs', 600, 150)) return no('잠시 뒤에 다시 해 주세요', 429); await mark(db, who, 'devs').run(); return out(d ? { ok: d.ok, code: d.ok ? undefined : d.code } : { ok: 0 }); }
+        if (d) return out({ ok: d.ok, code: d.ok ? undefined : d.code });
+        if (await over(db, who, 'dev', 600, 5)) return no('잠시 뒤에 다시 해 주세요', 429);
+        await db.batch([mark(db, who, 'dev'), db.prepare('DELETE FROM devices WHERE ok = 0 AND ts <= ?').bind(old)]);
+        const has = new Set((await db.prepare('SELECT code FROM devices WHERE ok = 0').all()).results.map(x => x.code)); if (has.size >= 20) return no('잠시 뒤에 다시 해 주세요', 429);
+        let code; do code = String(1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000); while (has.has(code));
+        await db.prepare('INSERT INTO devices (h, code, ok, ts) VALUES (?, ?, 0, ?)').bind(h, code, Date.now()).run();
+        return out({ ok: 0, code });
       }
       const id = Number.isInteger(b.id) ? b.id : 0;
       if (u.pathname === '/adm') {
@@ -102,7 +119,7 @@ export default {
         if (!adm && !/^\d{4,8}$/.test(pw)) return no('비밀번호는 숫자 4~8자리입니다');
         const bl = await db.prepare('SELECT until FROM blocks WHERE who = ?').bind(who).first(); if (bl && bl.until > Date.now()) return no('지금은 글을 쓸 수 없습니다', 403);
         if (!adm) {
-          if (/럭키|luc?key|관리자|운영자|admin/i.test(nick.replace(/[^가-힣a-z]/gi, ''))) return no('이 별명은 쓸 수 없습니다');
+          if (/럭키|luc?key|관리자|운영자|admin|^유화$/i.test(nick.replace(/[^가-힣a-z]/gi, ''))) return no('이 별명은 쓸 수 없습니다');
           if (LINK.test(body) || LINK.test(nick)) return no('링크 · 광고는 쓸 수 없습니다');
           if (await over(db, who, 'add', 20, 1)) return no('조금만 쉬었다가 써 주세요', 429);
           if (await over(db, who, 'add', 3600, 15) || await over(db, who, 'try', 600, 30)) return no('너무 많이 썼습니다. 잠시 뒤에 써 주세요', 429);

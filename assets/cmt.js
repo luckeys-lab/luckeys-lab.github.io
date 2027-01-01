@@ -7,7 +7,8 @@
   var adm=ls('ll_me')&&ls('ll_cadm')||'',CNT={},sort='new',w='',off=0,tag=null,reply=0,open=false,pushed=false,seq=0;
   function world(){var b=D.querySelector('.cpt-b.on[data-tab]')||D.querySelector('.cpt-b[data-tab]');return b?{k:(ADV?'a-':'')+b.dataset.tab,n:(b.querySelector('b')||b).textContent.trim(),c:getComputedStyle(b).getPropertyValue('--tc')}:null}
   function api(p,b){var h={};if(b)h['Content-Type']='application/json';if(b&&adm)h.Authorization='Bearer '+adm;
-    return fetch(W+p,{method:b?'POST':'GET',headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()},function(){return {err:'연결이 안 됩니다. 잠시 뒤에 다시 해 주세요'}})}
+    return fetch(W+p,{method:b?'POST':'GET',headers:h,body:b?JSON.stringify(b):undefined}).then(function(r){return r.json()}).catch(function(){return {err:'연결이 안 됩니다. 잠시 뒤에 다시 해 주세요'}}).then(function(r){if(r.out&&adm){adm='';ls('ll_cadm',null);paint()}return r})}
+  var paint=function(){};
   function ago(t){var s=(Date.now()-t)/1e3;if(s<60)return '방금';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';if(s<86400*7)return Math.floor(s/86400)+'일 전';var d=new Date(t);return (d.getFullYear()===new Date().getFullYear()?'':d.getFullYear()+'. ')+(d.getMonth()+1)+'. '+d.getDate()+'.'}
 
   // 떠 있는 💬
@@ -17,7 +18,7 @@
   // 댓글창
   var dim=el('div','cmdim'),box=el('section','cmbox');box.setAttribute('aria-label','댓글');
   box.innerHTML='<div class="cmh"><b class="cmt"></b><small class="cmw"></small><button type="button" class="cmk" hidden title="관리자">🔑</button><button type="button" class="cmx" aria-label="닫기">✕</button></div>'
-    +'<div class="cml"><div class="cmn"><b>📌 댓글 규칙</b><ol><li>욕설 · 비난 금지</li><li>광고 · 링크 금지</li><li>공략이 틀렸으면 꼭 알려 주세요!</li></ol><small>규칙을 어긴 글은 지워지고, 반복되면 글쓰기가 막힙니다.</small></div>'
+    +'<div class="cml"><details class="cmnt" hidden><summary></summary><p></p></details><div class="cmn"><b>📌 댓글 규칙</b><ol><li>욕설 · 비난 금지</li><li>광고 · 링크 금지</li><li>공략이 틀렸으면 꼭 알려 주세요!</li></ol><small>규칙을 어긴 글은 지워지고, 반복되면 글쓰기가 막힙니다.</small></div>'
     +'<div class="cms"><button type="button" data-s="new" class="on">최신순</button><button type="button" data-s="top">인기순</button></div><div class="cmi"></div><button type="button" class="cmm" hidden>더보기</button></div>'
     +'<form class="cmf"><div class="cmto" hidden></div><textarea rows="1" maxlength="500" placeholder="댓글 달기…" aria-label="댓글"></textarea><div class="cmf2"><input class="cmnk" maxlength="12" placeholder="별명" aria-label="별명" autocomplete="off"><input class="cmpw" type="text" inputmode="numeric" maxlength="8" placeholder="숫자 비밀번호" aria-label="숫자 비밀번호 (글을 지울 때 씀)" autocomplete="off"><button type="submit">올리기</button></div><div class="cmts"></div><p class="cme" role="alert" hidden></p></form>';
   D.body.appendChild(dim);D.body.appendChild(box);
@@ -35,10 +36,12 @@
   if(window.visualViewport){var vv=visualViewport,kb=function(){H.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 
   function sync(force){var x=world();if(!x)return;var ch=x.k!==w;if(ch){w=x.k;box.style.setProperty('--tc',x.c);$('.cmw').textContent=(ADV?'⚔️ ':'')+x.n;setTag(null);setRe(0)}lab();if(open&&(ch||force))load(0)}
+  // 📢 공지: 첫 줄 = 제목 · 처음 볼 때만 펼침, 그다음엔 한 줄
+  var nts=0;function note(x){var d=$('.cmnt');d.hidden=!x;if(!x||x.ts===nts)return;nts=x.ts;var i=x.t.indexOf('\n');d.querySelector('summary').textContent='📢 '+(i<0?x.t:x.t.slice(0,i));d.querySelector('p').textContent=i<0?'':x.t.slice(i+1).trim();d.classList.toggle('one',i<0);d.open=ls('ll_cnt')!==String(x.ts);ls('ll_cnt',String(x.ts))}
   function load(o){var my=++seq;off=o;if(!o){list.innerHTML='';list.appendChild(el('p','cmz','불러오는 중…'))}more.hidden=true;
     api('/list?w='+w+'&sort='+sort+'&off='+o).then(function(r){if(my!==seq)return;if(!o)list.innerHTML='';
       if(r.err){list.appendChild(el('p','cmz',r.err));return}
-      CNT[w]=r.n;lab();r.c.forEach(function(c){list.appendChild(item(c))});more.hidden=!r.more;
+      CNT[w]=r.n;lab();if(!o)note(r.nt);r.c.forEach(function(c){list.appendChild(item(c))});more.hidden=!r.more;
       if(!o&&!r.c.length)list.appendChild(el('p','cmz','아직 댓글이 없습니다 · 첫 댓글을 남겨 보세요 🗝️'))})}
   more.onclick=function(){load(off+30)};
   [].forEach.call(box.querySelectorAll('.cms button'),function(b){b.onclick=function(){sort=b.dataset.s;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});load(0)}});
@@ -92,11 +95,20 @@
   // 탭 따라가기
   var side=D.querySelector('.cpside')||D.body;new MutationObserver(function(){sync()}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
 
-  // 관리자 (?me=1 로 들어온 브라우저에서만 🔑 보임 · 비밀번호는 Cloudflare 워커 비밀값 ADMIN)
-  if(ls('ll_me')){ky.hidden=false;var paint=function(){ky.classList.toggle('on',!!adm);box.classList.toggle('isadm',!!adm)};paint();
-    ky.onclick=function(){var o=$('.cmad');if(o){o.remove();return}o=el('div','cmad');$('.cml').insertBefore(o,$('.cml').firstChild);
-      if(!adm){var i=el('input');i.type='password';i.placeholder='관리자 비밀번호';i.autocomplete='current-password';var b=el('button','','들어가기');b.onclick=function(){adm=i.value;api('/adm',{act:'list'}).then(function(r){if(r.err){adm='';return flash(r.err)}ls('ll_cadm',adm);paint();o.remove();load(0);ky.click()})};o.appendChild(i);o.appendChild(b);i.focus();return}
-      o.appendChild(el('b','','🔑 살펴볼 글'));var out=el('button','','나가기');out.onclick=function(){adm='';ls('ll_cadm',null);paint();o.remove();load(0)};
+  // 관리자 (?me=1 로 들어온 브라우저에서만 🔑 보임) = 비밀번호 없이 이 기기를 등록 · 열쇠는 이 브라우저에만 · 숫자 네 자리를 유화가 승인
+  if(ls('ll_me')){ky.hidden=false;paint=function(){ky.classList.toggle('on',!!adm);box.classList.toggle('isadm',!!adm);if(adm)form.classList.remove('on')};paint();
+    var poll,wd=ls('ll_cdev');
+    function okd(k){clearInterval(poll);adm=k;ls('ll_cadm',k);ls('ll_cdev',null);wd=null;var o=$('.cmad');if(o)o.remove();paint();if(open)load(0)}
+    function ask(){return api('/dev',{act:'st',k:wd}).then(function(r){if(r.ok)okd(wd);return r})}
+    if(!adm&&wd)ask();
+    function reg(o){o.innerHTML='';o.appendChild(el('b','','📱 이 기기를 관리자로 등록'));
+      var show1=function(r){if(r.ok)return okd(wd);if(r.err)return flash(r.err);if(!r.code){ls('ll_cdev',null);wd=null;return reg(o)}o.innerHTML='';o.appendChild(el('b','','📱 등록 숫자'));o.appendChild(el('div','cmcd',r.code));o.appendChild(el('p','','이 숫자를 유화에게 알려 주세요 · 승인되면 저절로 켜집니다 (1시간 안에)'));
+        clearInterval(poll);poll=setInterval(function(){if(!o.isConnected)return clearInterval(poll);if(!D.hidden)ask()},5000)};
+      if(wd)return ask().then(show1);
+      var b=el('button','','이 기기 등록');b.onclick=function(){b.disabled=true;var a=crypto.getRandomValues(new Uint8Array(32)),k=[].map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');api('/dev',{act:'new',k:k}).then(function(r){b.disabled=false;if(!r.err){wd=k;ls('ll_cdev',k)}show1(r)})};o.appendChild(el('p','','한 번만 하면 다음부터는 저절로 들어갑니다'));o.appendChild(b)}
+    ky.onclick=function(){var o=$('.cmad');if(o){o.remove();return}o=el('div','cmad');$('.cml').insertBefore(o,$('.cml').firstChild);$('.cml').scrollTop=0;
+      if(!adm)return reg(o);
+      o.appendChild(el('b','','🔑 살펴볼 글'));var out=el('button','','이 기기 로그아웃');out.onclick=function(){adm='';ls('ll_cadm',null);paint();o.remove();load(0)};
       api('/adm',{act:'list'}).then(function(r){if(r.err){o.appendChild(el('p','',r.err));o.appendChild(out);return}var n=0;
         r.c.forEach(function(c){if(!(c.st||c.flag||c.rep))return;n++;var p=el('div','cmq');p.appendChild(el('small','',c.w+' · '+c.n+(c.st?' · 🙈 가려짐':'')+(c.rep?' · 🚨 '+c.rep:'')+(c.flag?' · ⚠️ 낱말':'')));p.appendChild(el('p','',c.t));
           var y=el('button','','✅ 괜찮음'),x=el('button','','🗑️ 삭제');y.onclick=function(){api('/adm',{act:'show',id:c.id}).then(function(){p.remove();load(0)})};x.onclick=function(){api('/adm',{act:'del',id:c.id}).then(function(){p.remove();load(0)})};p.appendChild(y);p.appendChild(x);o.appendChild(p)});
