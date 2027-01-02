@@ -1,0 +1,14 @@
+.git
+.github
+.gitignore
+.assetsignore
+.nojekyll
+.wrangler
+node_modules
+wrangler.jsonc
+_src
+data/vs/adv
+tools/*
+!tools/stats.html
+!tools/reco2.html
+!tools/save.html

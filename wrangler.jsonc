@@ -1,0 +1,13 @@
+{
+	// luckeyslab.com (Cloudflare Workers · 깃허브에 올리면 저절로 배포) · 1/2 제이
+	// 파일 요청 = 무료 · 무제한 / 워커는 폴더 주소("/vs/")와 404 에서만 돎
+	"name": "luckeyslab",
+	"main": "tools/site_worker.js",
+	"compatibility_date": "2026-12-17",
+	"assets": {
+		"directory": "./",
+		"binding": "ASSETS",
+		"html_handling": "none", // 주소를 깃허브 때와 똑같이 (.html 그대로 · 체크와 스크립트가 주소를 봄)
+		"not_found_handling": "none"
+	}
+}
