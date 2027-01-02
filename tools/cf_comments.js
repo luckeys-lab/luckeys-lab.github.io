@@ -4,7 +4,7 @@
 // 공지 = D1 notice 표 맨 마지막 줄 하나 (첫 줄이 제목) · 공개 글이라 그대로 보임
 // 아이피는 그대로 저장하지 않음 (SALT로 바꾼 값만) · 막는 낱말은 D1 words 표에만 (이 파일은 공개라 안 적음)
 // GET /list?w=세계&sort=new|top&off=0 · GET /counts · POST /add /del /like /report · POST /dev · POST /adm
-const ORIGIN = 'https://luckeys-lab.github.io', HOSTS = ['luckeys-lab.github.io'];
+const HOSTS = ['luckeyslab.com', 'luckeys-lab.github.io'], ORIGINS = HOSTS.map(h => 'https://' + h);   // 1/2 새 주소 + 옛 주소
 const WORLDS = ['base','ms','fs','em','og','cv','ed','ac','bm','a-garlic','a-lightdark','a-iceage','a-moonspell','a-foscari','a-emergency','a-guns','a-otc','a-bloodmoon'];
 const PAGE = 30, HIDE_AT = 3, WAIT = 36e5;   // WAIT = 기기 등록 숫자가 살아 있는 시간 (1시간)
 
@@ -52,7 +52,7 @@ const pub = (c, who, liked) => ({ id: c.id, p: c.parent, w: c.w, row: c.row || u
 
 export default {
   async fetch(req, env) {
-    const o = req.headers.get('Origin') || '', H = { 'Access-Control-Allow-Origin': ORIGIN, 'Vary': 'Origin', 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+    const o = req.headers.get('Origin') || '', H = { 'Access-Control-Allow-Origin': ORIGINS.includes(o) ? o : ORIGINS[0], 'Vary': 'Origin', 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
     const out = (d, st = 200) => new Response(JSON.stringify(d), { status: st, headers: H }), no = (m, st = 400) => out({ err: m }, st);
     if (req.method === 'OPTIONS') return new Response(null, { headers: { ...H, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' } });
     const u = new URL(req.url), db = env.DB, ip = req.headers.get('CF-Connecting-IP') || '0';
@@ -78,7 +78,7 @@ export default {
         return out({ n, more, nt: nt && nt.t ? nt : undefined, c: a.map(c => ({ ...pub(c, who, lk), r: re.filter(x => x.parent === c.id).map(x => pub(x, who, lk)) })) });
       }
       if (req.method !== 'POST') return no('없는 주소', 404);
-      if (o !== ORIGIN) return no('사이트에서만 쓸 수 있습니다', 403);
+      if (!ORIGINS.includes(o)) return no('사이트에서만 쓸 수 있습니다', 403);
       const raw = await req.text(); if (raw.length > 8000) return no('글이 너무 깁니다'); let b; try { b = JSON.parse(raw); } catch (e) { return no('잘못된 요청'); } if (!b || typeof b !== 'object') return no('잘못된 요청');
       // 관리자
       let adm = false; const au = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');

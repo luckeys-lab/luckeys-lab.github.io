@@ -7,7 +7,7 @@
 // GET /hours?day=YYYY-MM-DD → 그날 시간대별 (한국 시간 0~23시 · 안 셈) · 12/30 제이
 // GET /hit?p=/vs/evo.html&t=탭 → 그 페이지도 +1 · GET /pg?p=…&t=… → 탭만 바꿈 (페이지만 +1 · 전체 페이지뷰는 그대로)
 // GET /rank?d=1|7|0 → 페이지 랭킹 (0 = 전체 · prev = 그 앞 같은 기간 · 안 셈) · 1/2 제이
-const ALLOW = ['https://luckeys-lab.github.io'];
+const ALLOW = ['https://luckeyslab.com', 'https://luckeys-lab.github.io'];
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse/i;
 
 function today() {
