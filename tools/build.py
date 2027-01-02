@@ -56,6 +56,21 @@ for src in sorted((R/'_src').rglob('*.html')):
     out=unlk(out)
     dst=R/rel;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_text(out,encoding='utf-8');print('찍음',rel)
 
+# 1/2 제이: 통계 페이지 랭킹용 이름표 {경로#탭: 이름}
+import json as _js,html as _ht
+def _pages():
+    N={};tx=lambda s:re.sub(r'\s+',' ',_ht.unescape(re.sub(r'<[^>]+>','',re.sub(r'<span class="sh">.*?</span>','',s)))).strip()
+    for src in sorted((R/'_src').rglob('*.html')):
+        rel=src.relative_to(R/'_src').as_posix()
+        if rel=='404.html' or rel.startswith(('tools/','vs/test/')) or not (R/rel).exists():continue
+        h=(R/rel).read_text(encoding='utf-8');u='/'+(rel[:-10] if rel.endswith('index.html') else rel)
+        m=re.search(r'<h1[^>]*>(.*?)</h1>',h,re.S);n='홈' if u=='/' else '뱀서 대문' if u=='/vs/' else tx(m.group(1)) if m else tx(re.search(r'<title>(.*?)</title>',h).group(1).split(' · LucKey')[0])
+        if re.match(r'/vs/adv/[a-z]+\.html$',u) and not re.search('해금|지도|캐릭터|컬렉션',n):n='Adventure 이야기 · '+n
+        N[u]=_ht.escape(n)
+        for k,b in re.findall(r'class="cpt-b[^"]*"[^>]*data-tab="([\w-]+)"[^>]*>.*?<b>(.*?)</b>',h):N[u+'#'+k]=_ht.escape(n+' · '+tx(b))
+    return N
+_st=R/'tools/stats.html';_st.write_text(_st.read_text(encoding='utf-8').replace('{{PAGES}}',_js.dumps(_pages(),ensure_ascii=False).replace('</','<\\/')),encoding='utf-8')
+
 # 사이트맵 + robots.txt (검색엔진용, 404는 제외)
 import datetime
 BASE='https://luckeys-lab.github.io/';today=datetime.date.today().isoformat()

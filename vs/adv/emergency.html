@@ -78,7 +78,9 @@
 <footer class="foot">© LucKey's Lab · 게임 공략 연구소<br>비공식 팬 공략 사이트입니다. 게임의 저작권은 각 제작사에 있습니다.<div class="hits" id="gcv"></div><script>(function(){var m,b=document.getElementById('gcv'),W='https://luckeys-counter.puhahah.workers.dev',BASE=1241;try{m=localStorage.getItem('ll_me')}catch(e){}
 if(m){[].forEach.call(document.querySelectorAll('.adm'),function(a){a.hidden=false});b.innerHTML='<small>👤 관리자 모드 · 방문자 안 셈 (?me=0 으로 끄기) · <a href="/tools/stats.html">📊 통계 보기</a></small><br>'}
 var dy=new Date(Date.now()+4*3600e3).toISOString().slice(0,10),ls=null;try{ls=localStorage.getItem('ll_cfday')}catch(e){}var nw=ls!==dy?1:0;
-fetch(m?W+'/stats':W+'/hit?new='+nw).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
+var pt=document.querySelector('.cpt-b.on[data-tab]'),sn={},pq=function(k){return 'p='+encodeURIComponent(location.pathname)+(k?'&t='+encodeURIComponent(k):'')};pt=pt?pt.dataset.tab:'';sn[pt]=1;   // 1/2 제이: 페이지 랭킹 (탭까지) · 탭은 한 번 열 때 한 번씩만
+if(!m)document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cpt-b[data-tab]');if(b&&!sn[b.dataset.tab]){sn[b.dataset.tab]=1;fetch(W+'/pg?'+pq(b.dataset.tab)).catch(function(){})}});
+fetch(m?W+'/stats':W+'/hit?new='+nw+'&'+pq(pt)).then(function(r){return r.json()}).then(function(s){if(!m&&nw&&s.day){try{localStorage.setItem('ll_cfday',dy)}catch(e){}}
 b.innerHTML+='<span class="gcv">👤 방문자 <b>'+s.uv+'</b> · 📄 페이지뷰 <b>'+s.pv+'</b> · 🌐 전체 <b>'+(BASE+(s.total_uv||0)).toLocaleString('ko-KR')+'</b></span>'}).catch(function(){})
 /* 12/28 제이: 우리 카운터(Cloudflare luckeys-counter · tools/cf_counter.js) · 오늘 = 한국 새벽 5시 초기화 · 전체 = 고트카운터 마지막 값 1241 + 우리 카운터 누적 방문자 · 관리자(?me=1)는 안 셈 */})()</script></footer>
 <script src="/assets/site.js?v=72438b45" defer></script>
