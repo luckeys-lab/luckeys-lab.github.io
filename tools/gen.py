@@ -2878,14 +2878,24 @@ def _pgday(i,d,L):
     return f'<details class="pgday"{" open" if i==0 else ""}><summary><b class="pgd">📅 {d[5:].replace("-","/")}</b> <small>{len(L)}개</small></summary><ul>{li}</ul></details>'
 _g=_PG['groups'];_ord=['base','cv','em','og','ac','ms','bm','fs','ed']
 def _bar(p):return f'<div class="pgb"><i style="width:{p}%"></i><b>{p}%</b></div>'
+# 1/2 제이: ADV 도 넣기 · 세계 목록 = 어드벤처 입구 페이지에서 읽음 · 완성도 = (해금 + 지도 - 게임 화면과 비교 전 지도) / 전체
+_AVL={'/vs/adv/otc.html':['에피 6 침몰한 도시','에피 7 에클레시아']}
+_AV=[]
+for _u,_n,_ec,_uc in re.findall(r'href="(/vs/adv/[a-z]+\.html)"(?:(?!</a>).)*?<b[^>]*>([^<]+)</b>(?:(?!</a>).)*?Episode (\d+) · 🔓 (\d+)',(R/'_src/vs/adv/index.html').read_text(encoding='utf-8'),re.S):
+    _n={'garlic':'🧄','lightdark':'🌗','iceage':'❄️','moonspell':'🌙','foscari':'🌊','emergency':'🚀','guns':'🔫','otc':'🦇','bloodmoon':'🌕'}[_u.split('/')[-1][:-5]]+' '+_n
+    _l=_AVL.get(_u,[]);_t=int(_uc)+int(_ec);_AV.append((_n,_u,int(_uc),int(_ec),_l,100*(_t-len(_l))//_t))
+assert len(_AV)==9,_AV
+_at=sum(x[2]+x[3] for x in _AV);_al=sum(len(x[4]) for x in _AV);_pa=100*(_at-_al)//_at
+_pall=100*(_at+_PG['all']['total']-_al-_PG['all']['left'])//(_at+_PG['all']['total'])
 _PGH=f'''title: 공략 진행 현황
 desc: LucKey's Lab 뱀파이어 서바이벌 공략 진행 현황 · 본편 · DLC별 완성도 · 검수 남은 해금 · 업데이트 기록.
 <div class="crumb"><a href="/">홈</a> › <a href="/vs/">뱀파이어 서바이벌</a> › 진행 현황</div>
 <h1>📊 공략 진행 현황</h1>
 <div class="pgpin">🎍 <b>새해 복 많이 받으세요!</b> · 1월 2일 · 💬 댓글창을 열었습니다. 사이트 화면도 새로 정리했습니다 · <a href="/vs/unlocks.html#cmt">댓글 쓰러 가기 →</a></div>
-<section class="tsec"><h2>전체 완성도 {_PG["all"]["pct"]}%</h2>{_bar(_PG["all"]["pct"])}
-<p class="note">레벨 · 생존 · 진화처럼 방법만 알면 되는 해금은 기본 공략으로 완성 · 위치 · 특정 보스 · 캐릭터 지정 · 비밀은 직접 플레이로 검수한 뒤 완성으로 셉니다</p></section>
-<section class="tsec"><h2>구분별</h2><div class="pgl">'''+''.join(f'<details class="pgi"><summary><span class="pgn">{esc(_g[k]["name"])}</span>{_bar(_g[k]["pct"])}<small>검수 남음 {_g[k]["left"]}</small></summary><ul>'+''.join(f'<li><a href="/vs/unlocks.html#{x["k"]}">{x["w"]}</a> {_pgt(x)}</li>' for x in _g[k]['items'])+('<li>✅ 다 끝났습니다</li>' if not _g[k]['items'] else '')+'</ul></details>' for k in _ord if k in _g)+f'''</div></section>
+<section class="tsec"><h2>전체 완성도 {_pall}%</h2>{_bar(_pall)}
+<p class="note">레벨 · 생존 · 진화처럼 방법만 알면 되는 해금은 기본 공략으로 완성 · 위치 · 특정 보스 · 캐릭터 지정 · 비밀은 직접 플레이나 게임 원본으로 확인한 뒤 완성으로 셉니다</p></section>
+<section class="tsec"><h2>🏰 Classic {_PG["all"]["pct"]}%</h2><div class="pgl">'''+''.join(f'<details class="pgi"><summary><span class="pgn">{esc(_g[k]["name"])}</span>{_bar(_g[k]["pct"])}<small>검수 남음 {_g[k]["left"]}</small></summary><ul>'+''.join(f'<li><a href="/vs/unlocks.html#{x["k"]}">{x["w"]}</a> {_pgt(x)}</li>' for x in _g[k]['items'])+('<li>✅ 다 끝났습니다</li>' if not _g[k]['items'] else '')+'</ul></details>' for k in _ord if k in _g)+f'''</div></section>
+<section class="tsec"><h2>⚔️ Adventure {_pa}%</h2><div class="pgl">'''+''.join(f'<details class="pgi"><summary><span class="pgn">{n}</span>{_bar(p)}<small>{"지도 확인 남음 "+str(len(l)) if l else "검수 남음 0"}</small></summary><ul><li><a href="{u}">🔓 해금 {uc} · 📜 Episode {ec}</a></li>'+(''.join(f'<li>🗺️ {x} 지도: 게임 화면과 비교 전</li>' for x in l) or '<li>✅ 다 끝났습니다</li>')+'</ul></details>' for n,u,uc,ec,l,p in _AV)+f'''</div></section>
 <section class="tsec"><h2>📝 업데이트 기록</h2><div class="pglog">'''+''.join(_pgday(i,d,L) for i,(d,L) in enumerate(_PGL))+'''</div></section>
 <div class="ad" data-slot="end"></div>
 '''

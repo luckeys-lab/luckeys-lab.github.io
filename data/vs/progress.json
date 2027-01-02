@@ -1,8 +1,8 @@
 {
 "all": {
 "total": 737,
-"left": 4,
-"pct": 99
+"left": 0,
+"pct": 100
 },
 "groups": {
 "base": {
@@ -29,30 +29,9 @@
 "em": {
 "name": "🚀 긴급회의",
 "total": 20,
-"left": 4,
-"items": [
-{
-"k": "em-CHAL01_FindCoffin",
-"w": "📍 위치",
-"t": "Polus 레플리카에서 관을 찾아서 여세요."
-},
-{
-"k": "em-CHAL17_Defeat6000Cute",
-"w": "⚔ 특정 조건",
-"t": "의심스러워 보이는 적 총 6000마리를 처치하세요."
-},
-{
-"k": "em-CHAL19_DefeatBoss25",
-"w": "⚔ 특정 대상",
-"t": "Polus 레플리카에서 확신의 희번득을 처치하세요."
-},
-{
-"k": "em-CHAL20_FindMap",
-"w": "📍 위치",
-"t": "Polus 레플리카 맵을 찾으세요."
-}
-],
-"pct": 80
+"left": 0,
+"items": [],
+"pct": 100
 },
 "og": {
 "name": "🔫 작전 총기",
